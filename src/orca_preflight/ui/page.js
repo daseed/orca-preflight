@@ -1,0 +1,281 @@
+(function () {
+  "use strict";
+  var LEVELS = ["standard", "hq", "uhq"];
+  var SEVERITIES = ["blocking", "advised", "info"];
+  var S = { ui: {}, level: "standard", profiles: [], analysis: null, stale: false, busy: false,
+            selected: {}, tab: "check", rules: null, edits: {}, errors: {} };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, children) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") e.textContent = attrs[k];
+      else if (k === "cls") e.className = attrs[k];
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function t(key, fmt) {
+    var s = S.ui[key] || key;
+    Object.keys(fmt || {}).forEach(function (k) { s = s.split("{" + k + "}").join(String(fmt[k])); });
+    return s;
+  }
+  function send(o) { window.orca.postMessage(o); }
+  function profileLabel(id) {
+    for (var i = 0; i < S.profiles.length; i++) if (S.profiles[i].id === id) return S.profiles[i].label;
+    return id;
+  }
+  function status(text, isError) {
+    var s = $("status");
+    s.hidden = !text; s.textContent = text || ""; s.className = "status" + (isError ? " error" : "");
+  }
+
+  // ------------------------------------------------------------------ sous-onglets
+  function dirty() { return Object.keys(S.edits).length > 0; }
+  function switchTab(tab) {
+    if (tab === S.tab) return;
+    if (S.tab === "rules" && dirty()) {
+      if (!window.confirm(t("unsaved_confirm"))) return;
+      S.edits = {}; S.errors = {};
+    }
+    S.tab = tab;
+    $("tab-check").classList.toggle("active", tab === "check");
+    $("tab-rules").classList.toggle("active", tab === "rules");
+    $("pane-check").hidden = tab !== "check";
+    $("pane-rules").hidden = tab !== "rules";
+    if (tab === "rules") send({ cmd: "rules_get", profile_id: S.rules ? S.rules.profile_id : null });
+  }
+
+  // ------------------------------------------------------------------ onglet check
+  function renderStatic() {
+    $("tab-check").textContent = t("tab_check");
+    $("tab-rules").textContent = t("tab_rules");
+    $("level-label").textContent = t("level");
+    $("analyze").textContent = t("btn_analyze");
+    $("profile-label").textContent = t("rules_profile");
+    $("reset-profile").textContent = t("btn_reset_profile");
+    $("cancel").textContent = t("btn_cancel");
+    $("save").textContent = t("btn_save");
+    $("stale").textContent = t("stale");
+    var lv = $("levels"); lv.innerHTML = "";
+    LEVELS.forEach(function (l) {
+      var input = el("input", { type: "radio", name: "level", value: l, onchange: function () {
+        S.level = l; send({ cmd: "set_level", level: l });
+      } });
+      input.checked = S.level === l;
+      lv.appendChild(el("label", {}, [input, " " + t("level_" + l)]));
+    });
+    var sel = $("profile"); sel.innerHTML = "";
+    S.profiles.forEach(function (p) { sel.appendChild(el("option", { value: p.id, text: p.label })); });
+    var head = $("rules-head"); head.innerHTML = "";
+    [t("col_rule"), t("level_standard"), t("level_hq"), t("level_uhq"), t("col_severity"), t("col_enabled"), ""]
+      .forEach(function (h) { head.appendChild(el("th", { text: h })); });
+  }
+
+  function selectedCount() {
+    if (!S.analysis) return 0;
+    return S.analysis.findings.filter(function (f) { return f.checkable && S.selected[f.id]; }).length;
+  }
+  function renderApply() {
+    var n = selectedCount();
+    $("apply").textContent = t("btn_apply") + " (" + n + ")";
+    $("apply").disabled = n === 0 || S.stale || S.busy || !S.analysis;
+    $("analyze").disabled = S.busy;
+    $("stale").hidden = !S.stale;
+  }
+
+  function renderFinding(f) {
+    var box = null;
+    if (f.checkable) {
+      box = el("input", { type: "checkbox", onchange: function (e) { S.selected[f.id] = e.target.checked; renderApply(); } });
+      box.checked = !!S.selected[f.id];
+    }
+    var title = (f.object_name ? "[" + f.object_name + "] " : "") + f.title;
+    var change = null;
+    if (f.current != null || f.proposed != null) {
+      change = el("div", { cls: "change", text: (f.current != null ? f.current + " → " : "→ ") + (f.proposed != null ? f.proposed : "—") });
+    }
+    return el("div", { cls: "finding" }, [box || el("span"), el("div", { cls: "title", text: title }), change,
+      f.reason ? el("div", { cls: "reason muted", text: f.reason }) : null,
+      f.note ? el("div", { cls: "note muted", text: f.note }) : null]);
+  }
+
+  function renderAnalysis() {
+    var a = S.analysis, box = $("findings"), hd = $("header");
+    box.innerHTML = ""; hd.innerHTML = "";
+    if (!a) return renderApply();
+    hd.appendChild(el("div", { text: t("header_process") + " : " + a.header.process }));
+    a.header.slots.forEach(function (s) {
+      hd.appendChild(el("div", { text: t("header_slot", { slot: s.slot, name: s.name, profile: s.profile_label }) }));
+    });
+    if (!a.findings.length) box.appendChild(el("p", { text: t("no_findings") }));
+    SEVERITIES.forEach(function (sev) {
+      var items = a.findings.filter(function (f) { return f.severity === sev; });
+      if (!items.length) return;
+      var h = el("h3", {}, [el("span", { cls: "dot" }), t("sev_" + sev) + " (" + items.length + ")"]);
+      var list = items.map(renderFinding);
+      if (sev === "info") {
+        box.appendChild(el("details", { cls: "group sev-info" }, [el("summary", {}, [h])].concat(list)));
+      } else {
+        box.appendChild(el("div", { cls: "group sev-" + sev }, [h].concat(list)));
+      }
+    });
+    renderApply();
+  }
+
+  function onAnalysis(m) {
+    S.analysis = m; S.stale = false; S.busy = false; S.selected = {};
+    if (m.level) {
+      S.level = m.level;
+      document.querySelectorAll("input[name=level]").forEach(function (i) { i.checked = i.value === m.level; });
+    }
+    m.findings.forEach(function (f) { if (f.checkable && f.checked) S.selected[f.id] = true; });
+    renderAnalysis();
+  }
+
+  function onApplyResult(m) {
+    var r = $("result"); r.innerHTML = ""; r.hidden = false;
+    r.appendChild(el("div", { text: t("apply_done", { n: m.applied.length }) }));
+    if (m.failed.length) {
+      r.appendChild(el("div", { cls: "err", text: t("apply_failed", { n: m.failed.length }) }));
+      r.appendChild(el("ul", {}, m.failed.map(function (f) { return el("li", { text: f.key + " : " + f.error }); })));
+    }
+    if (m.warnings.length) r.appendChild(el("ul", {}, m.warnings.map(function (w) { return el("li", { text: w }); })));
+  }
+
+  // ------------------------------------------------------------------ onglet rules
+  var EDITABLE = { range: true, nozzle_ratio: true };
+
+  function editOf(rid) { return S.edits[rid] || (S.edits[rid] = {}); }
+  function cleanEdit(rid) { if (S.edits[rid] && !Object.keys(S.edits[rid]).length) delete S.edits[rid]; }
+  function boundValue(row, lv, which) {
+    var e = S.edits[row.rule_id];
+    if (e && e.levels && e.levels[lv] && which in e.levels[lv]) return e.levels[lv][which];
+    return (row.levels[lv] || {})[which];
+  }
+  function errorFor(cell) { return S.errors[S.rules.profile_id + "/" + cell]; }
+
+  function levelCell(row, lv) {
+    var td = el("td", { cls: "lv" });
+    if (row.kind === "model") { td.textContent = row.levels[lv] ? "✓" : "—"; return td; }
+    if (!EDITABLE[row.kind]) { td.textContent = row.levels[lv] ? (row.levels[lv].propose ? "→ " + row.levels[lv].propose : "✓") : "—"; return td; }
+    ["min", "max"].forEach(function (which, i) {
+      var v = boundValue(row, lv, which);
+      var input = el("input", { type: "number", step: "any", min: "0", placeholder: which === "min" ? "≥" : "≤",
+        onchange: function (e) {
+          var ed = editOf(row.rule_id); ed.levels = ed.levels || {}; ed.levels[lv] = ed.levels[lv] || {};
+          var x = e.target.value === "" ? null : Number(e.target.value);
+          if (x === ((row.levels[lv] || {})[which] == null ? null : row.levels[lv][which])) {
+            delete ed.levels[lv][which];
+            if (!Object.keys(ed.levels[lv]).length) delete ed.levels[lv];
+            if (!Object.keys(ed.levels).length) delete ed.levels;
+            cleanEdit(row.rule_id);
+          } else ed.levels[lv][which] = x;
+          renderRules();
+        } });
+      input.value = v == null ? "" : v;
+      if (errorFor(row.rule_id + "/" + lv)) input.classList.add("invalid");
+      if (i === 1) td.appendChild(document.createTextNode(" – "));
+      td.appendChild(input);
+    });
+    var err = errorFor(row.rule_id + "/" + lv);
+    if (err) td.appendChild(el("span", { cls: "err", text: err }));
+    return td;
+  }
+
+  function renderRules() {
+    var r = S.rules, body = $("rules-body");
+    body.innerHTML = "";
+    if (!r) return;
+    $("profile").value = r.profile_id;
+    $("chain").textContent = r.chain.length > 1 ? t("rules_chain") + " : " + r.chain.join(" → ") : "";
+    r.rows.forEach(function (row) {
+      var ed = S.edits[row.rule_id] || {};
+      var label = el("td", {}, [row.label]);
+      if (row.inherited_from) label.appendChild(el("div", { cls: "muted", text: t("inherited_from", { profile: profileLabel(row.inherited_from) }) }));
+      if (row.modified || S.edits[row.rule_id]) label.appendChild(el("span", { cls: "mark", title: t("modified"), text: "✎" }));
+      var sev = el("select", { onchange: function (e) {
+        var x = editOf(row.rule_id);
+        if (e.target.value === row.severity) delete x.severity; else x.severity = e.target.value;
+        cleanEdit(row.rule_id); renderRules();
+      } });
+      SEVERITIES.forEach(function (s) { sev.appendChild(el("option", { value: s, text: t("sev_" + s) })); });
+      sev.value = ed.severity || row.severity;
+      var on = el("input", { type: "checkbox", onchange: function (e) {
+        var x = editOf(row.rule_id);
+        if (e.target.checked === row.enabled) delete x.enabled; else x.enabled = e.target.checked;
+        cleanEdit(row.rule_id); renderRules();
+      } });
+      on.checked = "enabled" in ed ? ed.enabled : row.enabled;
+      var reset = (row.modified || S.edits[row.rule_id]) ? el("button", { cls: "icon", title: t("btn_reset_rule"), text: "↺",
+        onclick: function () {
+          if (S.edits[row.rule_id]) { delete S.edits[row.rule_id]; renderRules(); }
+          else send({ cmd: "rules_reset", profile_id: r.profile_id, rule_id: row.rule_id });
+        } }) : null;
+      var sevTd = el("td", {}, [sev]);
+      var sevErr = errorFor(row.rule_id + "/severity");
+      if (sevErr) sevTd.appendChild(el("span", { cls: "err", text: sevErr }));
+      body.appendChild(el("tr", {}, [label].concat(LEVELS.map(function (lv) { return levelCell(row, lv); }))
+        .concat([sevTd, el("td", {}, [on]), el("td", {}, [reset])])));
+    });
+    $("legend").textContent = "✎ " + t("modified") + " · ↺ " + t("btn_reset_rule");
+    $("save").disabled = !dirty();
+    $("cancel").disabled = !dirty();
+  }
+
+  function onRules(m) {
+    S.rules = m; S.edits = {}; S.errors = {};
+    renderRules();
+  }
+
+  // ------------------------------------------------------------------ messages
+  function onMessage(m) {
+    if (typeof m === "string") { try { m = JSON.parse(m); } catch (e) { return; } }
+    if (!m || !m.cmd) return;
+    switch (m.cmd) {
+      case "state":
+        S.ui = m.ui; S.level = m.level; S.profiles = m.profiles; renderStatic(); renderAnalysis(); break;
+      case "analysis": status(""); onAnalysis(m); break;
+      case "apply_result": onApplyResult(m); break;
+      case "stale": S.stale = true; S.busy = false; renderApply(); break;
+      case "rules": onRules(m); break;
+      case "rules_saved":
+        $("rules-msg").hidden = false; $("rules-msg").textContent = t("rules_saved"); break;
+      case "rules_error":
+        S.errors = m.errors; $("rules-msg").hidden = false; $("rules-msg").textContent = t("rules_invalid"); renderRules(); break;
+      case "error": S.busy = false; status(m.message, true); renderApply(); break;
+    }
+  }
+
+  // ------------------------------------------------------------------ actions
+  $("tab-check").addEventListener("click", function () { switchTab("check"); });
+  $("tab-rules").addEventListener("click", function () { switchTab("rules"); });
+  $("analyze").addEventListener("click", function () {
+    S.busy = true; status(t("analyzing")); $("result").hidden = true; renderApply();
+    send({ cmd: "analyze", level: S.level });
+  });
+  $("apply").addEventListener("click", function () {
+    var ids = S.analysis.findings.filter(function (f) { return f.checkable && S.selected[f.id]; })
+      .map(function (f) { return f.id; });
+    S.busy = true; status(t("applying")); renderApply();
+    send({ cmd: "apply", analysis_id: S.analysis.id, finding_ids: ids });
+  });
+  $("profile").addEventListener("change", function (e) {
+    if (dirty() && !window.confirm(t("unsaved_confirm"))) { e.target.value = S.rules.profile_id; return; }
+    $("rules-msg").hidden = true;
+    send({ cmd: "rules_get", profile_id: e.target.value });
+  });
+  $("save").addEventListener("click", function () {
+    $("rules-msg").hidden = true;
+    send({ cmd: "rules_save", profile_id: S.rules.profile_id, changes: S.edits });
+  });
+  $("cancel").addEventListener("click", function () { S.edits = {}; S.errors = {}; $("rules-msg").hidden = true; renderRules(); });
+  $("reset-profile").addEventListener("click", function () {
+    S.edits = {}; send({ cmd: "rules_reset", profile_id: S.rules ? S.rules.profile_id : $("profile").value });
+  });
+
+  window.orca.onMessage(onMessage);
+  send({ cmd: "init" });
+})();
