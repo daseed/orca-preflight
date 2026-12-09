@@ -1,0 +1,162 @@
+import orca
+import pytest
+from orca_preflight.controller import Controller
+from orca_preflight.prefs import Prefs
+from orca_preflight.types import Level
+
+
+@pytest.fixture
+def ctl(x1c):
+    posted = []
+    c = Controller(orca, posted.append, lambda fn: fn(), "fr")
+    return c, posted
+
+
+def _analysis(c, posted, level="uhq"):
+    c.handle({"cmd": "analyze", "level": level})
+    return posted[-1]
+
+
+def test_init_returns_state_with_saved_level(x1c):
+    Prefs(orca.host.plugin.storage()).set_level(Level.HQ)
+    posted = []
+    Controller(orca, posted.append, lambda fn: fn(), "fr").handle({"cmd": "init"})
+    s = posted[-1]
+    assert s["cmd"] == "state" and s["level"] == "hq" and s["lang"] == "fr"
+    assert s["ui"]["tab_rules"] == "Règles" and {"id": "pla", "label": "PLA"} in s["profiles"]
+
+
+def test_set_level_persists(ctl):
+    c, posted = ctl
+    c.handle({"cmd": "set_level", "level": "uhq"})
+    assert Prefs(orca.host.plugin.storage()).level() == Level.UHQ and posted == []
+
+
+def test_analyze_posts_findings(ctl):
+    c, posted = ctl
+    a = _analysis(c, posted)
+    assert a["cmd"] == "analysis" and a["header"]["process"] == "0.20mm Standard @BBL X1C"
+    f = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    assert f["severity"] == "advised" or f["severity"] in ("blocking", "info")
+    assert f["checkable"] is True and f["proposed"] == "60" and set(f) >= {"id", "title", "reason", "current", "note",
+                                                                          "object_name", "checked"}
+
+
+def test_apply_only_checked_checkable_findings(ctl, x1c):
+    c, posted = ctl
+    a = _analysis(c, posted)
+    ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    others = [f["id"] for f in a["findings"] if f["id"] != ows["id"] and not f["checkable"]]
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [ows["id"]] + others})
+    res = next(p for p in posted if p["cmd"] == "apply_result")
+    assert x1c.writes == [("process", "outer_wall_speed", "60,350")]
+    assert res["applied"] == [{"key": "outer_wall_speed", "value": "60,350"}] and res["failed"] == []
+    assert posted[-1]["cmd"] == "analysis" and posted[-1]["id"] != a["id"]
+
+
+def test_apply_refused_when_stale(ctl, x1c):
+    c, posted = ctl
+    a = _analysis(c, posted)
+    x1c.process._config["outer_wall_speed"] = "150"
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [f["id"] for f in a["findings"]]})
+    assert posted[-1] == {"cmd": "stale"} and x1c.writes == []
+
+
+def test_apply_refused_after_mark_stale(ctl, x1c):
+    c, posted = ctl
+    a = _analysis(c, posted)
+    c.mark_stale()
+    assert posted[-1] == {"cmd": "stale"}
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [f["id"] for f in a["findings"]]})
+    assert posted[-1] == {"cmd": "stale"} and x1c.writes == []
+
+
+def test_apply_unknown_analysis_id_is_stale(ctl, x1c):
+    c, posted = ctl
+    _analysis(c, posted)
+    c.handle({"cmd": "apply", "analysis_id": "nope", "finding_ids": []})
+    assert posted[-1] == {"cmd": "stale"} and x1c.writes == []
+
+
+def test_apply_deferred_filament_warns(ctl, x1c):
+    from conftest import load_fixture
+    x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
+    x1c.filaments[0]._config["fan_max_speed"] = "10"
+    x1c.filaments[1]._config["fan_max_speed"] = "100"
+    x1c.process._config["sparse_infill_filament_id"] = "2"
+    c, posted = ctl
+    a = _analysis(c, posted)
+    fans = [f["id"] for f in a["findings"] if f["key"] == "fan_max_speed" and f["checkable"]]
+    assert len(fans) == 2
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": fans})
+    res = next(p for p in posted if p["cmd"] == "apply_result")
+    assert len(res["applied"]) == 1 and any("Un seul preset filament" in w for w in res["warnings"])
+
+
+def test_rules_save_invalid_reports_cells(ctl):
+    c, posted = ctl
+    c.handle({"cmd": "rules_save", "profile_id": "petg",
+              "changes": {"fan_max_speed": {"levels": {"hq": {"min": 90, "max": 20}}}}})
+    assert posted[-1]["cmd"] == "rules_error" and "petg/fan_max_speed/hq" in posted[-1]["errors"]
+    assert Prefs(orca.host.plugin.storage()).overlay() == {}
+
+
+def test_rules_save_valid_then_used_by_analysis(ctl):
+    c, posted = ctl
+    c.handle({"cmd": "rules_save", "profile_id": "pla",
+              "changes": {"outer_wall_speed": {"levels": {"uhq": {"max": 250}}}}})
+    assert {"cmd": "rules_saved"} in posted and posted[-1]["cmd"] == "rules"
+    a = _analysis(c, posted)
+    assert not [f for f in a["findings"] if f["rule_id"] == "outer_wall_speed"]
+
+
+def test_rules_get_marks_inherited_and_modified(ctl):
+    c, posted = ctl
+    c.handle({"cmd": "rules_save", "profile_id": "pla-silk",
+              "changes": {"layer_height": {"severity": "info"}}})
+    c.handle({"cmd": "rules_get", "profile_id": "pla-silk"})
+    r = posted[-1]
+    assert r["cmd"] == "rules" and r["chain"] == ["PLA Silk", "PLA", "Défaut"]
+    rows = {x["rule_id"]: x for x in r["rows"]}
+    assert rows["outer_wall_speed"]["inherited_from"] is None
+    assert rows["layer_height"]["inherited_from"] == "default" and rows["layer_height"]["modified"] is True
+    assert rows["outer_wall_speed"]["modified"] is False and rows["outer_wall_speed"]["levels"]["uhq"]["max"] == 50
+
+
+def test_rules_get_defaults_to_slot1_profile(ctl):
+    c, posted = ctl
+    _analysis(c, posted)
+    c.handle({"cmd": "rules_get"})
+    assert posted[-1]["profile_id"] == "pla"
+
+
+def test_rules_reset_one_rule(ctl):
+    c, posted = ctl
+    ch = {"outer_wall_speed": {"severity": "info"}, "inner_wall_speed": {"severity": "info"}}
+    c.handle({"cmd": "rules_save", "profile_id": "pla", "changes": ch})
+    c.handle({"cmd": "rules_reset", "profile_id": "pla", "rule_id": "outer_wall_speed"})
+    rows = {x["rule_id"]: x for x in posted[-1]["rows"]}
+    assert not rows["outer_wall_speed"]["modified"] and rows["inner_wall_speed"]["modified"]
+
+
+def test_model_rules_editable(ctl):
+    c, posted = ctl
+    c.handle({"cmd": "rules_save", "profile_id": "model", "changes": {"tall_thin": {"enabled": False}}})
+    c.handle({"cmd": "rules_get", "profile_id": "model"})
+    rows = {x["rule_id"]: x for x in posted[-1]["rows"]}
+    assert rows["tall_thin"]["enabled"] is False and rows["tall_thin"]["modified"] is True
+
+
+def test_exception_is_reported_not_raised(ctl, monkeypatch, capsys):
+    c, posted = ctl
+    import orca_preflight.controller as m
+    monkeypatch.setattr(m, "take_snapshot", lambda *a: 1 / 0)
+    c.handle({"cmd": "analyze", "level": "hq"})
+    assert posted[-1]["cmd"] == "error" and "division" in posted[-1]["message"]
+    assert "Traceback" in capsys.readouterr().err
+
+
+def test_unknown_command_reports_error(ctl):
+    c, posted = ctl
+    c.handle({"cmd": "bogus"})
+    assert posted[-1]["cmd"] == "error"
