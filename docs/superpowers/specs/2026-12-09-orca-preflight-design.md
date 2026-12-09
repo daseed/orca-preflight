@@ -1,6 +1,6 @@
 # Orca Preflight : document de conception
 
-Date : 2026-12-09 · Statut : à valider
+Date : 2026-12-09 · Statut : validé par le porteur du projet
 
 ## 1. Intention
 
@@ -158,6 +158,35 @@ Il ne déduit rien du nom du preset.
 - Si l'utilisateur change de preset ou de modèle après l'analyse, la page le signale et invite à
   relancer l'analyse avant d'appliquer (écouter les événements de cycle de vie `PresetSelected`,
   `ObjectAdded`, `ObjectChanged`…).
+
+### 5.4 bis Sous-onglet « Règles » : consulter et personnaliser les plages (besoin décidé ; détails : mon choix)
+L'onglet Preflight a deux sous-onglets : **Vérifier** (le parcours 5.4) et **Règles**.
+```
+┌ Preflight ─ [ Vérifier ] [•Règles ] ─────────────────────────────────────┐
+│ Profil : [ PLA Silk (Bambu Lab) ▾ ]   hérite de : PLA Silk → PLA → défaut │
+│ Réglage                 Standard     HQ          UHQ         Gravité  Actif│
+│ Vitesse paroi externe   ≤ 200 mm/s   ≤ 120       ≤ 60 ✎      conseillé  [x]│
+│ Hauteur de couche (%ø)  50–70        30–50       20–30       conseillé  [x]│
+│ Supports si surplombs   —            —           —           bloquant   [x]│
+│  ✎ = modifié par vous · ↺ rétablir la valeur d'origine                    │
+│                    [ Rétablir tout ]  [ Annuler ]  [ Enregistrer ]         │
+└───────────────────────────────────────────────────────────────────────────┘
+```
+- Le tableau montre, pour le profil choisi dans la liste (par défaut : celui du filament du slot 1),
+  chaque règle avec ses plages par niveau, sa gravité et une case « actif ». Les valeurs héritées d'un
+  profil parent sont affichées en clair et signalées comme héritées.
+- L'utilisateur peut modifier plages, gravité et activation. Les cellules modifiées sont marquées (✎) et
+  rétablissables une à une (↺) ou en bloc.
+- **Enregistrer** écrit les préférences ; **Annuler** abandonne les modifications non enregistrées ;
+  quitter le sous-onglet avec des modifications non enregistrées demande confirmation.
+- Stockage : les préférences utilisateur sont un **calque** séparé (fichier JSON dans le stockage du
+  plugin, `orca.host.plugin.storage()`), appliqué par-dessus les règles livrées. Une mise à jour du
+  plugin ne les écrase donc pas, et les règles livrées corrigées restent prises en compte pour tout ce
+  que l'utilisateur n'a pas modifié.
+- Validation à l'enregistrement : bornes numériques cohérentes (min ≤ max, valeurs positives) ;
+  une valeur invalide bloque l'enregistrement et est signalée dans la cellule.
+- v1 : on modifie les règles existantes ; créer un nouveau profil ou une nouvelle règle depuis
+  l'interface est hors périmètre (cela passe par les fichiers JSON / la communauté).
 
 ### 5.5 Format des règles
 Fichiers dans `src/orca_preflight/rules/` : `filaments/` (un fichier par profil de vérification,
