@@ -1,0 +1,91 @@
+{
+  "id": "petg",
+  "extends": "default",
+  "label": {
+    "fr": "PETG",
+    "en": "PETG"
+  },
+  "match": {
+    "filament_type": [
+      "PETG",
+      "PCTG"
+    ]
+  },
+  "rules": {
+    "outer_wall_speed": {
+      "levels": {
+        "standard": {
+          "max": 150
+        },
+        "hq": {
+          "max": 90
+        },
+        "uhq": {
+          "max": 50
+        }
+      }
+    },
+    "inner_wall_speed": {
+      "levels": {
+        "standard": {
+          "max": 200
+        },
+        "hq": {
+          "max": 150
+        },
+        "uhq": {
+          "max": 100
+        }
+      }
+    },
+    "outer_wall_acceleration": {
+      "levels": {
+        "standard": {
+          "max": 4000
+        },
+        "hq": {
+          "max": 2500
+        },
+        "uhq": {
+          "max": 1500
+        }
+      }
+    },
+    "fan_max_speed": {
+      "target": "filament",
+      "key": "fan_max_speed",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "min": 20,
+          "max": 70
+        },
+        "hq": {
+          "min": 20,
+          "max": 70
+        },
+        "uhq": {
+          "min": 20,
+          "max": 70
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0,
+      "label": {
+        "fr": "Ventilateur pièce (max)",
+        "en": "Part cooling fan (max)"
+      },
+      "text": {
+        "fr": {
+          "title": "Ventilation inadaptée à ce filament",
+          "reason": "Le PETG trop ventilé adhère mal entre couches ; pas assez, il file et s'affaisse."
+        },
+        "en": {
+          "title": "Cooling not suited to this filament",
+          "reason": "Over-cooled PETG bonds poorly between layers; under-cooled, it strings and sags."
+        }
+      }
+    }
+  }
+}

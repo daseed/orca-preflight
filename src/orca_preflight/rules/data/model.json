@@ -1,0 +1,144 @@
+{
+  "rules": {
+    "overhang_without_support": {
+      "detector": "overhang",
+      "params": {
+        "min_area_mm2": 25,
+        "bed_tolerance_mm": 0.1,
+        "default_threshold_deg": 30
+      },
+      "severity": "blocking",
+      "levels": [
+        "standard",
+        "hq",
+        "uhq"
+      ],
+      "condition": {
+        "enable_support": [
+          "0"
+        ]
+      },
+      "correction": {
+        "enable_support": "1",
+        "support_type": "tree(auto)"
+      },
+      "label": {
+        "fr": "Supports",
+        "en": "Supports"
+      },
+      "text": {
+        "fr": {
+          "title": "Supports désactivés, surplombs de {angle}° détectés",
+          "reason": "Sans support, ces zones en surplomb s'affaisseront ou casseront pendant l'impression."
+        },
+        "en": {
+          "title": "Supports disabled, {angle}° overhangs detected",
+          "reason": "Without supports, these overhanging areas will sag or fail during the print."
+        }
+      }
+    },
+    "small_contact_no_brim": {
+      "detector": "contact_area",
+      "params": {
+        "max_contact_mm2": 150,
+        "bed_tolerance_mm": 0.1
+      },
+      "severity": "advised",
+      "levels": [
+        "standard",
+        "hq",
+        "uhq"
+      ],
+      "condition": {
+        "brim_type": [
+          "no_brim"
+        ]
+      },
+      "correction": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+      },
+      "label": {
+        "fr": "Bordure (brim)",
+        "en": "Brim"
+      },
+      "text": {
+        "fr": {
+          "title": "Petite surface de contact au plateau sans bordure",
+          "reason": "Avec peu de surface au sol, la pièce risque de se décoller ou de basculer ; une bordure élargit l'appui."
+        },
+        "en": {
+          "title": "Small bed contact area without a brim",
+          "reason": "With little contact area the part may detach or tip over; a brim widens its footprint."
+        }
+      }
+    },
+    "tall_thin": {
+      "detector": "slenderness",
+      "params": {
+        "ratio": 5
+      },
+      "severity": "advised",
+      "levels": [
+        "standard",
+        "hq",
+        "uhq"
+      ],
+      "condition": {
+        "brim_type": [
+          "no_brim"
+        ]
+      },
+      "correction": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+      },
+      "label": {
+        "fr": "Pièce haute et fine",
+        "en": "Tall, thin part"
+      },
+      "text": {
+        "fr": {
+          "title": "Pièce haute et fine sans bordure",
+          "reason": "Une pièce élancée oscille sous la buse et peut se décrocher en cours d'impression ; une bordure la stabilise."
+        },
+        "en": {
+          "title": "Tall, thin part without a brim",
+          "reason": "A slender part wobbles under the nozzle and can break loose mid-print; a brim steadies it."
+        }
+      }
+    },
+    "flat_top_no_ironing": {
+      "detector": "flat_top",
+      "params": {
+        "min_area_mm2": 400
+      },
+      "severity": "info",
+      "levels": [
+        "uhq"
+      ],
+      "condition": {
+        "ironing_type": [
+          "no ironing"
+        ]
+      },
+      "correction": {
+        "ironing_type": "top"
+      },
+      "label": {
+        "fr": "Lissage",
+        "en": "Ironing"
+      },
+      "text": {
+        "fr": {
+          "title": "Grande surface supérieure plane sans lissage",
+          "reason": "En qualité UHQ, le lissage rend les grandes surfaces supérieures planes nettement plus lisses."
+        },
+        "en": {
+          "title": "Large flat top surface without ironing",
+          "reason": "At UHQ quality, ironing makes large flat top surfaces much smoother."
+        }
+      }
+    }
+  }
+}
