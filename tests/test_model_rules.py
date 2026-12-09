@@ -1,0 +1,108 @@
+from factories import obj, snap
+from meshes import cube, mushroom, pin, plate_top, tris
+from orca_preflight.checks.model_rules import check_model
+from orca_preflight.rules.loader import load_ruleset
+from orca_preflight.types import Correction, Level, Severity, Target
+
+RS = load_ruleset()
+
+
+def run(s, level=Level.UHQ, lang="fr", rs=RS):
+    return check_model(s, rs, level, lang)
+
+
+def ids(fs):
+    return sorted(f.rule_id for f in fs)
+
+
+def test_cube_is_clean():
+    assert run(snap(objects=[obj("cube", tris(cube()))])) == []
+
+
+def test_overhang_without_support_blocking():
+    fs = run(snap(objects=[obj("Champignon", tris(mushroom()))]))
+    f = [x for x in fs if x.rule_id == "overhang_without_support"][0]
+    assert f.severity == Severity.BLOCKING and f.object_name == "Champignon" and f.checked
+    assert Correction(Target.PROCESS, "enable_support", "1") in f.corrections
+    assert Correction(Target.PROCESS, "support_type", "tree(auto)") in f.corrections
+    assert "90°" in f.title
+    assert f.id == "overhang_without_support|process||Champignon"
+
+
+def test_overhang_ignored_when_support_enabled():
+    assert "overhang_without_support" not in ids(run(snap(process={"enable_support": "1"},
+                                                          objects=[obj("m", tris(mushroom()))])))
+
+
+def test_overhang_skipped_when_support_painted_or_enforcer():
+    assert "overhang_without_support" not in ids(run(snap(objects=[obj("m", tris(mushroom()), painted=True)])))
+    assert "overhang_without_support" not in ids(run(snap(objects=[obj("m", tris(mushroom()), enforcer=True)])))
+
+
+def test_object_override_enable_support_respected():
+    assert "overhang_without_support" not in ids(run(snap(objects=[obj("m", tris(mushroom()),
+                                                                        overrides={"enable_support": "1"})])))
+
+
+def test_object_override_on_correction_key_gives_no_checkbox():
+    fs = run(snap(objects=[obj("m", tris(mushroom()), overrides={"support_type": "normal(auto)"})]))
+    f = [x for x in fs if x.rule_id == "overhang_without_support"][0]
+    assert f.corrections == [] and f.note
+
+
+def test_small_contact_without_brim():
+    fs = run(snap(process={"brim_type": "no_brim"}, objects=[obj("m", tris(mushroom()))]), Level.STANDARD)
+    assert "small_contact_no_brim" in ids(fs)
+    assert "small_contact_no_brim" not in ids(run(snap(objects=[obj("m", tris(mushroom()))]), Level.STANDARD))
+
+
+def test_tall_thin_without_brim():
+    fs = run(snap(process={"brim_type": "no_brim"}, objects=[obj("pin", tris(pin()))]), Level.STANDARD)
+    f = [x for x in fs if x.rule_id == "tall_thin"][0]
+    assert f.severity == Severity.ADVISED
+    assert Correction(Target.PROCESS, "brim_type", "outer_only") in f.corrections
+
+
+def test_flat_top_only_in_uhq():
+    s = snap(objects=[obj("plaque", tris(plate_top()))])
+    f = [x for x in run(s, Level.UHQ) if x.rule_id == "flat_top_no_ironing"][0]
+    assert f.severity == Severity.INFO and f.checked is False
+    assert "flat_top_no_ironing" not in ids(run(s, Level.HQ))
+
+
+def test_disabled_model_rule():
+    rs = load_ruleset({"model": {"overhang_without_support": {"enabled": False}}})
+    assert "overhang_without_support" not in ids(run(snap(objects=[obj("m", tris(mushroom()))]), rs=rs))
+
+
+def test_numpy_unavailable_single_info():
+    fs = run(snap(numpy_available=False, objects=[obj("m", None)]))
+    assert len(fs) == 1 and fs[0].severity == Severity.INFO and fs[0].corrections == []
+    assert fs[0].rule_id == "model_unavailable"
+
+
+def test_no_objects_no_findings():
+    assert run(snap(objects=[])) == []
+
+
+def test_model_rules_import_without_numpy(monkeypatch):
+    import builtins, importlib, sys
+    real = builtins.__import__
+
+    def no_numpy(name, *a, **k):
+        if name == "numpy" or name.startswith("numpy."):
+            raise ImportError("no numpy")
+        return real(name, *a, **k)
+
+    import orca_preflight.checks as pkg
+    saved = {m: sys.modules.pop(m, None) for m in ["orca_preflight.checks.model_rules", "orca_preflight.checks.geometry",
+                                                   "numpy"]}
+    for attr in ("model_rules", "geometry"):
+        monkeypatch.delattr(pkg, attr, raising=False)
+    monkeypatch.setattr(builtins, "__import__", no_numpy)
+    mod = importlib.import_module("orca_preflight.checks.model_rules")
+    monkeypatch.setattr(builtins, "__import__", real)
+    assert mod.check_model(snap(numpy_available=False, objects=[obj("m", None)]), RS, Level.UHQ, "fr")[0].rule_id == "model_unavailable"
+    for m, v in saved.items():
+        if v is not None:
+            sys.modules[m] = v
