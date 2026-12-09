@@ -31,3 +31,12 @@ Source de vérité : code du tag `v2.5.3` (commit 40c05129), `src/slic3r/plugin/
 ## Limites
 - Pas de bouton isolé dans la barre du haut : uniquement un onglet (Pages).
 - Aucun hook pour bloquer une impression/un envoi (événements de cycle de vie = notifications).
+
+## Modèle (lu dans le source, `PluginHostModel.cpp`, `PluginHostMesh.cpp`)
+- `orca.host.model()` → `objects()`, `current_plate_index()` ; **pas d'appartenance objet ↔ plaque**.
+- `ModelObject` : `name`, `instances()`, `volumes()`, `bounding_box()`, `min_z()/max_z()`,
+  `config_keys()/config_value(key)` (réglages propres, lecture seule), `is_fdm_support_painted()`.
+- `ModelInstance` : `is_printable()`, `matrix()` (numpy), `bounding_box()`, `is_left_handed()`.
+- `ModelVolume` : `name`, `is_model_part()/is_modifier()/is_support_enforcer()/is_support_blocker()`,
+  `extruder_id()`, `matrix()`, `mesh()`, `config_keys()/config_value(key)`.
+- `TriangleMesh` : `vertices()`, `triangles()`, `face_normals()` (numpy), `bounding_box()`, `volume()`.
