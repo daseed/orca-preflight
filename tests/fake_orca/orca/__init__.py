@@ -24,6 +24,10 @@ class _State:
         self.windows: list = []
         self.storage_dir = storage_dir
         self.language = "fr_FR"
+        # comme Orca : storage() n'est permis que dans un callback de plugin (onglet, execute) ;
+        # les callbacks d'une fenêtre create_window n'ont pas ce contexte
+        self.context_required = False
+        self.in_context = False
 
     # -- aides de peuplement
     def _mk(self, d: dict, collection: str) -> "Preset":
@@ -368,6 +372,8 @@ def _create_window(html, title="OrcaSlicer", width=820, height=600, on_message=N
 
 
 def _storage():
+    if _state.context_required and not _state.in_context:
+        raise RuntimeError("plugin.storage() must be called from a plugin callback")
     os.makedirs(_state.storage_dir, exist_ok=True)
     return _state.storage_dir
 

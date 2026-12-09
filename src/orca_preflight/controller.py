@@ -25,12 +25,12 @@ def _label(d: dict, lang: str, default: str) -> str:
 
 class Controller:
     def __init__(self, orca_mod, post: Callable[[dict], None], run_async: Callable[[Callable[[], None]], None],
-                 lang: str):
+                 lang: str, storage_dir: str | None = None):
         self.orca = orca_mod
         self.post = post
         self.run_async = run_async
         self.lang = lang
-        self.prefs = Prefs(orca_mod.host.plugin.storage())
+        self.prefs = Prefs(storage_dir or orca_mod.host.plugin.storage())
         self.ruleset = load_ruleset(self.prefs.overlay())
         self._lock = threading.Lock()
         self._last: Analysis | None = None
@@ -78,16 +78,19 @@ class Controller:
     def _cmd_set_level(self, msg: dict) -> None:
         self.prefs.set_level(Level(msg["level"]))
 
+    # Le modèle et les presets d'Orca ne sont lus que sur le thread appelant (thread UI : on_message) ;
+    # seuls le calcul et les transactions (qu'Orca ramène lui-même sur le thread UI) partent en arrière-plan.
     def _cmd_analyze(self, msg: dict) -> None:
         level = Level(msg.get("level") or self.prefs.level().value)
-        self._async(lambda: self._analyze(level))
+        ruleset = self.ruleset
+        snap = take_snapshot(self.orca, ruleset)
+        self._async(lambda: self._analyze(snap, ruleset, level))
 
-    def _analyze(self, level: Level) -> None:
-        snap = take_snapshot(self.orca, self.ruleset)
-        a = analyze(snap, self.ruleset, level, self.lang)
+    def _analyze(self, snap, ruleset, level: Level) -> None:
+        a = analyze(snap, ruleset, level, self.lang)
         with self._lock:
             self._last, self._stale = a, False
-            self._last_slot1_profile = (select_profile(snap.filaments[0], self.ruleset).id
+            self._last_slot1_profile = (select_profile(snap.filaments[0], ruleset).id
                                         if snap.filaments else None)
         self.post({"cmd": "analysis", "id": a.id, "level": a.level.value, "header": a.header,
                    "findings": [self._finding(f) for f in a.findings]})
@@ -99,18 +102,20 @@ class Controller:
                 "object_name": f.object_name, "checked": f.checked, "checkable": bool(f.corrections)}
 
     def _cmd_apply(self, msg: dict) -> None:
-        ids = list(msg.get("finding_ids") or [])
-        self._async(lambda: self._apply(msg.get("analysis_id"), ids))
-
-    def _apply(self, analysis_id, finding_ids: list[str]) -> None:
         with self._lock:
             a, stale = self._last, self._stale
-        if a is None or stale or analysis_id != a.id or \
+        if a is None or stale or msg.get("analysis_id") != a.id or \
                 take_snapshot(self.orca, self.ruleset).fingerprint != a.fingerprint:
             self.post({"cmd": "stale"})
             return
-        wanted = set(finding_ids)
+        wanted = set(msg.get("finding_ids") or [])
         corrections = [c for f in a.findings if f.id in wanted and f.corrections for c in f.corrections]
+        self._async(lambda: self._apply(corrections))
+
+    def _apply(self, corrections) -> None:
+        """Hors thread UI (filament.begin_update y est refusé). La page relance ensuite l'analyse."""
+        with self._lock:
+            self._stale = True   # le projet vient de changer : la dernière analyse n'est plus applicable
         rep = apply_corrections(self.orca, corrections, lang=self.lang)
         warnings = list(rep.shared_warnings)
         if rep.deferred:
@@ -119,7 +124,6 @@ class Controller:
                    "applied": [{"key": c.key, "value": c.value} for c in rep.applied],
                    "failed": [{"key": c.key, "error": err} for c, err in rep.failed],
                    "warnings": warnings})
-        self._analyze(a.level)
 
     # ------------------------------------------------------------------ règles
     def _rules_of(self, ruleset, pid: str) -> dict[str, Rule]:

@@ -238,7 +238,9 @@
       case "state":
         S.ui = m.ui; S.level = m.level; S.profiles = m.profiles; renderStatic(); renderAnalysis(); break;
       case "analysis": status(""); onAnalysis(m); break;
-      case "apply_result": onApplyResult(m); break;
+      case "apply_result":
+        onApplyResult(m); S.busy = true; status(t("analyzing"));
+        send({ cmd: "analyze", level: S.level }); break;
       case "stale": S.stale = true; S.busy = false; renderApply(); break;
       case "rules": onRules(m); break;
       case "rules_saved":

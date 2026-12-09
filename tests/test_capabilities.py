@@ -51,7 +51,10 @@ def test_lifecycle_marks_stale_after_analysis(x1c):
 
 
 def test_quick_opens_window_with_own_controller(x1c):
+    x1c.context_required = True
+    x1c.in_context = True                      # execute() : callback de plugin
     r = PreflightQuick().execute()
+    x1c.in_context = False                     # messages de la fenêtre : sans contexte (PluginHostUi.cpp)
     w = x1c.windows[-1]
     assert r.kind == "success" and w.title == "Preflight" and "<script>" in w.html
     w.on_message('{"cmd":"init"}')

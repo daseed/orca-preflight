@@ -51,7 +51,7 @@ def test_apply_only_checked_checkable_findings(ctl, x1c):
     res = next(p for p in posted if p["cmd"] == "apply_result")
     assert x1c.writes == [("process", "outer_wall_speed", "60,350")]
     assert res["applied"] == [{"key": "outer_wall_speed", "value": "60,350"}] and res["failed"] == []
-    assert posted[-1]["cmd"] == "analysis" and posted[-1]["id"] != a["id"]
+    assert posted[-1]["cmd"] == "apply_result"   # la page relance l'analyse elle-même
 
 
 def test_apply_refused_when_stale(ctl, x1c):
@@ -160,3 +160,33 @@ def test_unknown_command_reports_error(ctl):
     c, posted = ctl
     c.handle({"cmd": "bogus"})
     assert posted[-1]["cmd"] == "error"
+
+
+def _ordered(monkeypatch, x1c):
+    import orca_preflight.controller as m
+    calls, jobs = [], []
+    real = m.take_snapshot
+    monkeypatch.setattr(m, "take_snapshot", lambda *a: calls.append("snapshot") or real(*a))
+    posted = []
+    c = Controller(orca, posted.append, lambda fn: (calls.append("async"), jobs.append(fn)), "fr")
+    return c, posted, calls, jobs
+
+
+def test_snapshot_taken_on_calling_thread_before_async(monkeypatch, x1c):
+    c, posted, calls, jobs = _ordered(monkeypatch, x1c)
+    c.handle({"cmd": "analyze", "level": "uhq"})
+    assert calls == ["snapshot", "async"]
+    jobs.pop()()
+    assert posted[-1]["cmd"] == "analysis"
+
+
+def test_apply_checks_fingerprint_before_async_and_writes_in_worker(monkeypatch, x1c):
+    c, posted, calls, jobs = _ordered(monkeypatch, x1c)
+    c.handle({"cmd": "analyze", "level": "uhq"})
+    jobs.pop()()
+    a = posted[-1]
+    calls.clear()
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [f["id"] for f in a["findings"]]})
+    assert calls == ["snapshot", "async"] and x1c.writes == []
+    jobs.pop()()
+    assert x1c.writes and posted[-1]["cmd"] == "apply_result"
