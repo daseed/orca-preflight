@@ -413,6 +413,8 @@ class ExecutionResult:
 
 
 class LifecycleEvent(enum.Enum):
+    NewProject = 20
+    PlateSelected = 21
     ProjectOpened = 1
     ObjectAdded = 2
     ObjectDeleted = 3
