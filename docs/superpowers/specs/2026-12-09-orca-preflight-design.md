@@ -88,8 +88,11 @@ Trois couches évaluées dans cet ordre, la plus spécifique l'emportant en cas 
    Filament actif, remonter la chaîne `inherits` jusqu'au preset système. Signaler une valeur qui
    s'écarte fortement de celle du preset système (seuil par défaut ±40 %, réglable par règle).
    Si le preset actif est lui-même système, cette couche ne produit rien.
-2. **Règles filament × qualité** (JSON maison) : par famille de filament (`filament_type` d'Orca : PLA,
-   PETG, ABS, ASA, TPU, PA, PC… avec repli `default`) et par niveau, plages sur les réglages clés.
+2. **Profils de vérification filament × qualité** (JSON maison) : un profil par famille, variante ou
+   marque de filament, avec repli `default`, donnant par niveau des plages sur les réglages clés
+   (voir 5.6). Familles livrées en v1 (décidé) : **PLA, PETG, ABS/ASA, TPU** + `default`, plus au moins
+   un profil de variante, **PLA Silk**, pour valider le mécanisme. PA, PC, etc. viendront plus tard,
+   éventuellement par la communauté.
 3. **Règles liées au modèle** : constats dépendant de la géométrie du plateau.
 
 **Précisions sur la couche 1** (vérifiées dans le source v2.5.3 ; arbitrage : mon choix) :
@@ -157,22 +160,51 @@ Il ne déduit rien du nom du preset.
   `ObjectAdded`, `ObjectChanged`…).
 
 ### 5.5 Format des règles
-Fichiers dans `src/orca_preflight/rules/` : un fichier par famille de filament + `default.json` +
-`model.json`. Chaque règle déclarative a au minimum : `id` stable, `key` Orca, cible
+Fichiers dans `src/orca_preflight/rules/` : `filaments/` (un fichier par profil de vérification,
+cf. 5.6) + `model.json`. Chaque règle déclarative a au minimum : `id` stable, `key` Orca, cible
 (`process` | `filament`), plage ou valeur attendue par niveau, gravité, valeur proposée (ou règle de
 calcul simple : borne la plus proche, valeur du preset système…), textes `fr`/`en` (titre + raison).
 Les règles « modèle » pointent vers un détecteur Python nommé (ex. `overhang_without_support`) et
 fournissent leurs seuils et textes en JSON. Un schéma JSON valide les fichiers en CI.
 
-### 5.6 Tests
+### 5.6 Profils de vérification par marque et variante de filament (besoin décidé ; mécanisme : mon choix)
+Besoin : des profils propres à une marque et/ou une variante (ex. PLA Silk), choisis **uniquement à
+partir du filament sélectionné dans Orca**, sans sélection manuelle.
+
+Ce que le filament sélectionné expose (vérifié dans les profils système v2.5.3) :
+- `filament_type` : famille (PLA, PETG, TPU, PLA-CF, PETG-CF…). **Le silk n'est pas un type** : un
+  « Bambu PLA Silk » ou « Generic PLA Silk » est de type `PLA`.
+- `filament_vendor` : marque (ex. « Bambu Lab »).
+- le nom du preset et ceux de sa chaîne `inherits` (ex. `Generic PLA Silk @base`, ou
+  `fdm_filament_pla_silk` dans la bibliothèque Orca) : c'est là qu'apparaît la variante.
+
+Donc chaque profil déclare un bloc `match` sur ces trois sources, et un `extends` vers un profil plus
+général dont il ne surcharge que ce qui change :
+```json
+{ "id": "pla-silk", "extends": "pla",
+  "match": { "filament_type": ["PLA"], "name_contains": ["silk"] },
+  "rules": { "...": "seules les règles qui diffèrent du PLA" } }
+{ "id": "bambu-pla-silk", "extends": "pla-silk",
+  "match": { "filament_type": ["PLA"], "vendor": ["Bambu Lab"], "name_contains": ["silk"] } }
+```
+- `name_contains` : insensible à la casse, testé sur le nom du preset sélectionné **et** sur tous les
+  noms de sa chaîne `inherits` (un preset utilisateur « Mon Sunlu brillant » qui hérite de
+  `Generic PLA Silk` est donc reconnu silk).
+- Choix du profil : le plus spécifique parmi ceux qui correspondent (nombre de critères satisfaits :
+  marque + variante > variante > marque > type > `default`). Égalité : ordre alphabétique d'`id`,
+  et un test CI interdit deux profils de même spécificité qui se recouvrent.
+- L'en-tête de l'onglet affiche le profil retenu par slot (« Slot 1 : PLA Silk (Bambu Lab) ») pour que
+  l'utilisateur comprenne d'où viennent les plages.
+- `extends` se résout en chaîne (détection de cycle en CI) ; `pla` étend `default`.
+
+### 5.7 Tests
 Faux module `orca` en Python pur reproduisant les signatures vérifiées (lecture du bundle, transactions,
 UI), alimenté par de vrais presets système copiés de `Resources/profiles/` d'Orca et par des maillages
 simples (cube, pont, champignon en surplomb). Tests unitaires du moteur de règles et des détecteurs,
 sans Orca. Un script de dev construit le `.whl` et l'installe dans `orca_plugins/` pour l'essai réel.
 
-## 6. Mes arbitrages (à vérifier par le porteur du projet)
+## 6. Périmètre des règles v1 (proposé par moi, validé par le porteur du projet)
 
-Proposés par moi, pas encore validés explicitement :
 - **Périmètre des règles v1** (ciblé sur les oublis cités : vitesses, lissage, supports) :
   - hauteur de couche vs niveau (rapportée au diamètre de buse : Standard 50–70 %, HQ 30–50 %,
     UHQ 20–30 % du diamètre) ;
@@ -193,5 +225,5 @@ Proposés par moi, pas encore validés explicitement :
 - Algorithme de détection des surplombs (normales en repère monde, aire cumulée au-delà de l'angle,
   seuil d'aire minimale pour ignorer les chanfreins).
 - Mise en page HTML/CSS détaillée dans l'esprit du croquis 5.4 et des variables `--orca-*`.
-- Contenu détaillé des tables de règles par filament au-delà du périmètre v1.
+- Valeurs chiffrées des profils v1 (PLA, PETG, ABS/ASA, TPU, PLA Silk), dans l'esprit des arbitrages §6.
 - Licence et publication Orca Cloud (à trancher avant publication).
