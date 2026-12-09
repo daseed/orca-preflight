@@ -159,7 +159,7 @@ class PresetTransaction:
         if self._label in _state.fail_commit_for:
             raise ValueError("invalid value")
         for k, v in self.staged.items():   # validation comme Orca : clé connue, valeur d'énumération valide
-            if k not in self._preset._config:
+            if k not in self._preset._config and k not in ENUMS:   # le vrai preset porte toutes les clés
                 raise ValueError(f"unknown setting {k}")
             if k in ENUMS and v not in ENUMS[k]:
                 raise ValueError(f"invalid value {v!r} for {k}")
