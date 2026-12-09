@@ -105,3 +105,26 @@ def test_filament_conflict_is_info_without_fix():
 def test_english_texts():
     f = one(run(snap(process={"outer_wall_speed": "200"}), lang="en"), "outer_wall_speed")
     assert f.title.startswith("Outer wall")
+
+
+def test_rounding_stays_inside_range():
+    fs = check_settings(snap(process={"layer_height": "0.1"}, printer={"nozzle_diameter": "0.25"}),
+                        RS, Level.STANDARD, "fr")
+    f = next(f for f in fs if f.key == "layer_height")
+    assert f.proposed == "0.13"
+
+
+def test_fan_percentage_not_capped_by_axis_speed():
+    fs = check_settings(snap(filaments=[fil(fan="30")], printer={"machine_max_speed_x": "50", "machine_max_speed_y": "50"}),
+                        RS, Level.STANDARD, "fr")
+    assert next(f for f in fs if f.key == "fan_max_speed").proposed == "80"
+
+
+def test_machine_cap_below_min_is_info_without_fix():
+    import copy
+    rs = copy.deepcopy(RS)
+    rs.profiles["pla"].rules["outer_wall_speed"].levels["standard"] = {"min": 100, "max": 200}
+    fs = check_settings(snap(process={"outer_wall_speed": "40"},
+                             printer={"machine_max_speed_x": "80", "machine_max_speed_y": "80"}), rs, Level.STANDARD, "fr")
+    f = next(f for f in fs if f.key == "outer_wall_speed")
+    assert f.severity == Severity.INFO and not f.corrections

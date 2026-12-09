@@ -1,6 +1,8 @@
 """Couche 2 : plages par niveau des profils de vérification (règles process et filament)."""
 from __future__ import annotations
 
+import math
+
 from .. import i18n, values
 from ..profiles import select_profile
 from ..rules.loader import RuleSet
@@ -8,16 +10,25 @@ from ..types import Finding, Level, Severity, Snapshot, Target
 from .common import active, bounds, machine_cap, make_finding
 
 
-def _propose(rule, lo, hi, cur, printer) -> float | None:
-    """Valeur proposée si `cur` est hors [lo, hi] (borne la plus proche, plafonnée machine), sinon None."""
+MACHINE_LIMIT = "machine_limit"   # proposition impossible : plafond machine sous le minimum
+
+
+def _propose(rule, lo, hi, cur, printer):
+    """Valeur proposée si `cur` est hors [lo, hi] (borne la plus proche, arrondie vers l'intérieur de la plage,
+    plafonnée machine), MACHINE_LIMIT si le plafond machine empêche d'atteindre la plage, sinon None."""
+    q = 10 ** rule.decimals
     if lo is not None and cur < lo:
-        p = lo
+        p = math.ceil(lo * q - 1e-9) / q
     elif hi is not None and cur > hi:
-        p = hi
+        p = math.floor(hi * q + 1e-9) / q
     else:
         return None
     cap = machine_cap(rule.key, printer)
-    return min(p, cap) if cap is not None else p
+    if cap is not None and p > cap:
+        if lo is not None and cap < lo:
+            return MACHINE_LIMIT
+        p = math.floor(cap * q + 1e-9) / q
+    return p
 
 
 def check_settings(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> list[Finding]:
@@ -65,6 +76,10 @@ def _process_rules(snap, slots, level, lang) -> list[Finding]:
             p = _propose(rule0, lo, hi, cur, snap.printer)
             if p is None:
                 continue
+            if p == MACHINE_LIMIT:
+                out.append(make_finding(rule0, lang, Target.PROCESS, value, None, obj=obj_name, fixable=False,
+                                        severity=Severity.INFO, note=i18n.t(lang, "machine_limit"), rule_id=rid))
+                continue
             src = lo_src if (lo is not None and cur < lo) else hi_src
             f_src, p_src, r_src = src
             note = None
@@ -99,7 +114,10 @@ def _filament_rules(snap, slots, level, lang) -> list[Finding]:
                 continue
             lo, hi = bounds(r, level, snap.printer)
             prop = _propose(r, lo, hi, cur, snap.printer)
-            if prop is not None:
+            if prop == MACHINE_LIMIT:
+                out.append(make_finding(r, lang, Target.FILAMENT, raw, None, slot=f.slot, fixable=False,
+                                        severity=Severity.INFO, note=i18n.t(lang, "machine_limit")))
+            elif prop is not None:
                 out.append(make_finding(r, lang, Target.FILAMENT, raw, values.format_number(prop, r.decimals),
                                         slot=f.slot))
     return out

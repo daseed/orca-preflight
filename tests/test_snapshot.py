@@ -1,4 +1,5 @@
 import builtins
+import numpy as np
 
 import pytest
 
@@ -75,7 +76,7 @@ def test_slot_out_of_range_ignored(x1c):
 
 def test_world_triangles_apply_instance_matrix(x1c):
     x1c.set_objects([fake_object("cube", mesh=cube(10), instance_matrix=translation(dz=5))])
-    tris = snap().objects[0].triangles
+    tris = snap().objects[0].triangles[0]
     assert tris.shape == (12, 3, 3)
     assert tris[..., 2].min() == pytest.approx(5.0) and tris[..., 2].max() == pytest.approx(15.0)
 
@@ -92,7 +93,7 @@ def test_object_overrides_and_flags(x1c):
     o = snap().objects[0]
     assert o.overrides == {"enable_support": "1"}
     assert o.support_painted and o.has_support_enforcer
-    assert o.triangles.shape == (12, 3, 3)   # l'enforcer n'est pas une partie du modèle
+    assert o.triangles[0].shape == (12, 3, 3)   # l'enforcer n'est pas une partie du modèle
 
 
 def test_numpy_missing(x1c, monkeypatch):
@@ -164,7 +165,7 @@ def test_modifier_overrides_are_seen(x1c):
     mod = orca.ModelVolume(orca.TriangleMesh(*cube(2)), kind="modifier", config={"outer_wall_speed": "300"})
     x1c.set_objects([fake_object("o", extra_volumes=[mod])])
     o = snap().objects[0]
-    assert o.overrides["outer_wall_speed"] == "300" and o.triangles.shape == (12, 3, 3)
+    assert o.overrides["outer_wall_speed"] == "300" and o.triangles[0].shape == (12, 3, 3)
 
 
 def test_chain_names_continue_past_system_ancestor(x1c):
@@ -182,3 +183,18 @@ def test_fingerprint_covers_printer_and_overrides(x1c):
     assert a != b
     x1c.set_objects([fake_object("o", config={"enable_support": "1"})])
     assert snap().fingerprint != b
+
+
+def test_mirrored_instance_keeps_outward_normals(x1c):
+    from orca_preflight.checks import geometry
+    mirror = np.diag([-1.0, 1.0, 1.0, 1.0])
+    x1c.set_objects([fake_object("m", mesh=cube(10), instance_matrix=mirror)])
+    assert geometry.contact_area(snap().objects[0].triangles[0], 0.1) == pytest.approx(100.0)
+
+
+def test_each_instance_kept_separately(x1c):
+    v, t = cube(10)
+    insts = [orca.ModelInstance(translation(dx=0)), orca.ModelInstance(translation(dx=50))]
+    x1c.set_objects([orca.ModelObject("two", [orca.ModelVolume(orca.TriangleMesh(v, t))], insts)])
+    tris = snap().objects[0].triangles
+    assert len(tris) == 2 and tris[1][..., 0].min() == pytest.approx(50.0)

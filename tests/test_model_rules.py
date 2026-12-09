@@ -1,5 +1,6 @@
 from factories import obj, snap
-from meshes import cube, mushroom, pin, plate_top, tris
+import numpy as np
+from meshes import box, cube, mushroom, pin, plate_top, tris
 from orca_preflight.checks.model_rules import check_model
 from orca_preflight.rules.loader import load_ruleset
 from orca_preflight.types import Correction, Level, Severity, Target
@@ -106,3 +107,10 @@ def test_model_rules_import_without_numpy(monkeypatch):
     for m, v in saved.items():
         if v is not None:
             sys.modules[m] = v
+
+
+def test_multi_instance_evaluated_per_instance():
+    one = tris(box(0, 0, 0, 10, 10, 10))
+    two = [one, one + np.array([50.0, 0, 0])]
+    fs = check_model(snap(process={"brim_type": "no_brim"}, objects=[obj("c", two)]), RS, Level.STANDARD, "fr")
+    assert "small_contact_no_brim" in [f.rule_id for f in fs]

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from meshes import bridge, cube, mushroom, pin, plate_top, ramp, tris
+from meshes import box, bridge, cube, mushroom, pin, plate_top, ramp, tris
 from orca_preflight.checks.geometry import contact_area, flat_top_area, overhang, slenderness
 
 
@@ -58,3 +58,13 @@ def test_float32_input_ok():
 def test_empty_mesh():
     e = np.zeros((0, 3, 3))
     assert overhang(e, 30, 0.1) == (0.0, 0.0) and contact_area(e, 0.1) == 0 and slenderness(e) == 0 and flat_top_area(e) == 0
+
+
+def test_tilted_plate_touching_bed_is_overhang():
+    import math
+    a = math.radians(10)
+    rot = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+    t = tris(box(0, 0, 0, 40, 40, 2)) @ rot.T
+    t[..., 2] -= t[..., 2].min()
+    area, angle = overhang(t, 30, 0.1)
+    assert area > 1000 and angle == pytest.approx(80, abs=0.5)

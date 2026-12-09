@@ -28,7 +28,7 @@ def overhang(tris, threshold_deg: float, bed_tol: float) -> tuple[float, float]:
     thr = threshold_deg if threshold_deg and threshold_deg > 0 else DEFAULT_TREE_THRESHOLD_DEG
     zmin = t[..., 2].min()
     slope = np.degrees(np.arccos(np.clip(-n[:, 2], -1.0, 1.0)))   # 0 = horizontale vers le bas
-    off_bed = t[..., 2].min(axis=1) > zmin + bed_tol
+    off_bed = t[..., 2].max(axis=1) > zmin + bed_tol   # une face inclinée qui touche le plateau reste un surplomb
     mask = (n[:, 2] < 0) & (slope < thr) & off_bed & (area > 0)
     if not mask.any():
         return 0.0, 0.0

@@ -7,11 +7,24 @@ from ..types import Correction, Finding, Level, ObjectInfo, Severity, Snapshot, 
 from .common import finding_id, rule_text
 
 
+def _instances(o: ObjectInfo) -> list:
+    t = o.triangles
+    if t is None:
+        return []
+    return [x for x in (t if isinstance(t, list) else [t]) if len(x)]
+
+
 def _triggered(rule: Rule, o: ObjectInfo, snap: Snapshot) -> tuple[bool, dict]:
-    """(déclenchée ?, valeurs à injecter dans le titre)."""
+    """(déclenchée sur au moins une instance ?, valeurs du titre pour le pire cas)."""
+    hits = [fmt for hit, fmt in (_triggered_one(rule, o, snap, t) for t in _instances(o)) if hit]
+    if not hits:
+        return False, {}
+    return True, max(hits, key=lambda f: f.get("angle", 0))
+
+
+def _triggered_one(rule: Rule, o: ObjectInfo, snap: Snapshot, tris) -> tuple[bool, dict]:
     from . import geometry   # import tardif : numpy n'est requis que si des objets sont analysés
     p = rule.params
-    tris = o.triangles
     if rule.detector == "overhang":
         if o.support_painted or o.has_support_enforcer:
             return False, {}
@@ -39,7 +52,7 @@ def check_model(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> li
                         corrections=[], checked=False)]
     out: list[Finding] = []
     for o in snap.objects:
-        if o.triangles is None or len(o.triangles) == 0:
+        if not _instances(o):
             continue
         for rid, rule in sorted(ruleset.model_rules.items()):
             if not rule.enabled or level.value not in rule.levels:

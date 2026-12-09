@@ -26,10 +26,19 @@ def bounds(rule: Rule, level: Level, printer: dict[str, str]) -> tuple[float | N
     return lo, hi
 
 
+# Réglages de mouvement plafonnés par les limites machine (liste explicite : fan_max_speed est un %).
+SPEED_KEYS = frozenset({"outer_wall_speed", "inner_wall_speed", "sparse_infill_speed", "internal_solid_infill_speed",
+                        "top_surface_speed", "gap_infill_speed", "support_speed", "support_interface_speed",
+                        "bridge_speed", "initial_layer_speed", "initial_layer_infill_speed", "travel_speed"})
+ACCEL_KEYS = frozenset({"default_acceleration", "outer_wall_acceleration", "inner_wall_acceleration",
+                        "top_surface_acceleration", "sparse_infill_acceleration", "internal_solid_infill_acceleration",
+                        "bridge_acceleration", "initial_layer_acceleration", "travel_acceleration"})
+
+
 def machine_cap(key: str, printer: dict[str, str]) -> float | None:
-    if key.endswith("_speed"):
+    if key in SPEED_KEYS:
         caps = [values.to_float(printer.get(k, "")) for k in ("machine_max_speed_x", "machine_max_speed_y")]
-    elif key.endswith("_acceleration"):
+    elif key in ACCEL_KEYS:
         caps = [values.to_float(printer.get("machine_max_acceleration_extruding", ""))]
     else:
         return None

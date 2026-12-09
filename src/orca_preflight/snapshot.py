@@ -105,14 +105,18 @@ def _object_info(obj, keys, np, n_slots: int) -> ObjectInfo | None:
         overrides.pop(k, None)
     tris = None
     if np is not None and parts:
-        chunks = []
-        for inst in instances:
+        tris = []
+        for inst in instances:   # une instance = un tableau : les détecteurs prennent le pire cas
+            chunks = []
             for vol in parts:
                 m = inst.matrix() @ vol.matrix()
                 mesh = vol.mesh()
                 v = mesh.vertices().astype(np.float64) @ m[:3, :3].T + m[:3, 3]
-                chunks.append(v[mesh.triangles()])
-        tris = np.concatenate(chunks) if chunks else np.zeros((0, 3, 3))
+                idx = np.asarray(mesh.triangles())
+                if np.linalg.det(m[:3, :3]) < 0:   # miroir : rétablir des normales sortantes
+                    idx = idx[:, [0, 2, 1]]
+                chunks.append(v[idx])
+            tris.append(np.concatenate(chunks) if chunks else np.zeros((0, 3, 3)))
     return ObjectInfo(name=obj.name, overrides=overrides, support_painted=bool(obj.is_fdm_support_painted()),
                       has_support_enforcer=has_enforcer, slots=slots, triangles=tris)
 
