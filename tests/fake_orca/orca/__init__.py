@@ -1,0 +1,415 @@
+"""Faux module `orca` pour les tests : reproduit les signatures vérifiées de l'API OrcaSlicer 2.5.3
+(cf. docs/notes/orca-2.5.3-plugin-api.md), rien de plus. Toutes les valeurs de config sont des chaînes."""
+from __future__ import annotations
+
+import enum
+import os
+import types as _types
+
+import numpy as np
+
+
+# --------------------------------------------------------------------------- état
+class _State:
+    def __init__(self, storage_dir: str = ""):
+        self.process = None
+        self.printer = None
+        self.filaments: list = []
+        self.collections = {"prints": [], "filaments": [], "printers": []}
+        self.objects: list = []
+        self.fail_commit_for: set[str] = set()
+        self.writes: list[tuple[str, str, str]] = []  # (cible, clé, valeur)
+        self.registered: list = []
+        self.permissions: dict = {}
+        self.windows: list = []
+        self.storage_dir = storage_dir
+        self.language = "fr_FR"
+
+    # -- aides de peuplement
+    def _mk(self, d: dict, collection: str) -> "Preset":
+        p = Preset(d["name"], dict(d.get("config", {})), d.get("is_system", False))
+        self.collections[collection].append(p)
+        return p
+
+    def add_preset(self, collection: str, d: dict) -> "Preset":
+        return self._mk(d, collection)
+
+    def set_process(self, d: dict):
+        self.process = self._mk(d, "prints")
+
+    def set_printer(self, d: dict):
+        self.printer = self._mk(d, "printers")
+
+    def set_filaments(self, ds: list):
+        out, seen = [], {}
+        for d in ds:
+            if isinstance(d, Preset):
+                out.append(d)
+            elif d["name"] in seen:
+                out.append(seen[d["name"]])
+            else:
+                seen[d["name"]] = self._mk(d, "filaments")
+                out.append(seen[d["name"]])
+        self.filaments = out
+
+    def set_objects(self, objs: list):
+        self.objects = list(objs)
+
+
+_state = _State()
+
+
+def _reset(storage_dir: str = "") -> None:
+    global _state
+    _state = _State(storage_dir)
+    globals()["_state"] = _state
+
+
+# --------------------------------------------------------------------------- presets
+class Preset:
+    def __init__(self, name: str, config: dict, is_system: bool = False):
+        self.name = name
+        self.config = config
+        self.is_system = is_system
+        self.is_dirty = False
+
+    def is_user(self) -> bool:
+        return not self.is_system
+
+    def config_keys(self):
+        return list(self.config.keys())
+
+    def config_value(self, key: str):
+        return self.config.get(key)
+
+
+class _Collection:
+    def __init__(self, name: str):
+        self._name = name
+
+    def find_preset(self, name: str):
+        for p in _state.collections[self._name]:
+            if p.name == name:
+                return p
+        return None
+
+    def preset_names(self):
+        return [p.name for p in _state.collections[self._name]]
+
+
+class _Bundle:
+    prints = _Collection("prints")
+    filaments = _Collection("filaments")
+    printers = _Collection("printers")
+
+    def current_process_preset(self):
+        return _state.process
+
+    current_print_preset = current_process_preset
+
+    def current_printer_preset(self):
+        return _state.printer
+
+    def current_filament_presets(self):
+        return list(_state.filaments)
+
+    def current_filament_preset_names(self):
+        return [p.name for p in _state.filaments]
+
+    def full_config_value(self, key: str):
+        for p in [_state.process, _state.printer] + _state.filaments[:1]:
+            if p is not None and key in p.config:
+                return p.config[key]
+        return None
+
+
+class PresetUpdateResult:
+    def __init__(self, target_name, keys, shared_slots, slot_number=-1):
+        self.target_name = target_name
+        self.keys = keys
+        self.dirty = True
+        self.selection_changed = False
+        self.shared_slots = shared_slots
+        self.slot_number = slot_number
+
+
+class PresetTransaction:
+    def __init__(self, preset: Preset, label: str, shared_slots: list[int], slot: int = -1):
+        self._preset = preset
+        self._label = label
+        self._shared = shared_slots
+        self._slot = slot
+        self.staged: dict[str, str] = {}
+        self.target_name = preset.name
+
+    def set(self, key: str, value: str):
+        if key in self.staged:
+            raise ValueError(f"duplicate key {key}")
+        self.staged[key] = value
+
+    def commit(self) -> PresetUpdateResult:
+        if self._label in _state.fail_commit_for:
+            raise ValueError("invalid value")
+        for k, v in self.staged.items():
+            self._preset.config[k] = v
+            _state.writes.append((self._label, k, v))
+        self._preset.is_dirty = True
+        return PresetUpdateResult(self._preset.name, list(self.staged), self._shared, self._slot)
+
+
+class _Editor:
+    def __init__(self, kind: str):
+        self._kind = kind
+
+    def begin_update(self, *args, **kwargs):
+        if self._kind == "process":
+            return PresetTransaction(_state.process, "process", [])
+        if self._kind == "filament":
+            slot = kwargs.get("slot_number", args[0] if args else None)
+            if not slot or slot < 1 or slot > len(_state.filaments):
+                raise ValueError("bad slot")
+            p = _state.filaments[slot - 1]
+            shared = [i + 1 for i, q in enumerate(_state.filaments) if q is p]
+            return PresetTransaction(p, f"filament:{slot}", shared, slot)
+        raise ValueError("printer edits are not used by Preflight")
+
+
+# --------------------------------------------------------------------------- modèle
+class BoundingBox:
+    def __init__(self, mn, mx):
+        self.min = tuple(float(x) for x in mn)
+        self.max = tuple(float(x) for x in mx)
+        self.size = tuple(b - a for a, b in zip(self.min, self.max))
+        self.center = tuple((a + b) / 2 for a, b in zip(self.min, self.max))
+        self.defined = True
+
+
+class TriangleMesh:
+    def __init__(self, vertices, triangles):
+        self._v = np.asarray(vertices, dtype=np.float64)
+        self._t = np.asarray(triangles, dtype=np.int64)
+
+    def vertices(self):
+        return self._v
+
+    def triangles(self):
+        return self._t
+
+    def face_normals(self):
+        tri = self._v[self._t]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        return n / np.linalg.norm(n, axis=1, keepdims=True)
+
+    def triangle_count(self):
+        return len(self._t)
+
+    def bounding_box(self):
+        return BoundingBox(self._v.min(axis=0), self._v.max(axis=0))
+
+
+class ModelVolume:
+    def __init__(self, mesh: TriangleMesh, name="part", kind="model", extruder=0, matrix=None, config=None):
+        self.name = name
+        self._mesh = mesh
+        self._kind = kind
+        self._extruder = extruder
+        self._matrix = np.eye(4) if matrix is None else np.asarray(matrix, dtype=np.float64)
+        self.config = dict(config or {})
+
+    def mesh(self):
+        return self._mesh
+
+    def matrix(self):
+        return self._matrix
+
+    def extruder_id(self):
+        return self._extruder
+
+    def is_model_part(self):
+        return self._kind == "model"
+
+    def is_modifier(self):
+        return self._kind == "modifier"
+
+    def is_support_enforcer(self):
+        return self._kind == "enforcer"
+
+    def is_support_blocker(self):
+        return self._kind == "blocker"
+
+    def config_keys(self):
+        return list(self.config)
+
+    def config_value(self, key):
+        return self.config.get(key)
+
+
+class ModelInstance:
+    def __init__(self, matrix=None, printable=True):
+        self._matrix = np.eye(4) if matrix is None else np.asarray(matrix, dtype=np.float64)
+        self._printable = printable
+
+    def matrix(self):
+        return self._matrix
+
+    def is_printable(self):
+        return self._printable
+
+
+class ModelObject:
+    def __init__(self, name, volumes, instances=None, config=None, support_painted=False):
+        self.name = name
+        self._volumes = volumes
+        self._instances = instances if instances is not None else [ModelInstance()]
+        self.config = dict(config or {})
+        self._painted = support_painted
+
+    def volumes(self):
+        return list(self._volumes)
+
+    def instances(self):
+        return list(self._instances)
+
+    def config_keys(self):
+        return list(self.config)
+
+    def config_value(self, key):
+        return self.config.get(key)
+
+    def is_fdm_support_painted(self):
+        return self._painted
+
+    def bounding_box(self):
+        pts = []
+        for inst in self._instances:
+            for v in self._volumes:
+                m = inst.matrix() @ v.matrix()
+                vv = v.mesh().vertices()
+                pts.append(vv @ m[:3, :3].T + m[:3, 3])
+        allp = np.concatenate(pts)
+        return BoundingBox(allp.min(axis=0), allp.max(axis=0))
+
+
+class _Model:
+    def objects(self):
+        return list(_state.objects)
+
+    def current_plate_index(self):
+        return 0
+
+
+# --------------------------------------------------------------------------- UI
+class UiWindow:
+    def __init__(self, html, title, on_message, on_close, on_submit):
+        self.html, self.title = html, title
+        self.on_message, self.on_close, self.on_submit = on_message, on_close, on_submit
+        self.posted: list = []
+        self._open = True
+
+    def post(self, data):
+        self.posted.append(data)
+
+    def close(self):
+        self._open = False
+        if self.on_close:
+            self.on_close()
+
+    def is_open(self):
+        return self._open
+
+
+def _create_window(html, title="OrcaSlicer", width=820, height=600, on_message=None, on_close=None,
+                   style=0, on_submit=None):
+    w = UiWindow(html, title, on_message, on_close, on_submit)
+    _state.windows.append(w)
+    return w
+
+
+def _storage():
+    os.makedirs(_state.storage_dir, exist_ok=True)
+    return _state.storage_dir
+
+
+host = _types.SimpleNamespace(
+    preset_bundle=lambda: _Bundle(),
+    model=lambda: _Model(),
+    app_info=lambda: {"language": _state.language, "version": "2.5.3"},
+    preset=_types.SimpleNamespace(
+        process=_Editor("process"), filament=_Editor("filament"), printer=_Editor("printer"),
+        bundles=_types.SimpleNamespace(list_ids=lambda: [], reload_local=lambda bundle_id: None),
+    ),
+    ui=_types.SimpleNamespace(create_window=_create_window, message=lambda *a, **k: "ok",
+                              WINDOW_MODELESS=0, WINDOW_MODAL=1),
+    plugin=_types.SimpleNamespace(storage=_storage),
+)
+
+
+# --------------------------------------------------------------------------- registre
+class PluginResult(enum.Enum):
+    Success = 0
+    RecoverableError = 1
+    FatalError = 2
+
+
+class ExecutionResult:
+    def __init__(self, kind, message="", data=""):
+        self.kind, self.message, self.data = kind, message, data
+
+    @staticmethod
+    def success(message="", data=""):
+        return ExecutionResult("success", message, data)
+
+    @staticmethod
+    def skipped(message=""):
+        return ExecutionResult("skipped", message)
+
+    @staticmethod
+    def failure(status, message, data=""):
+        if not isinstance(status, PluginResult):
+            raise TypeError("failure(): incompatible function arguments")
+        return ExecutionResult("failure", message, data)
+
+
+class LifecycleEvent(enum.Enum):
+    ProjectOpened = 1
+    ObjectAdded = 2
+    ObjectDeleted = 3
+    ObjectTransformed = 4
+    ObjectChanged = 5
+    ObjectRenamed = 6
+    PresetSelected = 7
+    PresetSaved = 8
+    SliceStarted = 9
+
+
+class base:
+    pass
+
+
+def plugin(cls):
+    return cls
+
+
+def register_capability(cls):
+    _state.registered.append(cls)
+
+
+def request_permissions(fs_read=(), fs_readwrite=(), network_http=(), network_socket=(), process=(),
+                        threading=False):
+    _state.permissions = {"threading": threading}
+
+
+class _PagesBase:
+    def __init__(self):
+        self.posted: list = []
+
+    def post_message(self, data):
+        self.posted.append(data)
+
+
+class _ScriptBase:
+    pass
+
+
+pages = _types.SimpleNamespace(PagesPluginCapabilityBase=_PagesBase)
+script = _types.SimpleNamespace(ScriptPluginCapabilityBase=_ScriptBase)
