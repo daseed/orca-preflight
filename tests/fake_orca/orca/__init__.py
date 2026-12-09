@@ -43,7 +43,9 @@ class _State:
     def set_filaments(self, ds: list):
         out, seen = [], {}
         for d in ds:
-            if isinstance(d, Preset):
+            if d is None:
+                out.append(None)
+            elif isinstance(d, Preset):
                 out.append(d)
             elif d["name"] in seen:
                 out.append(seen[d["name"]])
@@ -69,7 +71,7 @@ def _reset(storage_dir: str = "") -> None:
 class Preset:
     def __init__(self, name: str, config: dict, is_system: bool = False):
         self.name = name
-        self.config = config
+        self._config = config
         self.is_system = is_system
         self.is_dirty = False
 
@@ -77,10 +79,10 @@ class Preset:
         return not self.is_system
 
     def config_keys(self):
-        return list(self.config.keys())
+        return list(self._config.keys())
 
     def config_value(self, key: str):
-        return self.config.get(key)
+        return self._config.get(key)
 
 
 class _Collection:
@@ -118,8 +120,8 @@ class _Bundle:
 
     def full_config_value(self, key: str):
         for p in [_state.process, _state.printer] + _state.filaments[:1]:
-            if p is not None and key in p.config:
-                return p.config[key]
+            if p is not None and key in p._config:
+                return p._config[key]
         return None
 
 
@@ -141,20 +143,43 @@ class PresetTransaction:
         self._slot = slot
         self.staged: dict[str, str] = {}
         self.target_name = preset.name
+        self._closed = False
 
     def set(self, key: str, value: str):
+        if self._closed:
+            raise RuntimeError("transaction closed")
         if key in self.staged:
             raise ValueError(f"duplicate key {key}")
         self.staged[key] = value
 
     def commit(self) -> PresetUpdateResult:
+        if self._closed:
+            raise RuntimeError("transaction closed")
+        self._closed = True
         if self._label in _state.fail_commit_for:
             raise ValueError("invalid value")
+        for k, v in self.staged.items():   # validation comme Orca : clé connue, valeur d'énumération valide
+            if k not in self._preset._config:
+                raise ValueError(f"unknown setting {k}")
+            if k in ENUMS and v not in ENUMS[k]:
+                raise ValueError(f"invalid value {v!r} for {k}")
+        changed = any(self._preset._config.get(k) != v for k, v in self.staged.items())
         for k, v in self.staged.items():
-            self._preset.config[k] = v
+            self._preset._config[k] = v
             _state.writes.append((self._label, k, v))
-        self._preset.is_dirty = True
-        return PresetUpdateResult(self._preset.name, list(self.staged), self._shared, self._slot)
+        self._preset.is_dirty = self._preset.is_dirty or changed
+        res = PresetUpdateResult(self._preset.name, list(self.staged), self._shared, self._slot)
+        res.dirty = self._preset.is_dirty
+        return res
+
+
+ENUMS = {
+    "ironing_type": {"no ironing", "top", "topmost", "solid"},
+    "brim_type": {"auto_brim", "brim_ears", "painted", "outer_only", "inner_only", "outer_and_inner", "no_brim",
+                  "leading_edge_only"},
+    "support_type": {"normal(auto)", "tree(auto)", "normal(manual)", "tree(manual)"},
+    "enable_support": {"0", "1"},
+}
 
 
 class _Editor:
@@ -166,10 +191,10 @@ class _Editor:
             return PresetTransaction(_state.process, "process", [])
         if self._kind == "filament":
             slot = kwargs.get("slot_number", args[0] if args else None)
-            if not slot or slot < 1 or slot > len(_state.filaments):
-                raise ValueError("bad slot")
+            if not slot or slot < 1 or slot > len(_state.filaments) or _state.filaments[slot - 1] is None:
+                raise IndexError("filament slot out of range")
             p = _state.filaments[slot - 1]
-            shared = [i + 1 for i, q in enumerate(_state.filaments) if q is p]
+            shared = [i + 1 for i, q in enumerate(_state.filaments) if q is p and q is not None]
             return PresetTransaction(p, f"filament:{slot}", shared, slot)
         raise ValueError("printer edits are not used by Preflight")
 
@@ -186,8 +211,10 @@ class BoundingBox:
 
 class TriangleMesh:
     def __init__(self, vertices, triangles):
-        self._v = np.asarray(vertices, dtype=np.float64)
-        self._t = np.asarray(triangles, dtype=np.int64)
+        self._v = np.array(vertices, dtype=np.float32)
+        self._t = np.array(triangles, dtype=np.int32)
+        self._v.setflags(write=False)
+        self._t.setflags(write=False)
 
     def vertices(self):
         return self._v
@@ -214,7 +241,9 @@ class ModelVolume:
         self._kind = kind
         self._extruder = extruder
         self._matrix = np.eye(4) if matrix is None else np.asarray(matrix, dtype=np.float64)
-        self.config = dict(config or {})
+        self._config = dict(config or {})
+        self._owner = None
+        self._mm_painted = False
 
     def mesh(self):
         return self._mesh
@@ -223,7 +252,16 @@ class ModelVolume:
         return self._matrix
 
     def extruder_id(self):
-        return self._extruder
+        # comme Model.cpp : -1 hors pièce ; 0 → extrudeur de l'objet → 1
+        if self._kind != "model":
+            return -1
+        if self._extruder:
+            return self._extruder
+        obj = int((self._owner._config.get("extruder") if self._owner else None) or 0)
+        return obj or 1
+
+    def is_mm_painted(self):
+        return self._mm_painted
 
     def is_model_part(self):
         return self._kind == "model"
@@ -238,22 +276,24 @@ class ModelVolume:
         return self._kind == "blocker"
 
     def config_keys(self):
-        return list(self.config)
+        return list(self._config)
 
     def config_value(self, key):
-        return self.config.get(key)
+        return self._config.get(key)
 
 
 class ModelInstance:
-    def __init__(self, matrix=None, printable=True):
+    def __init__(self, matrix=None, printable=True, inside=True):
         self._matrix = np.eye(4) if matrix is None else np.asarray(matrix, dtype=np.float64)
-        self._printable = printable
+        self.printable = printable        # def_readonly : interrupteur « imprimable » de l'interface
+        self._inside = inside
 
     def matrix(self):
         return self._matrix
 
     def is_printable(self):
-        return self._printable
+        # comme Model.hpp : faux aussi quand l'instance sort du volume d'impression
+        return self.printable and self._inside
 
 
 class ModelObject:
@@ -261,8 +301,10 @@ class ModelObject:
         self.name = name
         self._volumes = volumes
         self._instances = instances if instances is not None else [ModelInstance()]
-        self.config = dict(config or {})
+        self._config = dict(config or {})
         self._painted = support_painted
+        for v in volumes:
+            v._owner = self
 
     def volumes(self):
         return list(self._volumes)
@@ -271,10 +313,10 @@ class ModelObject:
         return list(self._instances)
 
     def config_keys(self):
-        return list(self.config)
+        return list(self._config)
 
     def config_value(self, key):
-        return self.config.get(key)
+        return self._config.get(key)
 
     def is_fdm_support_painted(self):
         return self._painted
@@ -284,7 +326,7 @@ class ModelObject:
         for inst in self._instances:
             for v in self._volumes:
                 m = inst.matrix() @ v.matrix()
-                vv = v.mesh().vertices()
+                vv = v.mesh().vertices().astype(np.float64)
                 pts.append(vv @ m[:3, :3].T + m[:3, 3])
         allp = np.concatenate(pts)
         return BoundingBox(allp.min(axis=0), allp.max(axis=0))

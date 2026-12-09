@@ -79,4 +79,63 @@ def test_cycle_detected(tmp_path):
         (fil / f"{a}.json").write_text(json.dumps({"id": a, "extends": b, "label": {"fr": a, "en": a},
                                                    "match": {}, "rules": {}}))
     with pytest.raises(ValueError):
-        load_ruleset(data_dir=str(tmp_path))
+        load_ruleset(data_dir=str(tmp_path), strict=True)
+
+
+# ---- correctifs relecture 1
+def test_returned_ruleset_does_not_alias_base_cache():
+    load_ruleset().profiles["pla"].rules["outer_wall_speed"].levels["uhq"]["max"] = 999
+    assert base_rule("pla", "outer_wall_speed").levels["uhq"]["max"] == 60
+    base_rule("pla", "outer_wall_speed").levels["uhq"]["max"] = 999
+    assert load_ruleset().profiles["pla"].rules["outer_wall_speed"].levels["uhq"]["max"] == 60
+
+
+@pytest.mark.parametrize("bad", [
+    {"severity": "panic"}, {"levels": "oops"}, {"levels": {"uhq": None}}, {"enabled": "false"},
+    {"levels": {"uhq": {"max": "abc"}}}, {"levels": {"uhq": {"max": float("nan")}}}, {"levels": {"zzz": {"max": 1}}},
+])
+def test_bad_overlay_field_is_ignored_not_fatal(bad):
+    r = load_ruleset({"profiles": {"pla": {"rules": {"outer_wall_speed": bad}}}}).profiles["pla"].rules["outer_wall_speed"]
+    assert r.enabled is True and r.severity == Severity.ADVISED and r.levels["uhq"] == {"max": 60}
+
+
+@pytest.mark.parametrize("bad", [{"pla": "x"}, {"pla": {"rules": None}}, {"pla": {"rules": {"outer_wall_speed": None}}}])
+def test_malformed_overlay_structure_does_not_crash(bad):
+    assert "outer_wall_speed" in load_ruleset({"profiles": bad, "model": "x"}).profiles["pla"].rules
+
+
+def test_partial_bad_overlay_keeps_good_fields():
+    r = load_ruleset({"profiles": {"pla": {"rules": {"outer_wall_speed": {
+        "severity": "panic", "levels": {"uhq": {"max": 70}, "hq": {"max": -1}}}}}}}).profiles["pla"].rules["outer_wall_speed"]
+    assert r.severity == Severity.ADVISED and r.levels["uhq"]["max"] == 70 and r.levels["hq"]["max"] == 120
+
+
+def test_model_overlay_cannot_change_levels():
+    r = load_ruleset({"model": {"tall_thin": {"levels": {"uhq": {}}}}}).model_rules["tall_thin"]
+    assert set(r.levels) == {"standard", "hq", "uhq"}
+
+
+def test_validate_overlay_does_not_crash_on_bad_types():
+    rs = load_ruleset()
+    errs = validate_overlay({"profiles": {"pla": {"rules": {"outer_wall_speed": {"levels": ["x"]}}}},
+                             "model": {"tall_thin": {"levels": ["uhq"]}}}, rs)
+    assert "pla/outer_wall_speed/levels" in errs
+
+
+def test_validate_overlay_rejects_nan_and_ratio_above_one():
+    rs = load_ruleset()
+    errs = validate_overlay({"profiles": {"pla": {"rules": {
+        "outer_wall_speed": {"levels": {"hq": {"max": float("nan")}}},
+        "layer_height": {"levels": {"hq": {"max": 5}}}}}}}, rs)
+    assert "pla/outer_wall_speed/hq" in errs and "pla/layer_height/hq" in errs
+
+
+def test_broken_extends_is_skipped_at_runtime(tmp_path, capsys):
+    fil = tmp_path / "filaments"
+    fil.mkdir()
+    (tmp_path / "model.json").write_text('{"rules": {}}')
+    (fil / "default.json").write_text(json.dumps({"id": "default", "label": {"fr": "d", "en": "d"}, "match": {}, "rules": {}}))
+    (fil / "bad.json").write_text(json.dumps({"id": "bad", "extends": "ghost", "label": {"fr": "b", "en": "b"},
+                                              "match": {}, "rules": {}}))
+    rs = load_ruleset(data_dir=str(tmp_path))
+    assert set(rs.profiles) == {"default"} and "ghost" in capsys.readouterr().err

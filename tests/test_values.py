@@ -30,3 +30,20 @@ def test_format_number():
     assert values.format_number(60.0, 0) == "60"
     assert values.format_number(0.1234, 2) == "0.12"
     assert values.format_number(0.1, 2) == "0.1"
+
+
+def test_format_number_no_negative_zero():
+    assert values.format_number(-0.001, 2) == "0"
+
+
+def test_strings_unescape_orca_cstyle():
+    assert values.strings('"Bambu Lab"') == ["Bambu Lab"]
+    assert values.strings("PLA;PETG") == ["PLA", "PETG"]
+    assert values.strings('"a;b";"say \\"hi\\"";plain') == ["a;b", 'say "hi"', "plain"]
+    assert values.strings('""') == [""] and values.strings("") == []
+    assert values.first_string('"Bambu Lab";Polymaker') == "Bambu Lab"
+
+
+def test_escape_strings_roundtrip():
+    for lst in [["Bambu Lab"], ["PLA", "PETG"], ['x "y"', "a;b"], [""]]:
+        assert values.strings(values.escape_strings(lst)) == lst

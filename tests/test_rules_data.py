@@ -59,3 +59,29 @@ def test_no_overlapping_profiles_with_same_specificity():
                 continue
             overlap = all({x.lower() for x in a.match[k]} & {x.lower() for x in b.match[k]} for k in keys)
             assert not overlap, (a.id, b.id)
+
+
+def test_no_rule_silently_dropped():
+    raw = {p.name: json.loads(p.read_text()) for p in _filament_files()}
+    by_id = {d["id"]: d for d in raw.values()}
+    rs = load_ruleset()
+    for pid, prof in rs.profiles.items():
+        expected = set()
+        for anc in prof.chain:
+            expected |= set(by_id[anc]["rules"])
+        assert set(prof.rules) == expected, pid
+    model = json.loads((DATA / "model.json").read_text())["rules"]
+    assert set(rs.model_rules) == set(model)
+
+
+def test_profile_ids_unique_and_match_file_names():
+    ids = [json.loads(p.read_text())["id"] for p in _filament_files()]
+    assert len(ids) == len(set(ids))
+    for p in _filament_files():
+        assert json.loads(p.read_text())["id"] == p.name[:-5]
+
+
+def test_root_rules_have_required_fields():
+    d = json.loads((DATA / "filaments" / "default.json").read_text())
+    for rid, r in d["rules"].items():
+        assert {"target", "key", "kind", "levels", "severity", "label", "text"} <= set(r), rid

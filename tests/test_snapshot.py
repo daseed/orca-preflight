@@ -112,7 +112,7 @@ def test_numpy_missing(x1c, monkeypatch):
 def test_fingerprint_changes_when_value_changes(x1c):
     a = snap().fingerprint
     assert snap().fingerprint == a
-    x1c.process.config["outer_wall_speed"] = "60"
+    x1c.process._config["outer_wall_speed"] = "60"
     assert snap().fingerprint != a
 
 
@@ -121,3 +121,64 @@ def test_fingerprint_changes_when_object_moves(x1c):
     a = snap().fingerprint
     x1c.set_objects([fake_object("o", instance_matrix=translation(dx=30))])
     assert snap().fingerprint != a
+
+
+# ---- correctifs relecture 2 (fidélité à l'API réelle)
+def test_quoted_vendor_is_unescaped(x1c):
+    x1c.set_filaments([{"name": "F", "config": {"filament_type": "PLA", "filament_vendor": '"Bambu Lab"'}}])
+    f = snap().filaments[0]
+    assert f.vendor == "Bambu Lab" and f.filament_type == "PLA"
+
+
+def test_object_outside_bed_still_analysed(x1c):
+    x1c.set_objects([fake_object("dehors", inside=False)])
+    assert [o.name for o in snap().objects] == ["dehors"]
+
+
+def test_none_filament_slot_is_skipped(x1c):
+    x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), None])
+    x1c.set_objects([fake_object("a", extruder=1), fake_object("b", extruder=2)])
+    assert [f.slot for f in snap().filaments] == [1]
+
+
+def test_feature_filament_slots_counted(x1c):
+    x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_TPU_95A_BBL_X1C")])
+    x1c.process._config["support_filament"] = "2"
+    x1c.set_objects([fake_object("a", extruder=1)])
+    assert [f.slot for f in snap().filaments] == [1, 2]
+
+
+def test_object_feature_filament_override_counted(x1c):
+    x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_TPU_95A_BBL_X1C")])
+    x1c.set_objects([fake_object("a", extruder=1, config={"outer_wall_filament_id": "2"})])
+    assert snap().objects[0].slots == {1, 2}
+
+
+def test_mm_painted_uses_all_slots(x1c):
+    x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
+    x1c.set_objects([fake_object("a", extruder=1, mm_painted=True)])
+    assert [f.slot for f in snap().filaments] == [1, 2]
+
+
+def test_modifier_overrides_are_seen(x1c):
+    mod = orca.ModelVolume(orca.TriangleMesh(*cube(2)), kind="modifier", config={"outer_wall_speed": "300"})
+    x1c.set_objects([fake_object("o", extra_volumes=[mod])])
+    o = snap().objects[0]
+    assert o.overrides["outer_wall_speed"] == "300" and o.triangles.shape == (12, 3, 3)
+
+
+def test_chain_names_continue_past_system_ancestor(x1c):
+    x1c.add_preset("filaments", {"name": "Generic PLA Silk", "is_system": True,
+                                 "config": {"inherits": "fdm_filament_pla_silk", "filament_type": "PLA"}})
+    x1c.set_filaments([{"name": "Mien", "config": {"inherits": "Generic PLA Silk", "filament_type": "PLA"}}])
+    assert snap().filaments[0].chain_names == ["Mien", "Generic PLA Silk", "fdm_filament_pla_silk"]
+
+
+def test_fingerprint_covers_printer_and_overrides(x1c):
+    x1c.set_objects([fake_object("o")])
+    a = snap().fingerprint
+    x1c.printer._config["nozzle_diameter"] = "0.6"
+    b = snap().fingerprint
+    assert a != b
+    x1c.set_objects([fake_object("o", config={"enable_support": "1"})])
+    assert snap().fingerprint != b

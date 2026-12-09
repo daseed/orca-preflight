@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import os
 import sys
 from dataclasses import dataclass, field
@@ -122,105 +123,194 @@ def _chain(pid: str, raw: dict[str, dict]) -> list[str]:
     return chain
 
 
-def _resolved_raw_rules(pid: str, raw: dict[str, dict]) -> dict[str, dict]:
+def _resolved_raw_rules(chain: list[str], raw: dict[str, dict]) -> dict[str, dict]:
     merged: dict[str, dict] = {}
-    for anc in reversed(_chain(pid, raw)):
+    for anc in reversed(chain):
         for rid, r in raw[anc].get("rules", {}).items():
             merged[rid] = deep_merge(merged.get(rid, {}), r)
     return merged
 
 
+def _is_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _as_dict(v) -> dict:
+    return v if isinstance(v, dict) else {}
+
+
+def _clean_bounds(b) -> dict | None:
+    if not isinstance(b, dict):
+        return None
+    out = {}
+    for k in ("min", "max"):
+        if k in b:
+            if not _is_num(b[k]) or b[k] < 0:
+                return None
+            out[k] = b[k]
+    if "avoid" in b:
+        if not isinstance(b["avoid"], list) or not all(isinstance(x, str) for x in b["avoid"]):
+            return None
+        out["avoid"] = list(b["avoid"])
+    if "propose" in b:
+        if not isinstance(b["propose"], str):
+            return None
+        out["propose"] = b["propose"]
+    return out
+
+
+def _sanitize_overlay(where: str, ov, model: bool = False) -> dict:
+    """Ne garde que les champs de calque valides ; journalise et ignore les autres."""
+    if not isinstance(ov, dict):
+        if ov is not None:
+            _log(f"calque : entrée ignorée {where} (objet attendu)")
+        return {}
+    out: dict = {}
+    if "severity" in ov:
+        if ov["severity"] in {x.value for x in Severity}:
+            out["severity"] = ov["severity"]
+        else:
+            _log(f"calque : gravité ignorée {where}")
+    if "enabled" in ov:
+        if isinstance(ov["enabled"], bool):
+            out["enabled"] = ov["enabled"]
+        else:
+            _log(f"calque : activation ignorée {where}")
+    if "levels" in ov:
+        if model or not isinstance(ov["levels"], dict):
+            _log(f"calque : niveaux ignorés {where}")
+        else:
+            clean = {}
+            for lv, b in ov["levels"].items():
+                cb = _clean_bounds(b) if lv in LEVEL_IDS else None
+                if cb is None:
+                    _log(f"calque : niveau ignoré {where}/{lv}")
+                else:
+                    clean[lv] = cb
+            if clean:
+                out["levels"] = clean
+    if model and "params" in ov:
+        params = _as_dict(ov["params"])
+        clean = {k: v for k, v in params.items() if _is_num(v) and v >= 0}
+        if len(clean) != len(params) or not isinstance(ov["params"], dict):
+            _log(f"calque : paramètres ignorés {where}")
+        if clean:
+            out["params"] = clean
+    return out
+
+
 _BASE_CACHE: dict[str | None, RuleSet] = {}
 
 
-def load_ruleset(overlay: dict | None = None, data_dir: str | None = None) -> RuleSet:
+def load_ruleset(overlay: dict | None = None, data_dir: str | None = None, strict: bool = False) -> RuleSet:
+    """Charge les règles livrées puis applique le calque utilisateur. Renvoie toujours un objet neuf.
+
+    strict=False (exécution) : un profil à l'héritage cassé est ignoré et journalisé.
+    strict=True (tests) : lève ValueError."""
     raw_profiles, raw_model = _load_raw(data_dir)
-    overlay = overlay or {}
-    ov_profiles = overlay.get("profiles", {}) or {}
+    overlay = _as_dict(overlay)
+    ov_profiles = _as_dict(overlay.get("profiles"))
     for pid in ov_profiles:
         if pid not in raw_profiles:
             _log(f"calque : profil inconnu ignoré {pid!r}")
 
     profiles: dict[str, Profile] = {}
     for pid, d in raw_profiles.items():
-        chain = _chain(pid, raw_profiles)
-        rules_raw = _resolved_raw_rules(pid, raw_profiles)
-        for rid, ov in (ov_profiles.get(pid, {}) or {}).get("rules", {}).items():
+        try:
+            chain = _chain(pid, raw_profiles)
+        except ValueError as exc:
+            if strict:
+                raise
+            _log(f"profil ignoré {pid!r} : {exc}")
+            continue
+        base_raw = _resolved_raw_rules(chain, raw_profiles)
+        rules_raw = copy.deepcopy(base_raw)
+        for rid, ov in _as_dict(_as_dict(ov_profiles.get(pid)).get("rules")).items():
             if rid not in rules_raw:
                 _log(f"calque : règle inconnue ignorée {pid}/{rid}")
                 continue
-            rules_raw[rid] = deep_merge(rules_raw[rid], _overlay_fields(ov))
-        rules = {rid: r for rid, r in ((rid, _rule_from_raw(rid, rr)) for rid, rr in rules_raw.items()) if r}
+            rules_raw[rid] = deep_merge(rules_raw[rid], _sanitize_overlay(f"{pid}/{rid}", ov))
+        rules = {}
+        for rid, rr in rules_raw.items():
+            r = _rule_from_raw(rid, rr) or (_rule_from_raw(rid, base_raw[rid]) if rr != base_raw[rid] else None)
+            if r:
+                rules[rid] = r
         profiles[pid] = Profile(id=pid, label=d["label"], extends=d.get("extends"),
                                 match={k: list(v) for k, v in d.get("match", {}).items()},
                                 rules=rules, chain=chain, own_rule_ids=set(d.get("rules", {})))
 
     model_raw = copy.deepcopy(raw_model)
-    for rid, ov in (overlay.get("model", {}) or {}).items():
+    for rid, ov in _as_dict(overlay.get("model")).items():
         if rid not in model_raw:
             _log(f"calque : règle modèle inconnue ignorée {rid!r}")
             continue
-        model_raw[rid] = deep_merge(model_raw[rid], _overlay_fields(ov, model=True))
-    model_rules = {rid: r for rid, r in ((rid, _rule_from_raw(rid, rr, model=True)) for rid, rr in model_raw.items()) if r}
+        model_raw[rid] = deep_merge(model_raw[rid], _sanitize_overlay(f"model/{rid}", ov, model=True))
+    model_rules = {}
+    for rid, rr in model_raw.items():
+        r = _rule_from_raw(rid, rr, model=True) or _rule_from_raw(rid, raw_model[rid], model=True)
+        if r:
+            model_rules[rid] = r
 
     rs = RuleSet(profiles=profiles, model_rules=model_rules)
     if not overlay:
-        _BASE_CACHE[data_dir] = rs
+        _BASE_CACHE[data_dir] = copy.deepcopy(rs)
     return rs
-
-
-def _overlay_fields(ov: dict, model: bool = False) -> dict:
-    allowed = {"levels", "severity", "enabled"} | ({"params"} if model else set())
-    return {k: v for k, v in (ov or {}).items() if k in allowed}
 
 
 def base_ruleset(data_dir: str | None = None) -> RuleSet:
     if data_dir not in _BASE_CACHE:
         load_ruleset(None, data_dir)
-    return _BASE_CACHE[data_dir]
+    return copy.deepcopy(_BASE_CACHE[data_dir])
 
 
 def base_rule(profile_id: str, rule_id: str) -> Rule:
-    return base_ruleset().profiles[profile_id].rules[rule_id]
+    if None not in _BASE_CACHE:
+        load_ruleset()
+    return copy.deepcopy(_BASE_CACHE[None].profiles[profile_id].rules[rule_id])
 
 
 def validate_overlay(overlay: dict, ruleset: RuleSet) -> dict[str, str]:
-    """Erreurs par cellule ("profil/règle/niveau" ou ".../severity") ; dict vide si le calque est valide.
-    Les bornes sont contrôlées après fusion avec les valeurs de `ruleset` (règles de base)."""
+    """Erreurs par cellule ("profil/règle/niveau", ".../severity", ".../levels") ; dict vide si valide.
+    Les bornes sont contrôlées après fusion avec les valeurs de `ruleset`."""
     errors: dict[str, str] = {}
-    for pid, pov in (overlay.get("profiles", {}) or {}).items():
+    overlay = _as_dict(overlay)
+    for pid, pov in _as_dict(overlay.get("profiles")).items():
         prof = ruleset.profiles.get(pid)
         if not prof:
             continue
-        for rid, rov in (pov or {}).get("rules", {}).items():
+        for rid, rov in _as_dict(_as_dict(pov).get("rules")).items():
             rule = prof.rules.get(rid)
-            if not rule:
-                continue
-            _validate_rule_overlay(f"{pid}/{rid}", rule, rov or {}, errors)
-    for rid, rov in (overlay.get("model", {}) or {}).items():
+            if rule:
+                _validate_rule_overlay(f"{pid}/{rid}", rule, _as_dict(rov), errors)
+    for rid, rov in _as_dict(overlay.get("model")).items():
         rule = ruleset.model_rules.get(rid)
         if rule:
-            _validate_rule_overlay(f"model/{rid}", rule, rov or {}, errors)
+            _validate_rule_overlay(f"model/{rid}", rule, _as_dict(rov), errors, model=True)
     return errors
 
 
-def _validate_rule_overlay(prefix: str, rule: Rule, rov: dict, errors: dict[str, str]) -> None:
+def _validate_rule_overlay(prefix: str, rule: Rule, rov: dict, errors: dict[str, str], model: bool = False) -> None:
     if "severity" in rov and rov["severity"] not in {s.value for s in Severity}:
         errors[f"{prefix}/severity"] = "gravité inconnue"
     if "enabled" in rov and not isinstance(rov["enabled"], bool):
         errors[f"{prefix}/enabled"] = "valeur booléenne attendue"
-    for lv, b in (rov.get("levels") or {}).items():
-        cell = f"{prefix}/{lv}"
-        if lv not in LEVEL_IDS or not isinstance(b, dict):
-            errors[cell] = "niveau inconnu"
-            continue
-        merged = {**rule.levels.get(lv, {}), **b}
-        lo, hi = merged.get("min"), merged.get("max")
-        for v in (lo, hi):
-            if v is not None and (not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0):
-                errors[cell] = "valeur positive attendue"
-        if cell not in errors and lo is not None and hi is not None and lo > hi:
-            errors[cell] = "min supérieur à max"
-    for k, v in (rov.get("params") or {}).items():
-        if not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0:
+    if "levels" in rov and (model or not isinstance(rov["levels"], dict)):
+        errors[f"{prefix}/levels"] = "niveaux non modifiables ici" if model else "format de niveaux invalide"
+    else:
+        for lv, b in (rov.get("levels") or {}).items():
+            cell = f"{prefix}/{lv}"
+            if lv not in LEVEL_IDS or not isinstance(b, dict):
+                errors[cell] = "niveau inconnu"
+                continue
+            merged = {**rule.levels.get(lv, {}), **b}
+            lo, hi = merged.get("min"), merged.get("max")
+            for v in (lo, hi):
+                if v is not None and (not _is_num(v) or v < 0):
+                    errors[cell] = "valeur positive attendue"
+            if cell not in errors and rule.kind == "nozzle_ratio" and any(v is not None and v > 1 for v in (lo, hi)):
+                errors[cell] = "fraction du diamètre de buse attendue (≤ 1)"
+            if cell not in errors and lo is not None and hi is not None and lo > hi:
+                errors[cell] = "min supérieur à max"
+    for k, v in _as_dict(rov.get("params")).items():
+        if not _is_num(v) or v < 0:
             errors[f"{prefix}/params/{k}"] = "valeur positive attendue"

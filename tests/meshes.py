@@ -35,9 +35,11 @@ def translation(dx=0.0, dy=0.0, dz=0.0):
 
 
 def fake_object(name="obj", mesh=None, extruder=0, config=None, instance_matrix=None, printable=True,
-                support_painted=False, extra_volumes=()):
+                support_painted=False, extra_volumes=(), inside=True, mm_painted=False):
     import orca
     v, t = mesh if mesh is not None else cube()
-    vols = [orca.ModelVolume(orca.TriangleMesh(v, t), extruder=extruder)] + list(extra_volumes)
-    inst = [orca.ModelInstance(instance_matrix, printable)]
+    part = orca.ModelVolume(orca.TriangleMesh(v, t), extruder=extruder)
+    part._mm_painted = mm_painted
+    vols = [part] + list(extra_volumes)
+    inst = [orca.ModelInstance(instance_matrix, printable, inside)]
     return orca.ModelObject(name, vols, inst, config=config, support_painted=support_painted)

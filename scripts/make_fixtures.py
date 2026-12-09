@@ -32,8 +32,27 @@ def load_by_name(folder):
     return out
 
 
-def ser(v):
+# Listes de chaînes (coStrings) : Orca les sérialise avec `;` et des guillemets (escape_strings_cstyle).
+# Les listes numériques (coFloats, coInts, coBools…) sont jointes par `,`.
+STRING_LISTS = {"filament_type", "filament_vendor", "filament_settings_id", "print_settings_id",
+                "printer_settings_id", "filament_start_gcode", "filament_end_gcode", "filament_notes"}
+
+
+def _escape_strings(lst):
+    out = []
+    for x in lst:
+        x = str(x)
+        if (len(lst) == 1 and x == "") or any(c in ' \t;\\"\r\n' for c in x):
+            out.append('"' + x.replace("\\", "\\\\").replace('"', '\\"') + '"')
+        else:
+            out.append(x)
+    return ";".join(out)
+
+
+def ser(v, key=""):
     if isinstance(v, list):
+        if key in STRING_LISTS:
+            return _escape_strings(v)
         return ",".join(str(x) for x in v)
     return str(v)
 
@@ -47,7 +66,7 @@ def flatten(name, presets):
     for n in reversed(chain):
         for k, v in presets[n].items():
             if k not in SKIP:
-                cfg[k] = ser(v)
+                cfg[k] = ser(v, k)
     return {"name": name, "is_system": True, "inherits_chain": chain[1:], "config": cfg}
 
 
