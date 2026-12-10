@@ -99,6 +99,9 @@ Trois couches évaluées dans cet ordre, la plus spécifique l'emportant en cas 
 - La chaîne se remonte avec `PresetCollection.find_preset(nom)` et `Preset.config_value("inherits")`,
   jusqu'au premier preset avec `is_system`. Si la chaîne est rompue (preset importé, parent absent),
   la couche 1 est ignorée pour ce preset, sans alerte.
+- La couche 1 est **informative seulement** (INFO, sans correction) : la plage du niveau (couche 2) est la
+  seule référence de correction. Sinon elle proposait la valeur d'origine même plus stricte que le niveau
+  (recette du 2026-12-10 : 60 proposé en Standard alors que HQ proposait 80).
 - La couche 1 ne compare **que les clés référencées par une règle** (liste curatée dans les JSON,
   avec gravité par règle), jamais toutes les clés numériques : sinon chaque preset personnalisé
   produirait du bruit (anti-objectif).

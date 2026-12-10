@@ -66,7 +66,12 @@ def _compare(rule, rules, raw, raw_ref, level, snap, lang, target, slot) -> Find
         return None
     label = rule.label.get(lang) or rule.label.get("en") or rule.key
     pct = round(abs(cur - ref) / abs(ref) * 100) if ref else 100
-    return make_finding(rule, lang, target, raw, values.format_number(ref, rule.decimals), slot=slot,
-                        severity=Severity.ADVISED, rule_id=f"baseline:{rule.id}",
-                        title=i18n.t(lang, "baseline_title", label=label, pct=pct),
-                        reason=i18n.t(lang, "baseline_reason"))
+    # Information seule : la plage du niveau est la seule référence de correction (recette 2026-12-10).
+    f = make_finding(rule, lang, target, raw, None, slot=slot, fixable=False, severity=Severity.INFO,
+                     rule_id=f"baseline:{rule.id}",
+                     title=i18n.t(lang, "baseline_title", label=label, pct=pct,
+                                  cur=values.format_number(cur, rule.decimals),
+                                  ref=values.format_number(ref, rule.decimals)),
+                     reason=i18n.t(lang, "baseline_reason"))
+    f.current = None
+    return f

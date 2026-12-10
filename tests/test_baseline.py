@@ -7,12 +7,21 @@ RS = load_ruleset()
 SYS = {"outer_wall_speed": "100,350", "inner_wall_speed": "150", "outer_wall_acceleration": "2000"}
 
 
-def test_baseline_deviation():
+def test_baseline_deviation_is_information_only():
+    # La plage du niveau est la seule référence de correction : l'écart au preset d'origine
+    # n'est qu'une information (sinon il proposait 60 en Standard alors que HQ proposait 80).
     s = snap(process={"outer_wall_speed": "50"}, process_system=SYS)
     f = one(check_baseline(s, RS, Level.STANDARD, "fr"), "baseline:outer_wall_speed")
-    assert f.severity == Severity.ADVISED and f.proposed == "100"
-    assert f.corrections == [Correction(Target.PROCESS, "outer_wall_speed", "100")]
+    assert f.severity == Severity.INFO and f.checked is False
+    assert f.corrections == [] and f.proposed is None and f.current is None
+    assert "50" in f.title and "100" in f.title and "50 %" in f.title
     assert f.id == "baseline:outer_wall_speed|process||"
+
+
+def test_baseline_title_in_english():
+    s = snap(process={"outer_wall_speed": "50"}, process_system=SYS)
+    f = one(check_baseline(s, RS, Level.STANDARD, "en"), "baseline:outer_wall_speed")
+    assert "50" in f.title and "100" in f.title and "original preset" in f.title
 
 
 def test_within_tolerance_is_silent():
