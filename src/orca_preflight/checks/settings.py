@@ -2,18 +2,22 @@
 from __future__ import annotations
 
 import math
+from typing import Final, Literal
 
 from .. import i18n, values
 from ..profiles import select_profile
-from ..rules.loader import RuleSet
-from ..types import Finding, Level, Severity, Snapshot, Target
-from .common import active, bounds, machine_cap, make_finding
+from ..rules.loader import Profile, Rule, RuleSet
+from ..types import FilamentSlot, Finding, Level, Severity, Snapshot, Target
+from .common import active, bounds, machine_cap, make_finding, setting_key
+
+MACHINE_LIMIT: Final = "machine_limit"   # proposition impossible : plafond machine sous le minimum
+
+Slots = list[tuple[FilamentSlot, Profile]]
+SlotRule = tuple[FilamentSlot, Profile, Rule]
 
 
-MACHINE_LIMIT = "machine_limit"   # proposition impossible : plafond machine sous le minimum
-
-
-def _propose(rule, lo, hi, cur, printer):
+def _propose(rule: Rule, lo: float | None, hi: float | None, cur: float,
+             printer: dict[str, str]) -> float | Literal["machine_limit"] | None:
     """Valeur proposée si `cur` est hors [lo, hi] (borne la plus proche, arrondie vers l'intérieur de la plage,
     plafonnée machine), MACHINE_LIMIT si le plafond machine empêche d'atteindre la plage, sinon None."""
     q = 10 ** rule.decimals
@@ -23,7 +27,7 @@ def _propose(rule, lo, hi, cur, printer):
         p = math.floor(hi * q + 1e-9) / q
     else:
         return None
-    cap = machine_cap(rule.key, printer)
+    cap = machine_cap(setting_key(rule), printer)
     if cap is not None and p > cap:
         if lo is not None and cap < lo:
             return MACHINE_LIMIT
@@ -39,7 +43,7 @@ def check_settings(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) ->
     return out
 
 
-def _process_rules(snap, slots, level, lang) -> list[Finding]:
+def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> list[Finding]:
     out: list[Finding] = []
     if not slots:
         return out
@@ -49,21 +53,26 @@ def _process_rules(snap, slots, level, lang) -> list[Finding]:
     for rid in rule_ids:
         per_slot = [(f, p, p.rules[rid]) for f, p in slots if active(p.rules.get(rid), level)]
         rule0 = per_slot[0][2]
-        raw = snap.process.get(rule0.key)
+        key = setting_key(rule0)
+        raw = snap.process.get(key)
         if raw is None:
             continue
         if rule0.kind == "enum_avoid":
-            out += _enum_avoid(snap, per_slot, level, lang, raw)
+            out += _enum_avoid(per_slot, level, lang, raw)
             continue
         # plage la plus restrictive et slot qui l'impose
-        lo, lo_src, hi, hi_src = None, None, None, None
+        lo: float | None = None
+        hi: float | None = None
+        lo_src: SlotRule | None = None
+        hi_src: SlotRule | None = None
         for f, p, r in per_slot:
             a, b = bounds(r, level, snap.printer)
             if a is not None and (lo is None or a > lo):
                 lo, lo_src = a, (f, p, r)
             if b is not None and (hi is None or b < hi):
                 hi, hi_src = b, (f, p, r)
-        targets = [(None, raw)] + [(o.name, o.overrides[rule0.key]) for o in snap.objects if rule0.key in o.overrides]
+        targets: list[tuple[str | None, str]] = [(None, raw)]
+        targets += [(o.name, o.overrides[key]) for o in snap.objects if key in o.overrides]
         for obj_name, value in targets:
             cur = values.to_float(value)
             if cur is None:
@@ -81,6 +90,7 @@ def _process_rules(snap, slots, level, lang) -> list[Finding]:
                                         severity=Severity.INFO, note=i18n.t(lang, "machine_limit"), rule_id=rid))
                 continue
             src = lo_src if (lo is not None and cur < lo) else hi_src
+            assert src is not None   # une proposition suppose une borne franchie, donc sa source
             f_src, p_src, r_src = src
             note = None
             if obj_name is not None:
@@ -92,9 +102,9 @@ def _process_rules(snap, slots, level, lang) -> list[Finding]:
     return out
 
 
-def _enum_avoid(snap, per_slot, level, lang, raw) -> list[Finding]:
-    out = []
-    for f, p, r in per_slot:
+def _enum_avoid(per_slot: list[SlotRule], level: Level, lang: str, raw: str) -> list[Finding]:
+    out: list[Finding] = []
+    for _, _, r in per_slot:
         spec = r.levels[level.value]
         if values.first(raw) in spec.get("avoid", []):
             out.append(make_finding(r, lang, Target.PROCESS, raw, spec["propose"]))
@@ -102,17 +112,18 @@ def _enum_avoid(snap, per_slot, level, lang, raw) -> list[Finding]:
     return out
 
 
-def _filament_rules(snap, slots, level, lang) -> list[Finding]:
+def _filament_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> list[Finding]:
     out: list[Finding] = []
     for f, p in slots:
-        for rid, r in sorted(p.rules.items()):
+        for _, r in sorted(p.rules.items()):
             if r.target != Target.FILAMENT or not active(r, level):
                 continue
-            raw = f.config.get(r.key)
+            raw = f.config.get(setting_key(r))
             cur = values.to_float(raw) if raw is not None else None
-            if cur is None:
+            if raw is None or cur is None:
                 continue
             lo, hi = bounds(r, level, snap.printer)
+
             prop = _propose(r, lo, hi, cur, snap.printer)
             if prop == MACHINE_LIMIT:
                 out.append(make_finding(r, lang, Target.FILAMENT, raw, None, slot=f.slot, fixable=False,

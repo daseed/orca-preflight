@@ -1,32 +1,33 @@
 import os
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "fake_orca"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 
-import pytest  # noqa: E402
+import json
+
+import orca
+import pytest
 
 
 @pytest.fixture
-def fake(tmp_path):
-    import orca
-    orca._reset(str(tmp_path))
-    return orca._state
+def fake(tmp_path: Path) -> orca.State:
+    return orca.reset(str(tmp_path))
 
-
-import json  # noqa: E402
 
 FIX = os.path.join(HERE, "fixtures", "presets")
 
 
-def load_fixture(stem: str) -> dict:
-    d = json.load(open(os.path.join(FIX, stem + ".json"), encoding="utf-8"))
+def load_fixture(stem: str) -> orca.PresetSpec:
+    with open(os.path.join(FIX, stem + ".json"), encoding="utf-8") as f:
+        d = json.load(f)
     return {"name": d["name"], "config": dict(d["config"]), "is_system": True}
 
 
 @pytest.fixture
-def x1c(fake):
+def x1c(fake: orca.State) -> orca.State:
     """Projet type : X1C, 0.20mm Standard, PLA Basic en slot 1."""
     fake.set_printer(load_fixture("Bambu_Lab_X1_Carbon_0_4_nozzle"))
     fake.set_process(load_fixture("0_20mm_Standard_BBL_X1C"))

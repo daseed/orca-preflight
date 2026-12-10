@@ -2,12 +2,20 @@
 from __future__ import annotations
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 DEFAULT_TREE_THRESHOLD_DEG = 30.0   # Orca : seuil 0 ⇒ 30° pour les supports arborescents
 
+Floats = NDArray[np.float64]
 
-def _prep(tris):
-    t = np.asarray(tris, dtype=np.float64).reshape(-1, 3, 3)
+
+def _triangles(tris: ArrayLike) -> Floats:
+    return np.asarray(tris, dtype=np.float64).reshape(-1, 3, 3)
+
+
+def _prep(tris: ArrayLike) -> tuple[Floats, Floats, Floats]:
+    """(triangles, normales unitaires, aires)."""
+    t = _triangles(tris)
     if len(t) == 0:
         return t, np.zeros((0, 3)), np.zeros(0)
     cross = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
@@ -18,7 +26,7 @@ def _prep(tris):
     return t, normals, 0.5 * norm
 
 
-def overhang(tris, threshold_deg: float, bed_tol: float) -> tuple[float, float]:
+def overhang(tris: ArrayLike, threshold_deg: float, bed_tol: float) -> tuple[float, float]:
     """(aire mm² en surplomb, angle de surplomb max en degrés depuis la verticale).
 
     Face en surplomb : orientée vers le bas, pente par rapport à l'horizontale < seuil, pas posée sur le plateau."""
@@ -35,7 +43,7 @@ def overhang(tris, threshold_deg: float, bed_tol: float) -> tuple[float, float]:
     return float(area[mask].sum()), float(90.0 - slope[mask].min())
 
 
-def contact_area(tris, bed_tol: float) -> float:
+def contact_area(tris: ArrayLike, bed_tol: float) -> float:
     t, n, area = _prep(tris)
     if len(t) == 0:
         return 0.0
@@ -44,8 +52,8 @@ def contact_area(tris, bed_tol: float) -> float:
     return float(area[mask].sum())
 
 
-def slenderness(tris) -> float:
-    t = np.asarray(tris, dtype=np.float64).reshape(-1, 3, 3)
+def slenderness(tris: ArrayLike) -> float:
+    t = _triangles(tris)
     if len(t) == 0:
         return 0.0
     pts = t.reshape(-1, 3)
@@ -54,7 +62,7 @@ def slenderness(tris) -> float:
     return float(size[2] / base) if base > 0 else 0.0
 
 
-def flat_top_area(tris) -> float:
+def flat_top_area(tris: ArrayLike) -> float:
     t, n, area = _prep(tris)
     if len(t) == 0:
         return 0.0

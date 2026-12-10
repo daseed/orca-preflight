@@ -6,7 +6,7 @@ import os
 import sys
 
 from .rules.loader import RuleSet, validate_overlay
-from .types import Level
+from .types import JSONObject, Level, is_object
 
 PREFS, OVERLAY = "prefs.json", "overlay.json"
 
@@ -18,12 +18,12 @@ class Prefs:
     def _path(self, name: str) -> str:
         return os.path.join(self.dir, name)
 
-    def _read(self, name: str) -> dict:
+    def _read(self, name: str) -> JSONObject:
         path = self._path(name)
         try:
             with open(path, encoding="utf-8") as f:
-                data = json.load(f)
-            if not isinstance(data, dict):
+                data: object = json.load(f)
+            if not is_object(data):
                 raise ValueError("objet JSON attendu")
             return data
         except FileNotFoundError:
@@ -36,7 +36,7 @@ class Prefs:
                 pass
             return {}
 
-    def _write(self, name: str, data: dict) -> None:
+    def _write(self, name: str, data: JSONObject) -> None:
         os.makedirs(self.dir, exist_ok=True)
         path = self._path(name)
         tmp = path + ".tmp"
@@ -53,10 +53,10 @@ class Prefs:
     def set_level(self, level: Level) -> None:
         self._write(PREFS, {**self._read(PREFS), "level": Level(level).value})
 
-    def overlay(self) -> dict:
+    def overlay(self) -> JSONObject:
         return self._read(OVERLAY)
 
-    def save_overlay(self, overlay: dict, ruleset_base: RuleSet) -> dict[str, str]:
+    def save_overlay(self, overlay: JSONObject, ruleset_base: RuleSet) -> dict[str, str]:
         errors = validate_overlay(overlay, ruleset_base)
         if not errors:
             self._write(OVERLAY, overlay)
@@ -65,7 +65,8 @@ class Prefs:
     def reset_profile(self, profile_id: str) -> None:
         ov = self.overlay()
         profiles = ov.get("profiles")
-        if isinstance(profiles, dict) and profiles.pop(profile_id, None) is not None:
+        if is_object(profiles) and profiles.pop(profile_id, None) is not None:
+
             if not profiles:
                 ov.pop("profiles")
             self._write(OVERLAY, ov)

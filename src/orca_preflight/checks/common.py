@@ -6,6 +6,13 @@ from ..rules.loader import Rule
 from ..types import Change, Correction, Finding, Level, Severity, Target
 
 
+def setting_key(rule: Rule) -> str:
+    """Réglage visé par une règle de profil (`key` est obligatoire dans un profil, vérifié par les tests)."""
+    if rule.key is None:
+        raise ValueError(f"règle {rule.id!r} sans réglage")
+    return rule.key
+
+
 def rule_text(rule: Rule, lang: str) -> dict[str, str]:
     return rule.text.get(lang) or rule.text.get("en") or {"title": rule.id, "reason": ""}
 
@@ -16,7 +23,8 @@ def active(rule: Rule | None, level: Level) -> bool:
 
 def bounds(rule: Rule, level: Level, printer: dict[str, str]) -> tuple[float | None, float | None]:
     b = rule.levels.get(level.value, {})
-    lo, hi = b.get("min"), b.get("max")
+    lo: float | None = b.get("min")
+    hi: float | None = b.get("max")
     if rule.kind == "nozzle_ratio":
         nozzle = values.to_float(printer.get("nozzle_diameter", ""))
         if nozzle is None:
@@ -57,8 +65,9 @@ def make_finding(rule: Rule, lang: str, target: Target, raw_current: str, propos
     txt = rule_text(rule, lang)
     key = key or rule.key
     sev = severity or rule.severity
-    corrections = []
-    if fixable and proposed is not None:
+    corrections: list[Correction] = []
+    if fixable and proposed is not None and key is not None:
+
         corrections = [Correction(target, key, values.replace_first(raw_current, proposed),
                                   slot if target == Target.FILAMENT else None)]
     rid = rule_id or rule.id

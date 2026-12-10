@@ -1,7 +1,8 @@
-from factories import fil, one, snap
+from factories import one, snap
 from orca_preflight.checks.baseline import check_baseline
 from orca_preflight.rules.loader import load_ruleset
-from orca_preflight.types import Correction, Level, Severity, Target
+from orca_preflight.types import Level, Severity, Target
+
 
 RS = load_ruleset()
 SYS = {"outer_wall_speed": "100,350", "inner_wall_speed": "150", "outer_wall_acceleration": "2000"}

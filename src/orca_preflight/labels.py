@@ -9,25 +9,31 @@ Clé ou valeur inconnue : affichée telle quelle.
 from __future__ import annotations
 
 from . import languages, values
+from .types import JSONObject, as_object, is_object
 
 
-def _orca(key: str, lang: str) -> dict:
+def _settings(code: str) -> JSONObject:
+    """Section « settings » du fichier de libellés tiré d'Orca."""
+    return as_object(languages.orca(code).get("settings"))
+
+
+def _orca(key: str, lang: str) -> JSONObject:
     for code in (lang, languages.FALLBACK):
-        entry = languages.orca(code).get("settings", {}).get(key)
-        if isinstance(entry, dict):
+        entry = _settings(code).get(key)
+        if is_object(entry):
             return entry
     return {}
 
 
 def label(key: str, lang: str) -> str:
     for code in (lang, languages.FALLBACK):
-        hand = languages.raw(code).get("settings", {}).get(key)
+        hand = as_object(languages.raw(code).get("settings")).get(key)
         if isinstance(hand, str) and hand:
             return hand
-        entry = languages.orca(code).get("settings", {}).get(key)
-        if isinstance(entry, dict) and entry.get("label"):
-            q = entry.get("qualifier")
-            return f"{entry['label']} ({q})" if q else entry["label"]
+        entry = as_object(_settings(code).get(key))
+        name, q = entry.get("label"), entry.get("qualifier")
+        if isinstance(name, str) and name:
+            return f"{name} ({q})" if isinstance(q, str) and q else name
     return key
 
 
@@ -35,8 +41,8 @@ def value_text(key: str, value: str | None, lang: str) -> str | None:
     if value is None:
         return None
     for code in (lang, languages.FALLBACK):
-        text = languages.orca(code).get("settings", {}).get(key, {}).get("values", {}).get(value)
-        if text:
+        text = as_object(as_object(_settings(code).get(key)).get("values")).get(value)
+        if isinstance(text, str) and text:
             return text
     return value
 
@@ -47,6 +53,7 @@ def change_text(key: str, current: str | None, proposed: str | None, lang: str) 
     Actuel absent : « Libellé : → proposé » ; rien de proposé : « Libellé : actuel unité → — ».
     """
     unit = _orca(key, lang).get("unit")
+    unit = unit if isinstance(unit, str) else None
     cur, prop = value_text(key, current, lang), value_text(key, proposed, lang)
 
     def num(v: str | None) -> str | None:
@@ -59,5 +66,5 @@ def change_text(key: str, current: str | None, proposed: str | None, lang: str) 
 
 def sep(lang: str) -> str:
     """Entre un libellé et sa valeur : propre à la langue (« : » espacé en français), « : » collé par défaut."""
-    s = languages.raw(lang).get("meta", {}).get("label_separator")
+    s = as_object(languages.raw(lang).get("meta")).get("label_separator")
     return s if isinstance(s, str) and s else ": "

@@ -9,10 +9,11 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests"))
-from meshes import box, cube, merge, mushroom, pin, plate_top  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "fake_orca"))
+from meshes import Mesh, box, cube, merge, mushroom, pin, plate_top  # noqa: E402
 
 
-def write_stl(path, mesh, name):
+def write_stl(path: str, mesh: Mesh, name: str) -> None:
     v, t = mesh
     tri = np.asarray(v, dtype=float)[np.asarray(t)]
     tri[..., 2] -= tri[..., 2].min()   # posé sur le plateau
@@ -28,7 +29,8 @@ def write_stl(path, mesh, name):
         f.write(f"endsolid {name}\n")
 
 
-def tilted(mesh, deg):
+def tilted(mesh: Mesh, deg: float) -> Mesh:
+
     v, t = mesh
     a = math.radians(deg)
     rot = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])

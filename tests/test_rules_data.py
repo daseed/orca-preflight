@@ -1,5 +1,6 @@
 import json
 from importlib import resources
+from pathlib import Path
 
 import jsonschema
 import pytest
@@ -15,7 +16,7 @@ def _filament_files():
 
 
 @pytest.mark.parametrize("path", _filament_files(), ids=lambda p: p.name)
-def test_filament_profile_matches_schema(path):
+def test_filament_profile_matches_schema(path: Path):
     jsonschema.validate(json.loads(path.read_text()), {**SCHEMA, "$ref": "#/$defs/profile"})
 
 
@@ -44,7 +45,7 @@ def test_extends_targets_exist_and_default_is_root():
 WEIGHTS = {"name_contains": 4, "vendor": 2, "filament_type": 1}
 
 
-def _spec(m):
+def _spec(m: dict[str, list[str]]) -> int:
     return sum(w for k, w in WEIGHTS.items() if m.get(k))
 
 
@@ -66,7 +67,8 @@ def test_no_rule_silently_dropped():
     by_id = {d["id"]: d for d in raw.values()}
     rs = load_ruleset()
     for pid, prof in rs.profiles.items():
-        expected = set()
+        expected: set[str] = set()
+
         for anc in prof.chain:
             expected |= set(by_id[anc]["rules"])
         assert set(prof.rules) == expected, pid

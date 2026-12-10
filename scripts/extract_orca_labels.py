@@ -17,6 +17,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import TypedDict
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "orca_preflight" / "rules" / "data"
@@ -48,8 +49,14 @@ def _unescape(s: str) -> str:
     return s.replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
 
 
-def option_defs(cpp: str, keys: set[str]) -> dict[str, dict]:
-    out = {}
+class OptionDef(TypedDict):
+    label: str
+    unit: str | None
+    values: dict[str, str]
+
+
+def option_defs(cpp: str, keys: set[str]) -> dict[str, OptionDef]:
+    out: dict[str, OptionDef] = {}
     for key in sorted(keys):
         m = re.search(r'this->add(?:_nullable)?\("%s",\s*(\w+)\)(.*?)(?=this->add(?:_nullable)?\()' % re.escape(key),
                       cpp, re.S)
@@ -79,11 +86,13 @@ def read_po(path: Path) -> dict[str, str]:
         cur = None
         for line in block.splitlines():
             m = re.match(r'^(msgid|msgstr|msgid_plural|msgstr\[0\])\s+"(.*)"\s*$', line)
+            cont = re.match(r'^\s*"(.*)"\s*$', line)
             if m:
                 cur = m.group(1)
                 parts[cur] = [m.group(2)]
-            elif cur and re.match(r'^\s*"(.*)"\s*$', line):
-                parts[cur].append(re.match(r'^\s*"(.*)"\s*$', line).group(1))
+            elif cur and cont:
+                parts[cur].append(cont.group(1))
+
             elif not line.startswith("#"):
                 cur = None
         msgid = _unescape("".join(parts.get("msgid", [])))

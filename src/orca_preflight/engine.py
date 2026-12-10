@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
+from typing import TypedDict
 
 from . import i18n
 from .checks.baseline import check_baseline
@@ -13,12 +14,25 @@ from .rules.loader import RuleSet
 from .types import Finding, Level, Snapshot, Target
 
 
+class SlotHeader(TypedDict):
+    slot: int
+    name: str
+    profile_id: str
+    profile_label: str
+
+
+class Header(TypedDict):
+    """En-tête d'une analyse, envoyé tel quel à la page."""
+    process: str
+    slots: list[SlotHeader]
+
+
 @dataclass
 class Analysis:
     id: str
     level: Level
     fingerprint: str
-    header: dict
+    header: Header
     findings: list[Finding]
 
 
@@ -37,7 +51,7 @@ def analyze(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> Analys
 
     layered = model + settings + baseline            # ordre de spécificité à gravité égale
     order = sorted(range(len(layered)), key=lambda i: (layered[i].severity.rank, i))
-    claimed: dict[tuple, str] = {}
+    claimed: dict[tuple[Target, int | None, str], str] = {}
     for i in order:
         f = layered[i]
         if not f.corrections:
@@ -52,8 +66,9 @@ def analyze(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> Analys
                 claimed[k] = f.title
 
     findings = sorted(layered, key=lambda f: (f.severity.rank, f.title))
-    header = {"process": snap.process_name,
-              "slots": [{"slot": fs.slot, "name": fs.name, "profile_id": p.id,
-                         "profile_label": p.label.get(lang) or p.label.get("en") or p.id}
-                        for fs, p in ((fs, select_profile(fs, ruleset)) for fs in snap.filaments)]}
+    header: Header = {"process": snap.process_name,
+                      "slots": [{"slot": fs.slot, "name": fs.name, "profile_id": p.id,
+                                 "profile_label": p.label.get(lang) or p.label.get("en") or p.id}
+                                for fs, p in ((fs, select_profile(fs, ruleset)) for fs in snap.filaments)]}
+
     return Analysis(id=uuid.uuid4().hex, level=level, fingerprint=snap.fingerprint, header=header, findings=findings)

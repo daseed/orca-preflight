@@ -8,7 +8,7 @@ def lang_from(app_language: str) -> str:
     return languages.resolve(app_language)
 
 
-def t(lang: str, key: str, **fmt) -> str:
+def t(lang: str, key: str, **fmt: object) -> str:
     text = languages.text(lang, "ui", key) or key
     return text.format(**fmt) if fmt else text
 

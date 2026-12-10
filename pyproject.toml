@@ -15,3 +15,11 @@ packages = ["src/orca_preflight"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+extraPaths = ["src", "tests", "tests/fake_orca"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
