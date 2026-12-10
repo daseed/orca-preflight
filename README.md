@@ -27,7 +27,7 @@ un seul preset filament est modifié par application : relancez l'analyse pour l
   - **Vérifier** : choisir le niveau, **Analyser**, cocher, **Appliquer la sélection**.
   - **Règles** : consulter et ajuster les plages de chaque profil de vérification, puis **Enregistrer**.
     Vos réglages sont stockés à part et survivent aux mises à jour du plugin. ↺ rétablit une règle.
-- Ou **Accès rapide** (touche Espace) → « Preflight » : la même page dans une fenêtre.
+- Ou **Accès rapide** (touche Espace) → « Preflight » : ouvre l'onglet.
 
 Si vous changez de preset ou de modèle après une analyse, la page vous demande de la relancer avant
 d'appliquer.

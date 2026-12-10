@@ -70,27 +70,3 @@ class PreflightTab(orca.pages.PagesPluginCapabilityBase):
     def on_lifecycle_event(self, event, ctx=None):
         if self._controller is not None and getattr(event, "name", str(event)) in STALE_EVENTS:
             self._controller.mark_stale()
-
-
-class PreflightQuick(orca.script.ScriptPluginCapabilityBase):
-    def get_name(self):
-        return "Preflight"
-
-    def execute(self, *args, **kwargs):
-        holder: dict = {}
-        ctl_box: dict = {}
-        # storage() exige le contexte d'un callback de plugin : présent ici, absent des messages de la fenêtre
-        storage = orca.host.plugin.storage()
-
-        def post(data):
-            if "w" in holder:
-                holder["w"].post(data)
-
-        def on_message(message):
-            if "c" not in ctl_box:
-                ctl_box["c"] = Controller(orca, post, lambda fn: _run_async(fn), _lang(), storage_dir=storage)
-            _dispatch(ctl_box["c"], message)
-
-        holder["w"] = orca.host.ui.create_window(html=render_page(), title="Preflight", width=760, height=640,
-                                                 on_message=on_message, style=orca.host.ui.WINDOW_MODELESS)
-        return orca.ExecutionResult.success()

@@ -5,7 +5,7 @@ import orca
 import pytest
 from orca_preflight import PreflightPlugin
 from orca_preflight import capabilities as caps
-from orca_preflight.capabilities import PreflightQuick, PreflightTab
+from orca_preflight.capabilities import PreflightTab
 
 
 @pytest.fixture(autouse=True)
@@ -50,17 +50,8 @@ def test_lifecycle_marks_stale_after_analysis(x1c):
     assert tab.posted[-1] == {"cmd": "stale"}
 
 
-def test_quick_opens_window_with_own_controller(x1c):
-    x1c.context_required = True
-    x1c.in_context = True                      # execute() : callback de plugin
-    r = PreflightQuick().execute()
-    x1c.in_context = False                     # messages de la fenêtre : sans contexte (PluginHostUi.cpp)
-    w = x1c.windows[-1]
-    assert r.kind == "success" and w.title == "Preflight" and "<script>" in w.html
-    w.on_message('{"cmd":"init"}')
-    assert w.posted[-1]["cmd"] == "state"
-
-
-def test_plugin_registers_two_capabilities_with_threading(fake):
+def test_plugin_registers_only_the_tab_with_threading(fake):
+    # Orca 2.5.3 ajoute déjà l'onglet à l'Accès rapide (ActionRegistry.cpp, PluginPageAction) :
+    # une commande script « Preflight » en plus apparaissait en double (recette 2026-12-10).
     PreflightPlugin().register_capabilities()
-    assert fake.registered == [PreflightTab, PreflightQuick] and fake.permissions == {"threading": True}
+    assert fake.registered == [PreflightTab] and fake.permissions == {"threading": True}

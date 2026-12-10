@@ -25,12 +25,12 @@ def _label(d: dict, lang: str, default: str) -> str:
 
 class Controller:
     def __init__(self, orca_mod, post: Callable[[dict], None], run_async: Callable[[Callable[[], None]], None],
-                 lang: str, storage_dir: str | None = None):
+                 lang: str):
         self.orca = orca_mod
         self.post = post
         self.run_async = run_async
         self.lang = lang
-        self.prefs = Prefs(storage_dir or orca_mod.host.plugin.storage())
+        self.prefs = Prefs(orca_mod.host.plugin.storage())
         self.ruleset = load_ruleset(self.prefs.overlay())
         self._lock = threading.Lock()
         self._last: Analysis | None = None
