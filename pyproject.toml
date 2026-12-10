@@ -12,9 +12,13 @@ dependencies = ["numpy>=1.26"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/orca_preflight"]
+exclude = ["src/orca_preflight/selftest"]   # réintégré par hatch_build.py pour le wheel de test
+
+[tool.hatch.build.targets.wheel.hooks.custom]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: construit un wheel (quelques secondes)"]
 
 [tool.pyright]
 include = ["src", "tests", "scripts"]
