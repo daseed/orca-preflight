@@ -51,8 +51,6 @@ class Finding:
     title: str
     reason: str
     key: str | None
-    current: str | None
-    proposed: str | None
     corrections: list[Correction]
     note: str | None = None
     object_name: str | None = None

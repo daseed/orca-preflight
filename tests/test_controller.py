@@ -51,7 +51,18 @@ def test_apply_failure_carries_readable_label(ctl, x1c):
     c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [ows["id"]]})
     res = next(p for p in posted if p["cmd"] == "apply_result")
     assert res["failed"] and res["failed"][0]["key"] == "outer_wall_speed"
-    assert res["failed"][0]["label"] == "Paroi extérieure (vitesse)"
+    assert res["failed"][0]["text"] == "Paroi extérieure (vitesse) : invalid value"
+
+
+def test_apply_failure_text_in_english(x1c):
+    posted = []
+    c = Controller(orca, posted.append, lambda fn: fn(), "en")
+    a = _analysis(c, posted)
+    ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    x1c.fail_commit_for.add("process")
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [ows["id"]]})
+    res = next(p for p in posted if p["cmd"] == "apply_result")
+    assert res["failed"][0]["text"] == "Outer wall (speed): invalid value"
 
 
 def test_apply_only_checked_checkable_findings(ctl, x1c):

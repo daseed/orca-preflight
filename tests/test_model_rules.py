@@ -1,3 +1,5 @@
+import dataclasses
+
 from factories import obj, one, snap
 import numpy as np
 from meshes import box, cube, mushroom, pin, plate_top, tris
@@ -183,3 +185,26 @@ def test_model_finding_hides_unchanged_values():
     f = one(run(snap(objects=[obj("Champignon", tris(mushroom()))])), "overhang_without_support")
     assert f.changes == [Change("enable_support", "0", "1")]   # support_type est déjà tree(auto)
     assert Correction(Target.PROCESS, "support_type", "tree(auto)") in f.corrections
+
+
+def test_model_finding_shows_all_values_when_none_differs():
+    # règle éditée dont la correction est déjà en place : le constat cochable ne doit pas être vide
+    rule = dataclasses.replace(RS.model_rules["overhang_without_support"], condition={"enable_support": ["1"]})
+    rs = dataclasses.replace(RS, model_rules={"overhang_without_support": rule})
+    f = one(run(snap(process={"enable_support": "1"}, objects=[obj("m", tris(mushroom()))]), rs=rs),
+            "overhang_without_support")
+    assert [c.key for c in f.changes] == ["enable_support", "support_type"]
+
+
+def test_model_finding_numeric_values_compared_as_numbers():
+    f = one(run(snap(process={"brim_type": "no_brim", "brim_width": "5.0"}, objects=[obj("p", tris(pin()))])),
+            "tall_thin")
+    assert [c.key for c in f.changes] == ["brim_type"]
+
+
+def test_same_named_objects_with_different_overrides_stay_separate():
+    objs = [obj("b", tris(pin()), overrides={"brim_type": "no_brim", "brim_width": "3"}),
+            obj("b", tris(pin()), overrides={"brim_type": "no_brim", "brim_width": "8"})]
+    fs = [f for f in run(snap(objects=objs)) if f.rule_id == "tall_thin"]
+    widths = sorted(c.current for f in fs for c in f.changes if c.key == "brim_width")
+    assert widths == ["3", "8"] and len({f.id for f in fs}) == 2

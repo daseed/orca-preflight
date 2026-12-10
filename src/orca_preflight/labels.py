@@ -65,10 +65,19 @@ def value_text(key: str, value: str | None, lang: str) -> str | None:
 def change_text(key: str, current: str | None, proposed: str | None, lang: str) -> str:
     """« Libellé : actuel → proposé unité ».
 
-    Actuel absent : « Libellé : → proposé » ; rien de proposé : « Libellé : actuel → — » (sans unité).
+    Actuel absent : « Libellé : → proposé » ; rien de proposé : « Libellé : actuel unité → — ».
     """
     unit = LABELS.get(key, {}).get("unit")
     cur, prop = value_text(key, current, lang), value_text(key, proposed, lang)
-    suffix = f" {unit}" if unit and prop is not None and values.to_float(prop) is not None else ""
-    head = label(key, lang) + (" : " if lang == "fr" else ": ")
-    return f"{head}{cur + ' ' if cur is not None else ''}→ {prop if prop is not None else '—'}{suffix}"
+
+    def num(v: str | None) -> str | None:
+        return f"{v} {unit}" if v is not None and unit and values.to_float(v) is not None else v
+
+    cur_s = num(cur) if prop is None else cur   # l'unité suit la dernière valeur affichée
+    prop_s = num(prop) if prop is not None else "—"
+    return f"{label(key, lang)}{sep(lang)}{cur_s + ' ' if cur_s is not None else ''}→ {prop_s}"
+
+
+def sep(lang: str) -> str:
+    """Entre un libellé et sa valeur : « : » espacé en français, « : » collé ailleurs."""
+    return " : " if lang == "fr" else ": "

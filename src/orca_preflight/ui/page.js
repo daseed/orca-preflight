@@ -142,7 +142,7 @@
     r.appendChild(el("div", { text: t("apply_done", { n: m.applied.length }) }));
     if (m.failed.length) {
       r.appendChild(el("div", { cls: "err", text: t("apply_failed", { n: m.failed.length }) }));
-      r.appendChild(el("ul", {}, m.failed.map(function (f) { return el("li", { title: f.key, text: f.label + " : " + f.error }); })));
+      r.appendChild(el("ul", {}, m.failed.map(function (f) { return el("li", { title: f.key, text: f.text }); })));
     }
     if (m.warnings.length) r.appendChild(el("ul", {}, m.warnings.map(function (w) { return el("li", { text: w }); })));
   }

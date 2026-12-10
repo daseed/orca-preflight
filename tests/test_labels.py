@@ -13,7 +13,7 @@ def test_change_text_number_unit_en():
 
 def test_change_text_no_current_and_no_proposal():
     assert labels.change_text("enable_support", None, "1", "fr") == "Activer les supports : → Oui"
-    assert labels.change_text("layer_height", "0.28", None, "fr") == "Hauteur de couche : 0.28 → —"
+    assert labels.change_text("layer_height", "0.28", None, "fr") == "Hauteur de couche : 0.28 mm → —"
 
 
 def test_unknown_key_and_value_stay_raw():

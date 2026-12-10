@@ -150,7 +150,7 @@ class Controller:
             warnings.append(i18n.t(self.lang, "filament_deferred", done=done, pending=pending))
         self.post({"cmd": "apply_result",
                    "applied": [{"key": c.key, "value": c.value} for c in rep.applied],
-                   "failed": [{"key": c.key, "label": labels.label(c.key, self.lang), "error": err}
+                   "failed": [{"key": c.key, "text": labels.label(c.key, self.lang) + labels.sep(self.lang) + err}
                               for c, err in rep.failed],
                    "warnings": warnings})
 
