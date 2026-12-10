@@ -45,3 +45,11 @@ def test_page_polls_freshness_only_when_idle():
     assert 'cmd: "check_fresh"' in body
     assert re.search(r"setInterval\(pollFresh, \d+\)", js)
     assert 'addEventListener("focus", pollFresh)' in js
+
+
+def test_rules_table_has_min_max_subheader():
+    # recette : les cases de bornes n'étaient repérables que par leur placeholder ≥ / ≤
+    html = render_page()
+    assert 'id="rules-subhead"' in html
+    js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
+    assert 't("col_min")' in js and 't("col_max")' in js

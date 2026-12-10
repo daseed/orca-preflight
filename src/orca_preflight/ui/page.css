@@ -44,7 +44,9 @@ select, input[type=number] {
 .result ul { margin: 4px 0; padding-left: 18px; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--orca-border, GrayText); vertical-align: middle; }
-td input[type=number] { width: 64px; }
+td input[type=number], th .bound { width: 64px; box-sizing: border-box; }
+th .bound { display: inline-block; padding: 0 5px; font-weight: normal; }
+th.sub { padding-top: 0; }
 td.lv { white-space: nowrap; }
 .mark { color: var(--orca-accent, Highlight); margin-left: 4px; }
 .invalid { outline: 2px solid var(--sev-blocking); }

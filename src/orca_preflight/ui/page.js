@@ -69,9 +69,14 @@
     });
     var sel = $("profile"); sel.innerHTML = "";
     S.profiles.forEach(function (p) { sel.appendChild(el("option", { value: p.id, text: p.label })); });
-    var head = $("rules-head"); head.innerHTML = "";
-    [t("col_rule"), t("level_standard"), t("level_hq"), t("level_uhq"), t("col_severity"), t("col_enabled"), ""]
-      .forEach(function (h) { head.appendChild(el("th", { text: h })); });
+    var head = $("rules-head"), sub = $("rules-subhead"); head.innerHTML = ""; sub.innerHTML = "";
+    [[t("col_rule"), 2], [t("level_standard"), 1], [t("level_hq"), 1], [t("level_uhq"), 1],
+     [t("col_severity"), 2], [t("col_enabled"), 2], ["", 2]]
+      .forEach(function (h) { head.appendChild(el("th", { text: h[0], rowspan: String(h[1]) })); });
+    LEVELS.forEach(function () {
+      sub.appendChild(el("th", { cls: "lv sub muted" }, [el("span", { cls: "bound", text: t("col_min") }), " – ",
+        el("span", { cls: "bound", text: t("col_max") })]));
+    });
   }
 
   function selectedCount() {
@@ -190,6 +195,7 @@
     body.innerHTML = "";
     if (!r) return;
     $("profile").value = r.profile_id;
+    $("rules-subhead").hidden = !r.rows.some(function (row) { return EDITABLE[row.kind]; });
     $("chain").textContent = r.chain.length > 1 ? t("rules_chain") + " : " + r.chain.join(" → ") : "";
     r.rows.forEach(function (row) {
       var ed = S.edits[row.rule_id] || {};
