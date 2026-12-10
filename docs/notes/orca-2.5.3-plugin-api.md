@@ -40,3 +40,21 @@ Source de vérité : code du tag `v2.5.3` (commit 40c05129), `src/slic3r/plugin/
 - `ModelVolume` : `name`, `is_model_part()/is_modifier()/is_support_enforcer()/is_support_blocker()`,
   `extruder_id()`, `matrix()`, `mesh()`, `config_keys()/config_value(key)`.
 - `TriangleMesh` : `vertices()`, `triangles()`, `face_normals()` (numpy), `bounding_box()`, `volume()`.
+
+## Auto-test (essai 2026-12-10, sonde dans un Orca 2.5.3 lancé avec `--datadir`)
+- Dossier de données jetable : copier `OrcaSlicer.conf`, `user/`, `system/`, `python/` (paquets des plugins,
+  numpy) **et `plugins/`** (plugin réseau Bambu ; sinon dialogue bloquant « installer le plugin réseau »).
+- Un plugin local découvert est **désactivé par défaut** : écrire `orca_plugins/<nom>/.install_state.json`
+  (`enabled: true`, `capabilities: [{"<Cap>": true}]`, `permissions.threading: true`).
+- Les événements (`ObjectAdded` avec le nom du modèle, `PresetSelected`, `ProjectDirtyChanged`) arrivent à un
+  onglet Pages **même jamais ouvert**, sur le thread principal. `storage()` y est permis.
+- **Pompe UI retenue** : fenêtre `create_window` non modale (240×120) dont le JS fait
+  `setInterval(() => window.orca.postMessage({t: "tick"}), 200)`. `on_message` tourne sur le thread principal ;
+  modèle et presets s'y lisent ; `storage()` y est **refusé** (pas de contexte plugin).
+- Transactions process et filament (slot 1) depuis un worker : relues au tick suivant ; preset marqué modifié.
+- `process.begin_update(preset_name=…)` sans modification en cours : change la sélection **sans dialogue**
+  (`selection_changed = True`), puis événement `PresetSelected`.
+- `curr_bed_type` : lisible par `preset_bundle().full_config_value("curr_bed_type")` (ex. `Textured PEI Plate`) ;
+  **pas** une clé du preset imprimante (`ValueError: Unknown printer preset setting`) ni du process → non
+  modifiable par l'API ; à fixer par un `.3mf` ou en vérification manuelle.
+- Les captures d'écran (`screencapture`) demandent l'autorisation Enregistrement de l'écran pour l'app qui lance.
