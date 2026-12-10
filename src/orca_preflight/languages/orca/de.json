@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Untere Schalenschichten",
+      "qualifier": null,
+      "unit": "Schichten",
+      "values": {}
+    },
     "brim_type": {
       "label": "Randtyp",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Andere Schichten",
+      "qualifier": "Glatte PEI-Platte / Hochtemperaturplatte",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Erste Schicht",
+      "qualifier": "Geschwindigkeit",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Innere Wand",
       "qualifier": "Geschwindigkeit",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Andere Schichten",
+      "qualifier": "Düsentemperatur",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Außenwand",
       "qualifier": "Beschleunigung",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Nahtposition",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Nächste",
+        "aligned": "Ausgerichtet",
+        "aligned_back": "Ausgerichtet hinten",
+        "back": "Zurück",
+        "random": "Zufall"
+      }
+    },
     "support_type": {
       "label": "Typ",
       "qualifier": "Stützen",
@@ -82,6 +118,24 @@
         "normal(manual)": "Normal (manuell)",
         "tree(manual)": "Baum (manuell)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Andere Schichten",
+      "qualifier": "Texturierte PEI-Platte",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Obere Schalenschichten",
+      "qualifier": null,
+      "unit": "Schichten",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Wandschleifen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

@@ -102,6 +102,46 @@
         "label": "Glätten",
         "title": "Glätten in Standardqualität aktiviert",
         "reason": "Beim Glätten werden die oberen Flächen erneut abgefahren, was den Druck deutlich verlängert; in Standardqualität lohnt es sich selten."
+      },
+      "wall_loops": {
+        "label": "Wandlinien",
+        "title": "Zu wenige Wände",
+        "reason": "Eine einzelne Wand ist zerbrechlich und lässt die Füllung durchscheinen; alle Referenzprofile nutzen mindestens zwei."
+      },
+      "top_shell": {
+        "label": "Obere Hülle",
+        "title": "Oberseite zu dünn",
+        "reason": "Eine zu dünne obere Hülle hinterlässt Löcher und Beulen über der Füllung (Pillowing): mindestens 0,6 mm massive Schichten anstreben."
+      },
+      "bottom_shell": {
+        "label": "Untere Hülle",
+        "title": "Unterseite zu dünn",
+        "reason": "Eine zu dünne untere Hülle lässt die Füllung unten durchscheinen und schwächt das Teil: mindestens 3 massive Schichten anstreben."
+      },
+      "initial_layer_speed": {
+        "label": "Geschwindigkeit erste Schicht",
+        "title": "Erste Schicht zu schnell",
+        "reason": "Eine langsame erste Schicht sorgt für Haftung am Druckbett: Anleitungen und Hersteller bleiben bei höchstens 60 mm/s."
+      },
+      "seam_random": {
+        "label": "Zufällige Naht",
+        "title": "Zufällige Naht bei hoher Qualität",
+        "reason": "Eine zufällige Naht verteilt kleine Pickel über alle Wände; ausgerichtet bleibt sie auf einer leicht zu versteckenden Linie."
+      },
+      "nozzle_temperature": {
+        "label": "Düsentemperatur",
+        "title": "Düsentemperatur außerhalb des üblichen Bereichs dieses Filaments",
+        "reason": "Außerhalb des Bereichs der Filamenthersteller fließt das Material schlecht oder verbrennt: schwache Schichten, Fäden oder Verstopfung."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Betttemperatur (glattes PEI)",
+        "title": "Betttemperatur außerhalb des üblichen Bereichs dieses Filaments",
+        "reason": "Zu kalt löst sich das Teil; zu heiß sacken die ersten Schichten ab (Elefantenfuß) oder haften zu stark."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Betttemperatur (texturiertes PEI)",
+        "title": "Betttemperatur außerhalb des üblichen Bereichs dieses Filaments",
+        "reason": "Zu kalt löst sich das Teil; zu heiß sacken die ersten Schichten ab (Elefantenfuß) oder haften zu stark."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Schichthöhe",
     "outer_wall_speed": "Außenwand (Geschwindigkeit)",
     "inner_wall_speed": "Innere Wand (Geschwindigkeit)",
-    "outer_wall_acceleration": "Außenwand (Beschleunigung)"
+    "outer_wall_acceleration": "Außenwand (Beschleunigung)",
+    "initial_layer_speed": "Erste Schicht (Geschwindigkeit)",
+    "nozzle_temperature": "Düsentemperatur (weitere Schichten)",
+    "hot_plate_temp": "Betttemperatur glattes PEI (weitere Schichten)",
+    "textured_plate_temp": "Betttemperatur texturiertes PEI (weitere Schichten)"
   }
 }

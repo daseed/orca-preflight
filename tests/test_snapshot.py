@@ -35,6 +35,8 @@ def test_useful_keys_cover_rules_and_model():
     k = useful_keys(RS)
     assert {"layer_height", "outer_wall_speed", "fan_max_speed", "ironing_type", "enable_support",
             "brim_type", "brim_width", "support_type", "nozzle_diameter", "support_threshold_angle"} <= k
+    # conditions des règles de profil et réglages d'épaisseur des couches pleines
+    assert {"spiral_mode", "curr_bed_type", "top_shell_thickness", "bottom_shell_thickness"} <= k
 
 
 def test_reads_process_values_as_strings(x1c: orca.State):

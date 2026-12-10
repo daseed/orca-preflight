@@ -102,6 +102,46 @@
         "label": "熨燙",
         "title": "標準品質下開啟了熨燙",
         "reason": "熨燙會再次經過頂面,明顯延長列印時間;在標準品質下很少值得。"
+      },
+      "wall_loops": {
+        "label": "牆層數",
+        "title": "牆太少",
+        "reason": "單層牆很脆弱，還會透出填充；所有參考設定都至少使用兩層牆。"
+      },
+      "top_shell": {
+        "label": "頂部外殼",
+        "title": "頂面太薄",
+        "reason": "頂部外殼太薄會在填充上方留下孔洞和鼓包（枕狀缺陷）：實心層至少應有 0.6 mm。"
+      },
+      "bottom_shell": {
+        "label": "底部外殼",
+        "title": "底面太薄",
+        "reason": "底部外殼太薄會從底部透出填充並削弱零件：實心層至少應有 3 層。"
+      },
+      "initial_layer_speed": {
+        "label": "首層速度",
+        "title": "首層太快",
+        "reason": "讓零件黏在熱床上的是緩慢的首層：指南和廠商都不超過 60 mm/s。"
+      },
+      "seam_random": {
+        "label": "隨機接縫",
+        "title": "高品質下使用隨機接縫",
+        "reason": "隨機接縫會在所有牆面上散布小疙瘩；對齊後，接縫集中在一條容易隱藏的線上。"
+      },
+      "nozzle_temperature": {
+        "label": "噴嘴溫度",
+        "title": "噴嘴溫度超出此線材的常用範圍",
+        "reason": "超出線材廠商的範圍，材料流動不順或燒焦：層間結合弱、牽絲或堵頭。"
+      },
+      "bed_temp_smooth_pei": {
+        "label": "熱床溫度（光滑 PEI）",
+        "title": "熱床溫度超出此線材的常用範圍",
+        "reason": "太冷零件會脫落；太熱前幾層會被壓扁（象腳）或黏得太牢。"
+      },
+      "bed_temp_textured_pei": {
+        "label": "熱床溫度（紋理 PEI）",
+        "title": "熱床溫度超出此線材的常用範圍",
+        "reason": "太冷零件會脫落；太熱前幾層會被壓扁（象腳）或黏得太牢。"
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "層高",
     "outer_wall_speed": "外牆(速度)",
     "inner_wall_speed": "內牆(速度)",
-    "outer_wall_acceleration": "外牆(加速度)"
+    "outer_wall_acceleration": "外牆(加速度)",
+    "initial_layer_speed": "首層（速度）",
+    "nozzle_temperature": "噴嘴溫度（其它層）",
+    "hot_plate_temp": "光滑 PEI 熱床溫度（其它層）",
+    "textured_plate_temp": "紋理 PEI 熱床溫度（其它層）"
   }
 }

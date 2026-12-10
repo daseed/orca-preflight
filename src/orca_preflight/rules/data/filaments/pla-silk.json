@@ -35,6 +35,22 @@
           "max": 100
         }
       }
+    },
+    "nozzle_temperature": {
+      "levels": {
+        "standard": {
+          "min": 200,
+          "max": 250
+        },
+        "hq": {
+          "min": 200,
+          "max": 250
+        },
+        "uhq": {
+          "min": 200,
+          "max": 250
+        }
+      }
     }
   }
 }

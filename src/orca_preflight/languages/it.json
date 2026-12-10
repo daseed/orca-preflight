@@ -102,6 +102,46 @@
         "label": "Stiratura",
         "title": "Stiratura attiva in qualità Standard",
         "reason": "La stiratura ripassa sulle superfici superiori e allunga sensibilmente la stampa; in qualità Standard raramente ne vale la pena."
+      },
+      "wall_loops": {
+        "label": "Perimetri",
+        "title": "Troppo poche pareti",
+        "reason": "Una sola parete è fragile e lascia vedere il riempimento; tutti i profili di riferimento ne usano almeno due."
+      },
+      "top_shell": {
+        "label": "Guscio superiore",
+        "title": "Superficie superiore troppo sottile",
+        "reason": "Un guscio superiore troppo sottile lascia buchi e bozzi sopra il riempimento (pillowing): puntare ad almeno 0,6 mm di strati pieni."
+      },
+      "bottom_shell": {
+        "label": "Guscio inferiore",
+        "title": "Fondo troppo sottile",
+        "reason": "Un guscio inferiore troppo sottile lascia vedere il riempimento sotto il pezzo e lo indebolisce: puntare ad almeno 3 strati pieni."
+      },
+      "initial_layer_speed": {
+        "label": "Velocità primo strato",
+        "title": "Primo strato troppo veloce",
+        "reason": "È un primo strato lento a far aderire il pezzo al piano: guide e produttori restano a 60 mm/s al massimo."
+      },
+      "seam_random": {
+        "label": "Cucitura casuale",
+        "title": "Cucitura casuale in alta qualità",
+        "reason": "Una cucitura casuale sparge piccoli bozzi su tutte le pareti; allineata, resta su una linea facile da nascondere."
+      },
+      "nozzle_temperature": {
+        "label": "Temperatura ugello",
+        "title": "Temperatura ugello fuori dall'intervallo abituale di questo filamento",
+        "reason": "Fuori dall'intervallo dei produttori, il materiale scorre male o brucia: strati deboli, filamenti o intasamenti."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Temperatura piano (PEI liscio)",
+        "title": "Temperatura del piano fuori dall'intervallo abituale di questo filamento",
+        "reason": "Troppo fredda, il pezzo si stacca; troppo calda, i primi strati si schiacciano (piede d'elefante) o aderiscono troppo."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Temperatura piano (PEI testurizzato)",
+        "title": "Temperatura del piano fuori dall'intervallo abituale di questo filamento",
+        "reason": "Troppo fredda, il pezzo si stacca; troppo calda, i primi strati si schiacciano (piede d'elefante) o aderiscono troppo."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Altezza strato",
     "outer_wall_speed": "Parete esterna (velocità)",
     "inner_wall_speed": "Parete interna (velocità)",
-    "outer_wall_acceleration": "Parete esterna (accelerazione)"
+    "outer_wall_acceleration": "Parete esterna (accelerazione)",
+    "initial_layer_speed": "Primo strato (velocità)",
+    "nozzle_temperature": "Temperatura ugello (altri strati)",
+    "hot_plate_temp": "Temperatura piano PEI liscio (altri strati)",
+    "textured_plate_temp": "Temperatura piano PEI testurizzato (altri strati)"
   }
 }

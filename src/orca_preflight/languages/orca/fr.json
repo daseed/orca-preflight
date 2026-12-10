@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Couches inférieures de la coque",
+      "qualifier": null,
+      "unit": "couches",
+      "values": {}
+    },
     "brim_type": {
       "label": "Type de bordure",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Autres couches",
+      "qualifier": "Plateau PEI lisse / Plateau haute température",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Couche initiale",
+      "qualifier": "Vitesse",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Paroi intérieure",
       "qualifier": "Vitesse",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Autres couches",
+      "qualifier": "Température de la buse",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Paroi extérieure",
       "qualifier": "Accélération",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Position de la couture",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "La plus proche",
+        "aligned": "Alignée",
+        "aligned_back": "Aligné à l'arrière",
+        "back": "Arrière",
+        "random": "Aléatoire"
+      }
+    },
     "support_type": {
       "label": "Type",
       "qualifier": "Supports",
@@ -82,6 +118,24 @@
         "normal(manual)": "Normal (manuel)",
         "tree(manual)": "Arbre (manuel)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Autres couches",
+      "qualifier": "Plaque PEI texturée",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Couches supérieures de la coque",
+      "qualifier": null,
+      "unit": "couches",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Nombre de parois",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

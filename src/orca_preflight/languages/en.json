@@ -102,6 +102,46 @@
         "label": "Ironing",
         "title": "Ironing enabled at Standard quality",
         "reason": "Ironing passes over top surfaces again and noticeably lengthens the print; at Standard quality it is rarely worth it."
+      },
+      "wall_loops": {
+        "label": "Wall loops",
+        "title": "Too few walls",
+        "reason": "A single wall is fragile and lets the infill show through; every reference profile uses at least two."
+      },
+      "top_shell": {
+        "label": "Top shell",
+        "title": "Top surface too thin",
+        "reason": "Too thin a top shell leaves holes and bumps above the infill (pillowing): aim for at least 0.6 mm of solid top layers."
+      },
+      "bottom_shell": {
+        "label": "Bottom shell",
+        "title": "Bottom too thin",
+        "reason": "Too thin a bottom shell lets the infill show under the part and weakens it: aim for at least 3 solid bottom layers."
+      },
+      "initial_layer_speed": {
+        "label": "First layer speed",
+        "title": "First layer too fast",
+        "reason": "A slow first layer is what makes the part stick to the bed: guides and printer makers stay at or below 60 mm/s."
+      },
+      "seam_random": {
+        "label": "Random seam",
+        "title": "Random seam at high quality",
+        "reason": "A random seam scatters small bumps over all the walls; aligned, the seam stays on one line that is easy to hide."
+      },
+      "nozzle_temperature": {
+        "label": "Nozzle temperature",
+        "title": "Nozzle temperature outside this filament's usual range",
+        "reason": "Outside the range used by filament makers, the filament flows badly or burns: weak layers, stringing or clogs."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Bed temperature (smooth PEI)",
+        "title": "Bed temperature outside this filament's usual range",
+        "reason": "Too cold, the part comes loose; too hot, the first layers sag (elephant's foot) or stick too hard."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Bed temperature (textured PEI)",
+        "title": "Bed temperature outside this filament's usual range",
+        "reason": "Too cold, the part comes loose; too hot, the first layers sag (elephant's foot) or stick too hard."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Layer height",
     "outer_wall_speed": "Outer wall (speed)",
     "inner_wall_speed": "Inner wall (speed)",
-    "outer_wall_acceleration": "Outer wall (acceleration)"
+    "outer_wall_acceleration": "Outer wall (acceleration)",
+    "initial_layer_speed": "First layer (speed)",
+    "nozzle_temperature": "Nozzle temperature (other layers)",
+    "hot_plate_temp": "Bed temperature, smooth PEI (other layers)",
+    "textured_plate_temp": "Bed temperature, textured PEI (other layers)"
   }
 }

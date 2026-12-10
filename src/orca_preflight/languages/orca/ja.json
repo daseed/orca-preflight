@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "底面層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
     "brim_type": {
       "label": "ブリムタイプ",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "他の層",
+      "qualifier": "スムースPEIプレート / 高温プレート",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "1層目",
+      "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "内壁",
       "qualifier": "速度",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "他の層",
+      "qualifier": "ノズル温度",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "外壁",
       "qualifier": "加速度",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "継ぎ目位置",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "最寄り",
+        "aligned": "整列",
+        "aligned_back": "背面に揃える",
+        "back": "背面",
+        "random": "ランダム"
+      }
+    },
     "support_type": {
       "label": "タイプ",
       "qualifier": "サポート",
@@ -82,6 +118,24 @@
         "normal(manual)": "通常 (手動)",
         "tree(manual)": "ツリー (手動)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "他の層",
+      "qualifier": "PEIプレート",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "上面層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "壁面層数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

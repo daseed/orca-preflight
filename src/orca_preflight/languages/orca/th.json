@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "เลเยอร์ผนังด้านล่าง",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
     "brim_type": {
       "label": "ชนิด ขอบยึดชิ้นงาน",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "เลเยอร์อื่นๆ",
+      "qualifier": "แผ่น PEI เรียบ / แผ่นอุณหภูมิสูง",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "เลเยอร์แรก",
+      "qualifier": "ความเร็ว",
+      "unit": "มม./วินาที",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "ผนังด้านใน",
       "qualifier": "ความเร็ว",
@@ -60,6 +78,12 @@
       "unit": "มม.",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "เลเยอร์อื่นๆ",
+      "qualifier": "อุณหภูมิหัวฉีด",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "ผนังด้านนอก",
       "qualifier": "ความเร่ง",
@@ -72,6 +96,18 @@
       "unit": "มม./วินาที",
       "values": {}
     },
+    "seam_position": {
+      "label": "ตำแหน่งรอยตะเข็บ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "ใกล้ที่สุด",
+        "aligned": "จัดตำแหน่ง",
+        "aligned_back": "จัดแนวกลับ",
+        "back": "กลับ",
+        "random": "สุ่ม"
+      }
+    },
     "support_type": {
       "label": "ชนิด",
       "qualifier": "ส่วนรองรับ",
@@ -82,6 +118,24 @@
         "normal(manual)": "ปกติ (ด้วยตนเอง)",
         "tree(manual)": "ต้นไม้ (คู่มือ)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "เลเยอร์อื่นๆ",
+      "qualifier": "แผ่น PEI ที่มีพื้นผิว",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "เลเยอร์ผนังด้านบน",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "จำนวนรอบผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

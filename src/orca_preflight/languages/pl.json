@@ -102,6 +102,46 @@
         "label": "Prasowanie",
         "title": "Prasowanie włączone przy jakości Standard",
         "reason": "Prasowanie ponownie przechodzi po górnych powierzchniach i wyraźnie wydłuża wydruk; przy jakości Standard rzadko się opłaca."
+      },
+      "wall_loops": {
+        "label": "Liczba ścian",
+        "title": "Za mało ścian",
+        "reason": "Pojedyncza ściana jest krucha i prześwituje przez nią wypełnienie; wszystkie profile referencyjne używają co najmniej dwóch."
+      },
+      "top_shell": {
+        "label": "Górna powłoka",
+        "title": "Góra zbyt cienka",
+        "reason": "Zbyt cienka górna powłoka zostawia dziury i wybrzuszenia nad wypełnieniem (pillowing): celuj w co najmniej 0,6 mm pełnych warstw."
+      },
+      "bottom_shell": {
+        "label": "Dolna powłoka",
+        "title": "Spód zbyt cienki",
+        "reason": "Zbyt cienka dolna powłoka odsłania wypełnienie od spodu i osłabia część: celuj w co najmniej 3 pełne warstwy."
+      },
+      "initial_layer_speed": {
+        "label": "Prędkość pierwszej warstwy",
+        "title": "Pierwsza warstwa zbyt szybka",
+        "reason": "To wolna pierwsza warstwa zapewnia przyczepność do stołu: poradniki i producenci zostają przy najwyżej 60 mm/s."
+      },
+      "seam_random": {
+        "label": "Losowy szew",
+        "title": "Losowy szew przy wysokiej jakości",
+        "reason": "Losowy szew rozsiewa drobne grudki po wszystkich ścianach; wyrównany zostaje na jednej linii, łatwej do ukrycia."
+      },
+      "nozzle_temperature": {
+        "label": "Temperatura dyszy",
+        "title": "Temperatura dyszy poza zwykłym zakresem tego filamentu",
+        "reason": "Poza zakresem producentów filamentu materiał źle płynie lub się przypala: słabe warstwy, nitki lub zatkanie."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Temperatura stołu (gładki PEI)",
+        "title": "Temperatura stołu poza zwykłym zakresem tego filamentu",
+        "reason": "Za zimny – część się odkleja; za gorący – pierwsze warstwy się rozpłaszczają (stopa słonia) lub przywierają za mocno."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Temperatura stołu (teksturowany PEI)",
+        "title": "Temperatura stołu poza zwykłym zakresem tego filamentu",
+        "reason": "Za zimny – część się odkleja; za gorący – pierwsze warstwy się rozpłaszczają (stopa słonia) lub przywierają za mocno."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Wysokość warstwy",
     "outer_wall_speed": "Zewnętrzna ściana (prędkość)",
     "inner_wall_speed": "Wewnętrzna ściana (prędkość)",
-    "outer_wall_acceleration": "Zewnętrzna ściana (przyspieszenie)"
+    "outer_wall_acceleration": "Zewnętrzna ściana (przyspieszenie)",
+    "initial_layer_speed": "Pierwsza warstwa (prędkość)",
+    "nozzle_temperature": "Temperatura dyszy (pozostałe warstwy)",
+    "hot_plate_temp": "Temperatura stołu gładki PEI (pozostałe warstwy)",
+    "textured_plate_temp": "Temperatura stołu teksturowany PEI (pozostałe warstwy)"
   }
 }

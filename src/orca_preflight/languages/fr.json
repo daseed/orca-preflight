@@ -102,6 +102,46 @@
         "label": "Lissage",
         "title": "Lissage activé en qualité Standard",
         "reason": "Le lissage repasse sur les surfaces supérieures et allonge nettement l'impression ; en qualité Standard, il est rarement utile."
+      },
+      "wall_loops": {
+        "label": "Nombre de parois",
+        "title": "Trop peu de parois",
+        "reason": "Une seule paroi est fragile et laisse voir le remplissage ; tous les profils de référence en utilisent au moins deux."
+      },
+      "top_shell": {
+        "label": "Coque supérieure",
+        "title": "Dessus trop fin",
+        "reason": "Une coque supérieure trop fine laisse des trous et des bosses au-dessus du remplissage (pillowing) : visez au moins 0,6 mm de couches pleines."
+      },
+      "bottom_shell": {
+        "label": "Coque inférieure",
+        "title": "Dessous trop fin",
+        "reason": "Une coque inférieure trop fine laisse voir le remplissage sous la pièce et la fragilise : visez au moins 3 couches pleines."
+      },
+      "initial_layer_speed": {
+        "label": "Vitesse de la première couche",
+        "title": "Première couche trop rapide",
+        "reason": "C'est une première couche lente qui fait adhérer la pièce au plateau : guides et fabricants restent à 60 mm/s au plus."
+      },
+      "seam_random": {
+        "label": "Couture aléatoire",
+        "title": "Couture aléatoire en haute qualité",
+        "reason": "Une couture aléatoire sème de petits boutons sur toutes les parois ; alignée, elle reste sur une ligne facile à cacher."
+      },
+      "nozzle_temperature": {
+        "label": "Température de la buse",
+        "title": "Température de buse hors de la plage habituelle de ce filament",
+        "reason": "Hors de la plage des fabricants de filament, la matière coule mal ou brûle : couches fragiles, fils ou bouchage."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Température du plateau (PEI lisse)",
+        "title": "Température du plateau hors de la plage habituelle de ce filament",
+        "reason": "Trop froid, la pièce se décolle ; trop chaud, les premières couches s'écrasent (patte d'éléphant) ou collent trop."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Température du plateau (PEI texturé)",
+        "title": "Température du plateau hors de la plage habituelle de ce filament",
+        "reason": "Trop froid, la pièce se décolle ; trop chaud, les premières couches s'écrasent (patte d'éléphant) ou collent trop."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Hauteur de couche",
     "outer_wall_speed": "Paroi extérieure (vitesse)",
     "inner_wall_speed": "Paroi intérieure (vitesse)",
-    "outer_wall_acceleration": "Paroi extérieure (accélération)"
+    "outer_wall_acceleration": "Paroi extérieure (accélération)",
+    "initial_layer_speed": "Couche initiale (vitesse)",
+    "nozzle_temperature": "Température de la buse (autres couches)",
+    "hot_plate_temp": "Température du plateau PEI lisse (autres couches)",
+    "textured_plate_temp": "Température du plateau PEI texturé (autres couches)"
   }
 }

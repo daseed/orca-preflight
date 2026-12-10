@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Alsó héj rétegek",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
     "brim_type": {
       "label": "Perem típusa",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Többi réteg",
+      "qualifier": "Sima PEI tálca / magas hőmérsékletű tálca",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Kezdőréteg",
+      "qualifier": "Sebesség",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Belső fal",
       "qualifier": "Sebesség",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Többi réteg",
+      "qualifier": "Fúvóka hőmérséklet",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Külső fal",
       "qualifier": "Gyorsulás",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Varrat pozíció",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Legközelebbi",
+        "aligned": "Igazított",
+        "aligned_back": "Hátulra igazítva",
+        "back": "Hátul",
+        "random": "Véletlenszerű"
+      }
+    },
     "support_type": {
       "label": "Típus",
       "qualifier": "Támasz",
@@ -82,6 +118,24 @@
         "normal(manual)": "Normál (kézi)",
         "tree(manual)": "Fa (kézi)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Többi réteg",
+      "qualifier": "Texturált PEI tálca",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Felső héj rétegek",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Falak száma",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

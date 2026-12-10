@@ -8,7 +8,7 @@ from .. import i18n, values
 from ..profiles import select_profile
 from ..rules.loader import Profile, Rule, RuleSet
 from ..types import FilamentSlot, Finding, Level, Severity, Snapshot, Target
-from .common import active, bounds, machine_cap, make_finding, setting_key
+from .common import SHELL_KINDS, SHELL_THICKNESS, active, bounds, condition_met, machine_cap, make_finding, setting_key, shell_layers
 
 MACHINE_LIMIT: Final = "machine_limit"   # proposition impossible : plafond machine sous le minimum
 
@@ -48,7 +48,7 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
     if not slots:
         return out
     rule_ids = sorted({rid for _, p in slots for rid, r in p.rules.items()
-                       if r.target == Target.PROCESS and active(r, level)})
+                       if r.target == Target.PROCESS and active(r, level) and condition_met(r, snap.process)})
     first_profile = slots[0][1]
     for rid in rule_ids:
         per_slot = [(f, p, p.rules[rid]) for f, p in slots if active(p.rules.get(rid), level)]
@@ -71,6 +71,9 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
                 lo, lo_src = a, (f, p, r)
             if b is not None and (hi is None or b < hi):
                 hi, hi_src = b, (f, p, r)
+        if rule0.kind in SHELL_KINDS:
+            out += _shell(rule0, rid, lo, snap, lang)
+            continue
         targets: list[tuple[str | None, str]] = [(None, raw)]
         targets += [(o.name, o.overrides[key]) for o in snap.objects if key in o.overrides]
         for obj_name, value in targets:
@@ -116,7 +119,7 @@ def _filament_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> li
     out: list[Finding] = []
     for f, p in slots:
         for _, r in sorted(p.rules.items()):
-            if r.target != Target.FILAMENT or not active(r, level):
+            if r.target != Target.FILAMENT or not active(r, level) or not condition_met(r, snap.process):
                 continue
             raw = f.config.get(setting_key(r))
             cur = values.to_float(raw) if raw is not None else None
@@ -131,4 +134,32 @@ def _filament_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> li
             elif prop is not None:
                 out.append(make_finding(r, lang, Target.FILAMENT, raw, values.format_number(prop, r.decimals),
                                         slot=f.slot))
+    return out
+
+
+def _shell(rule: Rule, rid: str, lo: float | None, snap: Snapshot, lang: str) -> list[Finding]:
+    """Couches pleines (dessus / dessous) réellement imprimées : max(couches, ⌈épaisseur minimale / hauteur de
+    couche⌉). Le minimum du niveau est une épaisseur en mm (« shell_thickness ») ou un nombre de couches
+    (« shell_layers ») ; on propose le nombre de couches qui l'atteint. Contrôlé pour le Traitement puis pour chaque
+    objet qui surcharge l'un des trois réglages."""
+    out: list[Finding] = []
+    if lo is None:
+        return out
+    key = setting_key(rule)
+    deps = (key, SHELL_THICKNESS[key], "layer_height")
+    targets: list[tuple[str | None, dict[str, str]]] = [(None, {})]
+    targets += [(o.name, o.overrides) for o in snap.objects if any(k in o.overrides for k in deps)]
+    for obj_name, ov in targets:
+        raw = ov.get(key, snap.process.get(key))
+        layers, thick, lh = (values.to_float(ov.get(k, snap.process.get(k, ""))) for k in deps)
+        if raw is None or layers is None or lh is None or lh <= 0:
+            continue
+        in_mm = rule.kind == "shell_thickness"
+        eff = shell_layers(layers, thick, lh)
+        if (eff * lh if in_mm else eff) >= lo - 1e-9:
+            continue
+        need = math.ceil((lo / lh if in_mm else lo) - 1e-9)
+        out.append(make_finding(rule, lang, Target.PROCESS, raw, str(need), obj=obj_name,
+                                note=i18n.t(lang, "object_override_note") if obj_name else None,
+                                fixable=obj_name is None, rule_id=rid))
     return out

@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Сплошных слоёв снизу",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
     "brim_type": {
       "label": "Тип каймы",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Основная",
+      "qualifier": "Гладкое (высокотемп.)",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Первый слой",
+      "qualifier": "Скорость",
+      "unit": "мм/с",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Внутренние периметры",
       "qualifier": "Скорость",
@@ -60,6 +78,12 @@
       "unit": "мм",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Основная",
+      "qualifier": "Темп. экструдера",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Внешние периметры",
       "qualifier": "Ускорение",
@@ -72,6 +96,18 @@
       "unit": "мм/с",
       "values": {}
     },
+    "seam_position": {
+      "label": "Позиция шва",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Ближайшая",
+        "aligned": "В углах",
+        "aligned_back": "В углах сзади",
+        "back": "Сзади",
+        "random": "Случайная"
+      }
+    },
     "support_type": {
       "label": "Тип",
       "qualifier": "Поддержки",
@@ -82,6 +118,24 @@
         "normal(manual)": "[Р] обычная",
         "tree(manual)": "[Р] древовидная"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Основная",
+      "qualifier": "Текстурный лист с PEI",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Сплошных слоёв сверху",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Периметры",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

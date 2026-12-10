@@ -102,6 +102,46 @@
         "label": "Strijken",
         "title": "Strijken ingeschakeld bij Standaardkwaliteit",
         "reason": "Strijken gaat nog eens over de bovenvlakken en verlengt de print merkbaar; bij Standaardkwaliteit loont het zelden."
+      },
+      "wall_loops": {
+        "label": "Wandlussen",
+        "title": "Te weinig wanden",
+        "reason": "Eén wand is breekbaar en laat de vulling doorschijnen; alle referentieprofielen gebruiken er minstens twee."
+      },
+      "top_shell": {
+        "label": "Bovenschaal",
+        "title": "Bovenkant te dun",
+        "reason": "Een te dunne bovenschaal laat gaten en bulten boven de vulling achter (pillowing): mik op minstens 0,6 mm massieve lagen."
+      },
+      "bottom_shell": {
+        "label": "Onderschaal",
+        "title": "Onderkant te dun",
+        "reason": "Een te dunne onderschaal laat de vulling onderaan zien en verzwakt het onderdeel: mik op minstens 3 massieve lagen."
+      },
+      "initial_layer_speed": {
+        "label": "Snelheid eerste laag",
+        "title": "Eerste laag te snel",
+        "reason": "Een trage eerste laag zorgt dat het onderdeel aan het bed hecht: handleidingen en fabrikanten blijven op hooguit 60 mm/s."
+      },
+      "seam_random": {
+        "label": "Willekeurige naad",
+        "title": "Willekeurige naad bij hoge kwaliteit",
+        "reason": "Een willekeurige naad strooit kleine bultjes over alle wanden; uitgelijnd blijft hij op één lijn die makkelijk te verbergen is."
+      },
+      "nozzle_temperature": {
+        "label": "Mondstuktemperatuur",
+        "title": "Mondstuktemperatuur buiten het gebruikelijke bereik van dit filament",
+        "reason": "Buiten het bereik van filamentfabrikanten vloeit het materiaal slecht of verbrandt het: zwakke lagen, draadjes of verstopping."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Bedtemperatuur (glad PEI)",
+        "title": "Bedtemperatuur buiten het gebruikelijke bereik van dit filament",
+        "reason": "Te koud laat het onderdeel los; te warm zakken de eerste lagen in (olifantenpoot) of hechten ze te sterk."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Bedtemperatuur (getextureerd PEI)",
+        "title": "Bedtemperatuur buiten het gebruikelijke bereik van dit filament",
+        "reason": "Te koud laat het onderdeel los; te warm zakken de eerste lagen in (olifantenpoot) of hechten ze te sterk."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Laaghoogte",
     "outer_wall_speed": "Buitenste wand (snelheid)",
     "inner_wall_speed": "Binnenste wand (snelheid)",
-    "outer_wall_acceleration": "Buitenste wand (versnelling)"
+    "outer_wall_acceleration": "Buitenste wand (versnelling)",
+    "initial_layer_speed": "Eerste laag (snelheid)",
+    "nozzle_temperature": "Mondstuktemperatuur (overige lagen)",
+    "hot_plate_temp": "Bedtemperatuur glad PEI (overige lagen)",
+    "textured_plate_temp": "Bedtemperatuur getextureerd PEI (overige lagen)"
   }
 }

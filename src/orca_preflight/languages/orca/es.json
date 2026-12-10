@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Capas inferiores de cubierta",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
     "brim_type": {
       "label": "Tipo de borde de adherencia",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Otras capas",
+      "qualifier": "Cama PEI suave / Cama de Alta Temperatura",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Capa inicial",
+      "qualifier": "Velocidad",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Perímetro interno",
       "qualifier": "Velocidad",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Otras capas",
+      "qualifier": "Temperatura de la boquilla",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Perímetro externo",
       "qualifier": "Aceleración",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Posición de la costura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Más cercano",
+        "aligned": "Alineado",
+        "aligned_back": "Alineado atrás",
+        "back": "Atrás",
+        "random": "Aleatorio"
+      }
+    },
     "support_type": {
       "label": "Tipo",
       "qualifier": "Soportes",
@@ -82,6 +118,24 @@
         "normal(manual)": "Normal (manual)",
         "tree(manual)": "Árbol (manual)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Otras capas",
+      "qualifier": "Cama PEI Texturizada",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Capas de la cubierta superior",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Bucles de perímetro",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

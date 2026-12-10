@@ -102,6 +102,46 @@
         "label": "Ütüleme",
         "title": "Standart kalitede ütüleme açık",
         "reason": "Ütüleme üst yüzeylerin üzerinden yeniden geçer ve baskıyı belirgin şekilde uzatır; Standart kalitede nadiren değer."
+      },
+      "wall_loops": {
+        "label": "Duvar döngüleri",
+        "title": "Çok az duvar",
+        "reason": "Tek duvar kırılgandır ve dolguyu gösterir; tüm referans profiller en az iki duvar kullanır."
+      },
+      "top_shell": {
+        "label": "Üst kabuk",
+        "title": "Üst yüzey çok ince",
+        "reason": "Çok ince bir üst kabuk dolgunun üstünde delik ve kabarıklık bırakır (pillowing): en az 0,6 mm katı katman hedefleyin."
+      },
+      "bottom_shell": {
+        "label": "Alt kabuk",
+        "title": "Alt yüzey çok ince",
+        "reason": "Çok ince bir alt kabuk dolguyu alttan gösterir ve parçayı zayıflatır: en az 3 katı katman hedefleyin."
+      },
+      "initial_layer_speed": {
+        "label": "İlk katman hızı",
+        "title": "İlk katman çok hızlı",
+        "reason": "Parçanın tablaya yapışmasını sağlayan yavaş bir ilk katmandır: kılavuzlar ve üreticiler en fazla 60 mm/s kullanır."
+      },
+      "seam_random": {
+        "label": "Rastgele dikiş",
+        "title": "Yüksek kalitede rastgele dikiş",
+        "reason": "Rastgele dikiş tüm duvarlara küçük kabarcıklar serper; hizalı dikiş gizlenmesi kolay tek bir çizgide kalır."
+      },
+      "nozzle_temperature": {
+        "label": "Nozul sıcaklığı",
+        "title": "Nozul sıcaklığı bu filamentin olağan aralığının dışında",
+        "reason": "Filament üreticilerinin aralığı dışında malzeme kötü akar veya yanar: zayıf katmanlar, ipliklenme veya tıkanma."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Tabla sıcaklığı (düz PEI)",
+        "title": "Tabla sıcaklığı bu filamentin olağan aralığının dışında",
+        "reason": "Çok soğuksa parça kalkar; çok sıcaksa ilk katmanlar ezilir (fil ayağı) veya fazla yapışır."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Tabla sıcaklığı (dokulu PEI)",
+        "title": "Tabla sıcaklığı bu filamentin olağan aralığının dışında",
+        "reason": "Çok soğuksa parça kalkar; çok sıcaksa ilk katmanlar ezilir (fil ayağı) veya fazla yapışır."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Katman Yüksekliği",
     "outer_wall_speed": "Dış duvar (hız)",
     "inner_wall_speed": "İç duvar (hız)",
-    "outer_wall_acceleration": "Dış duvar (hızlanma)"
+    "outer_wall_acceleration": "Dış duvar (hızlanma)",
+    "initial_layer_speed": "İlk katman (hız)",
+    "nozzle_temperature": "Nozul sıcaklığı (diğer katmanlar)",
+    "hot_plate_temp": "Tabla sıcaklığı düz PEI (diğer katmanlar)",
+    "textured_plate_temp": "Tabla sıcaklığı dokulu PEI (diğer katmanlar)"
   }
 }

@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Strati guscio inferiore",
+      "qualifier": null,
+      "unit": "strati",
+      "values": {}
+    },
     "brim_type": {
       "label": "Tipo di tesa",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Altri strati",
+      "qualifier": "Piatto PEI liscio / Piatto ad alta temperatura",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Primo strato",
+      "qualifier": "Velocità",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Parete interna",
       "qualifier": "Velocità",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Altri strati",
+      "qualifier": "Temperatura ugello",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Parete esterna",
       "qualifier": "Accelerazione",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Posizione cucitura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Più vicino",
+        "aligned": "Allineato",
+        "aligned_back": "Allineato dietro",
+        "back": "Posteriore",
+        "random": "Casuale"
+      }
+    },
     "support_type": {
       "label": "Tipo",
       "qualifier": "Supporto",
@@ -82,6 +118,24 @@
         "normal(manual)": "Normale (manuale)",
         "tree(manual)": "Ad Albero (manuale)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Altri strati",
+      "qualifier": "Piatto PEI ruvido",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Strati guscio superiore",
+      "qualifier": null,
+      "unit": "strati",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Perimetri di stampa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

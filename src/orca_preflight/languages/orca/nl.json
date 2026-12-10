@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Aantal bodemlagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
     "brim_type": {
       "label": "Rand type",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Andere lagen",
+      "qualifier": "Gladde PEI-plaat / Hoge temperatuurplaat",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Eerste laag",
+      "qualifier": "Snelheid",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Binnenste wand",
       "qualifier": "Snelheid",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Andere lagen",
+      "qualifier": "Mondstuk temperatuur",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Buitenste wand",
       "qualifier": "Versnelling",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Naad positie",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Dichtstbijzijnde",
+        "aligned": "Uitgelijnd",
+        "aligned_back": "Uitgelijnd achter",
+        "back": "Achterzijde",
+        "random": "Willekeurig"
+      }
+    },
     "support_type": {
       "label": "Type",
       "qualifier": "Ondersteuning",
@@ -82,6 +118,24 @@
         "normal(manual)": "normaal (handmatig)",
         "tree(manual)": "tree (handmatig)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Andere lagen",
+      "qualifier": "Getextureerde PEI-plaat",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Aantal lagen bovenkant",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Wanden",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

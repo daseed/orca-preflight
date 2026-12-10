@@ -30,6 +30,10 @@ QUALIFIERS = {
     "outer_wall_acceleration": "Acceleration",
     "support_type": "Support",
     "fan_max_speed": "Max fan speed threshold",
+    "initial_layer_speed": "Speed",
+    "nozzle_temperature": "Nozzle temperature",
+    "hot_plate_temp": "Smooth PEI Plate / High Temp Plate",
+    "textured_plate_temp": "Textured PEI Plate",
 }
 BOOL_VALUES = {"0": "No", "1": "Yes"}
 
@@ -46,6 +50,7 @@ def used_keys() -> set[str]:
 
 
 def _unescape(s: str) -> str:
+    s = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), s)   # « \u2103 » → « ℃ »
     return s.replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
 
 

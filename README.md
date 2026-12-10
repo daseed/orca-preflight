@@ -25,6 +25,9 @@ explains *why*, not just *what*.
 - **Per-level ranges**
   - layer height (relative to the nozzle), outer/inner wall speeds, outer wall acceleration,
     ironing, part cooling;
+  - number of walls, top and bottom solid layers (Orca's minimum shell thickness is taken into account),
+    first layer speed, random seam (HQ, UHQ);
+  - nozzle temperature, and bed temperature for the plate in use (smooth or textured PEI);
   - ranges depend on the filament selected in Orca: PLA, PLA Silk, PETG, ABS/ASA, TPU, or a default profile;
   - proposals never exceed the machine limits read from the Printer preset.
 - **Drift from the original preset**

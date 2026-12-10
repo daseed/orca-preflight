@@ -9,6 +9,7 @@ from collections.abc import Callable, Iterable, Sequence
 from typing import TYPE_CHECKING
 
 from . import values
+from .checks.common import SHELL_KINDS, SHELL_THICKNESS
 from .rules.loader import RuleSet
 from .types import FilamentSlot, ObjectInfo, Snapshot
 
@@ -40,7 +41,11 @@ _MAX_CHAIN = 32
 def useful_keys(ruleset: RuleSet) -> frozenset[str]:
     keys = set(_EXTRA_KEYS)
     for p in ruleset.profiles.values():
-        keys.update(r.key for r in p.rules.values() if r.key)
+        for r in p.rules.values():
+            keys.update([r.key] if r.key else [])
+            keys.update(r.condition)
+            if r.kind in SHELL_KINDS and r.key in SHELL_THICKNESS:
+                keys.update((SHELL_THICKNESS[r.key], "layer_height"))
     for r in ruleset.model_rules.values():
         keys.update(r.condition)
         keys.update(r.correction or {})

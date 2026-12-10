@@ -139,3 +139,77 @@ def test_setting_finding_has_one_change():
 def test_finding_has_no_redundant_current_proposed():
     f = one(run(snap(process={"outer_wall_speed": "200"})), "outer_wall_speed")
     assert not hasattr(f, "proposed") and not hasattr(f, "current")
+
+
+# --- Paramètres ajoutés (branche new_parameters) ---
+
+GOOD = {"wall_loops": "2", "top_shell_layers": "5", "top_shell_thickness": "0", "bottom_shell_layers": "5",
+        "bottom_shell_thickness": "0", "spiral_mode": "0", "initial_layer_speed": "50", "seam_position": "aligned",
+        "curr_bed_type": "Textured PEI Plate"}
+
+
+def test_new_parameters_compliant():
+    s = snap(process=GOOD, filaments=[fil(1, "PLA", nozzle_temperature="220", textured_plate_temp="55")])
+    assert [f.rule_id for f in run(s)] == []
+
+
+def test_single_wall_flagged_but_not_in_vase_mode():
+    f = one(run(snap(process={**GOOD, "wall_loops": "1"})), "wall_loops")
+    assert f.changes[0].proposed == "2" and f.corrections == [Correction(Target.PROCESS, "wall_loops", "2")]
+    assert [x for x in run(snap(process={**GOOD, "wall_loops": "1", "spiral_mode": "1"})) if x.rule_id == "wall_loops"] == []
+
+
+def test_condition_on_missing_key_skips_rule():
+    p = {k: v for k, v in GOOD.items() if k != "spiral_mode"}
+    assert [x for x in run(snap(process={**p, "wall_loops": "1"})) if x.rule_id == "wall_loops"] == []
+
+
+def test_top_shell_counts_layers_and_thickness():
+    # 3 × 0.12 = 0.36 mm < 0.6 → 5 couches proposées
+    f = one(run(snap(process={**GOOD, "top_shell_layers": "3"})), "top_shell")
+    assert (f.changes[0].current, f.changes[0].proposed) == ("3", "5")
+    # même nombre de couches, mais l'épaisseur minimale d'Orca (0.6 mm) impose déjà 5 couches : rien à dire
+    assert [x for x in run(snap(process={**GOOD, "top_shell_layers": "3", "top_shell_thickness": "0.6"}))
+            if x.rule_id == "top_shell"] == []
+
+
+def test_bottom_shell_counts_layers():
+    f = one(run(snap(process={**GOOD, "bottom_shell_layers": "2"})), "bottom_shell")
+    assert (f.changes[0].current, f.changes[0].proposed) == ("2", "3")
+    # 2 couches, mais l'épaisseur minimale (0.5 mm à 0.12 mm) en impose 5 : rien à dire
+    assert [x for x in run(snap(process={**GOOD, "bottom_shell_layers": "2", "bottom_shell_thickness": "0.5"}))
+            if x.rule_id == "bottom_shell"] == []
+
+
+def test_shell_object_override_not_fixable():
+    o = obj("cube", overrides={"top_shell_layers": "1"})
+    f = one(run(snap(process=GOOD, objects=[o])), "top_shell")
+    assert f.object_name == "cube" and f.corrections == [] and f.note
+
+
+def test_initial_layer_speed_and_random_seam():
+    fs = run(snap(process={**GOOD, "initial_layer_speed": "120", "seam_position": "random"}), Level.HQ)
+    assert one(fs, "initial_layer_speed").changes[0].proposed == "60"
+    assert one(fs, "seam_random").changes[0].proposed == "aligned"
+    assert [f for f in run(snap(process={**GOOD, "seam_position": "random"}), Level.STANDARD)
+            if f.rule_id == "seam_random"] == []
+
+
+def test_nozzle_temperature_per_material():
+    f = one(run(snap(process=GOOD, filaments=[fil(1, "PETG", fan="50", nozzle_temperature="200")])),
+            "nozzle_temperature")
+    assert f.changes[0].proposed == "220" and f.slot == 1 and f.corrections[0].target == Target.FILAMENT
+    assert one(run(snap(process=GOOD, filaments=[fil(1, "PLA", nozzle_temperature="250")])),
+               "nozzle_temperature").changes[0].proposed == "245"
+    # le PLA Silk tolère une buse plus chaude
+    assert [f for f in run(snap(process=GOOD, filaments=[fil(1, "SILK", nozzle_temperature="250")]))
+            if f.rule_id == "nozzle_temperature"] == []
+
+
+def test_bed_temperature_follows_selected_plate():
+    abs_ = fil(1, "ABS", fan="30", textured_plate_temp="60", hot_plate_temp="100")
+    f = one(run(snap(process=GOOD, filaments=[abs_])), "bed_temp_textured_pei")
+    assert f.key == "textured_plate_temp" and f.changes[0].proposed == "80"
+    assert [x for x in run(snap(process=GOOD, filaments=[abs_])) if x.rule_id == "bed_temp_smooth_pei"] == []
+    smooth = run(snap(process={**GOOD, "curr_bed_type": "High Temp Plate"}, filaments=[abs_]))
+    assert [x.rule_id for x in smooth if x.rule_id.startswith("bed_temp")] == []

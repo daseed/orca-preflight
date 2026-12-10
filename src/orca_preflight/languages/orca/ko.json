@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "하단 쉘 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
     "brim_type": {
       "label": "브림 유형",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "다른 레이어",
+      "qualifier": "부드러운 PEI 플레이트 / 고온 플레이트",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "초기 레이어",
+      "qualifier": "속도",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "내벽",
       "qualifier": "속도",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "다른 레이어",
+      "qualifier": "노즐 온도",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "외벽",
       "qualifier": "가속도",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "재봉선 위치",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "근접",
+        "aligned": "정렬",
+        "aligned_back": "뒤쪽 정렬",
+        "back": "뒷면",
+        "random": "무작위"
+      }
+    },
     "support_type": {
       "label": "유형",
       "qualifier": "서포트",
@@ -82,6 +118,24 @@
         "normal(manual)": "일반(수동)",
         "tree(manual)": "트리(수동)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "다른 레이어",
+      "qualifier": "텍스처 PEI 플레이트",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "상단 쉘 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "벽 루프",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

@@ -98,6 +98,119 @@
       "severity": "info",
       "baseline": false,
       "decimals": 0
+    },
+    "wall_loops": {
+      "target": "process",
+      "key": "wall_loops",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "min": 2
+        },
+        "hq": {
+          "min": 2
+        },
+        "uhq": {
+          "min": 2
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0,
+      "condition": {
+        "spiral_mode": [
+          "0"
+        ]
+      }
+    },
+    "top_shell": {
+      "target": "process",
+      "key": "top_shell_layers",
+      "kind": "shell_thickness",
+      "levels": {
+        "standard": {
+          "min": 0.6
+        },
+        "hq": {
+          "min": 0.6
+        },
+        "uhq": {
+          "min": 0.6
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 2,
+      "condition": {
+        "spiral_mode": [
+          "0"
+        ]
+      }
+    },
+    "bottom_shell": {
+      "target": "process",
+      "key": "bottom_shell_layers",
+      "kind": "shell_layers",
+      "levels": {
+        "standard": {
+          "min": 3
+        },
+        "hq": {
+          "min": 3
+        },
+        "uhq": {
+          "min": 3
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0,
+      "condition": {
+        "spiral_mode": [
+          "0"
+        ]
+      }
+    },
+    "initial_layer_speed": {
+      "target": "process",
+      "key": "initial_layer_speed",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "max": 60
+        },
+        "hq": {
+          "max": 60
+        },
+        "uhq": {
+          "max": 60
+        }
+      },
+      "severity": "advised",
+      "baseline": true,
+      "decimals": 0
+    },
+    "seam_random": {
+      "target": "process",
+      "key": "seam_position",
+      "kind": "enum_avoid",
+      "levels": {
+        "hq": {
+          "avoid": [
+            "random"
+          ],
+          "propose": "aligned"
+        },
+        "uhq": {
+          "avoid": [
+            "random"
+          ],
+          "propose": "aligned"
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0
     }
   }
 }

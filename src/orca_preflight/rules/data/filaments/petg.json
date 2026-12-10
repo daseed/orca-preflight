@@ -68,6 +68,82 @@
       "severity": "advised",
       "baseline": false,
       "decimals": 0
+    },
+    "nozzle_temperature": {
+      "target": "filament",
+      "key": "nozzle_temperature",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "min": 220,
+          "max": 275
+        },
+        "hq": {
+          "min": 220,
+          "max": 275
+        },
+        "uhq": {
+          "min": 220,
+          "max": 275
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0
+    },
+    "bed_temp_smooth_pei": {
+      "target": "filament",
+      "key": "hot_plate_temp",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "min": 45,
+          "max": 90
+        },
+        "hq": {
+          "min": 45,
+          "max": 90
+        },
+        "uhq": {
+          "min": 45,
+          "max": 90
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0,
+      "condition": {
+        "curr_bed_type": [
+          "High Temp Plate"
+        ]
+      }
+    },
+    "bed_temp_textured_pei": {
+      "target": "filament",
+      "key": "textured_plate_temp",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "min": 45,
+          "max": 90
+        },
+        "hq": {
+          "min": 45,
+          "max": 90
+        },
+        "uhq": {
+          "min": 45,
+          "max": 90
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0,
+      "condition": {
+        "curr_bed_type": [
+          "Textured PEI Plate"
+        ]
+      }
     }
   }
 }

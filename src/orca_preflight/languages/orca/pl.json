@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Dolne warstwy powłoki",
+      "qualifier": null,
+      "unit": "warstwy",
+      "values": {}
+    },
     "brim_type": {
       "label": "Rodzaj brimu",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Pozostałe warstwy",
+      "qualifier": "Smooth PEI Plate / High Temp Plate",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Pierwsza warstwa",
+      "qualifier": "Prędkość",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Wewnętrzna ściana",
       "qualifier": "Prędkość",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Pozostałe warstwy",
+      "qualifier": "Temperatura dyszy",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Zewnętrzna ściana",
       "qualifier": "Przyspieszenie",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Pozycja szwu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Najbliższy",
+        "aligned": "Wyrównany",
+        "aligned_back": "Wyrównane z tyłu",
+        "back": "Tył",
+        "random": "Losowo"
+      }
+    },
     "support_type": {
       "label": "Rodzaj",
       "qualifier": "Podpora",
@@ -82,6 +118,24 @@
         "normal(manual)": "Normalne (ręczne)",
         "tree(manual)": "Drzewo (manual)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Pozostałe warstwy",
+      "qualifier": "Textured PEI Plate",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Górne warstwy powłoki",
+      "qualifier": null,
+      "unit": "warstwy",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Liczba pętli ściany",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

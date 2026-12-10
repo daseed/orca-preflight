@@ -1,6 +1,8 @@
 """Outils communs aux contrôles : bornes d'une règle à un niveau, plafonds machine, construction de Finding."""
 from __future__ import annotations
 
+import math
+
 from .. import values
 from ..rules.loader import Rule
 from ..types import Change, Correction, Finding, Level, Severity, Target
@@ -19,6 +21,24 @@ def rule_text(rule: Rule, lang: str) -> dict[str, str]:
 
 def active(rule: Rule | None, level: Level) -> bool:
     return bool(rule and rule.enabled and level.value in rule.levels)
+
+
+def condition_met(rule: Rule, config: dict[str, str]) -> bool:
+    """Conditions d'une règle de profil sur la configuration complète (plateau en cours, mode vase…).
+    Réglage absent : condition non remplie, la règle est ignorée plutôt que de risquer un faux constat."""
+    return all(values.first(config.get(k, "")) in allowed for k, allowed in rule.condition.items())
+
+
+# kinds « shell_thickness » (minimum en mm) et « shell_layers » (minimum en couches) : nombre de couches pleines → réglage d'épaisseur minimale associé. Orca imprime
+# max(couches, ⌈épaisseur / hauteur de couche⌉) couches pleines (PrintConfig.cpp v2.5.3, top/bottom_shell_thickness).
+SHELL_KINDS = frozenset({"shell_thickness", "shell_layers"})
+SHELL_THICKNESS = {"top_shell_layers": "top_shell_thickness", "bottom_shell_layers": "bottom_shell_thickness"}
+
+
+def shell_layers(layers: float, thickness: float | None, layer_height: float) -> int:
+    """Couches pleines réellement imprimées."""
+    by_thickness = math.ceil(thickness / layer_height - 1e-9) if thickness else 0
+    return max(int(layers), by_thickness)
 
 
 def bounds(rule: Rule, level: Level, printer: dict[str, str]) -> tuple[float | None, float | None]:

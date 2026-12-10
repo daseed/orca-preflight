@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Botten skal lager",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
     "brim_type": {
       "label": "Brim typ",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Andra lager",
+      "qualifier": "Slät PEI platta / Högtemperaturs platta",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Första lager",
+      "qualifier": "Hastighet",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Inre vägg",
       "qualifier": "Hastighet",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Andra lager",
+      "qualifier": "Nozzel temperatur",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Yttre vägg",
       "qualifier": "Acceleration",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Söm position",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Närmaste",
+        "aligned": "Linjerad",
+        "aligned_back": "Inriktad bakåt",
+        "back": "Tillbaka",
+        "random": "Slumpmässig"
+      }
+    },
     "support_type": {
       "label": "Typ",
       "qualifier": "Support",
@@ -82,6 +118,24 @@
         "normal(manual)": "normal (manuell)",
         "tree(manual)": "tree (manuell)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Andra lager",
+      "qualifier": "Texturerad PEI-platta",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Övre skal lager",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Antal väggar",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

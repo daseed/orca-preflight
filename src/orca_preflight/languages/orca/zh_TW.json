@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "底部外殼層數",
+      "qualifier": null,
+      "unit": "層",
+      "values": {}
+    },
     "brim_type": {
       "label": "Brim 類型",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "其它層",
+      "qualifier": "平滑 PEI 列印板 / 高溫列印板",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "首層",
+      "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "內牆",
       "qualifier": "速度",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "其它層",
+      "qualifier": "噴嘴溫度",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "外牆",
       "qualifier": "加速度",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "接縫位置",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "最近",
+        "aligned": "對齊",
+        "aligned_back": "背部對齊",
+        "back": "背面",
+        "random": "隨機"
+      }
+    },
     "support_type": {
       "label": "類型",
       "qualifier": "支撐",
@@ -82,6 +118,24 @@
         "normal(manual)": "普通（手動）",
         "tree(manual)": "樹狀（手動）"
       }
+    },
+    "textured_plate_temp": {
+      "label": "其它層",
+      "qualifier": "紋理 PEI 列印板",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "頂部外殼層數",
+      "qualifier": null,
+      "unit": "層",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "牆層數",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

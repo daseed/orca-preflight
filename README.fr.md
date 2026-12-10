@@ -14,7 +14,9 @@ Orca) : vous gardez la main.
 - **Le modèle** : surplombs sans supports, petite surface de contact ou pièce élancée sans bordure,
   grand dessus plat sans lissage (UHQ).
 - **Les plages par niveau** : hauteur de couche (en proportion de la buse), vitesses et accélération
-  des parois, lissage, ventilation. Les plages dépendent du filament choisi dans Orca (PLA, PLA Silk,
+  des parois, lissage, ventilation, nombre de parois, couches pleines du dessus et du dessous (en
+  tenant compte de l'épaisseur minimale de coque d'Orca), vitesse de la première couche, couture aléatoire
+  (HQ, UHQ), température de buse et température du plateau en cours (PEI lisse ou texturé). Les plages dépendent du filament choisi dans Orca (PLA, PLA Silk,
   PETG, ABS/ASA, TPU, ou défaut), et sont limitées par les capacités de la machine.
 - **Les écarts au preset d'origine** : une valeur très éloignée du preset système est signalée.
 

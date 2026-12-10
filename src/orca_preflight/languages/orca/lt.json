@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Apatinio apvalkalo sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
     "brim_type": {
       "label": "Krašto tipas",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Kiti sluoksniai",
+      "qualifier": "Lygus PEI pagrindas / aukštos temperatūros pagrindas",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": "Greitis",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Vidinė sienelė",
       "qualifier": "Greitis",
@@ -60,6 +78,12 @@
       "unit": "mm.",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Kiti sluoksniai",
+      "qualifier": "Purkštuko temperatūra",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Išorinė sienelė",
       "qualifier": "Pagreitis",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Siūlės padėtis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Artimiausia",
+        "aligned": "Sulygiuota",
+        "aligned_back": "Sulygiuota gale",
+        "back": "Atgal",
+        "random": "Atsitiktinė"
+      }
+    },
     "support_type": {
       "label": "Tipas",
       "qualifier": "Atramos",
@@ -82,6 +118,24 @@
         "normal(manual)": "Įprastas (rankinis)",
         "tree(manual)": "Medis (rankinis)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Kiti sluoksniai",
+      "qualifier": "Tekstūrinis PEI pagrindas",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Viršutiniai apvalkalo sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Sienelės kontūrai",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

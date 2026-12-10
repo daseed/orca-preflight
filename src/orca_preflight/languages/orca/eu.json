@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Beheko oskol-geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
     "brim_type": {
       "label": "Itsaspen ertz mota",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Beste geruzak",
+      "qualifier": "PEI plaka leuna / Tenperatura alturako plaka",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Lehen geruza",
+      "qualifier": "Abiadura",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Barruko horma",
       "qualifier": "Abiadura",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Beste geruzak",
+      "qualifier": "Pitaren tenperatura",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Kanpoko horma",
       "qualifier": "Azelerazioa",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Josturaren posizioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Hurbilena",
+        "aligned": "Lerrokatuta",
+        "aligned_back": "Atzean lerrokatuta",
+        "back": "Atzean",
+        "random": "Ausazkoa"
+      }
+    },
     "support_type": {
       "label": "Mota",
       "qualifier": "Euskarria",
@@ -82,6 +118,24 @@
         "normal(manual)": "Normala (eskuz)",
         "tree(manual)": "Zuhaitza (eskuz)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Beste geruzak",
+      "qualifier": "Testuradun PEI plaka",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Goiko oskolaren geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Hormako begiztak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }

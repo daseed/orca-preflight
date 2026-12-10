@@ -102,6 +102,46 @@
         "label": "Vyhlazování",
         "title": "Vyhlazování zapnuté v kvalitě Standard",
         "reason": "Vyhlazování znovu přejíždí horní plochy a citelně prodlužuje tisk; v kvalitě Standard se málokdy vyplatí."
+      },
+      "wall_loops": {
+        "label": "Počet stěn",
+        "title": "Příliš málo stěn",
+        "reason": "Jediná stěna je křehká a prosvítá jí výplň; všechny referenční profily používají aspoň dvě."
+      },
+      "top_shell": {
+        "label": "Horní skořepina",
+        "title": "Horní plocha příliš tenká",
+        "reason": "Příliš tenká horní skořepina nechává nad výplní díry a boule (pillowing): mířte aspoň na 0,6 mm plných vrstev."
+      },
+      "bottom_shell": {
+        "label": "Spodní skořepina",
+        "title": "Spodek příliš tenký",
+        "reason": "Příliš tenká spodní skořepina odhaluje výplň zespodu a oslabuje díl: mířte aspoň na 3 plné vrstvy."
+      },
+      "initial_layer_speed": {
+        "label": "Rychlost první vrstvy",
+        "title": "První vrstva příliš rychlá",
+        "reason": "Přilnavost k podložce zajišťuje pomalá první vrstva: návody i výrobci zůstávají nejvýše na 60 mm/s."
+      },
+      "seam_random": {
+        "label": "Náhodný šev",
+        "title": "Náhodný šev ve vysoké kvalitě",
+        "reason": "Náhodný šev rozsévá drobné pupínky po všech stěnách; zarovnaný zůstává na jedné čáře, kterou lze snadno skrýt."
+      },
+      "nozzle_temperature": {
+        "label": "Teplota trysky",
+        "title": "Teplota trysky mimo obvyklý rozsah tohoto filamentu",
+        "reason": "Mimo rozsah výrobců filamentu materiál špatně teče nebo se pálí: slabé vrstvy, vlákna nebo ucpání."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Teplota podložky (hladký PEI)",
+        "title": "Teplota podložky mimo obvyklý rozsah tohoto filamentu",
+        "reason": "Příliš studená – díl se odlepí; příliš horká – první vrstvy se rozplácnou (sloní noha) nebo drží příliš."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Teplota podložky (texturovaný PEI)",
+        "title": "Teplota podložky mimo obvyklý rozsah tohoto filamentu",
+        "reason": "Příliš studená – díl se odlepí; příliš horká – první vrstvy se rozplácnou (sloní noha) nebo drží příliš."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Výška vrstvy",
     "outer_wall_speed": "Vnější stěna (rychlost)",
     "inner_wall_speed": "Vnitřní stěna (rychlost)",
-    "outer_wall_acceleration": "Vnější stěna (zrychlení)"
+    "outer_wall_acceleration": "Vnější stěna (zrychlení)",
+    "initial_layer_speed": "První vrstva (rychlost)",
+    "nozzle_temperature": "Teplota trysky (ostatní vrstvy)",
+    "hot_plate_temp": "Teplota podložky hladký PEI (ostatní vrstvy)",
+    "textured_plate_temp": "Teplota podložky texturovaný PEI (ostatní vrstvy)"
   }
 }

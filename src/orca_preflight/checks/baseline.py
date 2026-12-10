@@ -5,7 +5,7 @@ from .. import i18n, values
 from ..profiles import select_profile
 from ..rules.loader import Rule, RuleSet
 from ..types import Finding, Level, Severity, Snapshot, Target
-from .common import active, bounds, make_finding, setting_key
+from .common import active, bounds, condition_met, make_finding, setting_key
 
 
 def _deviates(cur: float, ref: float, tol: float) -> bool:
@@ -30,7 +30,8 @@ def check_baseline(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str,
     # process : comparé au preset système du Traitement ; la règle doit être compatible avec tous les slots
     if snap.process_system:
         rule_ids = sorted({rid for _, p in slots for rid, r in p.rules.items()
-                           if r.target == Target.PROCESS and r.baseline and active(r, level)})
+                           if r.target == Target.PROCESS and r.baseline and active(r, level)
+                           and condition_met(r, snap.process)})
         for rid in rule_ids:
             rules = [p.rules[rid] for _, p in slots if active(p.rules.get(rid), level)]
             r0 = rules[0]
@@ -46,7 +47,8 @@ def check_baseline(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str,
         if not fs.system_config:
             continue
         for _, r in sorted(p.rules.items()):
-            if r.target != Target.FILAMENT or not r.baseline or not active(r, level):
+            if r.target != Target.FILAMENT or not r.baseline or not active(r, level) \
+                    or not condition_met(r, snap.process):
                 continue
             key = setting_key(r)
             if (Target.FILAMENT, fs.slot, key) in already:

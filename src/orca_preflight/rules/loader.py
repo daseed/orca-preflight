@@ -86,7 +86,8 @@ def _rule_from_raw(rule_id: str, raw: JSONObject, model: bool = False) -> Rule |
                     enabled=raw.get("enabled", True), baseline=raw.get("baseline", False),
                     baseline_tolerance=raw.get("baseline_tolerance", DEFAULT_BASELINE_TOLERANCE),
                     decimals=raw.get("decimals", 0), label=dict(raw.get("label", {})),
-                    text=dict(raw.get("text", {})))
+                    text=dict(raw.get("text", {})),
+                    condition={k: list(v) for k, v in raw.get("condition", {}).items()})
     except (KeyError, ValueError, TypeError) as exc:
         _log(f"règle ignorée {rule_id!r} : {exc!r}")
         return None

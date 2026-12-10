@@ -102,6 +102,46 @@
         "label": "Alisado",
         "title": "Alisado activado en calidad Estándar",
         "reason": "El alisado vuelve a pasar por las superficies superiores y alarga bastante la impresión; en calidad Estándar rara vez compensa."
+      },
+      "wall_loops": {
+        "label": "Bucles de pared",
+        "title": "Muy pocas paredes",
+        "reason": "Una sola pared es frágil y deja ver el relleno; todos los perfiles de referencia usan al menos dos."
+      },
+      "top_shell": {
+        "label": "Capa superior",
+        "title": "Superficie superior demasiado fina",
+        "reason": "Una carcasa superior demasiado fina deja agujeros y bultos sobre el relleno (pillowing): apunte a al menos 0,6 mm de capas sólidas."
+      },
+      "bottom_shell": {
+        "label": "Capa inferior",
+        "title": "Base demasiado fina",
+        "reason": "Una carcasa inferior demasiado fina deja ver el relleno bajo la pieza y la debilita: apunte a al menos 3 capas sólidas."
+      },
+      "initial_layer_speed": {
+        "label": "Velocidad de la primera capa",
+        "title": "Primera capa demasiado rápida",
+        "reason": "Una primera capa lenta es lo que hace que la pieza se adhiera a la cama: guías y fabricantes se quedan en 60 mm/s como máximo."
+      },
+      "seam_random": {
+        "label": "Costura aleatoria",
+        "title": "Costura aleatoria en alta calidad",
+        "reason": "Una costura aleatoria reparte pequeños granos por todas las paredes; alineada, queda en una línea fácil de ocultar."
+      },
+      "nozzle_temperature": {
+        "label": "Temperatura de la boquilla",
+        "title": "Temperatura de boquilla fuera del rango habitual de este filamento",
+        "reason": "Fuera del rango de los fabricantes, el material fluye mal o se quema: capas débiles, hilos o atascos."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Temperatura de la cama (PEI liso)",
+        "title": "Temperatura de la cama fuera del rango habitual de este filamento",
+        "reason": "Demasiado fría, la pieza se despega; demasiado caliente, las primeras capas se aplastan (pata de elefante) o se pegan demasiado."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Temperatura de la cama (PEI texturizado)",
+        "title": "Temperatura de la cama fuera del rango habitual de este filamento",
+        "reason": "Demasiado fría, la pieza se despega; demasiado caliente, las primeras capas se aplastan (pata de elefante) o se pegan demasiado."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Altura de la capa",
     "outer_wall_speed": "Perímetro externo (velocidad)",
     "inner_wall_speed": "Perímetro interno (velocidad)",
-    "outer_wall_acceleration": "Perímetro externo (aceleración)"
+    "outer_wall_acceleration": "Perímetro externo (aceleración)",
+    "initial_layer_speed": "Primera capa (velocidad)",
+    "nozzle_temperature": "Temperatura de la boquilla (otras capas)",
+    "hot_plate_temp": "Temperatura de la cama PEI liso (otras capas)",
+    "textured_plate_temp": "Temperatura de la cama PEI texturizado (otras capas)"
   }
 }

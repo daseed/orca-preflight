@@ -148,7 +148,7 @@
   }
 
   // ------------------------------------------------------------------ onglet rules
-  var EDITABLE = { range: true, nozzle_ratio: true };
+  var EDITABLE = { range: true, nozzle_ratio: true, shell_thickness: true, shell_layers: true };
 
   function editOf(rid) { return S.edits[rid] || (S.edits[rid] = {}); }
   function cleanEdit(rid) { if (S.edits[rid] && !Object.keys(S.edits[rid]).length) delete S.edits[rid]; }

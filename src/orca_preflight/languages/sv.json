@@ -102,6 +102,46 @@
         "label": "Strykning",
         "title": "Strykning aktiverad i Standardkvalitet",
         "reason": "Strykning går över de övre ytorna en gång till och förlänger utskriften märkbart; i Standardkvalitet lönar det sig sällan."
+      },
+      "wall_loops": {
+        "label": "Väggslingor",
+        "title": "För få väggar",
+        "reason": "En enda vägg är skör och låter fyllningen synas; alla referensprofiler använder minst två."
+      },
+      "top_shell": {
+        "label": "Övre skal",
+        "title": "Ovansidan för tunn",
+        "reason": "Ett för tunt övre skal lämnar hål och bulor ovanför fyllningen (pillowing): sikta på minst 0,6 mm massiva lager."
+      },
+      "bottom_shell": {
+        "label": "Undre skal",
+        "title": "Undersidan för tunn",
+        "reason": "Ett för tunt undre skal låter fyllningen synas under detaljen och försvagar den: sikta på minst 3 massiva lager."
+      },
+      "initial_layer_speed": {
+        "label": "Hastighet första lagret",
+        "title": "Första lagret för snabbt",
+        "reason": "Det är ett långsamt första lager som får detaljen att fästa på bädden: guider och tillverkare håller sig till högst 60 mm/s."
+      },
+      "seam_random": {
+        "label": "Slumpmässig söm",
+        "title": "Slumpmässig söm vid hög kvalitet",
+        "reason": "En slumpmässig söm sprider små knottror över alla väggar; justerad stannar den på en linje som är lätt att dölja."
+      },
+      "nozzle_temperature": {
+        "label": "Munstyckstemperatur",
+        "title": "Munstyckstemperatur utanför detta filaments vanliga intervall",
+        "reason": "Utanför filamenttillverkarnas intervall flyter materialet dåligt eller bränns: svaga lager, trådar eller igensättning."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Bäddtemperatur (slät PEI)",
+        "title": "Bäddtemperatur utanför detta filaments vanliga intervall",
+        "reason": "För kall släpper detaljen; för varm sjunker de första lagren ihop (elefantfot) eller fastnar för hårt."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Bäddtemperatur (texturerad PEI)",
+        "title": "Bäddtemperatur utanför detta filaments vanliga intervall",
+        "reason": "För kall släpper detaljen; för varm sjunker de första lagren ihop (elefantfot) eller fastnar för hårt."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Lagerhöjd",
     "outer_wall_speed": "Yttre vägg (hastighet)",
     "inner_wall_speed": "Inre vägg (hastighet)",
-    "outer_wall_acceleration": "Yttre vägg (acceleration)"
+    "outer_wall_acceleration": "Yttre vägg (acceleration)",
+    "initial_layer_speed": "Första lagret (hastighet)",
+    "nozzle_temperature": "Munstyckstemperatur (övriga lager)",
+    "hot_plate_temp": "Bäddtemperatur slät PEI (övriga lager)",
+    "textured_plate_temp": "Bäddtemperatur texturerad PEI (övriga lager)"
   }
 }

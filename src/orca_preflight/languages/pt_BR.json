@@ -102,6 +102,46 @@
         "label": "Alisamento",
         "title": "Alisamento ativado na qualidade Padrão",
         "reason": "O alisamento passa de novo sobre as superfícies superiores e alonga bastante a impressão; na qualidade Padrão raramente compensa."
+      },
+      "wall_loops": {
+        "label": "Voltas de parede",
+        "title": "Poucas paredes",
+        "reason": "Uma única parede é frágil e deixa o preenchimento aparecer; todos os perfis de referência usam pelo menos duas."
+      },
+      "top_shell": {
+        "label": "Casca superior",
+        "title": "Topo fino demais",
+        "reason": "Uma casca superior fina demais deixa furos e bolhas acima do preenchimento (pillowing): busque pelo menos 0,6 mm de camadas sólidas."
+      },
+      "bottom_shell": {
+        "label": "Casca inferior",
+        "title": "Base fina demais",
+        "reason": "Uma casca inferior fina demais deixa o preenchimento aparecer embaixo e enfraquece a peça: busque pelo menos 3 camadas sólidas."
+      },
+      "initial_layer_speed": {
+        "label": "Velocidade da primeira camada",
+        "title": "Primeira camada rápida demais",
+        "reason": "É uma primeira camada lenta que faz a peça aderir à mesa: guias e fabricantes ficam em no máximo 60 mm/s."
+      },
+      "seam_random": {
+        "label": "Costura aleatória",
+        "title": "Costura aleatória em alta qualidade",
+        "reason": "Uma costura aleatória espalha pequenas bolinhas por todas as paredes; alinhada, fica numa linha fácil de esconder."
+      },
+      "nozzle_temperature": {
+        "label": "Temperatura do bico",
+        "title": "Temperatura do bico fora da faixa usual deste filamento",
+        "reason": "Fora da faixa dos fabricantes de filamento, o material flui mal ou queima: camadas fracas, fiapos ou entupimento."
+      },
+      "bed_temp_smooth_pei": {
+        "label": "Temperatura da mesa (PEI liso)",
+        "title": "Temperatura da mesa fora da faixa usual deste filamento",
+        "reason": "Fria demais, a peça descola; quente demais, as primeiras camadas achatam (pé de elefante) ou grudam demais."
+      },
+      "bed_temp_textured_pei": {
+        "label": "Temperatura da mesa (PEI texturizado)",
+        "title": "Temperatura da mesa fora da faixa usual deste filamento",
+        "reason": "Fria demais, a peça descola; quente demais, as primeiras camadas achatam (pé de elefante) ou grudam demais."
       }
     },
     "abs-asa": {
@@ -176,6 +216,10 @@
     "layer_height": "Altura da camada",
     "outer_wall_speed": "Parede externa (velocidade)",
     "inner_wall_speed": "Parede interna (velocidade)",
-    "outer_wall_acceleration": "Parede externa (aceleração)"
+    "outer_wall_acceleration": "Parede externa (aceleração)",
+    "initial_layer_speed": "Primeira camada (velocidade)",
+    "nozzle_temperature": "Temperatura do bico (outras camadas)",
+    "hot_plate_temp": "Temperatura da mesa PEI liso (outras camadas)",
+    "textured_plate_temp": "Temperatura da mesa PEI texturizado (outras camadas)"
   }
 }

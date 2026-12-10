@@ -1,6 +1,12 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "bottom_shell_layers": {
+      "label": "Lớp vỏ dưới",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
     "brim_type": {
       "label": "Loại brim",
       "qualifier": null,
@@ -37,6 +43,18 @@
       "unit": "%",
       "values": {}
     },
+    "hot_plate_temp": {
+      "label": "Lớp khác",
+      "qualifier": "Bản Smooth PEI / Bản nhiệt độ cao",
+      "unit": "℃",
+      "values": {}
+    },
+    "initial_layer_speed": {
+      "label": "Lớp đầu tiên",
+      "qualifier": "Tốc độ",
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Thành trong",
       "qualifier": "Tốc độ",
@@ -60,6 +78,12 @@
       "unit": "mm",
       "values": {}
     },
+    "nozzle_temperature": {
+      "label": "Lớp khác",
+      "qualifier": "Nhiệt độ vòi phun",
+      "unit": "℃",
+      "values": {}
+    },
     "outer_wall_acceleration": {
       "label": "Thành ngoài",
       "qualifier": "Gia tốc",
@@ -72,6 +96,18 @@
       "unit": "mm/s",
       "values": {}
     },
+    "seam_position": {
+      "label": "Vị trí đường nối",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "nearest": "Gần nhất",
+        "aligned": "Căn chỉnh",
+        "aligned_back": "Căn chỉnh sau",
+        "back": "Sau",
+        "random": "Ngẫu nhiên"
+      }
+    },
     "support_type": {
       "label": "Loại",
       "qualifier": "Support",
@@ -82,6 +118,24 @@
         "normal(manual)": "Thông thường (thủ công)",
         "tree(manual)": "Cây (thủ công)"
       }
+    },
+    "textured_plate_temp": {
+      "label": "Lớp khác",
+      "qualifier": "Bản Textured PEI",
+      "unit": "℃",
+      "values": {}
+    },
+    "top_shell_layers": {
+      "label": "Lớp vỏ trên",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "wall_loops": {
+      "label": "Vòng wall",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
     }
   }
 }
