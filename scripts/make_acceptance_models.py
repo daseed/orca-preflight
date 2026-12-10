@@ -37,6 +37,19 @@ def tilted(mesh: Mesh, deg: float) -> Mesh:
     return np.asarray(v, dtype=float) @ rot.T, t
 
 
+def cylinder(d: float = 40.0, h: float = 60.0, n: int = 64) -> Mesh:
+    """Cylindre plein fermé (pour le mode vase spirale)."""
+    r = d / 2
+    ring = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    v = [(x, y, 0.0) for x, y in ring] + [(x, y, h) for x, y in ring] + [(0.0, 0.0, 0.0), (0.0, 0.0, h)]
+    bc, tc = 2 * n, 2 * n + 1
+    t: list[tuple[int, int, int]] = []
+    for i in range(n):
+        j = (i + 1) % n
+        t += [(i, j, n + j), (i, n + j, n + i), (bc, j, i), (tc, n + i, n + j)]
+    return np.asarray(v, dtype=float), np.asarray(t)
+
+
 MODELS = {
     "1_champignon_surplomb": mushroom(),                     # BLOQUANT : surplombs sans supports
     "2_tige_fine": pin(),                                    # CONSEILLÉ : pièce élancée / petit contact sans bordure
@@ -44,6 +57,9 @@ MODELS = {
     "4_plaque_inclinee_10deg": tilted(box(0, 0, 0, 40, 40, 2), 10),  # BLOQUANT : dessous incliné touchant le plateau
     "5_cube_temoin": cube(20),                               # aucune règle modèle
     "6_pont": merge(box(0, 0, 0, 5, 5, 10), box(25, 0, 0, 30, 5, 10), box(0, 0, 10, 30, 5, 12)),
+    # branche new_parameters : règles de réglages (voir test-models/RECETTE_nouveaux_parametres.md)
+    "7_bloc_coques": box(0, 0, 0, 60, 60, 15),               # couches pleines dessus/dessous, parois, températures
+    "8_cylindre_vase": cylinder(),                            # mode vase spirale : parois et coques non signalées
 }
 
 out = sys.argv[1]
