@@ -22,6 +22,7 @@ def test_prepare_datadir_copies_only_whitelist(tmp_path: Path):
     _touch(src / "user" / "a.json")
     _touch(src / "system" / "b.json")
     _touch(src / "python" / "packages" / "np.py")
+    _touch(src / "plugins" / "libbambu_networking.dylib")
     _touch(src / "log" / "x.log")
     _touch(src / "orca_plugins" / "old" / "p.whl")
     ost.prepare_datadir(src, dest)
@@ -29,6 +30,7 @@ def test_prepare_datadir_copies_only_whitelist(tmp_path: Path):
     assert (dest / "user" / "a.json").is_file()
     assert (dest / "system" / "b.json").is_file()
     assert (dest / "python" / "packages" / "np.py").is_file()   # paquets des plugins (numpy)
+    assert (dest / "plugins" / "libbambu_networking.dylib").is_file()   # sinon dialogue « plugin réseau »
     assert not (dest / "log").exists()
     assert not (dest / "orca_plugins" / "old").exists()
     assert (dest / "preflight_selftest").is_dir()
@@ -44,8 +46,22 @@ def test_install_wheel_places_single_wheel(tmp_path: Path):
     _touch(whl)
     data = tmp_path / "data"
     _touch(data / "orca_plugins" / "orca-preflight" / "ancien-0.0.1-py3-none-any.whl")
-    ost.install_wheel(whl, data)
+    ost.install_wheel(whl, data, capabilities=["Preflight"])
     assert [p.name for p in (data / "orca_plugins" / "orca-preflight").glob("*.whl")] == [whl.name]
+
+
+def test_install_wheel_enables_plugin(tmp_path: Path):
+    """Orca désactive un plugin local inconnu : l'état d'installation doit l'activer, threading compris."""
+    import json
+    whl = tmp_path / "p-0.1.0-py3-none-any.whl"
+    _touch(whl)
+    ost.install_wheel(whl, tmp_path / "data", "orca-preflight", capabilities=["Preflight"], version="0.1.0")
+    st = json.loads((tmp_path / "data" / "orca_plugins" / "orca-preflight" / ".install_state.json").read_text())
+    assert st["enabled"] is True
+    assert st["capabilities"] == [{"Preflight": True}]
+    assert st["permissions"]["threading"] is True
+    assert st["installed_from"] == "local" and st["installed_version"] == "0.1.0"
+    assert st["plugin_name"] == "orca-preflight"
 
 
 class FakeProc:

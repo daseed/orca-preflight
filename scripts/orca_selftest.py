@@ -4,6 +4,7 @@ Voir docs/superpowers/specs/2026-12-10-auto-test-orca-design.md. Ne touche jamai
 (lecture seule de quelques fichiers pour la copie) et ne tue que le processus Orca qu'il a lancé."""
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -15,7 +16,8 @@ from typing import Literal, Protocol
 ROOT = Path(__file__).resolve().parents[1]
 ORCA_BIN = os.environ.get("ORCA_BIN", "/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer")
 USER_DATADIR = Path.home() / "Library" / "Application Support" / "OrcaSlicer"
-COPIED = ("OrcaSlicer.conf", "user", "system", "python")   # presets + paquets Python des plugins (numpy)
+# presets, paquets Python des plugins (numpy) et plugin réseau Bambu (sinon Orca ouvre un dialogue d'installation)
+COPIED = ("OrcaSlicer.conf", "user", "system", "python", "plugins")
 SELFTEST_DIR = "preflight_selftest"
 PLUGIN_NAME = "orca-preflight"
 
@@ -35,21 +37,26 @@ def prepare_datadir(src: Path, dest: Path) -> None:
     dest.mkdir(parents=True, exist_ok=True)
     for name in COPIED:
         s = src / name
-        if s.is_dir():
-            shutil.copytree(s, dest / name, dirs_exist_ok=True)
-        elif s.is_file():
-            shutil.copy2(s, dest / name)
+        if s.exists():   # cp -c : clone APFS, instantané et sans place disque (plugins/ pèse ~200 Mo)
+            subprocess.run(["cp", "-cR", str(s), str(dest / name)], check=True, capture_output=True)
     (dest / SELFTEST_DIR).mkdir(exist_ok=True)
 
 
-def install_wheel(wheel: Path, datadir: Path, name: str = PLUGIN_NAME) -> None:
-    """Un seul wheel par dossier de plugin (Orca refuse un dossier qui en contient plusieurs)."""
+def install_wheel(wheel: Path, datadir: Path, name: str = PLUGIN_NAME, *, capabilities: list[str],
+                  version: str = "0.1.0") -> None:
+    """Un seul wheel par dossier de plugin (Orca refuse un dossier qui en contient plusieurs). Orca désactive un
+    plugin local qu'il découvre : l'état d'installation l'active d'emblée, avec la permission threading."""
     d = datadir / "orca_plugins" / name
     d.mkdir(parents=True, exist_ok=True)
     for old in d.glob("*.whl"):
         old.unlink()
     shutil.rmtree(d / "__whl_extracted__", ignore_errors=True)
     shutil.copy2(wheel, d / wheel.name)
+    state = {"capabilities": [{c: True} for c in capabilities], "enabled": True, "installed_from": "local",
+             "installed_version": version, "plugin_name": name,
+             "permissions": {"events": ["FsReadWrite:open"], "fs_read": [], "fs_readwrite": [], "full_access": False,
+                             "network_http": [], "network_socket": [], "process": [], "threading": True}}
+    (d / ".install_state.json").write_text(json.dumps(state, indent=2))
 
 
 def build_wheel(outdir: Path, selftest: bool) -> Path:
