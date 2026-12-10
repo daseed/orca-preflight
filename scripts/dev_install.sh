@@ -14,6 +14,9 @@ echo "Wheel : $WHL"
 
 mkdir -p "$DEST"
 find "$DEST" -maxdepth 1 -name '*.whl' -delete     # Orca refuse un dossier contenant plusieurs .whl
+# Orca 2.5.3 n'extrait le wheel que si __whl_extracted__ est absent (PythonInterpreter.cpp) :
+# sans ça, il garde l'ancien code à version égale.
+rm -rf "$DEST/__whl_extracted__"
 cp "$WHL" "$DEST/"
 echo "Installé dans : $DEST"
 
