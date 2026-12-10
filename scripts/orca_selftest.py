@@ -15,7 +15,7 @@ from typing import Literal, Protocol
 ROOT = Path(__file__).resolve().parents[1]
 ORCA_BIN = os.environ.get("ORCA_BIN", "/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer")
 USER_DATADIR = Path.home() / "Library" / "Application Support" / "OrcaSlicer"
-COPIED = ("OrcaSlicer.conf", "user", "system")   # de quoi retrouver imprimantes et presets, rien d'autre
+COPIED = ("OrcaSlicer.conf", "user", "system", "python")   # presets + paquets Python des plugins (numpy)
 SELFTEST_DIR = "preflight_selftest"
 PLUGIN_NAME = "orca-preflight"
 
