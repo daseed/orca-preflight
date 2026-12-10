@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Tipo de borda",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Auto",
+        "brim_ears": "Orelha de rato",
+        "painted": "Pintado",
+        "outer_only": "Somente borda externa",
+        "inner_only": "Somente borda interna",
+        "outer_and_inner": "Borda externa e interna",
+        "no_brim": "Sem borda",
+        "leading_edge_only": "Somente bordo de ataque"
+      }
+    },
+    "brim_width": {
+      "label": "Largura da borda",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Ativar suporte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Não",
+        "1": "Sim"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Velocidade da ventoinha",
+      "qualifier": "Limiar de velocidade máxima da ventoinha",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Parede interna",
+      "qualifier": "Velocidade",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Tipo de alisamento",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Sem alisamento",
+        "top": "Todas as superfícies superiores",
+        "topmost": "Apenas superfície superior mais alta",
+        "solid": "Todas as camadas sólidas"
+      }
+    },
+    "layer_height": {
+      "label": "Altura da camada",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Parede externa",
+      "qualifier": "Aceleração",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Parede externa",
+      "qualifier": "Velocidade",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Tipo",
+      "qualifier": "Suporte",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (automático)",
+        "tree(auto)": "Árvore (automático)",
+        "normal(manual)": "Normal (manual)",
+        "tree(manual)": "Árvore (manual)"
+      }
+    }
+  }
+}

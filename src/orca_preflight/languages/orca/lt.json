@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Krašto tipas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automatiškai",
+        "brim_ears": "Kampų fiksatoriai („Pelės ausys“)",
+        "painted": "Piešta",
+        "outer_only": "Tik išorinis kraštas",
+        "inner_only": "Tik vidinis kraštas",
+        "outer_and_inner": "Išorinis ir vidinis kraštai",
+        "no_brim": "Nėra krašto",
+        "leading_edge_only": "Tik priekinė briauna"
+      }
+    },
+    "brim_width": {
+      "label": "Krašto plotis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Įgalinti atramas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Ventiliatoriaus greitis",
+      "qualifier": "Maks ventiliatoriaus greičio riba",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Vidinė sienelė",
+      "qualifier": "Greitis",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Lyginimo tipas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Nėra lyginimo",
+        "top": "Visi viršutiniai paviršiai",
+        "topmost": "Tik viršutinis paviršius",
+        "solid": "Visi vientisi sluoksniai"
+      }
+    },
+    "layer_height": {
+      "label": "Sluoksnio aukštis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Išorinė sienelė",
+      "qualifier": "Pagreitis",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Išorinė sienelė",
+      "qualifier": "Greitis",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Tipas",
+      "qualifier": "Atramos",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Įprastas (auto)",
+        "tree(auto)": "Medis (auto)",
+        "normal(manual)": "Įprastas (rankinis)",
+        "tree(manual)": "Medis (rankinis)"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "English",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Object-specific setting: fix it in the object's settings.",
+    "limited_by": "Limited by the {profile} in slot {slot}.",
+    "same_fix_as": "Same fix as: {title}",
+    "filament_conflict": "The loaded filaments require incompatible ranges for this setting.",
+    "model_unavailable": "Model analysis unavailable (numpy missing).",
+    "baseline_title": "{label}: {cur} vs {ref} in the original preset ({pct}% away)",
+    "baseline_reason": "For information: the value meets the chosen level, but is far from the manufacturer's value for this machine and filament; make sure it is intentional.",
+    "shared_preset": "Preset {name} is shared by slots {slots}: the change affects all of them.",
+    "filament_deferred": "Only one filament preset is changed per apply: {done} was fixed. Save it (disk icon in Filament), then re-run the analysis and apply again to fix {pending}.",
+    "slot_label": "slot {slot} (\"{name}\")",
+    "finding_slot": "Slot {slot} · {name}",
+    "slot_only": "slot {slot}",
+    "filament_save_first": "Fix for {pending} not applied: first save the filament preset \"{name}\" (disk icon in Filament), then re-run the analysis. Otherwise Orca offers to transfer its changes, which would undo the previous fix.",
+    "machine_limit": "The machine limits prevent reaching the advised range: nothing is proposed.",
+    "tab_check": "Check",
+    "tab_rules": "Rules",
+    "level": "Quality level",
+    "level_standard": "Standard",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Blocking",
+    "sev_advised": "Advised",
+    "sev_info": "Info",
+    "btn_analyze": "Analyze",
+    "btn_apply": "Apply selection",
+    "btn_save": "Save",
+    "btn_reset_rule": "Reset",
+    "btn_reset_profile": "Reset profile",
+    "btn_cancel": "Cancel",
+    "analyzing": "Analyzing…",
+    "applying": "Applying…",
+    "no_findings": "No issue found for this level.",
+    "current": "Current",
+    "proposed": "Proposed",
+    "header_process": "Process: {name}",
+    "header_slot": "Slot {slot}: {name} → profile {profile}",
+    "stale": "Settings or plate changed: run the analysis again.",
+    "apply_done": "{n} setting(s) changed (unsaved, orange in Orca).",
+    "apply_failed": "{n} fix(es) rejected by Orca.",
+    "unsaved_confirm": "Rule changes are not saved. Discard them?",
+    "rules_saved": "Rules saved.",
+    "rules_invalid": "Some values are invalid: fix the cells in red.",
+    "rules_profile": "Check profile",
+    "rules_chain": "Inherits from: {chain}",
+    "col_rule": "Rule",
+    "col_min": "min",
+    "col_max": "max",
+    "col_severity": "Severity",
+    "col_enabled": "On",
+    "inherited_from": "inherited from {profile}",
+    "modified": "modified",
+    "model_profile": "Model rules",
+    "error": "Error: {message}"
+  },
+  "validation": {
+    "unknown_severity": "unknown severity",
+    "bool_expected": "true or false expected",
+    "levels_locked": "levels cannot be changed here",
+    "levels_format": "invalid levels format",
+    "unknown_level": "unknown level",
+    "positive_expected": "positive value expected",
+    "nozzle_fraction": "fraction of the nozzle diameter expected (≤ 1)",
+    "min_gt_max": "min greater than max"
+  },
+  "profiles": {
+    "default": "Default",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Layer height",
+        "title": "Layer height does not match the target level",
+        "reason": "Layer height sets detail and how visible the layers are: it must match the chosen quality level, relative to the nozzle diameter."
+      },
+      "outer_wall_speed": {
+        "label": "Outer wall speed",
+        "title": "Outer wall too fast for this level",
+        "reason": "The outer wall is the visible surface: printing it slower gives smoother, more accurate sides."
+      },
+      "inner_wall_speed": {
+        "label": "Inner wall speed",
+        "title": "Inner walls too fast for this level",
+        "reason": "Inner walls printed too fast cause vibrations and flow variations that show through the outer wall."
+      },
+      "outer_wall_acceleration": {
+        "label": "Outer wall acceleration",
+        "title": "Outer wall acceleration too high",
+        "reason": "High acceleration causes ripples (ghosting) around corners and details."
+      },
+      "ironing_standard": {
+        "label": "Ironing",
+        "title": "Ironing enabled at Standard quality",
+        "reason": "Ironing passes over top surfaces again and noticeably lengthens the print; at Standard quality it is rarely worth it."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Part cooling fan (max)",
+        "title": "Cooling not suited to this filament",
+        "reason": "ABS and ASA shrink as they cool: strong cooling causes cracks and warping."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Part cooling fan (max)",
+        "title": "Cooling not suited to this filament",
+        "reason": "Over-cooled PETG bonds poorly between layers; under-cooled, it strings and sags."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Outer wall too fast for Silk PLA",
+        "reason": "Silk's shine comes from slow, steady extrusion: too fast and the surface turns dull and streaky."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Part cooling fan (max)",
+        "title": "Cooling not suited to this filament",
+        "reason": "PLA needs strong cooling to set overhangs and small details."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Part cooling fan (max)",
+        "title": "Cooling not suited to this filament",
+        "reason": "Flexible TPU needs cooling to keep its shape while printing."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Supports",
+        "title": "Supports disabled, {angle}° overhangs detected",
+        "reason": "Without supports, these overhanging areas will sag or fail during the print."
+      },
+      "small_contact_no_brim": {
+        "label": "Brim",
+        "title": "Small bed contact area without a brim",
+        "reason": "With little contact area the part may detach or tip over; a brim widens its footprint."
+      },
+      "tall_thin": {
+        "label": "Tall, thin part",
+        "title": "Tall, thin part without a brim",
+        "reason": "A slender part wobbles under the nozzle and can break loose mid-print; a brim steadies it."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Tall, thin part (auto brim)",
+        "title": "Tall, thin part with an automatic brim",
+        "reason": "In Auto mode, Orca may add no brim, or too narrow a one, under a slender part; a 5 mm brim steadies it."
+      },
+      "flat_top_no_ironing": {
+        "label": "Ironing",
+        "title": "Large flat top surface without ironing",
+        "reason": "At UHQ quality, ironing makes large flat top surfaces much smoother."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Enable support",
+    "support_type": "Support type",
+    "brim_type": "Brim type",
+    "brim_width": "Brim width",
+    "ironing_type": "Ironing type",
+    "fan_max_speed": "Fan speed (max fan speed threshold)",
+    "layer_height": "Layer height",
+    "outer_wall_speed": "Outer wall (speed)",
+    "inner_wall_speed": "Inner wall (speed)",
+    "outer_wall_acceleration": "Outer wall (acceleration)"
+  }
+}

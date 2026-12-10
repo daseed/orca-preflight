@@ -38,8 +38,31 @@ def test_analyze_posts_findings(ctl):
     assert a["cmd"] == "analysis" and a["header"]["process"] == "0.20mm Standard @BBL X1C"
     f = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
     assert f["severity"] == "advised" or f["severity"] in ("blocking", "info")
-    assert f["checkable"] is True and f["proposed"] == "60" and set(f) >= {"id", "title", "reason", "current", "note",
-                                                                          "object_name", "checked"}
+    assert f["checkable"] is True and set(f) >= {"id", "title", "reason", "note", "object_name", "checked"}
+    assert f["changes"] == [{"key": "outer_wall_speed", "text": "Paroi extérieure (vitesse) : 200 → 60 mm/s"}]
+    assert "current" not in f and "proposed" not in f
+
+
+def test_apply_failure_carries_readable_label(ctl, x1c):
+    c, posted = ctl
+    a = _analysis(c, posted)
+    ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    x1c.fail_commit_for.add("process")
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [ows["id"]]})
+    res = next(p for p in posted if p["cmd"] == "apply_result")
+    assert res["failed"] and res["failed"][0]["key"] == "outer_wall_speed"
+    assert res["failed"][0]["text"] == "Paroi extérieure (vitesse) : invalid value"
+
+
+def test_apply_failure_text_in_english(x1c):
+    posted = []
+    c = Controller(orca, posted.append, lambda fn: fn(), "en")
+    a = _analysis(c, posted)
+    ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    x1c.fail_commit_for.add("process")
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [ows["id"]]})
+    res = next(p for p in posted if p["cmd"] == "apply_result")
+    assert res["failed"][0]["text"] == "Outer wall (speed): invalid value"
 
 
 def test_apply_only_checked_checkable_findings(ctl, x1c):
@@ -99,7 +122,8 @@ def test_rules_save_invalid_reports_cells(ctl):
     c, posted = ctl
     c.handle({"cmd": "rules_save", "profile_id": "petg",
               "changes": {"fan_max_speed": {"levels": {"hq": {"min": 90, "max": 20}}}}})
-    assert posted[-1]["cmd"] == "rules_error" and "petg/fan_max_speed/hq" in posted[-1]["errors"]
+    assert posted[-1]["cmd"] == "rules_error"
+    assert posted[-1]["errors"] == {"petg/fan_max_speed/hq": "min supérieur à max"}
     assert Prefs(orca.host.plugin.storage()).overlay() == {}
 
 
@@ -277,3 +301,18 @@ def test_filament_finding_names_its_slot_and_preset(ctl, x1c):
     fan = next(f for f in a["findings"] if f["key"] == "fan_max_speed")
     assert fan["filament"] == "Slot 2 · " + x1c.filaments[1].name
     assert all(f["filament"] is None for f in a["findings"] if f["key"] == "outer_wall_speed")
+
+
+
+def test_untranslated_orca_language_shows_orca_setting_names(x1c):
+    from orca_preflight import i18n, languages
+    x1c.language = "hu_HU"
+    posted = []
+    c = Controller(orca, posted.append, lambda fn: fn(), lambda: i18n.lang_from(orca.host.app_info()["language"]))
+    c.handle({"cmd": "init"})
+    assert posted[-1]["lang"] == "hu" and posted[-1]["ui"]["tab_rules"] == "Rules"   # interface : anglais
+    a = _analysis(c, posted)
+    f = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    hu = languages.orca("hu")["settings"]["outer_wall_speed"]
+    assert f["changes"][0]["text"].startswith(f"{hu['label']} ({hu['qualifier']}): ")   # réglage : hongrois
+    assert f["title"] == "Outer wall too fast for this level"

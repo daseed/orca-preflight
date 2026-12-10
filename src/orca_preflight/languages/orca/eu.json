@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Itsaspen ertz mota",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automatikoki",
+        "brim_ears": "Saguaren belarria",
+        "painted": "Margotua",
+        "outer_only": "Kanpoaldeko itsaspen ertza soilik",
+        "inner_only": "Barrualdeko itsaspen ertza soilik",
+        "outer_and_inner": "Kanpoaldeko eta barrualdeko itsaspen ertzak",
+        "no_brim": "Itsaspen ertzik gabe",
+        "leading_edge_only": "Aurreko ertza soilik"
+      }
+    },
+    "brim_width": {
+      "label": "Itsaspen ertzaren zabalera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Gaitu euskarria",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Haizagailuaren abiadura",
+      "qualifier": "Haizagailuaren geh. abiadura-atalasea",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Barruko horma",
+      "qualifier": "Abiadura",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Lisatze mota",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Lisatzerik ez",
+        "top": "Goiko gainazal guztiak",
+        "topmost": "Goikoeneko gainazala bakarrik",
+        "solid": "Geruza solido guztiak"
+      }
+    },
+    "layer_height": {
+      "label": "Geruza-altuera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Kanpoko horma",
+      "qualifier": "Azelerazioa",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Kanpoko horma",
+      "qualifier": "Abiadura",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Mota",
+      "qualifier": "Euskarria",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normala (auto)",
+        "tree(auto)": "Zuhaitza (auto)",
+        "normal(manual)": "Normala (eskuz)",
+        "tree(manual)": "Zuhaitza (eskuz)"
+      }
+    }
+  }
+}

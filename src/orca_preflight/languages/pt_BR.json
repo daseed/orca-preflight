@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Português (Brasil)",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Configuração própria do objeto: corrija nas configurações do objeto.",
+    "limited_by": "Limitado pela predefinição {profile} do slot {slot}.",
+    "same_fix_as": "Mesma correção que: {title}",
+    "filament_conflict": "Os filamentos carregados exigem faixas incompatíveis para esta configuração.",
+    "model_unavailable": "Análise do modelo indisponível (numpy ausente).",
+    "baseline_title": "{label}: {cur} contra {ref} na predefinição original (diferença de {pct}%)",
+    "baseline_reason": "Para informação: o valor respeita o nível escolhido, mas se afasta muito do previsto pelo fabricante para esta impressora e este filamento; verifique se é intencional.",
+    "shared_preset": "A predefinição {name} é compartilhada pelos slots {slots}: a alteração afeta todos.",
+    "filament_deferred": "Só uma predefinição de filamento é alterada por aplicação: {done} foi corrigido. Salve-a (ícone de disquete em Filamento), depois refaça a análise e aplique de novo para corrigir {pending}.",
+    "slot_label": "slot {slot} (“{name}”)",
+    "finding_slot": "Slot {slot} · {name}",
+    "slot_only": "slot {slot}",
+    "filament_save_first": "Correção de {pending} não aplicada: primeiro salve a predefinição de filamento “{name}” (ícone de disquete em Filamento) e refaça a análise. Caso contrário, o Orca oferece transferir as alterações, o que desfaria a correção anterior.",
+    "machine_limit": "Os limites da impressora impedem atingir a faixa recomendada: nada é proposto.",
+    "tab_check": "Verificar",
+    "tab_rules": "Regras",
+    "level": "Nível de qualidade",
+    "level_standard": "Padrão",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Bloqueante",
+    "sev_advised": "Recomendado",
+    "sev_info": "Info",
+    "btn_analyze": "Analisar",
+    "btn_apply": "Aplicar a seleção",
+    "btn_save": "Salvar",
+    "btn_reset_rule": "Redefinir",
+    "btn_reset_profile": "Redefinir o perfil",
+    "btn_cancel": "Cancelar",
+    "analyzing": "Analisando…",
+    "applying": "Aplicando…",
+    "no_findings": "Nenhum problema encontrado para este nível.",
+    "current": "Atual",
+    "proposed": "Proposto",
+    "header_process": "Processo: {name}",
+    "header_slot": "Slot {slot}: {name} → perfil {profile}",
+    "stale": "Configurações ou placa alteradas: refaça a análise.",
+    "apply_done": "{n} configuração(ões) alterada(s) (não salvas, em laranja no Orca).",
+    "apply_failed": "{n} correção(ões) recusada(s) pelo Orca.",
+    "unsaved_confirm": "As alterações nas regras não foram salvas. Descartá-las?",
+    "rules_saved": "Regras salvas.",
+    "rules_invalid": "Alguns valores são inválidos: corrija as células em vermelho.",
+    "rules_profile": "Perfil de verificação",
+    "rules_chain": "Herda de: {chain}",
+    "col_rule": "Regra",
+    "col_min": "mín",
+    "col_max": "máx",
+    "col_severity": "Gravidade",
+    "col_enabled": "Ativa",
+    "inherited_from": "herdado de {profile}",
+    "modified": "modificado",
+    "model_profile": "Regras do modelo",
+    "error": "Erro: {message}"
+  },
+  "validation": {
+    "unknown_severity": "gravidade desconhecida",
+    "bool_expected": "esperado verdadeiro ou falso",
+    "levels_locked": "níveis não editáveis aqui",
+    "levels_format": "formato de níveis inválido",
+    "unknown_level": "nível desconhecido",
+    "positive_expected": "esperado um valor positivo",
+    "nozzle_fraction": "esperada uma fração do diâmetro do bico (≤ 1)",
+    "min_gt_max": "mín maior que máx"
+  },
+  "profiles": {
+    "default": "Padrão",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Altura da camada",
+        "title": "Altura da camada inadequada para o nível escolhido",
+        "reason": "A altura da camada define a finura dos detalhes e a visibilidade das camadas: deve corresponder ao nível de qualidade escolhido, em proporção ao diâmetro do bico."
+      },
+      "outer_wall_speed": {
+        "label": "Velocidade da parede externa",
+        "title": "Parede externa rápida demais para este nível",
+        "reason": "A parede externa é a superfície visível: imprimi-la mais devagar dá laterais mais lisas e precisas."
+      },
+      "inner_wall_speed": {
+        "label": "Velocidade das paredes internas",
+        "title": "Paredes internas rápidas demais para este nível",
+        "reason": "Paredes internas rápidas demais causam vibrações e variações de fluxo que aparecem através da parede externa."
+      },
+      "outer_wall_acceleration": {
+        "label": "Aceleração da parede externa",
+        "title": "Aceleração da parede externa alta demais",
+        "reason": "Uma aceleração alta causa ondulações (ghosting) em torno dos cantos e detalhes."
+      },
+      "ironing_standard": {
+        "label": "Alisamento",
+        "title": "Alisamento ativado na qualidade Padrão",
+        "reason": "O alisamento passa de novo sobre as superfícies superiores e alonga bastante a impressão; na qualidade Padrão raramente compensa."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Ventoinha de resfriamento (máx.)",
+        "title": "Resfriamento inadequado para este filamento",
+        "reason": "ABS e ASA encolhem ao esfriar: um resfriamento forte causa rachaduras e empenamento."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Ventoinha de resfriamento (máx.)",
+        "title": "Resfriamento inadequado para este filamento",
+        "reason": "Resfriado demais, o PETG adere mal entre camadas; resfriado de menos, forma fios e cede."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Parede externa rápida demais para PLA Silk",
+        "reason": "O brilho do Silk vem de uma extrusão lenta e regular: rápido demais, a superfície fica fosca e com estrias."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Ventoinha de resfriamento (máx.)",
+        "title": "Resfriamento inadequado para este filamento",
+        "reason": "O PLA precisa de resfriamento forte para firmar saliências e pequenos detalhes."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Ventoinha de resfriamento (máx.)",
+        "title": "Resfriamento inadequado para este filamento",
+        "reason": "O TPU flexível precisa de resfriamento para manter a forma durante a impressão."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Suportes",
+        "title": "Suportes desativados, saliências de {angle}° detectadas",
+        "reason": "Sem suportes, essas áreas em balanço vão ceder ou falhar durante a impressão."
+      },
+      "small_contact_no_brim": {
+        "label": "Borda",
+        "title": "Pouca área de contato com a mesa, sem borda",
+        "reason": "Com pouca área de contato a peça pode se soltar ou tombar; uma borda amplia sua base."
+      },
+      "tall_thin": {
+        "label": "Peça alta e fina",
+        "title": "Peça alta e fina sem borda",
+        "reason": "Uma peça esbelta balança sob o bico e pode se soltar durante a impressão; uma borda a estabiliza."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Peça alta e fina (borda automática)",
+        "title": "Peça alta e fina com borda automática",
+        "reason": "No modo Auto, o Orca pode não adicionar borda, ou uma estreita demais, sob uma peça esbelta; uma borda de 5 mm a estabiliza."
+      },
+      "flat_top_no_ironing": {
+        "label": "Alisamento",
+        "title": "Grande superfície superior plana sem alisamento",
+        "reason": "Na qualidade UHQ, o alisamento deixa as grandes superfícies superiores planas muito mais lisas."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Ativar suporte",
+    "support_type": "Tipo de suporte",
+    "brim_type": "Tipo de borda",
+    "brim_width": "Largura da borda",
+    "ironing_type": "Tipo de alisamento",
+    "fan_max_speed": "Velocidade da ventoinha (limiar máximo)",
+    "layer_height": "Altura da camada",
+    "outer_wall_speed": "Parede externa (velocidade)",
+    "inner_wall_speed": "Parede interna (velocidade)",
+    "outer_wall_acceleration": "Parede externa (aceleração)"
+  }
+}

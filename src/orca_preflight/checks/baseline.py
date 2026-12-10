@@ -73,5 +73,5 @@ def _compare(rule, rules, raw, raw_ref, level, snap, lang, target, slot) -> Find
                                   cur=values.format_number(cur, rule.decimals),
                                   ref=values.format_number(ref, rule.decimals)),
                      reason=i18n.t(lang, "baseline_reason"))
-    f.current = None
+    f.changes = []
     return f

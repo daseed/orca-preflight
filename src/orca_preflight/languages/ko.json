@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "한국어",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "객체별 설정입니다. 객체 설정에서 수정하세요.",
+    "limited_by": "슬롯 {slot}의 {profile} 프로필에 의해 제한됩니다.",
+    "same_fix_as": "다음과 같은 수정: {title}",
+    "filament_conflict": "장착된 필라멘트들이 이 설정에 서로 맞지 않는 범위를 요구합니다.",
+    "model_unavailable": "모델 분석을 사용할 수 없습니다(numpy 없음).",
+    "baseline_title": "{label}: 원래 사전 설정은 {ref}, 현재 {cur} ({pct}% 차이)",
+    "baseline_reason": "참고: 값은 선택한 수준을 충족하지만, 이 프린터와 필라멘트에 대해 제조사가 정한 값과 크게 다릅니다. 의도한 설정인지 확인하세요.",
+    "shared_preset": "사전 설정 {name}은(는) 슬롯 {slots}에서 공유됩니다. 변경 사항이 모두에 적용됩니다.",
+    "filament_deferred": "한 번 적용할 때 필라멘트 사전 설정은 하나만 변경됩니다. {done}을(를) 수정했습니다. 저장(필라멘트의 디스크 아이콘)한 뒤 다시 분석하고 한 번 더 적용하여 {pending}을(를) 수정하세요.",
+    "slot_label": "슬롯 {slot}(\"{name}\")",
+    "finding_slot": "슬롯 {slot} · {name}",
+    "slot_only": "슬롯 {slot}",
+    "filament_save_first": "{pending}에 대한 수정이 적용되지 않았습니다. 먼저 필라멘트 사전 설정 \"{name}\"을(를) 저장(필라멘트의 디스크 아이콘)한 뒤 다시 분석하세요. 그렇지 않으면 Orca가 변경 사항 이전을 제안하며, 이전 수정이 취소됩니다.",
+    "machine_limit": "프린터의 한계로 권장 범위에 도달할 수 없습니다. 제안할 내용이 없습니다.",
+    "tab_check": "점검",
+    "tab_rules": "규칙",
+    "level": "품질 수준",
+    "level_standard": "표준",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "차단",
+    "sev_advised": "권장",
+    "sev_info": "정보",
+    "btn_analyze": "분석",
+    "btn_apply": "선택 항목 적용",
+    "btn_save": "저장",
+    "btn_reset_rule": "초기화",
+    "btn_reset_profile": "프로필 초기화",
+    "btn_cancel": "취소",
+    "analyzing": "분석 중…",
+    "applying": "적용 중…",
+    "no_findings": "이 수준에서는 문제가 발견되지 않았습니다.",
+    "current": "현재",
+    "proposed": "제안",
+    "header_process": "프로세스: {name}",
+    "header_slot": "슬롯 {slot}: {name} → 프로필 {profile}",
+    "stale": "설정 또는 플레이트가 변경되었습니다. 다시 분석하세요.",
+    "apply_done": "{n}개 설정을 변경했습니다(저장되지 않음, Orca에서 주황색으로 표시).",
+    "apply_failed": "{n}개 수정이 Orca에서 거부되었습니다.",
+    "unsaved_confirm": "규칙 변경 사항이 저장되지 않았습니다. 버리시겠습니까?",
+    "rules_saved": "규칙을 저장했습니다.",
+    "rules_invalid": "일부 값이 잘못되었습니다. 빨간색 셀을 수정하세요.",
+    "rules_profile": "점검 프로필",
+    "rules_chain": "상속 원본: {chain}",
+    "col_rule": "규칙",
+    "col_min": "최소",
+    "col_max": "최대",
+    "col_severity": "심각도",
+    "col_enabled": "사용",
+    "inherited_from": "{profile}에서 상속됨",
+    "modified": "수정됨",
+    "model_profile": "모델 규칙",
+    "error": "오류: {message}"
+  },
+  "validation": {
+    "unknown_severity": "알 수 없는 심각도",
+    "bool_expected": "참 또는 거짓이 필요합니다",
+    "levels_locked": "여기서는 수준을 변경할 수 없습니다",
+    "levels_format": "잘못된 수준 형식",
+    "unknown_level": "알 수 없는 수준",
+    "positive_expected": "양수 값이 필요합니다",
+    "nozzle_fraction": "노즐 직경에 대한 비율이 필요합니다(≤ 1)",
+    "min_gt_max": "최소가 최대보다 큽니다"
+  },
+  "profiles": {
+    "default": "기본",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "레이어 높이",
+        "title": "레이어 높이가 선택한 수준에 맞지 않습니다",
+        "reason": "레이어 높이는 디테일의 정밀도와 레이어가 보이는 정도를 결정합니다. 노즐 직경에 비례하여 선택한 품질 수준에 맞아야 합니다."
+      },
+      "outer_wall_speed": {
+        "label": "외벽 속도",
+        "title": "이 수준에 비해 외벽이 너무 빠릅니다",
+        "reason": "외벽은 눈에 보이는 표면입니다. 더 천천히 출력하면 측면이 더 매끄럽고 정확해집니다."
+      },
+      "inner_wall_speed": {
+        "label": "내벽 속도",
+        "title": "이 수준에 비해 내벽이 너무 빠릅니다",
+        "reason": "내벽을 너무 빠르게 출력하면 진동과 유량 변동이 생겨 외벽을 통해 드러납니다."
+      },
+      "outer_wall_acceleration": {
+        "label": "외벽 가속도",
+        "title": "외벽 가속도가 너무 높습니다",
+        "reason": "높은 가속도는 모서리와 디테일 주변에 물결무늬(고스팅)를 만듭니다."
+      },
+      "ironing_standard": {
+        "label": "다림질",
+        "title": "표준 품질에서 다림질이 켜져 있습니다",
+        "reason": "다림질은 상단 표면을 한 번 더 지나가므로 출력 시간이 크게 늘어납니다. 표준 품질에서는 거의 가치가 없습니다."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "부품 냉각 팬(최대)",
+        "title": "이 필라멘트에 맞지 않는 냉각입니다",
+        "reason": "ABS와 ASA는 식으면서 수축합니다. 강한 냉각은 균열과 뒤틀림을 일으킵니다."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "부품 냉각 팬(최대)",
+        "title": "이 필라멘트에 맞지 않는 냉각입니다",
+        "reason": "PETG는 너무 많이 냉각하면 레이어 간 접착이 약해지고, 너무 적게 냉각하면 실이 생기고 처집니다."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "실크 PLA에 비해 외벽이 너무 빠릅니다",
+        "reason": "실크의 광택은 느리고 고른 압출에서 나옵니다. 너무 빠르면 표면이 탁해지고 줄무늬가 생깁니다."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "부품 냉각 팬(최대)",
+        "title": "이 필라멘트에 맞지 않는 냉각입니다",
+        "reason": "PLA는 오버행과 작은 디테일을 굳히기 위해 강한 냉각이 필요합니다."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "부품 냉각 팬(최대)",
+        "title": "이 필라멘트에 맞지 않는 냉각입니다",
+        "reason": "유연한 TPU는 출력 중 형태를 유지하기 위해 냉각이 필요합니다."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "서포트",
+        "title": "서포트가 꺼져 있고 {angle}° 오버행이 감지되었습니다",
+        "reason": "서포트가 없으면 이 오버행 부분은 출력 중에 처지거나 실패합니다."
+      },
+      "small_contact_no_brim": {
+        "label": "브림",
+        "title": "베드 접촉 면적이 작은데 브림이 없습니다",
+        "reason": "접촉 면적이 작으면 부품이 떨어지거나 넘어질 수 있습니다. 브림이 바닥 면을 넓혀 줍니다."
+      },
+      "tall_thin": {
+        "label": "높고 가는 부품",
+        "title": "브림 없는 높고 가는 부품",
+        "reason": "가는 부품은 노즐 아래에서 흔들리고 출력 중에 떨어질 수 있습니다. 브림이 안정시켜 줍니다."
+      },
+      "tall_thin_auto_brim": {
+        "label": "높고 가는 부품(자동 브림)",
+        "title": "자동 브림을 사용하는 높고 가는 부품",
+        "reason": "자동 모드에서 Orca는 가는 부품 아래에 브림을 넣지 않거나 너무 좁게 넣을 수 있습니다. 5 mm 브림이 안정시켜 줍니다."
+      },
+      "flat_top_no_ironing": {
+        "label": "다림질",
+        "title": "다림질 없는 넓고 평평한 상단 표면",
+        "reason": "UHQ 품질에서는 다림질로 넓고 평평한 상단 표면이 훨씬 매끄러워집니다."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "서포트 사용",
+    "support_type": "서포트 유형",
+    "brim_type": "브림 유형",
+    "brim_width": "브림 너비",
+    "ironing_type": "다림질 유형",
+    "fan_max_speed": "팬 속도(최대 임계값)",
+    "layer_height": "레이어 높이",
+    "outer_wall_speed": "외벽(속도)",
+    "inner_wall_speed": "내벽(속도)",
+    "outer_wall_acceleration": "외벽(가속도)"
+  }
+}

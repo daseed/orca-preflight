@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Type de bordure",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Auto",
+        "brim_ears": "Sur les angles uniquement",
+        "painted": "Peint",
+        "outer_only": "Bordure extérieure uniquement",
+        "inner_only": "Bordure intérieure uniquement",
+        "outer_and_inner": "Bordure extérieure et intérieure",
+        "no_brim": "Sans bord",
+        "leading_edge_only": "Bord d'attaque uniquement"
+      }
+    },
+    "brim_width": {
+      "label": "Largeur de la bordure",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Activer les supports",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Non",
+        "1": "Oui"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Vitesse du ventilateur",
+      "qualifier": "Seuil de vitesse maximale du ventilateur",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Paroi intérieure",
+      "qualifier": "Vitesse",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Type de lissage",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Pas de lissage",
+        "top": "Surfaces supérieures",
+        "topmost": "Surface la plus élevée",
+        "solid": "Toutes les couches pleines"
+      }
+    },
+    "layer_height": {
+      "label": "Hauteur de couche",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Paroi extérieure",
+      "qualifier": "Accélération",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Paroi extérieure",
+      "qualifier": "Vitesse",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Type",
+      "qualifier": "Supports",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (auto)",
+        "tree(auto)": "Arbre (auto)",
+        "normal(manual)": "Normal (manuel)",
+        "tree(manual)": "Arbre (manuel)"
+      }
+    }
+  }
+}

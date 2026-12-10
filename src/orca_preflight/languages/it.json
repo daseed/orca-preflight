@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Italiano",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Impostazione specifica dell'oggetto: correggila nelle impostazioni dell'oggetto.",
+    "limited_by": "Limitato dal profilo {profile} dello slot {slot}.",
+    "same_fix_as": "Stessa correzione di: {title}",
+    "filament_conflict": "I filamenti caricati richiedono intervalli incompatibili per questa impostazione.",
+    "model_unavailable": "Analisi del modello non disponibile (numpy mancante).",
+    "baseline_title": "{label}: {cur} contro {ref} nel profilo originale (scarto del {pct}%)",
+    "baseline_reason": "Per informazione: il valore rispetta il livello scelto, ma si discosta molto da quello previsto dal produttore per questa stampante e questo filamento; verifica che sia una scelta voluta.",
+    "shared_preset": "Il profilo {name} è condiviso dagli slot {slots}: la modifica li riguarda tutti.",
+    "filament_deferred": "Viene modificato un solo profilo filamento per applicazione: {done} è stato corretto. Salvalo (icona del dischetto in Filamento), poi rilancia l'analisi e applica di nuovo per correggere {pending}.",
+    "slot_label": "slot {slot} («{name}»)",
+    "finding_slot": "Slot {slot} · {name}",
+    "slot_only": "slot {slot}",
+    "filament_save_first": "Correzione di {pending} non applicata: salva prima il profilo filamento «{name}» (icona del dischetto in Filamento), poi rilancia l'analisi. Altrimenti Orca propone di trasferire le sue modifiche, annullando la correzione precedente.",
+    "machine_limit": "I limiti della stampante impediscono di raggiungere l'intervallo consigliato: non viene proposto nulla.",
+    "tab_check": "Verifica",
+    "tab_rules": "Regole",
+    "level": "Livello di qualità",
+    "level_standard": "Standard",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Bloccante",
+    "sev_advised": "Consigliato",
+    "sev_info": "Info",
+    "btn_analyze": "Analizza",
+    "btn_apply": "Applica la selezione",
+    "btn_save": "Salva",
+    "btn_reset_rule": "Reimposta",
+    "btn_reset_profile": "Reimposta il profilo",
+    "btn_cancel": "Annulla",
+    "analyzing": "Analisi in corso…",
+    "applying": "Applicazione in corso…",
+    "no_findings": "Nessun problema trovato per questo livello.",
+    "current": "Attuale",
+    "proposed": "Proposto",
+    "header_process": "Processo: {name}",
+    "header_slot": "Slot {slot}: {name} → profilo {profile}",
+    "stale": "Impostazioni o piatto modificati: rilancia l'analisi.",
+    "apply_done": "{n} impostazione/i modificata/e (non salvate, in arancione in Orca).",
+    "apply_failed": "{n} correzione/i rifiutata/e da Orca.",
+    "unsaved_confirm": "Le modifiche alle regole non sono salvate. Scartarle?",
+    "rules_saved": "Regole salvate.",
+    "rules_invalid": "Alcuni valori non sono validi: correggi le celle in rosso.",
+    "rules_profile": "Profilo di verifica",
+    "rules_chain": "Eredita da: {chain}",
+    "col_rule": "Regola",
+    "col_min": "min",
+    "col_max": "max",
+    "col_severity": "Gravità",
+    "col_enabled": "Attiva",
+    "inherited_from": "ereditato da {profile}",
+    "modified": "modificato",
+    "model_profile": "Regole del modello",
+    "error": "Errore: {message}"
+  },
+  "validation": {
+    "unknown_severity": "gravità sconosciuta",
+    "bool_expected": "atteso vero o falso",
+    "levels_locked": "livelli non modificabili qui",
+    "levels_format": "formato dei livelli non valido",
+    "unknown_level": "livello sconosciuto",
+    "positive_expected": "atteso un valore positivo",
+    "nozzle_fraction": "attesa una frazione del diametro dell'ugello (≤ 1)",
+    "min_gt_max": "min maggiore di max"
+  },
+  "profiles": {
+    "default": "Predefinito",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Altezza strato",
+        "title": "Altezza strato non adatta al livello scelto",
+        "reason": "L'altezza dello strato determina la finezza dei dettagli e la visibilità degli strati: deve corrispondere al livello di qualità scelto, in proporzione al diametro dell'ugello."
+      },
+      "outer_wall_speed": {
+        "label": "Velocità parete esterna",
+        "title": "Parete esterna troppo veloce per questo livello",
+        "reason": "La parete esterna è la superficie visibile: stamparla più lentamente dà fianchi più lisci e precisi."
+      },
+      "inner_wall_speed": {
+        "label": "Velocità pareti interne",
+        "title": "Pareti interne troppo veloci per questo livello",
+        "reason": "Pareti interne troppo veloci causano vibrazioni e variazioni di flusso che si vedono attraverso la parete esterna."
+      },
+      "outer_wall_acceleration": {
+        "label": "Accelerazione parete esterna",
+        "title": "Accelerazione della parete esterna troppo alta",
+        "reason": "Un'accelerazione elevata causa ondulazioni (ghosting) attorno agli angoli e ai dettagli."
+      },
+      "ironing_standard": {
+        "label": "Stiratura",
+        "title": "Stiratura attiva in qualità Standard",
+        "reason": "La stiratura ripassa sulle superfici superiori e allunga sensibilmente la stampa; in qualità Standard raramente ne vale la pena."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Ventola di raffreddamento (max)",
+        "title": "Raffreddamento non adatto a questo filamento",
+        "reason": "ABS e ASA si ritirano raffreddandosi: un raffreddamento forte causa crepe e deformazioni."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Ventola di raffreddamento (max)",
+        "title": "Raffreddamento non adatto a questo filamento",
+        "reason": "Troppo raffreddato, il PETG aderisce male tra gli strati; poco raffreddato, fa fili e cede."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Parete esterna troppo veloce per il PLA Silk",
+        "reason": "La lucentezza del Silk viene da un'estrusione lenta e regolare: troppo veloce, la superficie diventa opaca e striata."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Ventola di raffreddamento (max)",
+        "title": "Raffreddamento non adatto a questo filamento",
+        "reason": "Il PLA ha bisogno di un raffreddamento forte per fissare sporgenze e piccoli dettagli."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Ventola di raffreddamento (max)",
+        "title": "Raffreddamento non adatto a questo filamento",
+        "reason": "Il TPU flessibile ha bisogno di raffreddamento per mantenere la forma durante la stampa."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Supporti",
+        "title": "Supporti disattivati, sporgenze di {angle}° rilevate",
+        "reason": "Senza supporti, queste zone a sbalzo cederanno o falliranno durante la stampa."
+      },
+      "small_contact_no_brim": {
+        "label": "Tesa",
+        "title": "Piccola superficie di contatto senza tesa",
+        "reason": "Con poca superficie di contatto il pezzo può staccarsi o ribaltarsi; una tesa ne allarga la base."
+      },
+      "tall_thin": {
+        "label": "Pezzo alto e sottile",
+        "title": "Pezzo alto e sottile senza tesa",
+        "reason": "Un pezzo slanciato oscilla sotto l'ugello e può staccarsi durante la stampa; una tesa lo stabilizza."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Pezzo alto e sottile (tesa automatica)",
+        "title": "Pezzo alto e sottile con tesa automatica",
+        "reason": "In modalità Auto, Orca può non aggiungere alcuna tesa, o una troppo stretta, sotto un pezzo slanciato; una tesa di 5 mm lo stabilizza."
+      },
+      "flat_top_no_ironing": {
+        "label": "Stiratura",
+        "title": "Ampia superficie superiore piana senza stiratura",
+        "reason": "In qualità UHQ, la stiratura rende molto più lisce le ampie superfici superiori piane."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Abilita supporti",
+    "support_type": "Tipo di supporto",
+    "brim_type": "Tipo di tesa",
+    "brim_width": "Larghezza tesa",
+    "ironing_type": "Tipo di stiratura",
+    "fan_max_speed": "Velocità ventola (soglia massima)",
+    "layer_height": "Altezza strato",
+    "outer_wall_speed": "Parete esterna (velocità)",
+    "inner_wall_speed": "Parete interna (velocità)",
+    "outer_wall_acceleration": "Parete esterna (accelerazione)"
+  }
+}

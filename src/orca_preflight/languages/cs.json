@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Čeština",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Nastavení specifické pro objekt: opravte ho v nastavení objektu.",
+    "limited_by": "Omezeno profilem {profile} ve slotu {slot}.",
+    "same_fix_as": "Stejná oprava jako: {title}",
+    "filament_conflict": "Zavedené filamenty vyžadují pro toto nastavení neslučitelné rozsahy.",
+    "model_unavailable": "Analýza modelu není dostupná (chybí numpy).",
+    "baseline_title": "{label}: {cur} místo {ref} v původní předvolbě (odchylka {pct} %)",
+    "baseline_reason": "Pro informaci: hodnota odpovídá zvolené úrovni, ale výrazně se liší od hodnoty výrobce pro tuto tiskárnu a tento filament; ověřte, že jde o záměr.",
+    "shared_preset": "Předvolbu {name} sdílejí sloty {slots}: změna se týká všech.",
+    "filament_deferred": "Při jednom použití se mění jen jedna předvolba filamentu: opraveno {done}. Uložte ji (ikona diskety v části Filament), pak znovu spusťte analýzu a použijte znovu pro opravu {pending}.",
+    "slot_label": "slot {slot} („{name}“)",
+    "finding_slot": "Slot {slot} · {name}",
+    "slot_only": "slot {slot}",
+    "filament_save_first": "Oprava pro {pending} nebyla použita: nejprve uložte předvolbu filamentu „{name}“ (ikona diskety v části Filament) a znovu spusťte analýzu. Jinak Orca nabídne přenesení změn, což by zrušilo předchozí opravu.",
+    "machine_limit": "Limity tiskárny neumožňují dosáhnout doporučeného rozsahu: nic se nenavrhuje.",
+    "tab_check": "Kontrola",
+    "tab_rules": "Pravidla",
+    "level": "Úroveň kvality",
+    "level_standard": "Standard",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Blokující",
+    "sev_advised": "Doporučené",
+    "sev_info": "Info",
+    "btn_analyze": "Analyzovat",
+    "btn_apply": "Použít výběr",
+    "btn_save": "Uložit",
+    "btn_reset_rule": "Obnovit",
+    "btn_reset_profile": "Obnovit profil",
+    "btn_cancel": "Zrušit",
+    "analyzing": "Analyzuji…",
+    "applying": "Používám…",
+    "no_findings": "Pro tuto úroveň nebyl nalezen žádný problém.",
+    "current": "Aktuálně",
+    "proposed": "Navrženo",
+    "header_process": "Proces: {name}",
+    "header_slot": "Slot {slot}: {name} → profil {profile}",
+    "stale": "Nastavení nebo deska se změnily: spusťte analýzu znovu.",
+    "apply_done": "Změněná nastavení: {n} (neuložena, oranžově v Orca).",
+    "apply_failed": "Opravy odmítnuté Orcou: {n}.",
+    "unsaved_confirm": "Změny pravidel nejsou uloženy. Zahodit je?",
+    "rules_saved": "Pravidla uložena.",
+    "rules_invalid": "Některé hodnoty jsou neplatné: opravte červené buňky.",
+    "rules_profile": "Kontrolní profil",
+    "rules_chain": "Dědí z: {chain}",
+    "col_rule": "Pravidlo",
+    "col_min": "min",
+    "col_max": "max",
+    "col_severity": "Závažnost",
+    "col_enabled": "Zap.",
+    "inherited_from": "zděděno z {profile}",
+    "modified": "změněno",
+    "model_profile": "Pravidla modelu",
+    "error": "Chyba: {message}"
+  },
+  "validation": {
+    "unknown_severity": "neznámá závažnost",
+    "bool_expected": "očekává se ano nebo ne",
+    "levels_locked": "úrovně zde nelze měnit",
+    "levels_format": "neplatný formát úrovní",
+    "unknown_level": "neznámá úroveň",
+    "positive_expected": "očekává se kladná hodnota",
+    "nozzle_fraction": "očekává se zlomek průměru trysky (≤ 1)",
+    "min_gt_max": "min větší než max"
+  },
+  "profiles": {
+    "default": "Výchozí",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Výška vrstvy",
+        "title": "Výška vrstvy neodpovídá zvolené úrovni",
+        "reason": "Výška vrstvy určuje jemnost detailů a viditelnost vrstev: musí odpovídat zvolené úrovni kvality v poměru k průměru trysky."
+      },
+      "outer_wall_speed": {
+        "label": "Rychlost vnější stěny",
+        "title": "Vnější stěna je pro tuto úroveň příliš rychlá",
+        "reason": "Vnější stěna je viditelný povrch: pomalejší tisk dává hladší a přesnější boky."
+      },
+      "inner_wall_speed": {
+        "label": "Rychlost vnitřních stěn",
+        "title": "Vnitřní stěny jsou pro tuto úroveň příliš rychlé",
+        "reason": "Příliš rychle tištěné vnitřní stěny způsobují vibrace a kolísání průtoku, které prosvítají vnější stěnou."
+      },
+      "outer_wall_acceleration": {
+        "label": "Zrychlení vnější stěny",
+        "title": "Příliš vysoké zrychlení vnější stěny",
+        "reason": "Vysoké zrychlení způsobuje vlnky (ghosting) kolem rohů a detailů."
+      },
+      "ironing_standard": {
+        "label": "Vyhlazování",
+        "title": "Vyhlazování zapnuté v kvalitě Standard",
+        "reason": "Vyhlazování znovu přejíždí horní plochy a citelně prodlužuje tisk; v kvalitě Standard se málokdy vyplatí."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Ventilátor chlazení dílu (max.)",
+        "title": "Chlazení nevhodné pro tento filament",
+        "reason": "ABS a ASA se při chladnutí smršťují: silné chlazení způsobuje praskliny a kroucení."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Ventilátor chlazení dílu (max.)",
+        "title": "Chlazení nevhodné pro tento filament",
+        "reason": "Příliš chlazený PETG špatně spojuje vrstvy; málo chlazený táhne vlákna a prověšuje se."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Vnější stěna je příliš rychlá pro PLA Silk",
+        "reason": "Lesk Silku vzniká pomalou a rovnoměrnou extruzí: příliš rychle a povrch zmatní a bude pruhovaný."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Ventilátor chlazení dílu (max.)",
+        "title": "Chlazení nevhodné pro tento filament",
+        "reason": "PLA potřebuje silné chlazení, aby převisy a drobné detaily ztuhly."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Ventilátor chlazení dílu (max.)",
+        "title": "Chlazení nevhodné pro tento filament",
+        "reason": "Pružné TPU potřebuje chlazení, aby si při tisku udrželo tvar."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Podpěry",
+        "title": "Podpěry vypnuté, zjištěny převisy {angle}°",
+        "reason": "Bez podpěr se tyto převislé oblasti během tisku prověsí nebo selžou."
+      },
+      "small_contact_no_brim": {
+        "label": "Límec",
+        "title": "Malá styčná plocha s podložkou bez límce",
+        "reason": "Při malé styčné ploše se díl může odlepit nebo převrhnout; límec rozšíří jeho základnu."
+      },
+      "tall_thin": {
+        "label": "Vysoký tenký díl",
+        "title": "Vysoký tenký díl bez límce",
+        "reason": "Štíhlý díl se pod tryskou kýve a může se během tisku uvolnit; límec ho stabilizuje."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Vysoký tenký díl (automatický límec)",
+        "title": "Vysoký tenký díl s automatickým límcem",
+        "reason": "V režimu Auto nemusí Orca pod štíhlý díl přidat žádný límec, nebo příliš úzký; límec 5 mm ho stabilizuje."
+      },
+      "flat_top_no_ironing": {
+        "label": "Vyhlazování",
+        "title": "Velká plochá horní plocha bez vyhlazování",
+        "reason": "V kvalitě UHQ vyhlazování výrazně zjemní velké ploché horní plochy."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Povolit podpěry",
+    "support_type": "Typ podpěr",
+    "brim_type": "Typ límce",
+    "brim_width": "Šířka límce",
+    "ironing_type": "Typ vyhlazování",
+    "fan_max_speed": "Rychlost ventilátoru (maximální práh)",
+    "layer_height": "Výška vrstvy",
+    "outer_wall_speed": "Vnější stěna (rychlost)",
+    "inner_wall_speed": "Vnitřní stěna (rychlost)",
+    "outer_wall_acceleration": "Vnější stěna (zrychlení)"
+  }
+}

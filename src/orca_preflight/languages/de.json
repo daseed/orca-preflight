@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Deutsch",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Objektspezifische Einstellung: in den Einstellungen des Objekts korrigieren.",
+    "limited_by": "Begrenzt durch das Profil {profile} in Slot {slot}.",
+    "same_fix_as": "Gleiche Korrektur wie: {title}",
+    "filament_conflict": "Die geladenen Filamente verlangen für diese Einstellung unvereinbare Bereiche.",
+    "model_unavailable": "Modellanalyse nicht verfügbar (numpy fehlt).",
+    "baseline_title": "{label}: {cur} statt {ref} im ursprünglichen Profil ({pct} % Abweichung)",
+    "baseline_reason": "Zur Information: Der Wert entspricht der gewählten Stufe, weicht aber stark vom Herstellerwert für diesen Drucker und dieses Filament ab; prüfen Sie, ob das gewollt ist.",
+    "shared_preset": "Das Profil {name} wird von den Slots {slots} geteilt: Die Änderung betrifft alle.",
+    "filament_deferred": "Pro Anwendung wird nur ein Filamentprofil geändert: {done} wurde korrigiert. Speichern Sie es (Disketten-Symbol unter Filament), starten Sie die Analyse neu und wenden Sie erneut an, um {pending} zu korrigieren.",
+    "slot_label": "Slot {slot} („{name}“)",
+    "finding_slot": "Slot {slot} · {name}",
+    "slot_only": "Slot {slot}",
+    "filament_save_first": "Korrektur für {pending} nicht angewendet: Speichern Sie zuerst das Filamentprofil „{name}“ (Disketten-Symbol unter Filament) und starten Sie die Analyse neu. Sonst bietet Orca an, seine Änderungen zu übertragen, was die vorherige Korrektur rückgängig machen würde.",
+    "machine_limit": "Die Grenzen des Druckers verhindern den empfohlenen Bereich: Es wird nichts vorgeschlagen.",
+    "tab_check": "Prüfen",
+    "tab_rules": "Regeln",
+    "level": "Qualitätsstufe",
+    "level_standard": "Standard",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Blockierend",
+    "sev_advised": "Empfohlen",
+    "sev_info": "Info",
+    "btn_analyze": "Analysieren",
+    "btn_apply": "Auswahl anwenden",
+    "btn_save": "Speichern",
+    "btn_reset_rule": "Zurücksetzen",
+    "btn_reset_profile": "Profil zurücksetzen",
+    "btn_cancel": "Abbrechen",
+    "analyzing": "Analyse läuft…",
+    "applying": "Wird angewendet…",
+    "no_findings": "Für diese Stufe wurde kein Problem gefunden.",
+    "current": "Aktuell",
+    "proposed": "Vorgeschlagen",
+    "header_process": "Prozess: {name}",
+    "header_slot": "Slot {slot}: {name} → Profil {profile}",
+    "stale": "Einstellungen oder Platte geändert: Analyse erneut starten.",
+    "apply_done": "{n} Einstellung(en) geändert (nicht gespeichert, in Orca orange).",
+    "apply_failed": "{n} Korrektur(en) von Orca abgelehnt.",
+    "unsaved_confirm": "Die Regeländerungen sind nicht gespeichert. Verwerfen?",
+    "rules_saved": "Regeln gespeichert.",
+    "rules_invalid": "Einige Werte sind ungültig: Korrigieren Sie die roten Zellen.",
+    "rules_profile": "Prüfprofil",
+    "rules_chain": "Erbt von: {chain}",
+    "col_rule": "Regel",
+    "col_min": "min",
+    "col_max": "max",
+    "col_severity": "Schweregrad",
+    "col_enabled": "Aktiv",
+    "inherited_from": "geerbt von {profile}",
+    "modified": "geändert",
+    "model_profile": "Modellregeln",
+    "error": "Fehler: {message}"
+  },
+  "validation": {
+    "unknown_severity": "unbekannter Schweregrad",
+    "bool_expected": "wahr oder falsch erwartet",
+    "levels_locked": "Stufen sind hier nicht änderbar",
+    "levels_format": "ungültiges Stufenformat",
+    "unknown_level": "unbekannte Stufe",
+    "positive_expected": "positiver Wert erwartet",
+    "nozzle_fraction": "Anteil des Düsendurchmessers erwartet (≤ 1)",
+    "min_gt_max": "min größer als max"
+  },
+  "profiles": {
+    "default": "Standard",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Schichthöhe",
+        "title": "Schichthöhe passt nicht zur gewählten Stufe",
+        "reason": "Die Schichthöhe bestimmt die Detailtreue und wie sichtbar die Schichten sind: Sie muss zur gewählten Qualitätsstufe passen, im Verhältnis zum Düsendurchmesser."
+      },
+      "outer_wall_speed": {
+        "label": "Geschwindigkeit Außenwand",
+        "title": "Außenwand zu schnell für diese Stufe",
+        "reason": "Die Außenwand ist die sichtbare Oberfläche: Langsamer gedruckt werden die Seiten glatter und genauer."
+      },
+      "inner_wall_speed": {
+        "label": "Geschwindigkeit Innere Wand",
+        "title": "Innere Wände zu schnell für diese Stufe",
+        "reason": "Zu schnell gedruckte innere Wände erzeugen Vibrationen und Flussschwankungen, die durch die Außenwand sichtbar werden."
+      },
+      "outer_wall_acceleration": {
+        "label": "Beschleunigung Außenwand",
+        "title": "Beschleunigung der Außenwand zu hoch",
+        "reason": "Hohe Beschleunigung erzeugt Wellen (Ghosting) an Ecken und Details."
+      },
+      "ironing_standard": {
+        "label": "Glätten",
+        "title": "Glätten in Standardqualität aktiviert",
+        "reason": "Beim Glätten werden die oberen Flächen erneut abgefahren, was den Druck deutlich verlängert; in Standardqualität lohnt es sich selten."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Bauteillüfter (max.)",
+        "title": "Kühlung passt nicht zu diesem Filament",
+        "reason": "ABS und ASA schrumpfen beim Abkühlen: Starke Kühlung führt zu Rissen und Verzug."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Bauteillüfter (max.)",
+        "title": "Kühlung passt nicht zu diesem Filament",
+        "reason": "Zu stark gekühltes PETG haftet schlecht zwischen den Schichten; zu schwach gekühlt zieht es Fäden und sackt ab."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Außenwand zu schnell für Silk-PLA",
+        "reason": "Der Glanz von Silk entsteht durch langsame, gleichmäßige Extrusion: Zu schnell wird die Oberfläche matt und streifig."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Bauteillüfter (max.)",
+        "title": "Kühlung passt nicht zu diesem Filament",
+        "reason": "PLA braucht starke Kühlung, damit Überhänge und kleine Details fest werden."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Bauteillüfter (max.)",
+        "title": "Kühlung passt nicht zu diesem Filament",
+        "reason": "Flexibles TPU braucht Kühlung, um beim Drucken seine Form zu behalten."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Stützen",
+        "title": "Stützen deaktiviert, Überhänge von {angle}° erkannt",
+        "reason": "Ohne Stützen sacken diese überhängenden Bereiche ab oder misslingen während des Drucks."
+      },
+      "small_contact_no_brim": {
+        "label": "Rand",
+        "title": "Kleine Auflagefläche ohne Rand",
+        "reason": "Bei wenig Kontaktfläche kann sich das Teil lösen oder umkippen; ein Rand vergrößert die Standfläche."
+      },
+      "tall_thin": {
+        "label": "Hohes, dünnes Teil",
+        "title": "Hohes, dünnes Teil ohne Rand",
+        "reason": "Ein schlankes Teil wackelt unter der Düse und kann sich während des Drucks lösen; ein Rand stabilisiert es."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Hohes, dünnes Teil (Auto-Rand)",
+        "title": "Hohes, dünnes Teil mit automatischem Rand",
+        "reason": "Im Auto-Modus fügt Orca unter einem schlanken Teil eventuell keinen oder einen zu schmalen Rand hinzu; ein Rand von 5 mm stabilisiert es."
+      },
+      "flat_top_no_ironing": {
+        "label": "Glätten",
+        "title": "Große flache Oberseite ohne Glätten",
+        "reason": "In UHQ-Qualität macht Glätten große flache Oberseiten deutlich glatter."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Stützstrukturen aktivieren",
+    "support_type": "Stützentyp",
+    "brim_type": "Randtyp",
+    "brim_width": "Randbreite",
+    "ironing_type": "Glättungsmethode",
+    "fan_max_speed": "Lüftergeschwindigkeit (maximaler Schwellenwert)",
+    "layer_height": "Schichthöhe",
+    "outer_wall_speed": "Außenwand (Geschwindigkeit)",
+    "inner_wall_speed": "Innere Wand (Geschwindigkeit)",
+    "outer_wall_acceleration": "Außenwand (Beschleunigung)"
+  }
+}

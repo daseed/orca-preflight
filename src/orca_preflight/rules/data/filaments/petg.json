@@ -1,10 +1,6 @@
 {
   "id": "petg",
   "extends": "default",
-  "label": {
-    "fr": "PETG",
-    "en": "PETG"
-  },
   "match": {
     "filament_type": [
       "PETG",
@@ -71,21 +67,7 @@
       },
       "severity": "advised",
       "baseline": false,
-      "decimals": 0,
-      "label": {
-        "fr": "Ventilateur pièce (max)",
-        "en": "Part cooling fan (max)"
-      },
-      "text": {
-        "fr": {
-          "title": "Ventilation inadaptée à ce filament",
-          "reason": "Le PETG trop ventilé adhère mal entre couches ; pas assez, il file et s'affaisse."
-        },
-        "en": {
-          "title": "Cooling not suited to this filament",
-          "reason": "Over-cooled PETG bonds poorly between layers; under-cooled, it strings and sags."
-        }
-      }
+      "decimals": 0
     }
   }
 }

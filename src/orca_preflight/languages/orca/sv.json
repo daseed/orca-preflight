@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Brim typ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Auto",
+        "brim_ears": "Musöra",
+        "painted": "Målad",
+        "outer_only": "Endast yttre brim",
+        "inner_only": "Endast inre kant",
+        "outer_and_inner": "Yttre och inre brim",
+        "no_brim": "Ingen Brim",
+        "leading_edge_only": "Endast framkant"
+      }
+    },
+    "brim_width": {
+      "label": "Brim bredd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Aktivera support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Fläkt hastighet",
+      "qualifier": "Max fläkt hastighets gräns",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Inre vägg",
+      "qualifier": "Hastighet",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Stryknings typ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Ingen strykning",
+        "top": "Top ytor",
+        "topmost": "Endast högsta ytan",
+        "solid": "Alla solida lager"
+      }
+    },
+    "layer_height": {
+      "label": "Lagerhöjd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Yttre vägg",
+      "qualifier": "Acceleration",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Yttre vägg",
+      "qualifier": "Hastighet",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Typ",
+      "qualifier": "Support",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (auto)",
+        "tree(auto)": "träd(auto)",
+        "normal(manual)": "normal (manuell)",
+        "tree(manual)": "tree (manuell)"
+      }
+    }
+  }
+}

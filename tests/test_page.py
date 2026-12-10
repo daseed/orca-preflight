@@ -17,13 +17,19 @@ def test_page_is_self_contained():
 def test_no_hard_coded_ui_text_in_js():
     js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
     for lang in ("fr", "en"):
-        for key, text in i18n.UI_TEXT[lang].items():
+        for key, text in i18n.ui(lang).items():
             literal = text.split("{")[0].strip()
             if not literal or re.fullmatch(r"[a-z_]+", literal):   # "min"/"max" sont aussi des clés du protocole
                 continue
             assert f'"{literal}"' not in js and f"'{literal}'" not in js, (lang, key)
             if len(literal) >= 8:
                 assert literal not in js, (lang, key)
+
+
+def test_no_language_specific_separator_in_js():
+    js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
+    # le séparateur dépend de la langue (« : » espacé en français) : il vit dans les textes traduits
+    assert not re.search(r'\+ *" ?: "', js)
 
 
 def test_colors_only_from_orca_variables():

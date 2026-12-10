@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Nederlands",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Objectspecifieke instelling: corrigeer dit in de instellingen van het object.",
+    "limited_by": "Beperkt door het profiel {profile} van slot {slot}.",
+    "same_fix_as": "Zelfde correctie als: {title}",
+    "filament_conflict": "De geladen filamenten vragen onverenigbare bereiken voor deze instelling.",
+    "model_unavailable": "Modelanalyse niet beschikbaar (numpy ontbreekt).",
+    "baseline_title": "{label}: {cur} tegenover {ref} in de oorspronkelijke voorinstelling ({pct}% verschil)",
+    "baseline_reason": "Ter informatie: de waarde voldoet aan het gekozen niveau, maar wijkt sterk af van de waarde van de fabrikant voor deze printer en dit filament; controleer of dit zo bedoeld is.",
+    "shared_preset": "De voorinstelling {name} wordt gedeeld door slots {slots}: de wijziging geldt voor allemaal.",
+    "filament_deferred": "Per toepassing wordt maar één filamentvoorinstelling gewijzigd: {done} is gecorrigeerd. Bewaar die (diskette-icoon bij Filament), start de analyse opnieuw en pas opnieuw toe om {pending} te corrigeren.",
+    "slot_label": "slot {slot} (‘{name}’)",
+    "finding_slot": "Slot {slot} · {name}",
+    "slot_only": "slot {slot}",
+    "filament_save_first": "Correctie voor {pending} niet toegepast: bewaar eerst de filamentvoorinstelling ‘{name}’ (diskette-icoon bij Filament) en start de analyse opnieuw. Anders biedt Orca aan zijn wijzigingen over te zetten, wat de vorige correctie ongedaan zou maken.",
+    "machine_limit": "De grenzen van de printer maken het aanbevolen bereik onhaalbaar: er wordt niets voorgesteld.",
+    "tab_check": "Controleren",
+    "tab_rules": "Regels",
+    "level": "Kwaliteitsniveau",
+    "level_standard": "Standaard",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Blokkerend",
+    "sev_advised": "Aanbevolen",
+    "sev_info": "Info",
+    "btn_analyze": "Analyseren",
+    "btn_apply": "Selectie toepassen",
+    "btn_save": "Bewaar",
+    "btn_reset_rule": "Terugzetten",
+    "btn_reset_profile": "Profiel terugzetten",
+    "btn_cancel": "Annuleren",
+    "analyzing": "Bezig met analyseren…",
+    "applying": "Bezig met toepassen…",
+    "no_findings": "Geen probleem gevonden voor dit niveau.",
+    "current": "Huidig",
+    "proposed": "Voorgesteld",
+    "header_process": "Proces: {name}",
+    "header_slot": "Slot {slot}: {name} → profiel {profile}",
+    "stale": "Instellingen of printbed gewijzigd: start de analyse opnieuw.",
+    "apply_done": "{n} instelling(en) gewijzigd (niet bewaard, oranje in Orca).",
+    "apply_failed": "{n} correctie(s) geweigerd door Orca.",
+    "unsaved_confirm": "De wijzigingen in de regels zijn niet bewaard. Verwerpen?",
+    "rules_saved": "Regels bewaard.",
+    "rules_invalid": "Sommige waarden zijn ongeldig: corrigeer de rode cellen.",
+    "rules_profile": "Controleprofiel",
+    "rules_chain": "Erft van: {chain}",
+    "col_rule": "Regel",
+    "col_min": "min",
+    "col_max": "max",
+    "col_severity": "Ernst",
+    "col_enabled": "Aan",
+    "inherited_from": "geërfd van {profile}",
+    "modified": "gewijzigd",
+    "model_profile": "Modelregels",
+    "error": "Fout: {message}"
+  },
+  "validation": {
+    "unknown_severity": "onbekende ernst",
+    "bool_expected": "waar of onwaar verwacht",
+    "levels_locked": "niveaus kunnen hier niet worden gewijzigd",
+    "levels_format": "ongeldig formaat van niveaus",
+    "unknown_level": "onbekend niveau",
+    "positive_expected": "positieve waarde verwacht",
+    "nozzle_fraction": "fractie van de mondstukdiameter verwacht (≤ 1)",
+    "min_gt_max": "min groter dan max"
+  },
+  "profiles": {
+    "default": "Standaard",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Laaghoogte",
+        "title": "Laaghoogte past niet bij het gekozen niveau",
+        "reason": "De laaghoogte bepaalt de fijnheid van details en hoe zichtbaar de lagen zijn: ze moet passen bij het gekozen kwaliteitsniveau, in verhouding tot de mondstukdiameter."
+      },
+      "outer_wall_speed": {
+        "label": "Snelheid buitenste wand",
+        "title": "Buitenste wand te snel voor dit niveau",
+        "reason": "De buitenste wand is het zichtbare oppervlak: langzamer printen geeft gladdere, nauwkeurigere zijkanten."
+      },
+      "inner_wall_speed": {
+        "label": "Snelheid binnenste wanden",
+        "title": "Binnenste wanden te snel voor dit niveau",
+        "reason": "Te snel geprinte binnenste wanden veroorzaken trillingen en debietschommelingen die door de buitenste wand zichtbaar worden."
+      },
+      "outer_wall_acceleration": {
+        "label": "Versnelling buitenste wand",
+        "title": "Versnelling van de buitenste wand te hoog",
+        "reason": "Een hoge versnelling veroorzaakt rimpelingen (ghosting) rond hoeken en details."
+      },
+      "ironing_standard": {
+        "label": "Strijken",
+        "title": "Strijken ingeschakeld bij Standaardkwaliteit",
+        "reason": "Strijken gaat nog eens over de bovenvlakken en verlengt de print merkbaar; bij Standaardkwaliteit loont het zelden."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Koelventilator (max.)",
+        "title": "Koeling niet geschikt voor dit filament",
+        "reason": "ABS en ASA krimpen bij afkoelen: sterke koeling veroorzaakt scheuren en kromtrekken."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Koelventilator (max.)",
+        "title": "Koeling niet geschikt voor dit filament",
+        "reason": "Te sterk gekoeld hecht PETG slecht tussen de lagen; te weinig gekoeld trekt het draden en zakt het in."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Buitenste wand te snel voor Silk PLA",
+        "reason": "De glans van Silk komt van een langzame, gelijkmatige extrusie: te snel en het oppervlak wordt mat en streperig."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Koelventilator (max.)",
+        "title": "Koeling niet geschikt voor dit filament",
+        "reason": "PLA heeft sterke koeling nodig om overhangen en kleine details te laten stollen."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Koelventilator (max.)",
+        "title": "Koeling niet geschikt voor dit filament",
+        "reason": "Flexibel TPU heeft koeling nodig om tijdens het printen zijn vorm te houden."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Ondersteuning",
+        "title": "Ondersteuning uitgeschakeld, overhangen van {angle}° gevonden",
+        "reason": "Zonder ondersteuning zakken deze overhangende delen in of mislukken ze tijdens het printen."
+      },
+      "small_contact_no_brim": {
+        "label": "Rand",
+        "title": "Klein contactoppervlak zonder rand",
+        "reason": "Met weinig contactoppervlak kan het onderdeel loskomen of omvallen; een rand vergroot het grondvlak."
+      },
+      "tall_thin": {
+        "label": "Hoog, dun onderdeel",
+        "title": "Hoog, dun onderdeel zonder rand",
+        "reason": "Een slank onderdeel wiebelt onder het mondstuk en kan tijdens het printen loskomen; een rand maakt het stabiel."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Hoog, dun onderdeel (automatische rand)",
+        "title": "Hoog, dun onderdeel met automatische rand",
+        "reason": "In de modus Auto voegt Orca onder een slank onderdeel soms geen of een te smalle rand toe; een rand van 5 mm maakt het stabiel."
+      },
+      "flat_top_no_ironing": {
+        "label": "Strijken",
+        "title": "Groot plat bovenvlak zonder strijken",
+        "reason": "Bij UHQ-kwaliteit maakt strijken grote platte bovenvlakken veel gladder."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Support inschakelen",
+    "support_type": "Type ondersteuning",
+    "brim_type": "Rand type",
+    "brim_width": "Rand breedte",
+    "ironing_type": "Strijk type",
+    "fan_max_speed": "Ventilator snelheid (maximale drempel)",
+    "layer_height": "Laaghoogte",
+    "outer_wall_speed": "Buitenste wand (snelheid)",
+    "inner_wall_speed": "Binnenste wand (snelheid)",
+    "outer_wall_acceleration": "Buitenste wand (versnelling)"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Rodzaj brimu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Auto",
+        "brim_ears": "Ucho myszy",
+        "painted": "Malowane",
+        "outer_only": "Tylko zewnętrzny brim",
+        "inner_only": "Tylko wewnętrzny brim",
+        "outer_and_inner": "Zewnętrzny i wewnętrzny brim",
+        "no_brim": "Bez brimu",
+        "leading_edge_only": "Tylko krawędź natarcia"
+      }
+    },
+    "brim_width": {
+      "label": "Szerokość brimu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Włącz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nie",
+        "1": "Tak"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Prędkość wentylatora",
+      "qualifier": "Maksymalny próg prędkości wentylatora",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Wewnętrzna ściana",
+      "qualifier": "Prędkość",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Rodzaj prasowania",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Bez prasowania",
+        "top": "Górne powierzchnie",
+        "topmost": "Tylko ostatnia warstwa",
+        "solid": "Wszystkie jednolite warstwy"
+      }
+    },
+    "layer_height": {
+      "label": "Wysokość warstwy",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Zewnętrzna ściana",
+      "qualifier": "Przyspieszenie",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Zewnętrzna ściana",
+      "qualifier": "Prędkość",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Rodzaj",
+      "qualifier": "Podpora",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normalne (auto)",
+        "tree(auto)": "Drzewo (auto)",
+        "normal(manual)": "Normalne (ręczne)",
+        "tree(manual)": "Drzewo (manual)"
+      }
+    }
+  }
+}

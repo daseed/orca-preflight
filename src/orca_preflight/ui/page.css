@@ -40,7 +40,6 @@ select, input[type=number] {
 .sev-info .dot { background: var(--sev-info); }
 .finding { display: grid; grid-template-columns: 22px 1fr; gap: 2px 6px; padding: 6px 0; border-bottom: 1px solid var(--orca-border, GrayText); }
 .finding .title { font-weight: 600; }
-.finding .change { font-family: var(--mono, ui-monospace, monospace); }
 .finding .note { font-style: italic; }
 .finding > :not(input) { grid-column: 2; }
 .footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }

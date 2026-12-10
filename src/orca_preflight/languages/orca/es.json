@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Tipo de borde de adherencia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automático",
+        "brim_ears": "Oreja de ratón",
+        "painted": "Pintado",
+        "outer_only": "Solo borde de adherencia exterior",
+        "inner_only": "Solo borde de adherencia interior",
+        "outer_and_inner": "Borde de adherencia exterior e interior",
+        "no_brim": "Sin borde de adherencia",
+        "leading_edge_only": "Solo borde de ataque"
+      }
+    },
+    "brim_width": {
+      "label": "Ancho del borde de adherencia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Habilitar los soportes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Velocidad del ventilador",
+      "qualifier": "Umbral de velocidad máxima del ventilador",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Perímetro interno",
+      "qualifier": "Velocidad",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Tipo de alisado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Sin alisado",
+        "top": "Todas las superficies superiores",
+        "topmost": "Sólo la superficie superior",
+        "solid": "Todas las capas sólidas"
+      }
+    },
+    "layer_height": {
+      "label": "Altura de la capa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Perímetro externo",
+      "qualifier": "Aceleración",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Perímetro externo",
+      "qualifier": "Velocidad",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Tipo",
+      "qualifier": "Soportes",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (auto)",
+        "tree(auto)": "Árbol (auto)",
+        "normal(manual)": "Normal (manual)",
+        "tree(manual)": "Árbol (manual)"
+      }
+    }
+  }
+}

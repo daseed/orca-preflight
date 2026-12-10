@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Perem típusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automatikus",
+        "brim_ears": "Egérfül",
+        "painted": "Festett",
+        "outer_only": "Csak külső perem",
+        "inner_only": "Csak belső perem",
+        "outer_and_inner": "Külső és belső perem",
+        "no_brim": "Nincs perem",
+        "leading_edge_only": "Csak belépőél"
+      }
+    },
+    "brim_width": {
+      "label": "Perem szélessége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Támasz engedélyezése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Ventilátor fordulatszám",
+      "qualifier": "Max. ventilátor fordulatszám",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Belső fal",
+      "qualifier": "Sebesség",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Vasalás típusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Nincs vasalás",
+        "top": "Felső felületek",
+        "topmost": "Legfelső felület",
+        "solid": "Összes szilárd réteg"
+      }
+    },
+    "layer_height": {
+      "label": "Rétegmagasság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Külső fal",
+      "qualifier": "Gyorsulás",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Külső fal",
+      "qualifier": "Sebesség",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Típus",
+      "qualifier": "Támasz",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normál (automatikus)",
+        "tree(auto)": "Fa (automatikus)",
+        "normal(manual)": "Normál (kézi)",
+        "tree(manual)": "Fa (kézi)"
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "ชนิด ขอบยึดชิ้นงาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "อัตโนมัติ",
+        "brim_ears": "หูหนู",
+        "painted": "ทาสี",
+        "outer_only": "ขอบยึดชิ้นงานด้านนอกเท่านั้น",
+        "inner_only": "ขอบยึดชิ้นงานด้านในเท่านั้น",
+        "outer_and_inner": "ขอบยึดชิ้นงานด้านนอกและด้านใน",
+        "no_brim": "ไม่มี ขอบยึดชิ้นงาน",
+        "leading_edge_only": "เฉพาะขอบนำ"
+      }
+    },
+    "brim_width": {
+      "label": "ความกว้าง ขอบยึดชิ้นงาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "เปิดใช้ส่วนรองรับ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "fan_max_speed": {
+      "label": "ความเร็วพัดลม",
+      "qualifier": "เกณฑ์ความเร็วพัดลมสูงสุด",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "ผนังด้านใน",
+      "qualifier": "ความเร็ว",
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "ชนิดการรีดผิว",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "ไม่รีดผิว",
+        "top": "ผิวด้านบน",
+        "topmost": "ผิวบนสุด",
+        "solid": "เลเยอร์ทึบทั้งหมด"
+      }
+    },
+    "layer_height": {
+      "label": "ความสูงเลเยอร์",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "ผนังด้านนอก",
+      "qualifier": "ความเร่ง",
+      "unit": "มม./วินาที²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "ผนังด้านนอก",
+      "qualifier": "ความเร็ว",
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "support_type": {
+      "label": "ชนิด",
+      "qualifier": "ส่วนรองรับ",
+      "unit": null,
+      "values": {
+        "normal(auto)": "ปกติ (อัตโนมัติ)",
+        "tree(auto)": "ต้นไม้ (อัตโนมัติ)",
+        "normal(manual)": "ปกติ (ด้วยตนเอง)",
+        "tree(manual)": "ต้นไม้ (คู่มือ)"
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Tipo di tesa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Auto",
+        "brim_ears": "Orecchio di topo",
+        "painted": "Dipinto",
+        "outer_only": "Solo tesa esterna",
+        "inner_only": "Solo tesa interna",
+        "outer_and_inner": "Tesa interna ed esterna",
+        "no_brim": "Senza tesa",
+        "leading_edge_only": "Solo bordo d'attacco"
+      }
+    },
+    "brim_width": {
+      "label": "Larghezza tesa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Abilita supporti",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sì"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Velocità ventola",
+      "qualifier": "Soglia massima velocità della ventola",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Parete interna",
+      "qualifier": "Velocità",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Tipo di stiratura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Non stirare",
+        "top": "Superfici superiori",
+        "topmost": "Superficie superiore più alta",
+        "solid": "Tutti gli strati solidi"
+      }
+    },
+    "layer_height": {
+      "label": "Altezza strato",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Parete esterna",
+      "qualifier": "Accelerazione",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Parete esterna",
+      "qualifier": "Velocità",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Tipo",
+      "qualifier": "Supporto",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normale (auto)",
+        "tree(auto)": "Ad albero (auto)",
+        "normal(manual)": "Normale (manuale)",
+        "tree(manual)": "Ad Albero (manuale)"
+      }
+    }
+  }
+}

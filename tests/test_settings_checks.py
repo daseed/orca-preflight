@@ -1,7 +1,7 @@
 from factories import fil, obj, one, snap
 from orca_preflight.checks.settings import check_settings
 from orca_preflight.rules.loader import load_ruleset
-from orca_preflight.types import Correction, Level, Severity, Target
+from orca_preflight.types import Change, Correction, Level, Severity, Target
 
 RS = load_ruleset()
 
@@ -16,7 +16,7 @@ def test_compliant_project_has_no_findings():
 
 def test_uhq_outer_wall_too_fast():
     f = one(run(snap(process={"outer_wall_speed": "200"})), "outer_wall_speed")
-    assert f.proposed == "60" and f.current == "200" and f.severity == Severity.ADVISED
+    assert f.changes[0].proposed == "60" and f.changes[0].current == "200" and f.severity == Severity.ADVISED
     assert f.corrections == [Correction(Target.PROCESS, "outer_wall_speed", "60")]
     assert f.checked and f.title and f.reason
     assert f.id == "outer_wall_speed|process||"
@@ -30,29 +30,29 @@ def test_variants_preserved():
 def test_most_restrictive_across_slots_cites_tpu():
     s = snap(process={"outer_wall_speed": "60"}, filaments=[fil(1, "PLA"), fil(3, "TPU")])
     f = one(run(s), "outer_wall_speed")
-    assert f.proposed == "25" and "3" in f.note and "TPU" in f.note
+    assert f.changes[0].proposed == "25" and "3" in f.note and "TPU" in f.note
 
 
 def test_no_limited_by_note_when_slot1_imposes():
     f = one(run(snap(process={"outer_wall_speed": "200"}, filaments=[fil(1, "TPU"), fil(2, "PLA")])), "outer_wall_speed")
-    assert f.proposed == "25" and f.note is None
+    assert f.changes[0].proposed == "25" and f.note is None
 
 
 def test_layer_height_nozzle_ratio():
     f = one(run(snap(process={"layer_height": "0.2"})), "layer_height")
-    assert f.proposed == "0.12"
+    assert f.changes[0].proposed == "0.12"
     f = one(run(snap(process={"layer_height": "0.1"}, printer={"nozzle_diameter": "0.6"})), "layer_height")
-    assert f.proposed == "0.12"   # min 0.2 × 0.6
+    assert f.changes[0].proposed == "0.12"   # min 0.2 × 0.6
 
 
 def test_machine_cap():
     s = snap(process={"inner_wall_speed": "400"}, printer={"machine_max_speed_x": "100", "machine_max_speed_y": "150"})
-    assert one(run(s, Level.STANDARD), "inner_wall_speed").proposed == "100"
+    assert one(run(s, Level.STANDARD), "inner_wall_speed").changes[0].proposed == "100"
 
 
 def test_acceleration_cap():
     s = snap(process={"outer_wall_acceleration": "9000"}, printer={"machine_max_acceleration_extruding": "1500"})
-    assert one(run(s, Level.STANDARD), "outer_wall_acceleration").proposed == "1500"
+    assert one(run(s, Level.STANDARD), "outer_wall_acceleration").changes[0].proposed == "1500"
 
 
 def test_percent_value_skips_rule():
@@ -111,13 +111,13 @@ def test_rounding_stays_inside_range():
     fs = check_settings(snap(process={"layer_height": "0.1"}, printer={"nozzle_diameter": "0.25"}),
                         RS, Level.STANDARD, "fr")
     f = next(f for f in fs if f.key == "layer_height")
-    assert f.proposed == "0.13"
+    assert f.changes[0].proposed == "0.13"
 
 
 def test_fan_percentage_not_capped_by_axis_speed():
     fs = check_settings(snap(filaments=[fil(fan="30")], printer={"machine_max_speed_x": "50", "machine_max_speed_y": "50"}),
                         RS, Level.STANDARD, "fr")
-    assert next(f for f in fs if f.key == "fan_max_speed").proposed == "80"
+    assert next(f for f in fs if f.key == "fan_max_speed").changes[0].proposed == "80"
 
 
 def test_machine_cap_below_min_is_info_without_fix():
@@ -128,3 +128,13 @@ def test_machine_cap_below_min_is_info_without_fix():
                              printer={"machine_max_speed_x": "80", "machine_max_speed_y": "80"}), rs, Level.STANDARD, "fr")
     f = next(f for f in fs if f.key == "outer_wall_speed")
     assert f.severity == Severity.INFO and not f.corrections
+
+
+def test_setting_finding_has_one_change():
+    f = one(run(snap(process={"outer_wall_speed": "200"})), "outer_wall_speed")
+    assert f.changes == [Change("outer_wall_speed", "200", "60")]
+
+
+def test_finding_has_no_redundant_current_proposed():
+    f = one(run(snap(process={"outer_wall_speed": "200"})), "outer_wall_speed")
+    assert not hasattr(f, "proposed") and not hasattr(f, "current")

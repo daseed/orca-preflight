@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Loại brim",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Tự động",
+        "brim_ears": "Tai chuột",
+        "painted": "Đã vẽ",
+        "outer_only": "Chỉ brim ngoài",
+        "inner_only": "Chỉ brim trong",
+        "outer_and_inner": "Brim ngoài và trong",
+        "no_brim": "Không brim",
+        "leading_edge_only": "Chỉ cạnh trước"
+      }
+    },
+    "brim_width": {
+      "label": "Độ rộng brim",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Bật support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Tốc độ quạt",
+      "qualifier": "Ngưỡng tốc độ quạt tối đa",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Thành trong",
+      "qualifier": "Tốc độ",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Loại ủi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Không ủi",
+        "top": "Bề mặt trên",
+        "topmost": "Bề mặt trên cùng",
+        "solid": "Tất cả lớp đặc"
+      }
+    },
+    "layer_height": {
+      "label": "Chiều cao lớp",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Thành ngoài",
+      "qualifier": "Gia tốc",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Thành ngoài",
+      "qualifier": "Tốc độ",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Loại",
+      "qualifier": "Support",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Thông thường (tự động)",
+        "tree(auto)": "Cây (tự động)",
+        "normal(manual)": "Thông thường (thủ công)",
+        "tree(manual)": "Cây (thủ công)"
+      }
+    }
+  }
+}

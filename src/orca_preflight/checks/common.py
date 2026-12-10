@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from .. import values
 from ..rules.loader import Rule
-from ..types import Correction, Finding, Level, Severity, Target
+from ..types import Change, Correction, Finding, Level, Severity, Target
 
 
 def rule_text(rule: Rule, lang: str) -> dict[str, str]:
@@ -64,6 +64,7 @@ def make_finding(rule: Rule, lang: str, target: Target, raw_current: str, propos
     rid = rule_id or rule.id
     return Finding(id=finding_id(rid, target, slot if target == Target.FILAMENT else None, obj), rule_id=rid,
                    severity=sev, title=title or txt["title"], reason=reason or txt["reason"], key=key,
-                   current=values.first(raw_current), proposed=proposed, corrections=corrections, note=note,
+                   corrections=corrections, note=note,
                    object_name=obj, checked=sev != Severity.INFO,
-                   slot=slot if target == Target.FILAMENT else None)
+                   slot=slot if target == Target.FILAMENT else None,
+                   changes=[Change(key, values.first(raw_current), proposed)] if key else [])

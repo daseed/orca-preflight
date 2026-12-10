@@ -84,4 +84,23 @@ def test_profile_ids_unique_and_match_file_names():
 def test_root_rules_have_required_fields():
     d = json.loads((DATA / "filaments" / "default.json").read_text())
     for rid, r in d["rules"].items():
-        assert {"target", "key", "kind", "levels", "severity", "label", "text"} <= set(r), rid
+        assert {"target", "key", "kind", "levels", "severity"} <= set(r), rid
+
+
+def test_rule_files_hold_no_text():
+    # les textes vivent dans languages/<code>.json
+    for path in [*_filament_files(), DATA / "model.json"]:
+        d = json.loads(path.read_text())
+        assert "label" not in d, path.name
+        for rid, r in d.get("rules", {}).items():
+            assert not {"label", "text"} & set(r), (path.name, rid)
+
+
+def test_texts_follow_profile_chain():
+    rs = load_ruleset()
+    silk = rs.profiles["pla-silk"].rules["outer_wall_speed"]
+    assert "Silk" in silk.text["fr"]["title"] and "Silk" in silk.text["en"]["title"]
+    assert silk.label["fr"] == rs.profiles["default"].rules["outer_wall_speed"].label["fr"]
+    assert rs.profiles["petg"].rules["outer_wall_speed"].text == rs.profiles["default"].rules["outer_wall_speed"].text
+    assert rs.model_rules["tall_thin"].label["en"]
+    assert rs.profiles["pla"].label["fr"] == "PLA"

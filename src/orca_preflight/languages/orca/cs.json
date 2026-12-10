@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Typ límce",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automaticky",
+        "brim_ears": "Myší ouško",
+        "painted": "Namáznuto",
+        "outer_only": "Pouze vnější límec",
+        "inner_only": "Pouze vnitřní lem",
+        "outer_and_inner": "Vnější a vnitřní límec",
+        "no_brim": "Bez límce",
+        "leading_edge_only": "Pouze náběžná hrana"
+      }
+    },
+    "brim_width": {
+      "label": "Šířka límce",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Povolit podpěry",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Ano"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Rychlost ventilátoru",
+      "qualifier": "Prahová hodnota maximální rychlosti ventilátoru",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Vnitřní stěna",
+      "qualifier": "Rychlost",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Typ vyhlazování",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Bez žehlení",
+        "top": "Horní povrchy",
+        "topmost": "Nejvyšší povrch",
+        "solid": "Všechny pevné vrstvy"
+      }
+    },
+    "layer_height": {
+      "label": "Výška vrstvy",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Vnější stěna",
+      "qualifier": "Zrychlení",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Vnější stěna",
+      "qualifier": "Rychlost",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Typ",
+      "qualifier": "Podpora",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normální (automaticky)",
+        "tree(auto)": "Strom (auto)",
+        "normal(manual)": "Normální (manuální)",
+        "tree(manual)": "Strom (manuálně)"
+      }
+    }
+  }
+}

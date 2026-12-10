@@ -7,7 +7,7 @@ import threading
 import traceback
 from typing import Callable
 
-from . import i18n
+from . import i18n, labels
 from .apply import apply_corrections
 from .engine import Analysis, analyze
 from .prefs import Prefs
@@ -78,7 +78,7 @@ class Controller:
                     for p in sorted(self.ruleset.profiles.values(), key=lambda p: (p.id != "default", p.id))]
         profiles.append({"id": MODEL, "label": i18n.t(self.lang, "model_profile")})
         self.post({"cmd": "state", "lang": self.lang, "level": self.prefs.level().value,
-                   "ui": dict(i18n.UI_TEXT.get(self.lang, i18n.UI_TEXT["en"])), "profiles": profiles})
+                   "ui": i18n.ui(self.lang), "profiles": profiles})
 
     def _cmd_set_level(self, msg: dict) -> None:
         self.prefs.set_level(Level(msg["level"]))
@@ -116,7 +116,9 @@ class Controller:
         if f.slot is not None:   # sans le slot, on ne sait pas quel preset filament la correction modifie
             filament = i18n.t(self.lang, "finding_slot", slot=f.slot, name=names.get(f.slot, "?"))
         return {"id": f.id, "rule_id": f.rule_id, "severity": f.severity.value, "title": f.title, "reason": f.reason,
-                "key": f.key, "current": f.current, "proposed": f.proposed, "note": f.note,
+                "key": f.key, "note": f.note,
+                "changes": [{"key": c.key, "text": labels.change_text(c.key, c.current, c.proposed, self.lang)}
+                            for c in f.changes],
                 "object_name": f.object_name, "filament": filament, "checked": f.checked,
                 "checkable": bool(f.corrections)}
 
@@ -148,7 +150,8 @@ class Controller:
             warnings.append(i18n.t(self.lang, "filament_deferred", done=done, pending=pending))
         self.post({"cmd": "apply_result",
                    "applied": [{"key": c.key, "value": c.value} for c in rep.applied],
-                   "failed": [{"key": c.key, "error": err} for c, err in rep.failed],
+                   "failed": [{"key": c.key, "text": labels.label(c.key, self.lang) + labels.sep(self.lang) + err}
+                              for c, err in rep.failed],
                    "warnings": warnings})
 
     # ------------------------------------------------------------------ règles
@@ -202,7 +205,7 @@ class Controller:
             slot[rid] = deep_merge(slot.get(rid, {}), change if isinstance(change, dict) else {})
         errors = self._store(overlay)
         if errors:
-            self.post({"cmd": "rules_error", "errors": errors})
+            self.post({"cmd": "rules_error", "errors": i18n.validation(self.lang, errors)})
             return
         self.post({"cmd": "rules_saved"})
         self._post_rules(pid)

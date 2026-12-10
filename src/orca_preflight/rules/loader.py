@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from importlib import resources
 from typing import Any
 
+from .. import languages
 from ..types import Severity, Target
 
 LEVEL_IDS = ("standard", "hq", "uhq")
@@ -76,14 +77,15 @@ def _rule_from_raw(rule_id: str, raw: dict, model: bool = False) -> Rule | None:
             levels = {lv: {} for lv in raw["levels"]}
             return Rule(id=rule_id, target=Target.PROCESS, key=None, kind="model", levels=levels,
                         severity=Severity(raw["severity"]), enabled=raw.get("enabled", True),
-                        label=raw["label"], text=raw["text"], detector=raw["detector"],
+                        label=dict(raw.get("label", {})), text=dict(raw.get("text", {})), detector=raw["detector"],
                         params=dict(raw.get("params", {})), correction=dict(raw["correction"]),
                         condition={k: list(v) for k, v in raw.get("condition", {}).items()})
         return Rule(id=rule_id, target=Target(raw["target"]), key=raw["key"], kind=raw["kind"],
                     levels=copy.deepcopy(raw.get("levels", {})), severity=Severity(raw["severity"]),
                     enabled=raw.get("enabled", True), baseline=raw.get("baseline", False),
                     baseline_tolerance=raw.get("baseline_tolerance", DEFAULT_BASELINE_TOLERANCE),
-                    decimals=raw.get("decimals", 0), label=raw["label"], text=raw["text"])
+                    decimals=raw.get("decimals", 0), label=dict(raw.get("label", {})),
+                    text=dict(raw.get("text", {})))
     except (KeyError, ValueError, TypeError) as exc:
         _log(f"règle ignorée {rule_id!r} : {exc!r}")
         return None
@@ -199,6 +201,33 @@ def _sanitize_overlay(where: str, ov, model: bool = False) -> dict:
     return out
 
 
+def _profile_label(pid: str, raw: dict) -> dict[str, str]:
+    out = dict(_as_dict(raw.get("label")))
+    for code in languages.available():
+        name = _as_dict(languages.raw(code).get("profiles")).get(pid)
+        if isinstance(name, str) and name:
+            out[code] = name
+    return out
+
+
+def _localize(rule: Rule, scopes: list[str]) -> None:
+    """Textes de la règle dans toutes les langues livrées : pour chaque champ, le premier profil de la chaîne
+    (`scopes`, du plus précis au plus général) qui le définit ; un texte écrit dans le JSON de règle sert de base."""
+    for code in languages.available():
+        entries = [_as_dict(_as_dict(_as_dict(languages.raw(code).get("rules")).get(s)).get(rule.id)) for s in scopes]
+
+        def pick(field: str) -> str | None:
+            return next((e[field] for e in entries if isinstance(e.get(field), str) and e[field]), None)
+
+        label = pick("label")
+        if label:
+            rule.label[code] = label
+        base = _as_dict(rule.text.get(code))
+        title, reason = pick("title") or base.get("title"), pick("reason") or base.get("reason")
+        if title and reason:
+            rule.text[code] = {"title": title, "reason": reason}
+
+
 _BASE_CACHE: dict[str | None, RuleSet] = {}
 
 
@@ -235,7 +264,9 @@ def load_ruleset(overlay: dict | None = None, data_dir: str | None = None, stric
             r = _rule_from_raw(rid, rr) or (_rule_from_raw(rid, base_raw[rid]) if rr != base_raw[rid] else None)
             if r:
                 rules[rid] = r
-        profiles[pid] = Profile(id=pid, label=d["label"], extends=d.get("extends"),
+        for r in rules.values():
+            _localize(r, chain)
+        profiles[pid] = Profile(id=pid, label=_profile_label(pid, d), extends=d.get("extends"),
                                 match={k: list(v) for k, v in d.get("match", {}).items()},
                                 rules=rules, chain=chain, own_rule_ids=set(d.get("rules", {})))
 
@@ -249,6 +280,7 @@ def load_ruleset(overlay: dict | None = None, data_dir: str | None = None, stric
     for rid, rr in model_raw.items():
         r = _rule_from_raw(rid, rr, model=True) or _rule_from_raw(rid, raw_model[rid], model=True)
         if r:
+            _localize(r, ["model"])
             model_rules[rid] = r
 
     rs = RuleSet(profiles=profiles, model_rules=model_rules)
@@ -270,7 +302,8 @@ def base_rule(profile_id: str, rule_id: str) -> Rule:
 
 
 def validate_overlay(overlay: dict, ruleset: RuleSet) -> dict[str, str]:
-    """Erreurs par cellule ("profil/règle/niveau", ".../severity", ".../levels") ; dict vide si valide.
+    """Codes d'erreur par cellule ("profil/règle/niveau", ".../severity", ".../levels") ; dict vide si valide.
+    Les codes se traduisent par la section « validation » des fichiers de langue (i18n.validation).
     Les bornes sont contrôlées après fusion avec les valeurs de `ruleset`."""
     errors: dict[str, str] = {}
     overlay = _as_dict(overlay)
@@ -291,26 +324,26 @@ def validate_overlay(overlay: dict, ruleset: RuleSet) -> dict[str, str]:
 
 def _validate_rule_overlay(prefix: str, rule: Rule, rov: dict, errors: dict[str, str], model: bool = False) -> None:
     if "severity" in rov and rov["severity"] not in {s.value for s in Severity}:
-        errors[f"{prefix}/severity"] = "gravité inconnue"
+        errors[f"{prefix}/severity"] = "unknown_severity"
     if "enabled" in rov and not isinstance(rov["enabled"], bool):
-        errors[f"{prefix}/enabled"] = "valeur booléenne attendue"
+        errors[f"{prefix}/enabled"] = "bool_expected"
     if "levels" in rov and (model or not isinstance(rov["levels"], dict)):
-        errors[f"{prefix}/levels"] = "niveaux non modifiables ici" if model else "format de niveaux invalide"
+        errors[f"{prefix}/levels"] = "levels_locked" if model else "levels_format"
     else:
         for lv, b in (rov.get("levels") or {}).items():
             cell = f"{prefix}/{lv}"
             if lv not in LEVEL_IDS or not isinstance(b, dict):
-                errors[cell] = "niveau inconnu"
+                errors[cell] = "unknown_level"
                 continue
             merged = {**rule.levels.get(lv, {}), **b}
             lo, hi = merged.get("min"), merged.get("max")
             for v in (lo, hi):
                 if v is not None and (not _is_num(v) or v < 0):
-                    errors[cell] = "valeur positive attendue"
+                    errors[cell] = "positive_expected"
             if cell not in errors and rule.kind == "nozzle_ratio" and any(v is not None and v > 1 for v in (lo, hi)):
-                errors[cell] = "fraction du diamètre de buse attendue (≤ 1)"
+                errors[cell] = "nozzle_fraction"
             if cell not in errors and lo is not None and hi is not None and lo > hi:
-                errors[cell] = "min supérieur à max"
+                errors[cell] = "min_gt_max"
     for k, v in _as_dict(rov.get("params")).items():
         if not _is_num(v) or v < 0:
-            errors[f"{prefix}/params/{k}"] = "valeur positive attendue"
+            errors[f"{prefix}/params/{k}"] = "positive_expected"

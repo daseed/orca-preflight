@@ -86,7 +86,7 @@ def _process_rules(snap, slots, level, lang) -> list[Finding]:
             if obj_name is not None:
                 note = i18n.t(lang, "object_override_note")
             elif len(slots) > 1 and p_src.id != first_profile.id:
-                note = i18n.t(lang, "limited_by", profile=p_src.label.get(lang, p_src.id), slot=f_src.slot)
+                note = i18n.t(lang, "limited_by", profile=p_src.label.get(lang) or p_src.label.get("en") or p_src.id, slot=f_src.slot)
             out.append(make_finding(r_src, lang, Target.PROCESS, value, values.format_number(p, r_src.decimals),
                                     obj=obj_name, note=note, fixable=obj_name is None, rule_id=rid))
     return out

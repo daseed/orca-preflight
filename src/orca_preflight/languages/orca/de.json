@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Randtyp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automatisch",
+        "brim_ears": "Mausohren",
+        "painted": "Bemalt",
+        "outer_only": "Nur Außen",
+        "inner_only": "Nur Innenrand",
+        "outer_and_inner": "Äußere und innere Randleiste",
+        "no_brim": "Kein Rand",
+        "leading_edge_only": "Nur Vorderkante"
+      }
+    },
+    "brim_width": {
+      "label": "Randbreite",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Stützstrukturen aktivieren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nein",
+        "1": "Ja"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Lüftergeschwindigkeit",
+      "qualifier": "Schwellenwert für die maximale Lüftergeschwindigkeit",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Innere Wand",
+      "qualifier": "Geschwindigkeit",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Glättungsmethode",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Kein Glätten",
+        "top": "Obere Oberflächen",
+        "topmost": "Oberste Oberfläche",
+        "solid": "Alle soliden Schichten"
+      }
+    },
+    "layer_height": {
+      "label": "Schichthöhe",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Außenwand",
+      "qualifier": "Beschleunigung",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Außenwand",
+      "qualifier": "Geschwindigkeit",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Typ",
+      "qualifier": "Stützen",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (automatisch)",
+        "tree(auto)": "Baum (automatisch)",
+        "normal(manual)": "Normal (manuell)",
+        "tree(manual)": "Baum (manuell)"
+      }
+    }
+  }
+}

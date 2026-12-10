@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "日本語",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "オブジェクト固有の設定です。オブジェクトの設定で修正してください。",
+    "limited_by": "スロット {slot} の {profile} プロファイルにより制限されています。",
+    "same_fix_as": "次と同じ修正: {title}",
+    "filament_conflict": "装填されたフィラメントが、この設定に互いに両立しない範囲を求めています。",
+    "model_unavailable": "モデル解析は利用できません(numpy がありません)。",
+    "baseline_title": "{label}: 元のプリセットでは {ref} のところ {cur}({pct}% の差)",
+    "baseline_reason": "参考情報: 値は選択したレベルを満たしていますが、このプリンターとフィラメントに対するメーカーの値から大きく離れています。意図した設定か確認してください。",
+    "shared_preset": "プリセット {name} はスロット {slots} で共有されています。変更はすべてに影響します。",
+    "filament_deferred": "1 回の適用で変更されるフィラメントプリセットは 1 つだけです。{done} を修正しました。保存(フィラメントのディスクアイコン)してから再度解析し、もう一度適用して {pending} を修正してください。",
+    "slot_label": "スロット {slot}(「{name}」)",
+    "finding_slot": "スロット {slot} · {name}",
+    "slot_only": "スロット {slot}",
+    "filament_save_first": "{pending} の修正は適用されていません。先にフィラメントプリセット「{name}」を保存(フィラメントのディスクアイコン)してから再度解析してください。保存しないと Orca が変更の引き継ぎを提案し、前の修正が取り消されます。",
+    "machine_limit": "プリンターの上限により推奨範囲に届きません。提案はありません。",
+    "tab_check": "チェック",
+    "tab_rules": "ルール",
+    "level": "品質レベル",
+    "level_standard": "標準",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "重大",
+    "sev_advised": "推奨",
+    "sev_info": "情報",
+    "btn_analyze": "解析",
+    "btn_apply": "選択を適用",
+    "btn_save": "保存",
+    "btn_reset_rule": "リセット",
+    "btn_reset_profile": "プロファイルをリセット",
+    "btn_cancel": "取消し",
+    "analyzing": "解析中…",
+    "applying": "適用中…",
+    "no_findings": "このレベルでは問題は見つかりませんでした。",
+    "current": "現在",
+    "proposed": "提案",
+    "header_process": "プロセス: {name}",
+    "header_slot": "スロット {slot}: {name} → プロファイル {profile}",
+    "stale": "設定またはプレートが変更されました。再度解析してください。",
+    "apply_done": "{n} 件の設定を変更しました(未保存、Orca ではオレンジ表示)。",
+    "apply_failed": "{n} 件の修正が Orca に拒否されました。",
+    "unsaved_confirm": "ルールの変更は保存されていません。破棄しますか?",
+    "rules_saved": "ルールを保存しました。",
+    "rules_invalid": "無効な値があります。赤いセルを修正してください。",
+    "rules_profile": "チェック用プロファイル",
+    "rules_chain": "継承元: {chain}",
+    "col_rule": "ルール",
+    "col_min": "最小",
+    "col_max": "最大",
+    "col_severity": "重要度",
+    "col_enabled": "有効",
+    "inherited_from": "{profile} から継承",
+    "modified": "変更済み",
+    "model_profile": "モデルのルール",
+    "error": "エラー: {message}"
+  },
+  "validation": {
+    "unknown_severity": "不明な重要度",
+    "bool_expected": "真または偽が必要です",
+    "levels_locked": "ここではレベルを変更できません",
+    "levels_format": "レベルの形式が無効です",
+    "unknown_level": "不明なレベル",
+    "positive_expected": "正の値が必要です",
+    "nozzle_fraction": "ノズル径に対する比率が必要です(≤ 1)",
+    "min_gt_max": "最小が最大より大きい"
+  },
+  "profiles": {
+    "default": "デフォルト",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "積層ピッチ",
+        "title": "積層ピッチが選択したレベルに合っていません",
+        "reason": "積層ピッチはディテールの細かさと積層の見え方を決めます。ノズル径に対する比率で、選択した品質レベルに合わせる必要があります。"
+      },
+      "outer_wall_speed": {
+        "label": "外壁の速度",
+        "title": "このレベルには外壁が速すぎます",
+        "reason": "外壁は見える面です。ゆっくり印刷すると側面がより滑らかで正確になります。"
+      },
+      "inner_wall_speed": {
+        "label": "内壁の速度",
+        "title": "このレベルには内壁が速すぎます",
+        "reason": "内壁を速く印刷しすぎると振動や流量のばらつきが生じ、外壁越しに見えてしまいます。"
+      },
+      "outer_wall_acceleration": {
+        "label": "外壁の加速度",
+        "title": "外壁の加速度が高すぎます",
+        "reason": "高い加速度は角やディテールの周りに波打ち(ゴースト)を生じます。"
+      },
+      "ironing_standard": {
+        "label": "アイロン",
+        "title": "標準品質でアイロンが有効です",
+        "reason": "アイロンは上面をもう一度なぞるため印刷時間がかなり延びます。標準品質ではほとんど見合いません。"
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "部品冷却ファン(最大)",
+        "title": "このフィラメントに合わない冷却です",
+        "reason": "ABS と ASA は冷えると収縮します。強い冷却は割れや反りの原因になります。"
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "部品冷却ファン(最大)",
+        "title": "このフィラメントに合わない冷却です",
+        "reason": "PETG は冷やしすぎると積層間の接着が弱くなり、冷却が足りないと糸引きやだれが起きます。"
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Silk PLA には外壁が速すぎます",
+        "reason": "Silk の光沢はゆっくり安定した押し出しから生まれます。速すぎると表面がくすみ、筋が出ます。"
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "部品冷却ファン(最大)",
+        "title": "このフィラメントに合わない冷却です",
+        "reason": "PLA はオーバーハングや細かいディテールを固めるために強い冷却が必要です。"
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "部品冷却ファン(最大)",
+        "title": "このフィラメントに合わない冷却です",
+        "reason": "柔軟な TPU は印刷中に形を保つために冷却が必要です。"
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "サポート",
+        "title": "サポートが無効で、{angle}° のオーバーハングを検出しました",
+        "reason": "サポートがないと、これらのオーバーハング部分は印刷中に垂れたり失敗したりします。"
+      },
+      "small_contact_no_brim": {
+        "label": "ブリム",
+        "title": "ベッドとの接触面が小さく、ブリムがありません",
+        "reason": "接触面が小さいと部品がはがれたり倒れたりすることがあります。ブリムで接地面を広げます。"
+      },
+      "tall_thin": {
+        "label": "高く細い部品",
+        "title": "ブリムのない高く細い部品",
+        "reason": "細い部品はノズルの下で揺れ、印刷中に外れることがあります。ブリムで安定させます。"
+      },
+      "tall_thin_auto_brim": {
+        "label": "高く細い部品(自動ブリム)",
+        "title": "自動ブリムの高く細い部品",
+        "reason": "自動モードでは、Orca が細い部品の下にブリムを付けないか、狭すぎるブリムを付けることがあります。5 mm のブリムで安定させます。"
+      },
+      "flat_top_no_ironing": {
+        "label": "アイロン",
+        "title": "アイロンのない広く平らな上面",
+        "reason": "UHQ 品質では、アイロンにより広く平らな上面がずっと滑らかになります。"
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "サポートを有効化",
+    "support_type": "サポートタイプ",
+    "brim_type": "ブリムタイプ",
+    "brim_width": "ブリム幅",
+    "ironing_type": "アイロン面",
+    "fan_max_speed": "ファン回転速度(最大しきい値)",
+    "layer_height": "積層ピッチ",
+    "outer_wall_speed": "外壁(速度)",
+    "inner_wall_speed": "内壁(速度)",
+    "outer_wall_acceleration": "外壁(加速度)"
+  }
+}
