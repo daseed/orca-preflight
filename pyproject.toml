@@ -22,7 +22,7 @@ markers = ["slow: construit un wheel (quelques secondes)"]
 
 [tool.pyright]
 include = ["src", "tests", "scripts"]
-extraPaths = ["src", "tests", "tests/fake_orca"]
+extraPaths = ["src", "tests", "tests/fake_orca", "scripts"]
 venvPath = "."
 venv = ".venv"
 typeCheckingMode = "strict"
