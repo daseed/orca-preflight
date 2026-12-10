@@ -1,0 +1,84 @@
+from __future__ import annotations
+
+import copy
+from typing import Any
+
+import pytest
+from orca_preflight.selftest.scenario import Expected, ScenarioError, load_scenario
+from orca_preflight.types import Level
+
+B1: dict[str, Any] = {
+    "model": "test-models/7_bloc_coques.stl",
+    "presets": {"printer": "P", "process": "T", "filament": ["F"]},
+    "cases": [{
+        "id": "B1", "level": "standard",
+        "set": {"process": {"wall_loops": "1"}},
+        "expect": {"present": [{"rule_id": "wall_loops", "changes": {"wall_loops": ["1", "2"]}}], "absent": []},
+        "apply": ["wall_loops"],
+        "expect_written": {"process": {"wall_loops": "2"}},
+    }],
+    "manual": ["F1 : libellés"],
+}
+
+
+def _with(**case: Any) -> dict[str, Any]:
+    d = copy.deepcopy(B1)
+    d["cases"][0].update(case)
+    return d
+
+
+def test_load_minimal():
+    s = load_scenario(B1)
+    assert s.model == "test-models/7_bloc_coques.stl"
+    assert (s.presets.printer, s.presets.process, s.presets.filaments) == ("P", "T", ["F"])
+    (c,) = s.cases
+    assert c.id == "B1" and c.level is Level.STANDARD
+    assert c.set == {"process": {"wall_loops": "1"}}
+    assert c.present == [Expected("wall_loops", {"wall_loops": ("1", "2")})]
+    assert c.apply == ["wall_loops"]
+    assert c.expect_written == {"process": {"wall_loops": "2"}}
+    assert s.manual == ["F1 : libellés"]
+
+
+@pytest.mark.parametrize("target", ["filament0", "buse", "filament10"])
+def test_unknown_target_rejected(target: str):
+    with pytest.raises(ScenarioError, match="B1"):
+        load_scenario(_with(set={target: {"k": "v"}}))
+
+
+def test_filament_slot_target_accepted():
+    assert load_scenario(_with(set={"filament2": {"k": "v"}})).cases[0].set == {"filament2": {"k": "v"}}
+
+
+def test_unknown_level_rejected():
+    with pytest.raises(ScenarioError, match="B1"):
+        load_scenario(_with(level="ultra"))
+
+
+def test_duplicate_case_id_rejected():
+    d = copy.deepcopy(B1)
+    d["cases"].append(copy.deepcopy(d["cases"][0]))
+    with pytest.raises(ScenarioError, match="B1"):
+        load_scenario(d)
+
+
+def test_apply_must_reference_present_rule():
+    with pytest.raises(ScenarioError, match="B1"):
+        load_scenario(_with(apply=["seam_random"]))
+
+
+def test_values_must_be_strings():
+    with pytest.raises(ScenarioError, match="B1"):
+        load_scenario(_with(set={"process": {"wall_loops": 1}}))
+
+
+def test_defaults():
+    s = load_scenario({"model": "m.stl", "cases": [{"id": "A1", "level": "hq"}]})
+    c = s.cases[0]
+    assert (c.set, c.present, c.absent, c.apply, c.expect_written, c.needs) == ({}, [], [], [], {}, [])
+    assert s.manual == [] and s.presets.filaments == [] and s.presets.process is None
+
+
+def test_missing_model_rejected():
+    with pytest.raises(ScenarioError):
+        load_scenario({"cases": []})
