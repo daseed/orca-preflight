@@ -352,3 +352,11 @@ def test_untranslated_orca_language_shows_orca_setting_names(x1c: orca.State):
     hu = languages.orca("hu")["settings"]["outer_wall_speed"]
     assert f["changes"][0]["text"].startswith(f"{hu['label']} ({hu['qualifier']}): ")   # réglage : hongrois
     assert f["title"] == "Outer wall too fast for this level"
+
+
+def test_last_analysis_none_then_set(ctl: Ctl):
+    c, posted = ctl
+    assert c.last_analysis() is None
+    c.handle({"cmd": "analyze", "level": "standard"})
+    a = c.last_analysis()
+    assert a is not None and a.id == posted[-1]["id"]

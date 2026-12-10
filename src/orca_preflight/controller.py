@@ -64,6 +64,11 @@ class Controller:
         except Exception as exc:
             self.report_error(exc)
 
+    def last_analysis(self) -> Analysis | None:
+        """Dernière analyse (objets du domaine, valeurs brutes) : sert à l'auto-test."""
+        with self._lock:
+            return self._last
+
     def mark_stale(self) -> None:
         with self._lock:
             if self._last is None or self._stale:
