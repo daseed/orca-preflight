@@ -26,15 +26,19 @@ STALE_EVENTS = {"PresetSelected", "PresetSaved", "NewProject", "ProjectOpened", 
 SELFTEST_EVENTS = {"ObjectAdded", "ProjectOpened"}
 
 
-def _maybe_selftest() -> None:
+def _selftest_call(fn: str) -> None:
+    """Appelle `selftest.<fn>` si le paquet d'auto-test est là (wheel de test seulement)."""
     try:
         from . import selftest   # absent du wheel publié
     except ImportError:
         return
     try:
-        selftest.maybe_start(orca)
+        if fn == "mark_loaded":
+            selftest.mark_loaded()
+        else:
+            selftest.maybe_start(orca)
     except Exception as exc:   # jamais d'exception vers Orca
-        print(f"[preflight-selftest] démarrage : {exc!r}", file=sys.stderr, flush=True)
+        print(f"[preflight-selftest] {fn} : {exc!r}", file=sys.stderr, flush=True)
 
 
 def _run_async(fn: Callable[[], None]) -> None:
@@ -64,6 +68,7 @@ class PreflightTab(orca.pages.PagesPluginCapabilityBase):
         super().__init__()
         self._controller: Controller | None = None
         self._selftest_tried = False
+        _selftest_call("mark_loaded")
 
     def _ctl(self) -> Controller:
         if self._controller is None:   # créé au premier message, sur le thread UI (app_info y est permis)
@@ -89,6 +94,6 @@ class PreflightTab(orca.pages.PagesPluginCapabilityBase):
         name = getattr(event, "name", str(event))
         if name in SELFTEST_EVENTS and not self._selftest_tried:
             self._selftest_tried = True
-            _maybe_selftest()
+            _selftest_call("maybe_start")
         if self._controller is not None and name in STALE_EVENTS:
             self._controller.mark_stale()

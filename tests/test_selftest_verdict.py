@@ -93,3 +93,10 @@ def test_check_carries_how_to():
     o = check("D2", "m", "plateau inconnu", "choisir PEI texturé puis analyser")
     assert o.status is Status.CHECK
     assert o.messages == ["plateau inconnu — dans Orca : choisir PEI texturé puis analyser"]
+
+
+def test_ignored_extra_findings_do_not_count():
+    c = _case(present=[Expected("wall_loops")])
+    o = judge_findings(c, "m", _a(_f("wall_loops"), _f("overhang_without_support")),
+                       ignore=["overhang_without_support"])
+    assert o.status is Status.OK

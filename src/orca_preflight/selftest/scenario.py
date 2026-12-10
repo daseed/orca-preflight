@@ -46,6 +46,7 @@ class Scenario:
     presets: Presets
     cases: list[Case]
     manual: list[str]
+    ignore: list[str] = field(default_factory=lambda: [])   # constats sans rapport avec les cas : non jugés
 
 
 def _list(v: object, where: str) -> list[object]:
@@ -134,7 +135,8 @@ def load_scenario(data: JSONObject) -> Scenario:
         if c.id in seen:
             raise ScenarioError(f"cas {c.id} : id en double")
         seen.add(c.id)
-    return Scenario(model=model, presets=presets, cases=cases, manual=_str_list(data.get("manual"), "manual"))
+    return Scenario(model=model, presets=presets, cases=cases, manual=_str_list(data.get("manual"), "manual"),
+                    ignore=_str_list(data.get("ignore"), "ignore"))
 
 
 def scenario_from_file(path: Path) -> Scenario:

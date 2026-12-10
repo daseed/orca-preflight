@@ -302,7 +302,7 @@ class Runner:
         analysis = self.ctl.last_analysis()
         if analysis is None or analysis.id != msg.get("id"):
             return check(c.id, self.model, "analyse introuvable après la réponse du contrôleur", self._how(c))
-        out = judge_findings(c, self.model, analysis)
+        out = judge_findings(c, self.model, analysis, self.scenario.ignore)
         if not c.apply:
             return out
         ids = [f.id for f in analysis.findings if f.rule_id in c.apply and f.corrections]

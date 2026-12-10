@@ -191,3 +191,26 @@ def test_lifecycle_starts_selftest_once(fake: orca.State, monkeypatch: pytest.Mo
     tab.on_lifecycle_event(orca.LifecycleEvent.PresetSelected)
     assert len(calls) == 1
 
+
+
+def test_mark_loaded_writes_file_only_with_scenario(tmp_path: Path):
+    plugin_file = tmp_path / "data" / "orca_plugins" / "p" / "orca_preflight" / "selftest" / "__init__.py"
+    d = tmp_path / "data" / "preflight_selftest"
+    selftest.mark_loaded(str(plugin_file))
+    assert not d.exists()
+    d.mkdir(parents=True)
+    (d / "scenario.json").write_text("{}")
+    selftest.mark_loaded(str(plugin_file))
+    assert (d / "loaded").is_file()
+
+
+def test_tab_creation_marks_loaded(fake: orca.State, monkeypatch: pytest.MonkeyPatch):
+    from orca_preflight.capabilities import PreflightTab
+    calls: list[str] = []
+
+    def fake_mark(module_file: str = "") -> None:
+        calls.append("loaded")
+
+    monkeypatch.setattr(selftest, "mark_loaded", fake_mark)
+    PreflightTab()
+    assert calls == ["loaded"]

@@ -1,0 +1,10 @@
+{
+  "model": "test-models/7_bloc_coques.stl",
+  "presets": {"printer": "Bambu Lab P2S 0.4 nozzle", "process": "0.20mm Standard @BBL P2S",
+              "filament": ["Bambu PLA Silk @BBL P2S"]},
+  "ignore": ["inner_wall_speed", "outer_wall_speed", "outer_wall_acceleration"],
+  "cases": [
+    {"id": "D6", "level": "standard", "set": {"filament1": {"nozzle_temperature": "250"}},
+     "expect": {"absent": ["nozzle_temperature"]}}
+  ]
+}

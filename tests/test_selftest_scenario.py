@@ -82,3 +82,10 @@ def test_defaults():
 def test_missing_model_rejected():
     with pytest.raises(ScenarioError):
         load_scenario({"cases": []})
+
+
+def test_ignore_list():
+    d = copy.deepcopy(B1)
+    d["ignore"] = ["overhang_without_support"]
+    assert load_scenario(d).ignore == ["overhang_without_support"]
+    assert load_scenario(B1).ignore == []

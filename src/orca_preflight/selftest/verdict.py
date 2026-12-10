@@ -51,7 +51,7 @@ class _Acc:
             self.add(Status.FAIL, f"{what} : {got!r} au lieu de {expected!r}")
 
 
-def judge_findings(case: Case, model: str, analysis: Analysis) -> Outcome:
+def judge_findings(case: Case, model: str, analysis: Analysis, ignore: list[str] | None = None) -> Outcome:
     acc = _Acc(case, model)
     by_rule = {f.rule_id: f for f in analysis.findings}
     for e in case.present:
@@ -70,7 +70,7 @@ def judge_findings(case: Case, model: str, analysis: Analysis) -> Outcome:
     for rid in case.absent:
         if rid in by_rule:
             acc.add(Status.FAIL, f"constat « {rid} » présent alors qu'il ne devrait pas")
-    known = {e.rule_id for e in case.present} | set(case.absent)
+    known = {e.rule_id for e in case.present} | set(case.absent) | set(ignore or [])
     extra = sorted({f.rule_id for f in analysis.findings} - known)
     if extra:
         acc.add(Status.CHECK, f"constats en plus, non prévus par le scénario : {', '.join(extra)}")

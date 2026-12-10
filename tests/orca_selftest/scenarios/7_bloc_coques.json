@@ -1,0 +1,42 @@
+{
+  "model": "test-models/7_bloc_coques.stl",
+  "presets": {"printer": "Bambu Lab P2S 0.4 nozzle", "process": "0.20mm Standard @BBL P2S",
+              "filament": ["Bambu PLA Basic @BBL P2S"]},
+  "ignore": ["inner_wall_speed", "outer_wall_speed", "outer_wall_acceleration"],
+  "cases": [
+    {"id": "A1", "level": "hq",
+     "expect": {"absent": ["wall_loops", "top_shell", "bottom_shell", "initial_layer_speed", "seam_random",
+                           "nozzle_temperature", "bed_temp_textured_pei", "bed_temp_smooth_pei"]}},
+    {"id": "B1", "level": "standard", "set": {"process": {"wall_loops": "1"}},
+     "expect": {"present": [{"rule_id": "wall_loops", "changes": {"wall_loops": ["1", "2"]}}]},
+     "apply": ["wall_loops"], "expect_written": {"process": {"wall_loops": "2"}}},
+    {"id": "B2", "level": "standard", "set": {"process": {"top_shell_layers": "2", "top_shell_thickness": "0"}},
+     "expect": {"present": [{"rule_id": "top_shell", "changes": {"top_shell_layers": ["2", "3"]}}]}},
+    {"id": "B3", "level": "standard", "set": {"process": {"top_shell_layers": "2"}},
+     "expect": {"absent": ["top_shell"]}},
+    {"id": "B4", "level": "standard", "set": {"process": {"bottom_shell_layers": "1", "bottom_shell_thickness": "0"}},
+     "expect": {"present": [{"rule_id": "bottom_shell", "changes": {"bottom_shell_layers": ["1", "3"]}}]}},
+    {"id": "B5", "level": "standard", "set": {"process": {"initial_layer_speed": "120"}},
+     "expect": {"present": [{"rule_id": "initial_layer_speed", "changes": {"initial_layer_speed": ["120", "60"]}}]},
+     "apply": ["initial_layer_speed"], "expect_written": {"process": {"initial_layer_speed": "60"}}},
+    {"id": "B6", "level": "hq", "set": {"process": {"seam_position": "random"}},
+     "expect": {"present": [{"rule_id": "seam_random", "changes": {"seam_position": ["random", "aligned"]}}]},
+     "apply": ["seam_random"], "expect_written": {"process": {"seam_position": "aligned"}}},
+    {"id": "B7", "level": "standard", "set": {"process": {"seam_position": "random"}},
+     "expect": {"absent": ["seam_random"]}},
+    {"id": "D1", "level": "standard", "set": {"filament1": {"nozzle_temperature": "260"}},
+     "expect": {"present": [{"rule_id": "nozzle_temperature", "changes": {"nozzle_temperature": ["260", "245"]}}]},
+     "apply": ["nozzle_temperature"], "expect_written": {"filament1": {"nozzle_temperature": "245"}}},
+    {"id": "D2", "level": "standard", "needs": ["curr_bed_type"], "set": {"filament1": {"textured_plate_temp": "90"}},
+     "expect": {"present": [{"rule_id": "bed_temp_textured_pei", "changes": {"textured_plate_temp": ["90", "75"]}}]}}
+  ],
+  "manual": [
+    "D3 : plateau « PEI lisse / haute température » dans Type de plaque, plateau texturé à 90 °C : le constat D2 disparaît (le type de plaque n'est pas modifiable par l'API)",
+    "D4 : plateau PEI lisse, Plateau PEI lisse / haute température › Autres couches = 20 : constat, 20 → 35",
+    "E1 : surcharge sur l'objet (Couches supérieures = 1, Épaisseur = 0) : constat sur « bloc_coques » avec note de surcharge locale, sans correction automatique",
+    "F1 : libellés lisibles (Couche initiale (vitesse), Température de la buse (autres couches), Température du plateau PEI texturé (autres couches), unité ℃)",
+    "F2 : onglet Règles, profil Défaut : nouvelles lignes Nombre de parois, Coque supérieure, Coque inférieure, Vitesse de la première couche, Couture aléatoire",
+    "F3 : onglet Règles, profil PLA : modifier un seuil, enregistrer, relancer : le nouveau seuil est pris en compte",
+    "F4 : langue d'Orca en anglais : textes en anglais"
+  ]
+}

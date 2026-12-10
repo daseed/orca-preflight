@@ -1,0 +1,19 @@
+{
+  "model": "test-models/8_cylindre_vase.stl",
+  "presets": {
+    "printer": "Bambu Lab P2S 0.4 nozzle",
+    "process": "0.20mm Standard @BBL P2S",
+    "filament": [
+      "Bambu PLA Basic @BBL P2S"
+    ]
+  },
+  "ignore": [
+    "inner_wall_speed",
+    "outer_wall_speed",
+    "outer_wall_acceleration"
+  ],
+  "cases": [],
+  "manual": [
+    "C1 : 8_cylindre_vase.stl, Autres › Mode spécial › Vase spirale coché (accepter l'ajustement proposé par Orca) : pas de constat parois / coques. Non automatisé : l'activation du mode vase par l'API ouvre un dialogue bloquant même avec les valeurs exigées (ConfigManipulation.cpp:474) ; à reprendre quand la capture d'écran est autorisée"
+  ]
+}

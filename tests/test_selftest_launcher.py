@@ -117,7 +117,8 @@ def test_log_excerpt_keeps_preflight_lines(tmp_path: Path):
     assert ost.log_excerpt(tmp_path) == ["[preflight] b", "[preflight-selftest] c"]
 
 
-def test_launch_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+def test_launch_command_without_model(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Sans modèle : il est ouvert une fois le plugin chargé (sinon ObjectAdded part avant qu'il écoute)."""
     calls: list[list[str]] = []
 
     class P:
@@ -125,5 +126,132 @@ def test_launch_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             calls.append(args)
 
     monkeypatch.setattr(ost.subprocess, "Popen", P)
-    ost.launch("/bin/orca", tmp_path / "d", tmp_path / "m.stl")
-    assert calls == [["/bin/orca", "--datadir", str(tmp_path / "d"), str(tmp_path / "m.stl")]]
+    ost.launch("/bin/orca", tmp_path / "d")
+    assert calls == [["/bin/orca", "--datadir", str(tmp_path / "d")]]
+
+
+def test_open_model_uses_app_bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    calls: list[list[str]] = []
+
+    def run(args: list[str], **kw: object) -> None:
+        calls.append(args)
+
+    monkeypatch.setattr(ost.subprocess, "run", run)
+    ost.open_model("/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer", tmp_path / "m.stl")
+    assert calls == [["open", "-a", "/Applications/OrcaSlicer.app", str(tmp_path / "m.stl")]]
+
+
+def test_wait_file_ok_and_timeout(tmp_path: Path):
+    c = Clock()
+    assert ost.wait_file(tmp_path / "loaded", FakeProc(), 30, clock=c, sleep=c.sleep) is False
+    _touch(tmp_path / "loaded")
+    assert ost.wait_file(tmp_path / "loaded", FakeProc(), 30, clock=c, sleep=c.sleep) is True
+    assert ost.wait_file(tmp_path / "absent", FakeProc(0), 30, clock=c, sleep=c.sleep) is False
+
+
+SCEN_DIR = Path(__file__).resolve().parent / "orca_selftest" / "scenarios"
+
+
+def test_all_scenarios_files_load():
+    from orca_preflight.selftest.scenario import scenario_from_file
+    files = sorted(SCEN_DIR.glob("*.json"))
+    assert files
+    for f in files:
+        sc = scenario_from_file(f)
+        assert (Path(__file__).resolve().parents[1] / sc.model).name == Path(sc.model).name
+
+
+def test_main_refuses_when_orca_running(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+    monkeypatch.setattr(ost, "orca_running", lambda: True)
+
+    def no_launch(*a: object) -> None:
+        raise AssertionError("ne doit pas lancer Orca")
+
+    monkeypatch.setattr(ost, "launch", no_launch)
+    assert ost.main([]) == 3
+    assert "fermez OrcaSlicer" in capsys.readouterr().out
+
+
+def test_main_idle_turns_cases_into_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    scen = tmp_path / "s.json"
+    scen.write_text('{"model": "test-models/x.stl", "cases": [{"id": "A1", "level": "hq"}, {"id": "A2", "level": "hq"}]}')
+    whl = tmp_path / "orca_preflight-0.1.0-py3-none-any.whl"
+    _touch(whl)
+    monkeypatch.setattr(ost, "USER_DATADIR", tmp_path / "user-data")
+    monkeypatch.setattr(ost, "orca_running", lambda: False)
+    def build_wheel(outdir: Path, selftest: bool) -> Path:
+        return whl
+
+    def launch(binary: str, datadir: Path) -> FakeProc:
+        return FakeProc()
+
+    def wait_file(path: Path, proc: object, timeout_s: float) -> bool:
+        return True
+
+    def open_model(binary: str, model: Path) -> None:
+        return None
+
+    def wait_for(*a: object, **k: object) -> str:
+        return "idle"
+
+    def screenshot(dest: Path) -> None:
+        return None
+
+    def stop(proc: object) -> None:
+        return None
+
+    for name, fn in [("build_wheel", build_wheel), ("launch", launch), ("wait_for", wait_for),
+                     ("wait_file", wait_file), ("open_model", open_model),
+                     ("screenshot", screenshot), ("stop", stop)]:
+        monkeypatch.setattr(ost, name, fn)
+    out = tmp_path / "out"
+    assert ost.main([str(scen), "--out", str(out)]) == 2
+    report = (out / "report.md").read_text()
+    assert "A1" in report and "A2" in report and "Orca bloqué" in report
+    data = (out / "data-s" / "preflight_selftest" / "scenario.json")
+    assert data.is_file()
+    assert (out / "data-s" / "orca_plugins" / "orca-preflight" / ".install_state.json").is_file()
+
+
+def test_main_plugin_never_loaded_is_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    scen = tmp_path / "s.json"
+    scen.write_text('{"model": "test-models/x.stl", "cases": [{"id": "A1", "level": "hq"}]}')
+    whl = tmp_path / "orca_preflight-0.1.0-py3-none-any.whl"
+    _touch(whl)
+    opened: list[Path] = []
+
+    def build_wheel(outdir: Path, selftest: bool) -> Path:
+        return whl
+
+    def launch(binary: str, datadir: Path) -> FakeProc:
+        return FakeProc()
+
+    def wait_file(path: Path, proc: object, timeout_s: float) -> bool:
+        return False
+
+    def open_model(binary: str, model: Path) -> None:
+        opened.append(model)
+
+    def nothing(*a: object, **k: object) -> None:
+        return None
+
+    monkeypatch.setattr(ost, "USER_DATADIR", tmp_path / "user-data")
+    monkeypatch.setattr(ost, "orca_running", lambda: False)
+    for name, fn in [("build_wheel", build_wheel), ("launch", launch), ("wait_file", wait_file),
+                     ("open_model", open_model), ("screenshot", nothing), ("stop", nothing)]:
+        monkeypatch.setattr(ost, name, fn)
+    assert ost.main([str(scen), "--out", str(tmp_path / "out")]) == 2
+    assert opened == []
+    assert "plugin non chargé" in (tmp_path / "out" / "report.md").read_text()
+
+
+def test_scenario_without_cases_does_not_launch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    scen = tmp_path / "s.json"
+    scen.write_text('{"model": "test-models/x.stl", "cases": [], "manual": ["C1 : à la main"]}')
+
+    def no_launch(*a: object) -> None:
+        raise AssertionError("ne doit pas lancer Orca")
+
+    monkeypatch.setattr(ost, "launch", no_launch)
+    outcomes, manual = ost.run_scenario(scen, tmp_path / "out", tmp_path / "w.whl", "/bin/orca", "0.1.0")
+    assert outcomes == [] and manual == ["C1 : à la main"]

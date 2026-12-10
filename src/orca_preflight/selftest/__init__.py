@@ -26,6 +26,13 @@ def scenario_dir(module_file: str) -> Path | None:
     return None
 
 
+def mark_loaded(module_file: str = __file__) -> None:
+    """Thread de chargement du plugin : signale au lanceur qu'il peut ouvrir le modèle (fichier `loaded`)."""
+    d = scenario_dir(module_file)
+    if d is not None and (d / "scenario.json").is_file():
+        (d / "loaded").write_text("1")
+
+
 def _run_async(fn: Callable[[], None]) -> None:
     threading.Thread(target=fn, name="orca-preflight", daemon=True).start()
 
