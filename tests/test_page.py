@@ -53,3 +53,8 @@ def test_rules_table_has_min_max_subheader():
     assert 'id="rules-subhead"' in html
     js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
     assert 't("col_min")' in js and 't("col_max")' in js
+
+
+def test_finding_title_prefixed_with_filament():
+    js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
+    assert "f.filament" in js

@@ -90,7 +90,9 @@ def test_apply_deferred_filament_warns(ctl, x1c):
     assert len(fans) == 2
     c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": fans})
     res = next(p for p in posted if p["cmd"] == "apply_result")
-    assert len(res["applied"]) == 1 and any("Un seul preset filament" in w for w in res["warnings"])
+    assert len(res["applied"]) == 1
+    w = next(w for w in res["warnings"] if "Un seul preset filament" in w)
+    assert x1c.filaments[0].name in w and "slot 2" in w and x1c.filaments[1].name in w
 
 
 def test_rules_save_invalid_reports_cells(ctl):
@@ -253,10 +255,25 @@ def test_second_filament_waits_for_first_to_be_saved(ctl, x1c):
     c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": fan2})
     res = next(p for p in posted if p["cmd"] == "apply_result")
     assert len(x1c.writes) == n_writes and res["failed"] == []
-    assert any("enregistrez d'abord" in w.lower() and x1c.filaments[0].name in w for w in res["warnings"])
+    w = next(w for w in res["warnings"] if "enregistrez d'abord" in w.lower())
+    # recette : le message doit dire quel filament attend sa correction, pas seulement lequel enregistrer
+    assert x1c.filaments[0].name in w and "slot 2" in w and x1c.filaments[1].name in w
 
     x1c.filaments[0].is_dirty = False   # l'utilisateur enregistre le preset
     a = _analysis(c, posted)
     fan2 = [f["id"] for f in a["findings"] if f["key"] == "fan_max_speed" and f["checkable"]]
     c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": fan2})
     assert x1c.writes[-1][0] == "filament:2"
+
+
+def test_filament_finding_names_its_slot_and_preset(ctl, x1c):
+    # recette : sans le slot, on ne sait pas quel preset filament la correction va modifier
+    from conftest import load_fixture
+    x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
+    x1c.filaments[1]._config["fan_max_speed"] = "10"
+    x1c.process._config["sparse_infill_filament_id"] = "2"
+    c, posted = ctl
+    a = _analysis(c, posted)
+    fan = next(f for f in a["findings"] if f["key"] == "fan_max_speed")
+    assert fan["filament"] == "Slot 2 · " + x1c.filaments[1].name
+    assert all(f["filament"] is None for f in a["findings"] if f["key"] == "outer_wall_speed")

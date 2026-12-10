@@ -62,6 +62,7 @@ def apply_corrections(orca_mod, corrections: list[Correction], lang: str = "en",
             and slot_names[first - 1] != dirty_filament:
         # sinon Orca ouvre « Transférer / Abandonner / Enregistrer » ; « Transférer » perdrait la correction précédente
         report.save_first = dirty_filament
+        report.deferred.extend(c for sl in slots for c in by_slot[sl])
         return report
     for i, slot in enumerate(slots):
         if i == 0:

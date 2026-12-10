@@ -49,6 +49,7 @@ class Finding:
     note: str | None = None
     object_name: str | None = None
     checked: bool = True
+    slot: int | None = None   # slot filament visé par le constat (cible FILAMENT)
 
 
 @dataclass

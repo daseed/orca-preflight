@@ -97,7 +97,7 @@
       box = el("input", { type: "checkbox", onchange: function (e) { S.selected[f.id] = e.target.checked; renderApply(); } });
       box.checked = !!S.selected[f.id];
     }
-    var title = (f.object_name ? "[" + f.object_name + "] " : "") + f.title;
+    var title = (f.object_name ? "[" + f.object_name + "] " : "") + (f.filament ? "[" + f.filament + "] " : "") + f.title;
     var change = null;
     if (f.current != null || f.proposed != null) {
       change = el("div", { cls: "change", text: (f.current != null ? f.current + " → " : "→ ") + (f.proposed != null ? f.proposed : "—") });

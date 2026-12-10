@@ -14,7 +14,7 @@ from .prefs import Prefs
 from .profiles import select_profile
 from .rules.loader import Rule, base_ruleset, deep_merge, load_ruleset
 from .snapshot import presets_fingerprint, take_snapshot
-from .types import Finding, Level
+from .types import Finding, Level, Target
 
 MODEL = "model"
 
@@ -99,7 +99,7 @@ class Controller:
             self._last_slot1_profile = (select_profile(snap.filaments[0], ruleset).id
                                         if snap.filaments else None)
         self.post({"cmd": "analysis", "id": a.id, "level": a.level.value, "header": a.header,
-                   "findings": [self._finding(f) for f in a.findings]})
+                   "findings": [self._finding(f, a.header) for f in a.findings]})
 
     def _cmd_check_fresh(self, msg: dict) -> None:
         """Sondé par la page (thread UI) : une valeur de preset modifiée depuis l'analyse la rend périmée."""
@@ -110,11 +110,15 @@ class Controller:
         if presets_fingerprint(self.orca, self.ruleset) != ref:
             self.mark_stale()
 
-    @staticmethod
-    def _finding(f: Finding) -> dict:
+    def _finding(self, f: Finding, header: dict) -> dict:
+        names = {s["slot"]: s["name"] for s in header.get("slots", [])}
+        filament = None
+        if f.slot is not None:   # sans le slot, on ne sait pas quel preset filament la correction modifie
+            filament = i18n.t(self.lang, "finding_slot", slot=f.slot, name=names.get(f.slot, "?"))
         return {"id": f.id, "rule_id": f.rule_id, "severity": f.severity.value, "title": f.title, "reason": f.reason,
                 "key": f.key, "current": f.current, "proposed": f.proposed, "note": f.note,
-                "object_name": f.object_name, "checked": f.checked, "checkable": bool(f.corrections)}
+                "object_name": f.object_name, "filament": filament, "checked": f.checked,
+                "checkable": bool(f.corrections)}
 
     def _cmd_apply(self, msg: dict) -> None:
         with self._lock:
@@ -135,10 +139,13 @@ class Controller:
         rep = apply_corrections(self.orca, corrections, lang=self.lang, dirty_filament=dirty_filament,
                                 slot_names=slot_names)
         warnings = list(rep.shared_warnings)
+        pending = _slots_label(sorted({c.slot for c in rep.deferred}), slot_names, self.lang)
         if rep.save_first:
-            warnings.append(i18n.t(self.lang, "filament_save_first", name=rep.save_first))
+            warnings.append(i18n.t(self.lang, "filament_save_first", name=rep.save_first, pending=pending))
         elif rep.deferred:
-            warnings.append(i18n.t(self.lang, "filament_deferred"))
+            done = _slots_label(sorted({c.slot for c in rep.applied if c.target is Target.FILAMENT}), slot_names,
+                                self.lang)
+            warnings.append(i18n.t(self.lang, "filament_deferred", done=done, pending=pending))
         self.post({"cmd": "apply_result",
                    "applied": [{"key": c.key, "value": c.value} for c in rep.applied],
                    "failed": [{"key": c.key, "error": err} for c, err in rep.failed],
@@ -230,4 +237,11 @@ def _filament_edit_state(orca_mod) -> tuple[str | None, list[str]]:
         return dirty, list(bundle.current_filament_preset_names())
     except Exception:   # API absente : on laisse Orca gérer, comme avant
         return None, []
+
+
+def _slots_label(slots: list[int], names: list[str] | None, lang: str) -> str:
+    """« slot 2 (Bambu PETG HF @BBL X1C) » ; plusieurs slots séparés par des virgules."""
+    names = names or []
+    return ", ".join(i18n.t(lang, "slot_label", slot=s, name=names[s - 1]) if 0 < s <= len(names)
+                     else i18n.t(lang, "slot_only", slot=s) for s in slots)
 
