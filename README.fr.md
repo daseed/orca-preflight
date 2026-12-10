@@ -7,7 +7,7 @@ Traitement et Filament au regard du modèle et du filament, propose des correcti
 applique d'un clic celles que vous cochez. Les modifications restent non sauvegardées (en orange dans
 Orca) : vous gardez la main.
 
-> Statut : 0.1.0, en recette.
+> Statut : 0.1.0 · [English](README.md)
 
 ## Ce qui est vérifié
 

@@ -1,0 +1,108 @@
+# Orca Preflight
+
+A preflight checklist for your prints, as an OrcaSlicer plugin (OrcaSlicer ≥ 2.5.3).
+
+> Version 0.1.0 · [Français](README.fr.md)
+
+## Why
+
+It is easy to forget a speed, ironing or supports, and only notice after a failed print.
+Preflight reviews your settings before you slice, against the quality level you are aiming for,
+the model on the plate and the loaded filament. It is written with beginners in mind: every finding
+explains *why*, not just *what*.
+
+- Pick a quality level: **Standard**, **HQ** or **UHQ**.
+- Preflight lists the inconsistencies, each with its current value, a proposed value and a one-line reason.
+- Tick the fixes you want and apply them in one click.
+- Changes stay **unsaved** (orange in Orca): you can review, keep or discard them.
+
+## What it checks
+
+- **The model**
+  - overhangs without supports (support enforcers and painted supports are taken into account);
+  - small bed contact area or tall, slender part without a brim;
+  - large flat top surface without ironing (UHQ).
+- **Per-level ranges**
+  - layer height (relative to the nozzle), outer/inner wall speeds, outer wall acceleration,
+    ironing, part cooling;
+  - ranges depend on the filament selected in Orca: PLA, PLA Silk, PETG, ABS/ASA, TPU, or a default profile;
+  - proposals never exceed the machine limits read from the Printer preset.
+- **Drift from the original preset**
+  - a value far from the system preset it inherits from is reported, for information only.
+
+Findings are grouped by severity:
+
+- **Blocking** and **Advised**: ticked by default.
+- **Info**: unticked, collapsed.
+
+## Installation
+
+1. Download `orca_preflight-<version>-py3-none-any.whl`.
+2. Put it, alone, in an `orca-preflight/` folder inside the `orca_plugins/` folder of OrcaSlicer's data directory
+   (macOS: `~/Library/Application Support/OrcaSlicer/orca_plugins/orca-preflight/`).
+3. Restart OrcaSlicer and grant the **threads** permission.
+
+Requires `numpy` (bundled with Orca). Without it, only the model analysis is disabled.
+
+## Usage
+
+Open the **Preflight** tab in the top bar, or press **Space** (Quick access) and pick "Preflight".
+
+**Check** sub-tab:
+
+1. Choose the quality level (remembered between sessions).
+2. Click **Analyze**.
+3. Review the findings; untick what you want to keep as is.
+4. Click **Apply selection**. The analysis runs again to show the updated state.
+
+**Rules** sub-tab:
+
+- Browse each check profile and the ranges it uses per level, including inherited values.
+- Edit ranges, severity or turn a rule off, then **Save**.
+- **Reset** restores one rule, **Reset profile** the whole profile.
+- Your changes are stored separately and survive plugin updates.
+
+Good to know:
+
+- The Printer preset is read, never modified.
+- If you change a preset or the plate after an analysis, Preflight asks you to run it again before applying.
+- Only one filament preset is changed per apply: save it (disk icon in Filament), re-run the analysis, then apply the next one.
+- A setting overridden on an object can't be changed by the plugin: the finding tells you to fix it in the object's settings.
+- All printable objects of the project are analyzed (the API does not expose plates); each model finding names its object.
+- The interface follows Orca's language (English or French).
+
+## Development
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv run --python 3.12 --with-requirements requirements-dev.txt pytest -q   # tests (fake orca module)
+bash scripts/dev_install.sh                                               # build + install (macOS), then restart Orca
+uv run --python 3.12 --with-requirements requirements-dev.txt python scripts/page_preview.py /tmp/p.html rules
+                                                                          # preview the page outside Orca
+```
+
+| Path | Role |
+|---|---|
+| `src/orca_preflight/snapshot.py` | reads presets and model through the Orca API |
+| `src/orca_preflight/checks/` | the three check layers (model, ranges, preset drift) |
+| `src/orca_preflight/engine.py` | orchestration, deduplication, sorting |
+| `src/orca_preflight/apply.py` | applies fixes through preset transactions |
+| `src/orca_preflight/controller.py` | page ⇄ Python message protocol |
+| `src/orca_preflight/ui/` | the tab's HTML page |
+| `src/orca_preflight/rules/` | rules as JSON (schema: `rules/schema.json`) |
+
+## Contributing rules
+
+Check profiles are JSON files in `src/orca_preflight/rules/data/filaments/`:
+
+- `match` picks the profile from the filament selected in Orca: `filament_type`, `vendor`,
+  `name_contains` (the most specific profile wins).
+- `extends` inherits from another profile; only overridden rules are written.
+- Each rule gives, per level, a `min`/`max` range (or `avoid`/`propose` for an enum), a severity,
+  and `fr`/`en` texts explaining the *why*.
+
+Model rules live in `rules/data/model.json` and point to a named Python detector.
+
+`tests/test_rules_data.py` validates every file against the schema. Send your values, with their
+rationale, as a pull request.
