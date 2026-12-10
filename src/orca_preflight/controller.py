@@ -125,15 +125,19 @@ class Controller:
             return
         wanted = set(msg.get("finding_ids") or [])
         corrections = [c for f in a.findings if f.id in wanted and f.corrections for c in f.corrections]
-        self._async(lambda: self._apply(corrections))
+        dirty, names = _filament_edit_state(self.orca)   # thread UI
+        self._async(lambda: self._apply(corrections, dirty, names))
 
-    def _apply(self, corrections) -> None:
+    def _apply(self, corrections, dirty_filament=None, slot_names=None) -> None:
         """Hors thread UI (filament.begin_update y est refusé). La page relance ensuite l'analyse."""
         with self._lock:
             self._stale = True   # le projet vient de changer : la dernière analyse n'est plus applicable
-        rep = apply_corrections(self.orca, corrections, lang=self.lang)
+        rep = apply_corrections(self.orca, corrections, lang=self.lang, dirty_filament=dirty_filament,
+                                slot_names=slot_names)
         warnings = list(rep.shared_warnings)
-        if rep.deferred:
+        if rep.save_first:
+            warnings.append(i18n.t(self.lang, "filament_save_first", name=rep.save_first))
+        elif rep.deferred:
             warnings.append(i18n.t(self.lang, "filament_deferred"))
         self.post({"cmd": "apply_result",
                    "applied": [{"key": c.key, "value": c.value} for c in rep.applied],
@@ -215,3 +219,15 @@ def _prune(d):
         out = {k: _prune(v) for k, v in d.items()}
         return {k: v for k, v in out.items() if v != {}}
     return d
+
+
+def _filament_edit_state(orca_mod) -> tuple[str | None, list[str]]:
+    """(nom du preset filament en cours d'édition s'il a des modifications non enregistrées, noms des slots)."""
+    try:
+        bundle = orca_mod.host.preset_bundle()
+        edited = bundle.filaments.get_edited_preset()
+        dirty = edited.name if edited is not None and edited.is_dirty else None
+        return dirty, list(bundle.current_filament_preset_names())
+    except Exception:   # API absente : on laisse Orca gérer, comme avant
+        return None, []
+

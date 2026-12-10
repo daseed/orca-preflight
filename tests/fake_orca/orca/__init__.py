@@ -212,6 +212,12 @@ class _Editor:
             if not slot or slot < 1 or slot > len(_state.filaments) or _state.filaments[slot - 1] is None:
                 raise IndexError("filament slot out of range")
             p = _state.filaments[slot - 1]
+            # comme Orca : éditer un autre preset filament que celui en cours d'édition, s'il a des modifications non
+            # enregistrées, ouvre le dialogue « Transférer / Abandonner / Enregistrer » (bloquant, hors contrôle)
+            cur = _Bundle.filaments.get_edited_preset()
+            if cur is not None and cur.is_dirty and cur.name != p.name:
+                raise RuntimeError(f"dialogue Orca : modifications non enregistrées dans {cur.name}")
+            _state.edited["filaments"] = p
             shared = [i + 1 for i, q in enumerate(_state.filaments) if q is p and q is not None]
             return PresetTransaction(p, f"filament:{slot}", shared, slot)
         raise ValueError("printer edits are not used by Preflight")

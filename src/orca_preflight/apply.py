@@ -16,6 +16,7 @@ class ApplyReport:
     failed: list[tuple[Correction, str]] = field(default_factory=list)
     shared_warnings: list[str] = field(default_factory=list)
     deferred: list[Correction] = field(default_factory=list)   # autres slots filament : au prochain passage
+    save_first: str | None = None   # preset filament à enregistrer avant de corriger un autre filament
 
 
 def _run(begin, group: list[Correction], report: ApplyReport, lang: str) -> None:
@@ -34,7 +35,10 @@ def _run(begin, group: list[Correction], report: ApplyReport, lang: str) -> None
                                              slots=", ".join(map(str, shared))))
 
 
-def apply_corrections(orca_mod, corrections: list[Correction], lang: str = "en") -> ApplyReport:
+def apply_corrections(orca_mod, corrections: list[Correction], lang: str = "en", dirty_filament: str | None = None,
+                      slot_names: list[str] | None = None) -> ApplyReport:
+    """`dirty_filament` : preset filament en cours d'édition avec des modifications non enregistrées ; `slot_names` :
+    nom du preset de chaque slot. Les deux se lisent sur le thread UI, avant l'appel."""
     report = ApplyReport()
     seen: set[tuple] = set()
     process: list[Correction] = []
@@ -52,7 +56,14 @@ def apply_corrections(orca_mod, corrections: list[Correction], lang: str = "en")
     editor = orca_mod.host.preset
     if process:
         _run(lambda: editor.process.begin_update(), process, report, lang)
-    for i, slot in enumerate(sorted(by_slot)):
+    slots = sorted(by_slot)
+    first = slots[0] if slots else None
+    if first is not None and dirty_filament and slot_names and 0 < first <= len(slot_names) \
+            and slot_names[first - 1] != dirty_filament:
+        # sinon Orca ouvre « Transférer / Abandonner / Enregistrer » ; « Transférer » perdrait la correction précédente
+        report.save_first = dirty_filament
+        return report
+    for i, slot in enumerate(slots):
         if i == 0:
             _run(lambda s=slot: editor.filament.begin_update(slot_number=s), by_slot[slot], report, lang)
         else:

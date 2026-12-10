@@ -230,3 +230,33 @@ def test_check_fresh_does_not_read_the_model(ctl, x1c, monkeypatch):
     monkeypatch.setattr(orca.host, "model", lambda: (_ for _ in ()).throw(AssertionError("modèle lu")))
     c.handle({"cmd": "check_fresh"})
     assert all(p.get("cmd") != "error" for p in posted)
+
+
+def test_second_filament_waits_for_first_to_be_saved(ctl, x1c):
+    # recette : 2e Appliquer → dialogue Orca « Transférer / Abandonner / Enregistrer » ; « Transférer » perdait la
+    # 1re correction (boucle). Le plugin ne déclenche plus ce dialogue : il demande d'enregistrer d'abord.
+    from conftest import load_fixture
+    x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
+    x1c.filaments[0]._config["fan_max_speed"] = "10"
+    x1c.filaments[1]._config["fan_max_speed"] = "10"
+    x1c.process._config["sparse_infill_filament_id"] = "2"
+    c, posted = ctl
+    a = _analysis(c, posted)
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [f["id"] for f in a["findings"] if f["checkable"]]})
+    assert x1c.filaments[0].is_dirty
+    n_writes = len(x1c.writes)
+
+    a = _analysis(c, posted)
+    fan2 = [f["id"] for f in a["findings"] if f["key"] == "fan_max_speed" and f["checkable"]]
+    assert len(fan2) == 1
+    posted.clear()
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": fan2})
+    res = next(p for p in posted if p["cmd"] == "apply_result")
+    assert len(x1c.writes) == n_writes and res["failed"] == []
+    assert any("enregistrez d'abord" in w.lower() and x1c.filaments[0].name in w for w in res["warnings"])
+
+    x1c.filaments[0].is_dirty = False   # l'utilisateur enregistre le preset
+    a = _analysis(c, posted)
+    fan2 = [f["id"] for f in a["findings"] if f["key"] == "fan_max_speed" and f["checkable"]]
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": fan2})
+    assert x1c.writes[-1][0] == "filament:2"
