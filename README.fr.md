@@ -32,6 +32,9 @@ un seul preset filament est modifié par application : relancez l'analyse pour l
 Si vous changez de preset ou de modèle après une analyse, la page vous demande de la relancer avant
 d'appliquer.
 
+L'interface suit la langue d'Orca : 17 langues traduites ; les noms de réglages correspondent toujours
+à votre Orca (23 langues), les autres textes passent en anglais.
+
 ## Installation
 
 Copier `orca_preflight-<version>-py3-none-any.whl` seul dans un dossier
@@ -64,6 +67,7 @@ Organisation :
 | `src/orca_preflight/controller.py` | protocole de messages page ⇄ Python |
 | `src/orca_preflight/ui/` | page HTML de l'onglet |
 | `src/orca_preflight/rules/` | règles en JSON (schéma : `rules/schema.json`) |
+| `src/orca_preflight/languages/` | textes, un fichier par langue ; `orca/` est généré depuis Orca |
 
 ## Contribuer aux règles
 
@@ -73,7 +77,27 @@ Les profils de vérification sont des fichiers JSON dans `src/orca_preflight/rul
   `name_contains` (le profil le plus spécifique gagne).
 - `extends` hérite d'un autre profil ; seules les règles redéfinies sont écrites.
 - Chaque règle donne, par niveau, une plage `min`/`max` (ou `avoid`/`propose` pour une énumération),
-  une gravité et des textes `fr`/`en` expliquant le *pourquoi*.
+  une gravité et des textes expliquant le *pourquoi*, écrits dans `languages/<code>.json` sous `rules.<profil>.<règle>`.
 
 Les tests (`tests/test_rules_data.py`) valident chaque fichier contre le schéma. Proposez vos valeurs,
 avec leur justification, par une pull request.
+
+## Traduire Orca Preflight
+
+Traduites : anglais, français, allemand, espagnol, italien, portugais (Brésil), néerlandais, polonais,
+russe, ukrainien, tchèque, suédois, turc, japonais, chinois (simplifié et traditionnel), coréen.
+En attente d'un traducteur : catalan, hongrois, vietnamien, basque, lituanien, thaï. Dans ces langues,
+Preflight affiche ses textes en anglais, mais les noms de réglages sont déjà ceux de votre Orca.
+
+Pour ajouter ou améliorer une langue :
+
+1. Copiez `src/orca_preflight/languages/en.json` en `<code>.json`, avec le code d'Orca (`hu`, `pt_BR`…).
+2. Traduisez chaque valeur ; gardez les `{variables}` telles quelles.
+3. Reprenez les mots de votre Orca (bordure, lissage, paroi, supports…) : les noms de réglages de
+   `languages/orca/<code>.json` viennent directement de la traduction d'Orca.
+4. Réglez `meta.label_separator` (« : » espacé en français, « : » collé dans la plupart des langues).
+5. Lancez les tests : ils vérifient qu'aucun texte ni aucune variable ne manque. Puis ouvrez une pull request.
+
+`languages/orca/` est généré, ne le modifiez pas : `python scripts/extract_orca_labels.py <source d'Orca>`
+(OrcaSlicer au tag correspondant) le reconstruit.
+

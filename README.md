@@ -69,7 +69,7 @@ Good to know:
 - Only one filament preset is changed per apply: save it (disk icon in Filament), re-run the analysis, then apply the next one.
 - A setting overridden on an object can't be changed by the plugin: the finding tells you to fix it in the object's settings.
 - All printable objects of the project are analyzed (the API does not expose plates); each model finding names its object.
-- The interface follows Orca's language (English or French).
+- The interface follows Orca's language: 17 translated languages; setting names always match your Orca (23 languages), other texts fall back to English.
 
 ## Development
 
@@ -91,6 +91,7 @@ uv run --python 3.12 --with-requirements requirements-dev.txt python scripts/pag
 | `src/orca_preflight/controller.py` | page ⇄ Python message protocol |
 | `src/orca_preflight/ui/` | the tab's HTML page |
 | `src/orca_preflight/rules/` | rules as JSON (schema: `rules/schema.json`) |
+| `src/orca_preflight/languages/` | texts, one file per language; `orca/` is generated from Orca |
 
 ## Contributing rules
 
@@ -100,9 +101,29 @@ Check profiles are JSON files in `src/orca_preflight/rules/data/filaments/`:
   `name_contains` (the most specific profile wins).
 - `extends` inherits from another profile; only overridden rules are written.
 - Each rule gives, per level, a `min`/`max` range (or `avoid`/`propose` for an enum), a severity,
-  and `fr`/`en` texts explaining the *why*.
+  and texts explaining the *why*, written in `languages/<code>.json` under `rules.<profile>.<rule>`.
 
 Model rules live in `rules/data/model.json` and point to a named Python detector.
 
 `tests/test_rules_data.py` validates every file against the schema. Send your values, with their
 rationale, as a pull request.
+
+## Translating Orca Preflight
+
+Translated: English, French, German, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian,
+Ukrainian, Czech, Swedish, Turkish, Japanese, Chinese (Simplified and Traditional), Korean.
+Waiting for a translator: Catalan, Hungarian, Vietnamese, Basque, Lithuanian, Thai. In those
+languages Preflight shows its texts in English, but setting names already match your Orca.
+
+To add or improve a language:
+
+1. Copy `src/orca_preflight/languages/en.json` to `<code>.json`, using Orca's code (`hu`, `pt_BR`…).
+2. Translate every value; keep the `{variables}` as they are.
+3. Use the words your Orca uses (brim, ironing, wall, support…): the setting names in
+   `languages/orca/<code>.json` come straight from Orca's own translation.
+4. Set `meta.label_separator` (": " in most languages, " : " in French).
+5. Run the tests: they check that no text or variable is missing. Then open a pull request.
+
+`languages/orca/` is generated, do not edit it: `python scripts/extract_orca_labels.py <Orca source>`
+(OrcaSlicer at the matching tag) rebuilds it.
+
