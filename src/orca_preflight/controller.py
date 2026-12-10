@@ -1,0 +1,247 @@
+"""Protocole de messages entre la page HTML et Python (voir plan, Tâche 10)."""
+from __future__ import annotations
+
+import copy
+import sys
+import threading
+import traceback
+from typing import Callable
+
+from . import i18n
+from .apply import apply_corrections
+from .engine import Analysis, analyze
+from .prefs import Prefs
+from .profiles import select_profile
+from .rules.loader import Rule, base_ruleset, deep_merge, load_ruleset
+from .snapshot import presets_fingerprint, take_snapshot
+from .types import Finding, Level, Target
+
+MODEL = "model"
+
+
+def _label(d: dict, lang: str, default: str) -> str:
+    return d.get(lang) or d.get("en") or default
+
+
+class Controller:
+    def __init__(self, orca_mod, post: Callable[[dict], None], run_async: Callable[[Callable[[], None]], None],
+                 lang: str | Callable[[], str]):
+        self.orca = orca_mod
+        self.post = post
+        self.run_async = run_async
+        # str fixe, ou fonction relue à chaque init de la page : Orca 2.5.3 change de langue sans redémarrer
+        self._lang_source = lang if callable(lang) else None
+        self.lang = lang() if callable(lang) else lang
+        self.prefs = Prefs(orca_mod.host.plugin.storage())
+        self.ruleset = load_ruleset(self.prefs.overlay())
+        self._lock = threading.Lock()
+        self._last: Analysis | None = None
+        self._last_slot1_profile: str | None = None
+        self._stale = False
+        self._presets_fp: str | None = None
+
+    # ------------------------------------------------------------------ entrée
+    def handle(self, msg: dict) -> None:
+        try:
+            cmd = msg.get("cmd")
+            fn = getattr(self, f"_cmd_{cmd}", None) if isinstance(cmd, str) else None
+            if fn is None:
+                raise ValueError(f"commande inconnue : {cmd!r}")
+            fn(msg)
+        except Exception as exc:
+            self._error(exc)
+
+    def mark_stale(self) -> None:
+        with self._lock:
+            if self._last is None or self._stale:
+                return
+            self._stale = True
+        self.post({"cmd": "stale"})
+
+    def _error(self, exc: Exception) -> None:
+        print("[preflight] " + "".join(traceback.format_exception(exc)), file=sys.stderr, flush=True)
+        self.post({"cmd": "error", "message": i18n.t(self.lang, "error", message=str(exc) or type(exc).__name__)})
+
+    def _async(self, job: Callable[[], None]) -> None:
+        def run():
+            try:
+                job()
+            except Exception as exc:
+                self._error(exc)
+        self.run_async(run)
+
+    # ------------------------------------------------------------------ vérification
+    def _cmd_init(self, msg: dict) -> None:
+        if self._lang_source is not None:
+            self.lang = self._lang_source()
+        profiles = [{"id": p.id, "label": _label(p.label, self.lang, p.id)}
+                    for p in sorted(self.ruleset.profiles.values(), key=lambda p: (p.id != "default", p.id))]
+        profiles.append({"id": MODEL, "label": i18n.t(self.lang, "model_profile")})
+        self.post({"cmd": "state", "lang": self.lang, "level": self.prefs.level().value,
+                   "ui": dict(i18n.UI_TEXT.get(self.lang, i18n.UI_TEXT["en"])), "profiles": profiles})
+
+    def _cmd_set_level(self, msg: dict) -> None:
+        self.prefs.set_level(Level(msg["level"]))
+
+    # Le modèle et les presets d'Orca ne sont lus que sur le thread appelant (thread UI : on_message) ;
+    # seuls le calcul et les transactions (qu'Orca ramène lui-même sur le thread UI) partent en arrière-plan.
+    def _cmd_analyze(self, msg: dict) -> None:
+        level = Level(msg.get("level") or self.prefs.level().value)
+        ruleset = self.ruleset
+        snap = take_snapshot(self.orca, ruleset)
+        fp = presets_fingerprint(self.orca, ruleset)
+        self._async(lambda: self._analyze(snap, ruleset, level, fp))
+
+    def _analyze(self, snap, ruleset, level: Level, presets_fp: str | None = None) -> None:
+        a = analyze(snap, ruleset, level, self.lang)
+        with self._lock:
+            self._last, self._stale, self._presets_fp = a, False, presets_fp
+            self._last_slot1_profile = (select_profile(snap.filaments[0], ruleset).id
+                                        if snap.filaments else None)
+        self.post({"cmd": "analysis", "id": a.id, "level": a.level.value, "header": a.header,
+                   "findings": [self._finding(f, a.header) for f in a.findings]})
+
+    def _cmd_check_fresh(self, msg: dict) -> None:
+        """Sondé par la page (thread UI) : une valeur de preset modifiée depuis l'analyse la rend périmée."""
+        with self._lock:
+            ref, stale = (None if self._last is None else self._presets_fp), self._stale
+        if stale or ref is None:
+            return
+        if presets_fingerprint(self.orca, self.ruleset) != ref:
+            self.mark_stale()
+
+    def _finding(self, f: Finding, header: dict) -> dict:
+        names = {s["slot"]: s["name"] for s in header.get("slots", [])}
+        filament = None
+        if f.slot is not None:   # sans le slot, on ne sait pas quel preset filament la correction modifie
+            filament = i18n.t(self.lang, "finding_slot", slot=f.slot, name=names.get(f.slot, "?"))
+        return {"id": f.id, "rule_id": f.rule_id, "severity": f.severity.value, "title": f.title, "reason": f.reason,
+                "key": f.key, "current": f.current, "proposed": f.proposed, "note": f.note,
+                "object_name": f.object_name, "filament": filament, "checked": f.checked,
+                "checkable": bool(f.corrections)}
+
+    def _cmd_apply(self, msg: dict) -> None:
+        with self._lock:
+            a, stale = self._last, self._stale
+        if a is None or stale or msg.get("analysis_id") != a.id or \
+                take_snapshot(self.orca, self.ruleset).fingerprint != a.fingerprint:
+            self.post({"cmd": "stale"})
+            return
+        wanted = set(msg.get("finding_ids") or [])
+        corrections = [c for f in a.findings if f.id in wanted and f.corrections for c in f.corrections]
+        dirty, names = _filament_edit_state(self.orca)   # thread UI
+        self._async(lambda: self._apply(corrections, dirty, names))
+
+    def _apply(self, corrections, dirty_filament=None, slot_names=None) -> None:
+        """Hors thread UI (filament.begin_update y est refusé). La page relance ensuite l'analyse."""
+        with self._lock:
+            self._stale = True   # le projet vient de changer : la dernière analyse n'est plus applicable
+        rep = apply_corrections(self.orca, corrections, lang=self.lang, dirty_filament=dirty_filament,
+                                slot_names=slot_names)
+        warnings = list(rep.shared_warnings)
+        pending = _slots_label(sorted({c.slot for c in rep.deferred}), slot_names, self.lang)
+        if rep.save_first:
+            warnings.append(i18n.t(self.lang, "filament_save_first", name=rep.save_first, pending=pending))
+        elif rep.deferred:
+            done = _slots_label(sorted({c.slot for c in rep.applied if c.target is Target.FILAMENT}), slot_names,
+                                self.lang)
+            warnings.append(i18n.t(self.lang, "filament_deferred", done=done, pending=pending))
+        self.post({"cmd": "apply_result",
+                   "applied": [{"key": c.key, "value": c.value} for c in rep.applied],
+                   "failed": [{"key": c.key, "error": err} for c, err in rep.failed],
+                   "warnings": warnings})
+
+    # ------------------------------------------------------------------ règles
+    def _rules_of(self, ruleset, pid: str) -> dict[str, Rule]:
+        return ruleset.model_rules if pid == MODEL else ruleset.profiles[pid].rules
+
+    def _cmd_rules_get(self, msg: dict) -> None:
+        pid = msg.get("profile_id") or self._last_slot1_profile or "pla"
+        self._post_rules(pid)
+
+    def _post_rules(self, pid: str) -> None:
+        if pid != MODEL and pid not in self.ruleset.profiles:
+            raise ValueError(f"profil inconnu : {pid!r}")
+        base = self._rules_of(base_ruleset(), pid)
+        if pid == MODEL:
+            chain, prof = [i18n.t(self.lang, "model_profile")], None
+        else:
+            prof = self.ruleset.profiles[pid]
+            chain = [_label(self.ruleset.profiles[c].label, self.lang, c) for c in prof.chain]
+        rows = []
+        for rid, r in self._rules_of(self.ruleset, pid).items():
+            inherited = None
+            if prof and rid not in prof.own_rule_ids:
+                inherited = next((c for c in prof.chain[1:] if rid in self.ruleset.profiles[c].own_rule_ids), None)
+            b = base.get(rid)
+            modified = b is None or (r.levels, r.severity, r.enabled, r.params) != \
+                (b.levels, b.severity, b.enabled, b.params)
+            rows.append({"rule_id": rid, "label": _label(r.label, self.lang, rid), "kind": r.kind, "key": r.key,
+                         "levels": copy.deepcopy(r.levels), "severity": r.severity.value, "enabled": r.enabled,
+                         "params": copy.deepcopy(r.params), "inherited_from": inherited, "modified": modified})
+        self.post({"cmd": "rules", "profile_id": pid, "chain": chain, "rows": rows})
+
+    def _overlay_slot(self, overlay: dict, pid: str) -> dict:
+        if pid == MODEL:
+            return overlay.setdefault(MODEL, {})
+        return overlay.setdefault("profiles", {}).setdefault(pid, {}).setdefault("rules", {})
+
+    def _store(self, overlay: dict) -> dict[str, str]:
+        errors = self.prefs.save_overlay(overlay, base_ruleset())
+        if not errors:
+            self.ruleset = load_ruleset(self.prefs.overlay())
+        return errors
+
+    def _cmd_rules_save(self, msg: dict) -> None:
+        pid = msg["profile_id"]
+        if pid != MODEL and pid not in self.ruleset.profiles:
+            raise ValueError(f"profil inconnu : {pid!r}")
+        overlay = self.prefs.overlay()
+        slot = self._overlay_slot(overlay, pid)
+        for rid, change in (msg.get("changes") or {}).items():
+            slot[rid] = deep_merge(slot.get(rid, {}), change if isinstance(change, dict) else {})
+        errors = self._store(overlay)
+        if errors:
+            self.post({"cmd": "rules_error", "errors": errors})
+            return
+        self.post({"cmd": "rules_saved"})
+        self._post_rules(pid)
+
+    def _cmd_rules_reset(self, msg: dict) -> None:
+        pid, rid = msg["profile_id"], msg.get("rule_id")
+        overlay = self.prefs.overlay()
+        if rid:
+            slot = self._overlay_slot(overlay, pid)
+            slot.pop(rid, None)
+        elif pid == MODEL:
+            overlay.pop(MODEL, None)
+        else:
+            overlay.get("profiles", {}).pop(pid, None)
+        self._store(_prune(overlay))
+        self._post_rules(pid)
+
+
+def _prune(d):
+    if isinstance(d, dict):
+        out = {k: _prune(v) for k, v in d.items()}
+        return {k: v for k, v in out.items() if v != {}}
+    return d
+
+
+def _filament_edit_state(orca_mod) -> tuple[str | None, list[str]]:
+    """(nom du preset filament en cours d'édition s'il a des modifications non enregistrées, noms des slots)."""
+    try:
+        bundle = orca_mod.host.preset_bundle()
+        edited = bundle.filaments.get_edited_preset()
+        dirty = edited.name if edited is not None and edited.is_dirty else None
+        return dirty, list(bundle.current_filament_preset_names())
+    except Exception:   # API absente : on laisse Orca gérer, comme avant
+        return None, []
+
+
+def _slots_label(slots: list[int], names: list[str] | None, lang: str) -> str:
+    """« slot 2 (Bambu PETG HF @BBL X1C) » ; plusieurs slots séparés par des virgules."""
+    names = names or []
+    return ", ".join(i18n.t(lang, "slot_label", slot=s, name=names[s - 1]) if 0 < s <= len(names)
+                     else i18n.t(lang, "slot_only", slot=s) for s in slots)
+

@@ -1,0 +1,35 @@
+"""Construction directe de Snapshot (sans orca) pour les tests des contrôles."""
+from orca_preflight.types import FilamentSlot, ObjectInfo, Snapshot
+
+PROCESS = {"layer_height": "0.12", "outer_wall_speed": "60", "inner_wall_speed": "100",
+           "outer_wall_acceleration": "1000", "ironing_type": "no ironing", "enable_support": "0",
+           "support_type": "tree(auto)", "support_threshold_angle": "30", "brim_type": "auto_brim",
+           "brim_width": "5"}
+PRINTER = {"nozzle_diameter": "0.4", "machine_max_speed_x": "500,200", "machine_max_speed_y": "500,200",
+           "machine_max_acceleration_extruding": "20000,20000"}
+NAMES = {"PLA": "Bambu PLA Basic @BBL X1C", "PETG": "Bambu PETG HF @BBL X1C", "TPU": "Bambu TPU 95A @BBL X1C",
+         "ABS": "Bambu ABS @BBL X1C", "SILK": "Bambu PLA Silk @BBL X1C"}
+
+
+def fil(slot=1, kind="PLA", fan="100", system=None, **cfg):
+    ftype = "PLA" if kind == "SILK" else kind
+    config = {"filament_type": ftype, "filament_vendor": "Bambu Lab", "fan_max_speed": fan, **cfg}
+    return FilamentSlot(slot=slot, name=NAMES[kind], filament_type=ftype, vendor="Bambu Lab",
+                        chain_names=[NAMES[kind]], config=config, system_config=system)
+
+
+def obj(name="o", triangles=None, overrides=None, painted=False, enforcer=False, slots=(1,)):
+    return ObjectInfo(name=name, overrides=dict(overrides or {}), support_painted=painted,
+                      has_support_enforcer=enforcer, slots=set(slots), triangles=triangles)
+
+
+def snap(process=None, printer=None, filaments=None, objects=None, process_system=None, numpy_available=True):
+    return Snapshot(process_name="P", process={**PROCESS, **(process or {})}, process_system=process_system,
+                    printer={**PRINTER, **(printer or {})}, filaments=filaments or [fil()],
+                    objects=objects or [], numpy_available=numpy_available, fingerprint="fp")
+
+
+def one(findings, rule_id):
+    got = [f for f in findings if f.rule_id == rule_id]
+    assert len(got) == 1, [f.rule_id for f in findings]
+    return got[0]

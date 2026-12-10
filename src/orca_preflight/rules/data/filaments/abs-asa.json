@@ -1,0 +1,49 @@
+{
+  "id": "abs-asa",
+  "extends": "default",
+  "label": {
+    "fr": "ABS/ASA",
+    "en": "ABS/ASA"
+  },
+  "match": {
+    "filament_type": [
+      "ABS",
+      "ASA"
+    ]
+  },
+  "rules": {
+    "fan_max_speed": {
+      "target": "filament",
+      "key": "fan_max_speed",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "max": 40
+        },
+        "hq": {
+          "max": 40
+        },
+        "uhq": {
+          "max": 40
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0,
+      "label": {
+        "fr": "Ventilateur pièce (max)",
+        "en": "Part cooling fan (max)"
+      },
+      "text": {
+        "fr": {
+          "title": "Ventilation inadaptée à ce filament",
+          "reason": "L'ABS et l'ASA se rétractent en refroidissant : une ventilation forte provoque fissures et décollement."
+        },
+        "en": {
+          "title": "Cooling not suited to this filament",
+          "reason": "ABS and ASA shrink as they cool: strong cooling causes cracks and warping."
+        }
+      }
+    }
+  }
+}

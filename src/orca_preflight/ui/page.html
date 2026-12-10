@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<nav class="tabs">
+  <button id="tab-check" class="tab active" data-tab="check"></button>
+  <button id="tab-rules" class="tab" data-tab="rules"></button>
+</nav>
+<div id="status" class="status" hidden></div>
+
+<section id="pane-check" class="pane">
+  <div class="bar">
+    <span id="level-label" class="muted"></span>
+    <span id="levels" class="levels"></span>
+    <button id="analyze" class="primary"></button>
+  </div>
+  <div id="header" class="header muted"></div>
+  <div id="stale" class="banner" hidden></div>
+  <div id="findings"></div>
+  <div id="result" class="result" hidden></div>
+  <div class="footer"><button id="apply" class="primary" disabled></button></div>
+</section>
+
+<section id="pane-rules" class="pane" hidden>
+  <div class="bar">
+    <label><span id="profile-label" class="muted"></span> <select id="profile"></select></label>
+    <span id="chain" class="muted"></span>
+  </div>
+  <div id="rules-msg" class="result" hidden></div>
+  <table id="rules"><thead><tr id="rules-head"></tr><tr id="rules-subhead"></tr></thead><tbody id="rules-body"></tbody></table>
+  <div id="legend" class="muted legend"></div>
+  <div class="footer">
+    <button id="reset-profile"></button>
+    <button id="cancel"></button>
+    <button id="save" class="primary" disabled></button>
+  </div>
+</section>
+<script>/*__JS__*/</script>
+</body>
+</html>

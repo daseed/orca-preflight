@@ -1,0 +1,88 @@
+{
+  "id": "tpu",
+  "extends": "default",
+  "label": {
+    "fr": "TPU",
+    "en": "TPU"
+  },
+  "match": {
+    "filament_type": [
+      "TPU",
+      "TPU-AMS"
+    ]
+  },
+  "rules": {
+    "outer_wall_speed": {
+      "levels": {
+        "standard": {
+          "max": 40
+        },
+        "hq": {
+          "max": 30
+        },
+        "uhq": {
+          "max": 25
+        }
+      }
+    },
+    "inner_wall_speed": {
+      "levels": {
+        "standard": {
+          "max": 50
+        },
+        "hq": {
+          "max": 40
+        },
+        "uhq": {
+          "max": 30
+        }
+      }
+    },
+    "outer_wall_acceleration": {
+      "levels": {
+        "standard": {
+          "max": 2000
+        },
+        "hq": {
+          "max": 1500
+        },
+        "uhq": {
+          "max": 1000
+        }
+      }
+    },
+    "fan_max_speed": {
+      "target": "filament",
+      "key": "fan_max_speed",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "min": 50
+        },
+        "hq": {
+          "min": 50
+        },
+        "uhq": {
+          "min": 50
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 0,
+      "label": {
+        "fr": "Ventilateur pièce (max)",
+        "en": "Part cooling fan (max)"
+      },
+      "text": {
+        "fr": {
+          "title": "Ventilation inadaptée à ce filament",
+          "reason": "Le TPU souple a besoin d'être refroidi pour garder sa forme pendant l'impression."
+        },
+        "en": {
+          "title": "Cooling not suited to this filament",
+          "reason": "Flexible TPU needs cooling to keep its shape while printing."
+        }
+      }
+    }
+  }
+}

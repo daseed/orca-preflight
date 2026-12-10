@@ -1,0 +1,54 @@
+{
+  "id": "pla-silk",
+  "extends": "pla",
+  "label": {
+    "fr": "PLA Silk",
+    "en": "PLA Silk"
+  },
+  "match": {
+    "filament_type": [
+      "PLA"
+    ],
+    "name_contains": [
+      "silk"
+    ]
+  },
+  "rules": {
+    "outer_wall_speed": {
+      "levels": {
+        "standard": {
+          "max": 120
+        },
+        "hq": {
+          "max": 80
+        },
+        "uhq": {
+          "max": 50
+        }
+      },
+      "text": {
+        "fr": {
+          "title": "Paroi externe trop rapide pour du PLA Silk",
+          "reason": "Le brillant du silk vient d'une extrusion lente et régulière : trop vite, la surface devient mate et striée."
+        },
+        "en": {
+          "title": "Outer wall too fast for Silk PLA",
+          "reason": "Silk's shine comes from slow, steady extrusion: too fast and the surface turns dull and streaky."
+        }
+      }
+    },
+    "inner_wall_speed": {
+      "levels": {
+        "standard": {
+          "max": 200
+        },
+        "hq": {
+          "max": 150
+        },
+        "uhq": {
+          "max": 100
+        }
+      }
+    }
+  }
+}

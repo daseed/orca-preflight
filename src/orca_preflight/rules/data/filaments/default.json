@@ -1,0 +1,177 @@
+{
+  "id": "default",
+  "label": {
+    "fr": "Défaut",
+    "en": "Default"
+  },
+  "match": {},
+  "rules": {
+    "layer_height": {
+      "target": "process",
+      "key": "layer_height",
+      "kind": "nozzle_ratio",
+      "levels": {
+        "standard": {
+          "min": 0.5,
+          "max": 0.7
+        },
+        "hq": {
+          "min": 0.3,
+          "max": 0.5
+        },
+        "uhq": {
+          "min": 0.2,
+          "max": 0.3
+        }
+      },
+      "severity": "advised",
+      "baseline": false,
+      "decimals": 2,
+      "label": {
+        "fr": "Hauteur de couche",
+        "en": "Layer height"
+      },
+      "text": {
+        "fr": {
+          "title": "Hauteur de couche inadaptée au niveau visé",
+          "reason": "La hauteur de couche fixe la finesse des détails et la visibilité des strates : elle doit correspondre au niveau de qualité choisi, en proportion du diamètre de buse."
+        },
+        "en": {
+          "title": "Layer height does not match the target level",
+          "reason": "Layer height sets detail and how visible the layers are: it must match the chosen quality level, relative to the nozzle diameter."
+        }
+      }
+    },
+    "outer_wall_speed": {
+      "target": "process",
+      "key": "outer_wall_speed",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "max": 200
+        },
+        "hq": {
+          "max": 120
+        },
+        "uhq": {
+          "max": 60
+        }
+      },
+      "severity": "advised",
+      "baseline": true,
+      "decimals": 0,
+      "label": {
+        "fr": "Vitesse paroi externe",
+        "en": "Outer wall speed"
+      },
+      "text": {
+        "fr": {
+          "title": "Paroi externe trop rapide pour ce niveau",
+          "reason": "La paroi externe est la surface visible : plus elle est imprimée lentement, plus les flancs sont lisses et précis."
+        },
+        "en": {
+          "title": "Outer wall too fast for this level",
+          "reason": "The outer wall is the visible surface: printing it slower gives smoother, more accurate sides."
+        }
+      }
+    },
+    "inner_wall_speed": {
+      "target": "process",
+      "key": "inner_wall_speed",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "max": 300
+        },
+        "hq": {
+          "max": 200
+        },
+        "uhq": {
+          "max": 120
+        }
+      },
+      "severity": "advised",
+      "baseline": true,
+      "decimals": 0,
+      "label": {
+        "fr": "Vitesse paroi interne",
+        "en": "Inner wall speed"
+      },
+      "text": {
+        "fr": {
+          "title": "Parois internes trop rapides pour ce niveau",
+          "reason": "Des parois internes trop rapides créent des vibrations et des écarts de débit qui se voient à travers la paroi externe."
+        },
+        "en": {
+          "title": "Inner walls too fast for this level",
+          "reason": "Inner walls printed too fast cause vibrations and flow variations that show through the outer wall."
+        }
+      }
+    },
+    "outer_wall_acceleration": {
+      "target": "process",
+      "key": "outer_wall_acceleration",
+      "kind": "range",
+      "levels": {
+        "standard": {
+          "max": 5000
+        },
+        "hq": {
+          "max": 3000
+        },
+        "uhq": {
+          "max": 2000
+        }
+      },
+      "severity": "advised",
+      "baseline": true,
+      "decimals": 0,
+      "label": {
+        "fr": "Accélération paroi externe",
+        "en": "Outer wall acceleration"
+      },
+      "text": {
+        "fr": {
+          "title": "Accélération de paroi externe trop élevée",
+          "reason": "Une forte accélération provoque des ondulations (ghosting) autour des angles et des détails."
+        },
+        "en": {
+          "title": "Outer wall acceleration too high",
+          "reason": "High acceleration causes ripples (ghosting) around corners and details."
+        }
+      }
+    },
+    "ironing_standard": {
+      "target": "process",
+      "key": "ironing_type",
+      "kind": "enum_avoid",
+      "levels": {
+        "standard": {
+          "avoid": [
+            "top",
+            "topmost",
+            "solid"
+          ],
+          "propose": "no ironing"
+        }
+      },
+      "severity": "info",
+      "baseline": false,
+      "decimals": 0,
+      "label": {
+        "fr": "Lissage",
+        "en": "Ironing"
+      },
+      "text": {
+        "fr": {
+          "title": "Lissage activé en qualité Standard",
+          "reason": "Le lissage repasse sur les surfaces supérieures et allonge nettement l'impression ; en qualité Standard, il est rarement utile."
+        },
+        "en": {
+          "title": "Ironing enabled at Standard quality",
+          "reason": "Ironing passes over top surfaces again and noticeably lengthens the print; at Standard quality it is rarely worth it."
+        }
+      }
+    }
+  }
+}
