@@ -35,6 +35,14 @@ class Correction:
     slot: int | None = None
 
 
+@dataclass(frozen=True)
+class Change:
+    """Un réglage que le constat propose de changer, tel qu'affiché (valeurs brutes d'Orca)."""
+    key: str
+    current: str | None
+    proposed: str | None
+
+
 @dataclass
 class Finding:
     id: str
@@ -50,6 +58,7 @@ class Finding:
     object_name: str | None = None
     checked: bool = True
     slot: int | None = None   # slot filament visé par le constat (cible FILAMENT)
+    changes: list[Change] = field(default_factory=list)
 
 
 @dataclass

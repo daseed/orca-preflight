@@ -3,7 +3,7 @@ import numpy as np
 from meshes import box, cube, mushroom, pin, plate_top, tris
 from orca_preflight.checks.model_rules import check_model
 from orca_preflight.rules.loader import load_ruleset
-from orca_preflight.types import Correction, Level, Severity, Target
+from orca_preflight.types import Change, Correction, Level, Severity, Target
 
 RS = load_ruleset()
 
@@ -163,3 +163,17 @@ def test_overhang_title_uses_worst_angle_across_objects():
     objs = [obj("m1", tris(mushroom())), obj("m2", tris(mushroom()))]
     f = one(run(snap(objects=objs)), "overhang_without_support")
     assert f.object_name == "m1, m2" and "90°" in f.title
+
+
+def test_model_finding_changes_use_process_values():
+    fs = run(snap(process={"enable_support": "0", "support_type": "normal(auto)"},
+                  objects=[obj("Champignon", tris(mushroom()))]))
+    f = one(fs, "overhang_without_support")
+    assert f.changes == [Change("enable_support", "0", "1"), Change("support_type", "normal(auto)", "tree(auto)")]
+
+
+def test_model_finding_change_current_from_object_override():
+    objs = [obj("b", tris(pin()), overrides={"brim_type": "no_brim"})]
+    f = one(run(snap(process={"brim_type": "auto_brim"}, objects=objs)), "tall_thin")
+    assert Change("brim_type", "no_brim", "outer_only") in f.changes
+    assert Change("brim_width", "5", "5") in f.changes

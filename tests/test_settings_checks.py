@@ -1,7 +1,7 @@
 from factories import fil, obj, one, snap
 from orca_preflight.checks.settings import check_settings
 from orca_preflight.rules.loader import load_ruleset
-from orca_preflight.types import Correction, Level, Severity, Target
+from orca_preflight.types import Change, Correction, Level, Severity, Target
 
 RS = load_ruleset()
 
@@ -128,3 +128,8 @@ def test_machine_cap_below_min_is_info_without_fix():
                              printer={"machine_max_speed_x": "80", "machine_max_speed_y": "80"}), rs, Level.STANDARD, "fr")
     f = next(f for f in fs if f.key == "outer_wall_speed")
     assert f.severity == Severity.INFO and not f.corrections
+
+
+def test_setting_finding_has_one_change():
+    f = one(run(snap(process={"outer_wall_speed": "200"})), "outer_wall_speed")
+    assert f.changes == [Change("outer_wall_speed", "200", "60")]

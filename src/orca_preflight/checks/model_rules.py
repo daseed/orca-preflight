@@ -1,9 +1,9 @@
 """Couche 3 : règles liées au modèle (model.json) × détecteurs géométriques, objet par objet."""
 from __future__ import annotations
 
-from .. import i18n
+from .. import i18n, values
 from ..rules.loader import Rule, RuleSet
-from ..types import Correction, Finding, Level, ObjectInfo, Severity, Snapshot, Target
+from ..types import Change, Correction, Finding, Level, ObjectInfo, Severity, Snapshot, Target
 from .common import finding_id, rule_text
 
 
@@ -72,7 +72,7 @@ def check_model(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> li
     for (rid, _), hits in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1] or "")):
         rule, o, _ = hits[0]
         fmt = max((f for _, _, f in hits), key=lambda f: f.get("angle", 0))
-        out.append(_finding(rule, o, fmt, lang, _names([h[1].name for h in hits])))
+        out.append(_finding(rule, o, fmt, lang, _names([h[1].name for h in hits]), snap.process))
     return out
 
 
@@ -84,7 +84,7 @@ def _names(names: list[str]) -> str:
     return ", ".join(n if c == 1 else f"{n} ×{c}" for n, c in counts.items())
 
 
-def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str, label: str) -> Finding:
+def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str, label: str, process: dict[str, str]) -> Finding:
     txt = rule_text(rule, lang)
     title = txt["title"].format(**fmt) if fmt else txt["title"].replace("{angle}", "?")
     overridden = [k for k in (rule.correction or {}) if k in o.overrides]
@@ -96,5 +96,12 @@ def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str, label: str) -> Fin
                    current=o.overrides.get(cond_key) if cond_key in o.overrides else None,
                    proposed=", ".join(f"{k}={v}" for k, v in (rule.correction or {}).items()),
                    corrections=corrections, note=i18n.t(lang, "object_override_note") if overridden else None,
-                   object_name=label, checked=rule.severity != Severity.INFO)
+                   object_name=label, checked=rule.severity != Severity.INFO,
+                   changes=[Change(k, _current(k, o, process), v) for k, v in (rule.correction or {}).items()])
+
+
+def _current(key: str, o: ObjectInfo, process: dict[str, str]) -> str | None:
+    """Valeur en vigueur pour l'objet : sa surcharge locale, sinon celle du Traitement."""
+    raw = o.overrides.get(key, process.get(key))
+    return None if raw is None else values.first(raw)
 
