@@ -6,7 +6,6 @@ from orca_preflight import i18n, languages
 from orca_preflight.rules.loader import load_ruleset, validate_overlay
 
 VAR = re.compile(r"\{(\w+)\}")
-HAND = ("ui", "validation")
 
 
 @pytest.fixture
@@ -34,17 +33,35 @@ def test_fallback_to_english_per_text(fake_dir):
     assert languages.section("fr", "ui") == {"a": "Afr {x}", "b": "B"}
 
 
+def _flat(d, prefix=""):
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.update(_flat(v, f"{prefix}{k}."))
+        else:
+            out[f"{prefix}{k}"] = v
+    return out
+
+
+TRANSLATED = ["cs", "de", "en", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt_BR", "ru", "sv", "tr", "uk", "zh_CN",
+              "zh_TW"]
+
+
+def test_translated_languages_shipped():
+    assert languages.available() == TRANSLATED
+
+
 def test_shipped_languages_have_english_keys_and_variables():
-    en = {s: languages.raw("en").get(s, {}) for s in HAND}
-    assert en["ui"] and en["validation"]
+    en = _flat({k: v for k, v in languages.raw("en").items() if k != "meta"})
+    assert any(k.startswith("ui.") for k in en) and any(k.startswith("rules.model.") for k in en)
     for code in languages.available():
         data = languages.raw(code)
-        assert data["meta"]["name"], code
-        for s in HAND:
-            assert set(data.get(s, {})) == set(en[s]), (code, s)
-            for k, v in data[s].items():
-                assert v.strip(), (code, s, k)
-                assert sorted(VAR.findall(v)) == sorted(VAR.findall(en[s][k])), (code, s, k)
+        assert data["meta"]["name"] and data["meta"]["label_separator"], code
+        flat = _flat({k: v for k, v in data.items() if k != "meta"})
+        assert set(flat) == set(en), (code, set(flat) ^ set(en))
+        for k, v in flat.items():
+            assert isinstance(v, str) and v.strip(), (code, k)
+            assert sorted(VAR.findall(v)) == sorted(VAR.findall(en[k])), (code, k)
 
 
 def test_i18n_reads_language_files():

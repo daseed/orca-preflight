@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "繁體中文",
+    "label_separator": ":"
+  },
+  "ui": {
+    "object_override_note": "物件專屬設定:請在物件設定中修改。",
+    "limited_by": "受槽位 {slot} 的 {profile} 設定檔限制。",
+    "same_fix_as": "與下列相同的修正:{title}",
+    "filament_conflict": "已載入的線材對此設定要求的範圍互不相容。",
+    "model_unavailable": "模型分析無法使用(缺少 numpy)。",
+    "baseline_title": "{label}:{cur},原始預設為 {ref}(差異 {pct}%)",
+    "baseline_reason": "僅供參考:此值符合所選等級,但與廠商為此列印裝置及線材設定的值相差很大;請確認這是刻意的設定。",
+    "shared_preset": "預設 {name} 由槽位 {slots} 共用:修改會影響所有槽位。",
+    "filament_deferred": "每次套用只會修改一個線材預設:已修正 {done}。請先儲存(線材中的磁碟圖示),再重新分析並再次套用,以修正 {pending}。",
+    "slot_label": "槽位 {slot}(「{name}」)",
+    "finding_slot": "槽位 {slot} · {name}",
+    "slot_only": "槽位 {slot}",
+    "filament_save_first": "{pending} 的修正未套用:請先儲存線材預設「{name}」(線材中的磁碟圖示),再重新分析。否則 Orca 會提議轉移其修改,這會取消先前的修正。",
+    "machine_limit": "列印裝置的限制無法達到建議範圍:不提供修改建議。",
+    "tab_check": "檢查",
+    "tab_rules": "規則",
+    "level": "品質等級",
+    "level_standard": "標準",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "阻擋",
+    "sev_advised": "建議",
+    "sev_info": "資訊",
+    "btn_analyze": "分析",
+    "btn_apply": "套用所選",
+    "btn_save": "儲存",
+    "btn_reset_rule": "重設",
+    "btn_reset_profile": "重設設定檔",
+    "btn_cancel": "取消",
+    "analyzing": "分析中…",
+    "applying": "套用中…",
+    "no_findings": "此等級未發現問題。",
+    "current": "目前",
+    "proposed": "建議",
+    "header_process": "列印參數:{name}",
+    "header_slot": "槽位 {slot}:{name} → 設定檔 {profile}",
+    "stale": "設定或列印板已變更:請重新分析。",
+    "apply_done": "已修改 {n} 項設定(未儲存,在 Orca 中顯示為橘色)。",
+    "apply_failed": "{n} 項修正被 Orca 拒絕。",
+    "unsaved_confirm": "規則的修改尚未儲存。要捨棄嗎?",
+    "rules_saved": "規則已儲存。",
+    "rules_invalid": "部分數值無效:請修正紅色儲存格。",
+    "rules_profile": "檢查設定檔",
+    "rules_chain": "繼承自:{chain}",
+    "col_rule": "規則",
+    "col_min": "最小",
+    "col_max": "最大",
+    "col_severity": "嚴重程度",
+    "col_enabled": "啟用",
+    "inherited_from": "繼承自 {profile}",
+    "modified": "已修改",
+    "model_profile": "模型規則",
+    "error": "錯誤:{message}"
+  },
+  "validation": {
+    "unknown_severity": "未知的嚴重程度",
+    "bool_expected": "需要是或否",
+    "levels_locked": "此處無法修改等級",
+    "levels_format": "等級格式無效",
+    "unknown_level": "未知等級",
+    "positive_expected": "需要正值",
+    "nozzle_fraction": "需要噴嘴直徑的比例(≤ 1)",
+    "min_gt_max": "最小值大於最大值"
+  },
+  "profiles": {
+    "default": "預設",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "層高",
+        "title": "層高不適合所選等級",
+        "reason": "層高決定細節的精細程度與層紋的明顯程度:應依噴嘴直徑的比例配合所選品質等級。"
+      },
+      "outer_wall_speed": {
+        "label": "外牆速度",
+        "title": "外牆速度對此等級過快",
+        "reason": "外牆是可見的表面:列印得更慢,側面會更平滑、更精確。"
+      },
+      "inner_wall_speed": {
+        "label": "內牆速度",
+        "title": "內牆速度對此等級過快",
+        "reason": "內牆列印過快會產生振動與流量波動,並透過外牆顯現出來。"
+      },
+      "outer_wall_acceleration": {
+        "label": "外牆加速度",
+        "title": "外牆加速度過高",
+        "reason": "加速度過高會在轉角與細節周圍產生波紋(振紋)。"
+      },
+      "ironing_standard": {
+        "label": "熨燙",
+        "title": "標準品質下開啟了熨燙",
+        "reason": "熨燙會再次經過頂面,明顯延長列印時間;在標準品質下很少值得。"
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "部件冷卻風扇(最大)",
+        "title": "冷卻不適合此線材",
+        "reason": "ABS 與 ASA 冷卻時會收縮:強冷卻會造成龜裂與翹曲。"
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "部件冷卻風扇(最大)",
+        "title": "冷卻不適合此線材",
+        "reason": "PETG 冷卻過強時層間結合差;冷卻不足時會牽絲並塌陷。"
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "外牆速度對絲綢 PLA 過快",
+        "reason": "絲綢線材的光澤來自緩慢均勻的擠出:速度過快,表面會變得暗淡並出現條紋。"
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "部件冷卻風扇(最大)",
+        "title": "冷卻不適合此線材",
+        "reason": "PLA 需要強冷卻,才能讓懸垂與小細節及時定型。"
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "部件冷卻風扇(最大)",
+        "title": "冷卻不適合此線材",
+        "reason": "柔性 TPU 需要冷卻才能在列印時保持形狀。"
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "支撐",
+        "title": "支撐已關閉,偵測到 {angle}° 懸垂",
+        "reason": "沒有支撐,這些懸垂區域會在列印時下垂或失敗。"
+      },
+      "small_contact_no_brim": {
+        "label": "Brim",
+        "title": "與列印板接觸面積小且沒有 Brim",
+        "reason": "接觸面積小時,零件可能脫落或傾倒;Brim 可擴大底面。"
+      },
+      "tall_thin": {
+        "label": "高而細的零件",
+        "title": "高而細的零件沒有 Brim",
+        "reason": "細長零件會在噴嘴下晃動,列印中可能脫落;Brim 能使其穩定。"
+      },
+      "tall_thin_auto_brim": {
+        "label": "高而細的零件(自動 Brim)",
+        "title": "高而細的零件使用自動 Brim",
+        "reason": "在自動模式下,Orca 可能不在細長零件下加入 Brim,或加得過窄;5 mm 的 Brim 能使其穩定。"
+      },
+      "flat_top_no_ironing": {
+        "label": "熨燙",
+        "title": "大面積平坦頂面未熨燙",
+        "reason": "在 UHQ 品質下,熨燙能讓大面積平坦頂面平滑許多。"
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "啟用支撐",
+    "support_type": "支撐類型",
+    "brim_type": "Brim 類型",
+    "brim_width": "Brim 寬度",
+    "ironing_type": "熨燙類型",
+    "fan_max_speed": "風扇速度(最大臨界值)",
+    "layer_height": "層高",
+    "outer_wall_speed": "外牆(速度)",
+    "inner_wall_speed": "內牆(速度)",
+    "outer_wall_acceleration": "外牆(加速度)"
+  }
+}

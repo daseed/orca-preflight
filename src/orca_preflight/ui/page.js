@@ -108,7 +108,7 @@
     var a = S.analysis, box = $("findings"), hd = $("header");
     box.innerHTML = ""; hd.innerHTML = "";
     if (!a) return renderApply();
-    hd.appendChild(el("div", { text: t("header_process") + " : " + a.header.process }));
+    hd.appendChild(el("div", { text: t("header_process", { name: a.header.process }) }));
     a.header.slots.forEach(function (s) {
       hd.appendChild(el("div", { text: t("header_slot", { slot: s.slot, name: s.name, profile: s.profile_label }) }));
     });
@@ -193,7 +193,7 @@
     if (!r) return;
     $("profile").value = r.profile_id;
     $("rules-subhead").hidden = !r.rows.some(function (row) { return EDITABLE[row.kind]; });
-    $("chain").textContent = r.chain.length > 1 ? t("rules_chain") + " : " + r.chain.join(" → ") : "";
+    $("chain").textContent = r.chain.length > 1 ? t("rules_chain", { chain: r.chain.join(" → ") }) : "";
     r.rows.forEach(function (row) {
       var ed = S.edits[row.rule_id] || {};
       var label = el("td", {}, [row.label]);

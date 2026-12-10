@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Svenska",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Objektspecifik inställning: rätta den i objektets inställningar.",
+    "limited_by": "Begränsas av profilen {profile} i fack {slot}.",
+    "same_fix_as": "Samma korrigering som: {title}",
+    "filament_conflict": "De laddade filamenten kräver oförenliga intervall för den här inställningen.",
+    "model_unavailable": "Modellanalys inte tillgänglig (numpy saknas).",
+    "baseline_title": "{label}: {cur} mot {ref} i den ursprungliga förinställningen ({pct} % avvikelse)",
+    "baseline_reason": "För information: värdet uppfyller vald nivå men avviker kraftigt från tillverkarens värde för den här skrivaren och det här filamentet; kontrollera att det är avsiktligt.",
+    "shared_preset": "Förinställningen {name} delas av facken {slots}: ändringen gäller alla.",
+    "filament_deferred": "Endast en filamentförinställning ändras per tillämpning: {done} har korrigerats. Spara den (diskettikonen under Filament), kör sedan analysen igen och tillämpa på nytt för att korrigera {pending}.",
+    "slot_label": "fack {slot} (”{name}”)",
+    "finding_slot": "Fack {slot} · {name}",
+    "slot_only": "fack {slot}",
+    "filament_save_first": "Korrigeringen för {pending} tillämpades inte: spara först filamentförinställningen ”{name}” (diskettikonen under Filament) och kör analysen igen. Annars erbjuder Orca att överföra sina ändringar, vilket skulle ångra den föregående korrigeringen.",
+    "machine_limit": "Skrivarens gränser gör det omöjligt att nå det rekommenderade intervallet: inget föreslås.",
+    "tab_check": "Kontrollera",
+    "tab_rules": "Regler",
+    "level": "Kvalitetsnivå",
+    "level_standard": "Standard",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Blockerande",
+    "sev_advised": "Rekommenderat",
+    "sev_info": "Info",
+    "btn_analyze": "Analysera",
+    "btn_apply": "Tillämpa urvalet",
+    "btn_save": "Spara",
+    "btn_reset_rule": "Återställ",
+    "btn_reset_profile": "Återställ profilen",
+    "btn_cancel": "Avbryt",
+    "analyzing": "Analyserar…",
+    "applying": "Tillämpar…",
+    "no_findings": "Inga problem hittades för den här nivån.",
+    "current": "Nuvarande",
+    "proposed": "Föreslaget",
+    "header_process": "Process: {name}",
+    "header_slot": "Fack {slot}: {name} → profil {profile}",
+    "stale": "Inställningar eller platta har ändrats: kör analysen igen.",
+    "apply_done": "Ändrade inställningar: {n} (inte sparade, orange i Orca).",
+    "apply_failed": "Korrigeringar som Orca avvisade: {n}.",
+    "unsaved_confirm": "Ändringarna i reglerna är inte sparade. Kasta dem?",
+    "rules_saved": "Reglerna har sparats.",
+    "rules_invalid": "Vissa värden är ogiltiga: rätta de röda cellerna.",
+    "rules_profile": "Kontrollprofil",
+    "rules_chain": "Ärver från: {chain}",
+    "col_rule": "Regel",
+    "col_min": "min",
+    "col_max": "max",
+    "col_severity": "Allvarlighet",
+    "col_enabled": "På",
+    "inherited_from": "ärvd från {profile}",
+    "modified": "ändrad",
+    "model_profile": "Modellregler",
+    "error": "Fel: {message}"
+  },
+  "validation": {
+    "unknown_severity": "okänd allvarlighet",
+    "bool_expected": "sant eller falskt förväntas",
+    "levels_locked": "nivåerna kan inte ändras här",
+    "levels_format": "ogiltigt nivåformat",
+    "unknown_level": "okänd nivå",
+    "positive_expected": "positivt värde förväntas",
+    "nozzle_fraction": "andel av nozzeldiametern förväntas (≤ 1)",
+    "min_gt_max": "min större än max"
+  },
+  "profiles": {
+    "default": "Standard",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Lagerhöjd",
+        "title": "Lagerhöjden passar inte vald nivå",
+        "reason": "Lagerhöjden avgör detaljskärpan och hur synliga lagren blir: den ska motsvara vald kvalitetsnivå, i förhållande till nozzelns diameter."
+      },
+      "outer_wall_speed": {
+        "label": "Hastighet yttre vägg",
+        "title": "Yttre väggen för snabb för den här nivån",
+        "reason": "Den yttre väggen är den synliga ytan: skrivs den långsammare blir sidorna jämnare och mer exakta."
+      },
+      "inner_wall_speed": {
+        "label": "Hastighet inre väggar",
+        "title": "Inre väggarna för snabba för den här nivån",
+        "reason": "För snabbt utskrivna inre väggar ger vibrationer och flödesvariationer som syns genom den yttre väggen."
+      },
+      "outer_wall_acceleration": {
+        "label": "Acceleration yttre vägg",
+        "title": "För hög acceleration på yttre väggen",
+        "reason": "Hög acceleration ger krusningar (ghosting) runt hörn och detaljer."
+      },
+      "ironing_standard": {
+        "label": "Strykning",
+        "title": "Strykning aktiverad i Standardkvalitet",
+        "reason": "Strykning går över de övre ytorna en gång till och förlänger utskriften märkbart; i Standardkvalitet lönar det sig sällan."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Kylfläkt (max)",
+        "title": "Kylningen passar inte det här filamentet",
+        "reason": "ABS och ASA krymper när de svalnar: kraftig kylning ger sprickor och skevhet."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Kylfläkt (max)",
+        "title": "Kylningen passar inte det här filamentet",
+        "reason": "För mycket kylt binder PETG dåligt mellan lagren; för lite kylt drar det trådar och sjunker ihop."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Yttre väggen för snabb för Silk-PLA",
+        "reason": "Silkets glans kommer från en långsam och jämn extrudering: för snabbt och ytan blir matt och randig."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Kylfläkt (max)",
+        "title": "Kylningen passar inte det här filamentet",
+        "reason": "PLA behöver kraftig kylning för att överhäng och små detaljer ska stelna."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Kylfläkt (max)",
+        "title": "Kylningen passar inte det här filamentet",
+        "reason": "Flexibel TPU behöver kylning för att behålla formen under utskriften."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Support",
+        "title": "Support avaktiverad, överhäng på {angle}° upptäckta",
+        "reason": "Utan support sjunker dessa överhängande partier ihop eller misslyckas under utskriften."
+      },
+      "small_contact_no_brim": {
+        "label": "Brim",
+        "title": "Liten kontaktyta mot byggplattan utan brim",
+        "reason": "Med liten kontaktyta kan delen lossna eller välta; en brim breddar dess fot."
+      },
+      "tall_thin": {
+        "label": "Hög, smal del",
+        "title": "Hög, smal del utan brim",
+        "reason": "En smal del gungar under nozzeln och kan lossna under utskriften; en brim stabiliserar den."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Hög, smal del (automatisk brim)",
+        "title": "Hög, smal del med automatisk brim",
+        "reason": "I läget Auto kan Orca lägga till ingen brim, eller en för smal, under en smal del; en brim på 5 mm stabiliserar den."
+      },
+      "flat_top_no_ironing": {
+        "label": "Strykning",
+        "title": "Stor plan ovanyta utan strykning",
+        "reason": "I UHQ-kvalitet gör strykning stora plana ovanytor mycket jämnare."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Aktivera support",
+    "support_type": "Supporttyp",
+    "brim_type": "Brim typ",
+    "brim_width": "Brim bredd",
+    "ironing_type": "Stryknings typ",
+    "fan_max_speed": "Fläkthastighet (maxgräns)",
+    "layer_height": "Lagerhöjd",
+    "outer_wall_speed": "Yttre vägg (hastighet)",
+    "inner_wall_speed": "Inre vägg (hastighet)",
+    "outer_wall_acceleration": "Yttre vägg (acceleration)"
+  }
+}

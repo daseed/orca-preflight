@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Polski",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Ustawienie właściwe dla obiektu: popraw je w ustawieniach obiektu.",
+    "limited_by": "Ograniczone przez profil {profile} w slocie {slot}.",
+    "same_fix_as": "Ta sama poprawka co: {title}",
+    "filament_conflict": "Załadowane filamenty wymagają niezgodnych zakresów dla tego ustawienia.",
+    "model_unavailable": "Analiza modelu niedostępna (brak numpy).",
+    "baseline_title": "{label}: {cur} zamiast {ref} w oryginalnym profilu (różnica {pct}%)",
+    "baseline_reason": "Dla informacji: wartość spełnia wybrany poziom, ale mocno odbiega od wartości producenta dla tej drukarki i tego filamentu; sprawdź, czy to zamierzone.",
+    "shared_preset": "Profil {name} jest wspólny dla slotów {slots}: zmiana dotyczy wszystkich.",
+    "filament_deferred": "Przy jednym zastosowaniu zmieniany jest tylko jeden profil filamentu: poprawiono {done}. Zapisz go (ikona dyskietki w zakładce Filament), uruchom ponownie analizę i zastosuj jeszcze raz, aby poprawić {pending}.",
+    "slot_label": "slot {slot} („{name}”)",
+    "finding_slot": "Slot {slot} · {name}",
+    "slot_only": "slot {slot}",
+    "filament_save_first": "Poprawka dla {pending} nie została zastosowana: najpierw zapisz profil filamentu „{name}” (ikona dyskietki w zakładce Filament), a potem uruchom ponownie analizę. W przeciwnym razie Orca zaproponuje przeniesienie zmian, co cofnęłoby poprzednią poprawkę.",
+    "machine_limit": "Limity drukarki nie pozwalają osiągnąć zalecanego zakresu: nic nie jest proponowane.",
+    "tab_check": "Sprawdź",
+    "tab_rules": "Reguły",
+    "level": "Poziom jakości",
+    "level_standard": "Standard",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Blokujące",
+    "sev_advised": "Zalecane",
+    "sev_info": "Info",
+    "btn_analyze": "Analizuj",
+    "btn_apply": "Zastosuj zaznaczone",
+    "btn_save": "Zapisz",
+    "btn_reset_rule": "Resetuj",
+    "btn_reset_profile": "Resetuj profil",
+    "btn_cancel": "Anuluj",
+    "analyzing": "Analizowanie…",
+    "applying": "Stosowanie…",
+    "no_findings": "Nie znaleziono problemów dla tego poziomu.",
+    "current": "Obecnie",
+    "proposed": "Proponowane",
+    "header_process": "Proces: {name}",
+    "header_slot": "Slot {slot}: {name} → profil {profile}",
+    "stale": "Zmieniono ustawienia lub płytę: uruchom analizę ponownie.",
+    "apply_done": "Zmienione ustawienia: {n} (niezapisane, na pomarańczowo w Orca).",
+    "apply_failed": "Poprawki odrzucone przez Orca: {n}.",
+    "unsaved_confirm": "Zmiany reguł nie są zapisane. Odrzucić je?",
+    "rules_saved": "Reguły zapisane.",
+    "rules_invalid": "Niektóre wartości są nieprawidłowe: popraw komórki na czerwono.",
+    "rules_profile": "Profil kontroli",
+    "rules_chain": "Dziedziczy po: {chain}",
+    "col_rule": "Reguła",
+    "col_min": "min",
+    "col_max": "maks",
+    "col_severity": "Waga",
+    "col_enabled": "Wł.",
+    "inherited_from": "odziedziczone po {profile}",
+    "modified": "zmienione",
+    "model_profile": "Reguły modelu",
+    "error": "Błąd: {message}"
+  },
+  "validation": {
+    "unknown_severity": "nieznana waga",
+    "bool_expected": "oczekiwano prawdy lub fałszu",
+    "levels_locked": "poziomów nie można tu zmieniać",
+    "levels_format": "nieprawidłowy format poziomów",
+    "unknown_level": "nieznany poziom",
+    "positive_expected": "oczekiwano wartości dodatniej",
+    "nozzle_fraction": "oczekiwano ułamka średnicy dyszy (≤ 1)",
+    "min_gt_max": "min większe niż maks"
+  },
+  "profiles": {
+    "default": "Domyślny",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Wysokość warstwy",
+        "title": "Wysokość warstwy nie pasuje do wybranego poziomu",
+        "reason": "Wysokość warstwy decyduje o szczegółowości i widoczności warstw: musi odpowiadać wybranemu poziomowi jakości, w proporcji do średnicy dyszy."
+      },
+      "outer_wall_speed": {
+        "label": "Prędkość zewnętrznej ściany",
+        "title": "Zewnętrzna ściana zbyt szybka dla tego poziomu",
+        "reason": "Zewnętrzna ściana to widoczna powierzchnia: drukowana wolniej daje gładsze i dokładniejsze boki."
+      },
+      "inner_wall_speed": {
+        "label": "Prędkość wewnętrznych ścian",
+        "title": "Wewnętrzne ściany zbyt szybkie dla tego poziomu",
+        "reason": "Zbyt szybko drukowane wewnętrzne ściany powodują drgania i wahania przepływu, widoczne przez zewnętrzną ścianę."
+      },
+      "outer_wall_acceleration": {
+        "label": "Przyspieszenie zewnętrznej ściany",
+        "title": "Zbyt duże przyspieszenie zewnętrznej ściany",
+        "reason": "Duże przyspieszenie powoduje falowanie (ghosting) wokół narożników i detali."
+      },
+      "ironing_standard": {
+        "label": "Prasowanie",
+        "title": "Prasowanie włączone przy jakości Standard",
+        "reason": "Prasowanie ponownie przechodzi po górnych powierzchniach i wyraźnie wydłuża wydruk; przy jakości Standard rzadko się opłaca."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Wentylator chłodzenia (maks.)",
+        "title": "Chłodzenie nieodpowiednie dla tego filamentu",
+        "reason": "ABS i ASA kurczą się podczas stygnięcia: mocne chłodzenie powoduje pęknięcia i odkształcenia."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Wentylator chłodzenia (maks.)",
+        "title": "Chłodzenie nieodpowiednie dla tego filamentu",
+        "reason": "Zbyt mocno chłodzony PETG słabo łączy warstwy; zbyt słabo chłodzony ciągnie nitki i opada."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Zewnętrzna ściana zbyt szybka dla PLA Silk",
+        "reason": "Połysk Silk bierze się z powolnej, równej ekstruzji: zbyt szybko i powierzchnia staje się matowa i smugowata."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Wentylator chłodzenia (maks.)",
+        "title": "Chłodzenie nieodpowiednie dla tego filamentu",
+        "reason": "PLA potrzebuje mocnego chłodzenia, aby utrwalić nawisy i drobne detale."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Wentylator chłodzenia (maks.)",
+        "title": "Chłodzenie nieodpowiednie dla tego filamentu",
+        "reason": "Elastyczny TPU potrzebuje chłodzenia, aby zachować kształt podczas druku."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Podpory",
+        "title": "Podpory wyłączone, wykryto nawisy {angle}°",
+        "reason": "Bez podpór te nawisy opadną lub nie wydrukują się poprawnie."
+      },
+      "small_contact_no_brim": {
+        "label": "Brim",
+        "title": "Mała powierzchnia styku ze stołem bez brimu",
+        "reason": "Przy małej powierzchni styku część może się oderwać lub przewrócić; brim poszerza jej podstawę."
+      },
+      "tall_thin": {
+        "label": "Wysoka, smukła część",
+        "title": "Wysoka, smukła część bez brimu",
+        "reason": "Smukła część chwieje się pod dyszą i może oderwać się w trakcie druku; brim ją stabilizuje."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Wysoka, smukła część (brim automatyczny)",
+        "title": "Wysoka, smukła część z automatycznym brimem",
+        "reason": "W trybie Auto Orca może nie dodać brimu pod smukłą częścią albo dodać zbyt wąski; brim o szerokości 5 mm ją stabilizuje."
+      },
+      "flat_top_no_ironing": {
+        "label": "Prasowanie",
+        "title": "Duża płaska górna powierzchnia bez prasowania",
+        "reason": "Przy jakości UHQ prasowanie sprawia, że duże płaskie górne powierzchnie są znacznie gładsze."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Włącz podpory",
+    "support_type": "Rodzaj podpory",
+    "brim_type": "Rodzaj brimu",
+    "brim_width": "Szerokość brimu",
+    "ironing_type": "Rodzaj prasowania",
+    "fan_max_speed": "Prędkość wentylatora (próg maksymalny)",
+    "layer_height": "Wysokość warstwy",
+    "outer_wall_speed": "Zewnętrzna ściana (prędkość)",
+    "inner_wall_speed": "Wewnętrzna ściana (prędkość)",
+    "outer_wall_acceleration": "Zewnętrzna ściana (przyspieszenie)"
+  }
+}

@@ -17,7 +17,8 @@ def test_replace_first_keeps_variants():
 
 
 def test_lang_from():
-    assert i18n.lang_from("fr_FR") == "fr" and i18n.lang_from("de_DE") == "en"
+    assert i18n.lang_from("fr_FR") == "fr" and i18n.lang_from("de_DE") == "de"
+    assert i18n.lang_from("hu_HU") == "en"   # langue non traduite : interface en anglais
     assert i18n.lang_from("") == "en"
 
 

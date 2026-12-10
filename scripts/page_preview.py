@@ -1,6 +1,6 @@
 """Aperçu de la page hors Orca (non livré) : rejoue des messages produits par le vrai Controller sur le faux orca.
 
-Usage : uv run --python 3.12 --with-requirements requirements-dev.txt python scripts/page_preview.py OUT.html [rules] [dark]
+Usage : uv run --python 3.12 --with-requirements requirements-dev.txt python scripts/page_preview.py OUT.html [rules] [dark] [lang=xx]
 """
 import json
 import os
@@ -25,7 +25,8 @@ st.set_filaments([load_fixture("Bambu_PLA_Silk_BBL_X1C"), load_fixture("Bambu_PE
 st.process._config["ironing_type"] = "top"
 st.set_objects([fake_object("Champignon", mesh=mushroom())])
 posted = []
-c = Controller(orca, posted.append, lambda fn: fn(), "fr")
+lang = next((a[5:] for a in extra if a.startswith("lang=")), "fr")
+c = Controller(orca, posted.append, lambda fn: fn(), lang)
 for m in ({"cmd": "init"}, {"cmd": "analyze", "level": "uhq"}):
     c.handle(m)
 c.handle({"cmd": "rules_save", "profile_id": "pla-silk", "changes": {"layer_height": {"severity": "info"}}})

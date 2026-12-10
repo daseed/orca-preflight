@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "Türkçe",
+    "label_separator": ": "
+  },
+  "ui": {
+    "object_override_note": "Nesneye özel ayar: nesnenin ayarlarından düzeltin.",
+    "limited_by": "{slot} numaralı yuvadaki {profile} profili tarafından sınırlandı.",
+    "same_fix_as": "Şununla aynı düzeltme: {title}",
+    "filament_conflict": "Yüklü filamentler bu ayar için uyumsuz aralıklar istiyor.",
+    "model_unavailable": "Model analizi kullanılamıyor (numpy eksik).",
+    "baseline_title": "{label}: orijinal ön ayarda {ref} yerine {cur} (%{pct} sapma)",
+    "baseline_reason": "Bilgi için: değer seçilen seviyeye uyuyor ancak üreticinin bu yazıcı ve filament için öngördüğü değerden çok uzak; bunun bilinçli bir seçim olduğundan emin olun.",
+    "shared_preset": "{name} ön ayarı {slots} yuvaları tarafından paylaşılıyor: değişiklik hepsini etkiler.",
+    "filament_deferred": "Her uygulamada yalnızca bir filament ön ayarı değiştirilir: {done} düzeltildi. Kaydedin (Filament bölümündeki disket simgesi), ardından analizi yeniden çalıştırıp {pending} için tekrar uygulayın.",
+    "slot_label": "{slot}. yuva (\"{name}\")",
+    "finding_slot": "Yuva {slot} · {name}",
+    "slot_only": "{slot}. yuva",
+    "filament_save_first": "{pending} için düzeltme uygulanmadı: önce \"{name}\" filament ön ayarını kaydedin (Filament bölümündeki disket simgesi), sonra analizi yeniden çalıştırın. Aksi halde Orca değişikliklerini aktarmayı önerir ve bu önceki düzeltmeyi geri alır.",
+    "machine_limit": "Yazıcının sınırları önerilen aralığa ulaşmayı engelliyor: hiçbir şey önerilmiyor.",
+    "tab_check": "Kontrol",
+    "tab_rules": "Kurallar",
+    "level": "Kalite seviyesi",
+    "level_standard": "Standart",
+    "level_hq": "HQ",
+    "level_uhq": "UHQ",
+    "sev_blocking": "Engelleyici",
+    "sev_advised": "Önerilen",
+    "sev_info": "Bilgi",
+    "btn_analyze": "Analiz et",
+    "btn_apply": "Seçimi uygula",
+    "btn_save": "Kaydet",
+    "btn_reset_rule": "Sıfırla",
+    "btn_reset_profile": "Profili sıfırla",
+    "btn_cancel": "İptal",
+    "analyzing": "Analiz ediliyor…",
+    "applying": "Uygulanıyor…",
+    "no_findings": "Bu seviye için sorun bulunamadı.",
+    "current": "Mevcut",
+    "proposed": "Önerilen",
+    "header_process": "İşlem: {name}",
+    "header_slot": "Yuva {slot}: {name} → profil {profile}",
+    "stale": "Ayarlar veya plaka değişti: analizi yeniden çalıştırın.",
+    "apply_done": "Değiştirilen ayar sayısı: {n} (kaydedilmedi, Orca'da turuncu).",
+    "apply_failed": "Orca'nın reddettiği düzeltme sayısı: {n}.",
+    "unsaved_confirm": "Kural değişiklikleri kaydedilmedi. Vazgeçilsin mi?",
+    "rules_saved": "Kurallar kaydedildi.",
+    "rules_invalid": "Bazı değerler geçersiz: kırmızı hücreleri düzeltin.",
+    "rules_profile": "Kontrol profili",
+    "rules_chain": "Şundan devralır: {chain}",
+    "col_rule": "Kural",
+    "col_min": "min",
+    "col_max": "maks",
+    "col_severity": "Önem",
+    "col_enabled": "Açık",
+    "inherited_from": "{profile} profilinden devralındı",
+    "modified": "değiştirildi",
+    "model_profile": "Model kuralları",
+    "error": "Hata: {message}"
+  },
+  "validation": {
+    "unknown_severity": "bilinmeyen önem",
+    "bool_expected": "doğru veya yanlış bekleniyor",
+    "levels_locked": "seviyeler burada değiştirilemez",
+    "levels_format": "geçersiz seviye biçimi",
+    "unknown_level": "bilinmeyen seviye",
+    "positive_expected": "pozitif bir değer bekleniyor",
+    "nozzle_fraction": "nozul çapının bir oranı bekleniyor (≤ 1)",
+    "min_gt_max": "min, maks değerinden büyük"
+  },
+  "profiles": {
+    "default": "Varsayılan",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Katman Yüksekliği",
+        "title": "Katman yüksekliği seçilen seviyeye uygun değil",
+        "reason": "Katman yüksekliği ayrıntıların inceliğini ve katmanların ne kadar görüneceğini belirler: nozul çapıyla orantılı olarak seçilen kalite seviyesine uymalıdır."
+      },
+      "outer_wall_speed": {
+        "label": "Dış duvar hızı",
+        "title": "Dış duvar bu seviye için fazla hızlı",
+        "reason": "Dış duvar görünen yüzeydir: daha yavaş basıldığında yanlar daha pürüzsüz ve hassas olur."
+      },
+      "inner_wall_speed": {
+        "label": "İç duvar hızı",
+        "title": "İç duvarlar bu seviye için fazla hızlı",
+        "reason": "Fazla hızlı basılan iç duvarlar, dış duvardan görünen titreşimlere ve akış dalgalanmalarına yol açar."
+      },
+      "outer_wall_acceleration": {
+        "label": "Dış duvar hızlanması",
+        "title": "Dış duvar hızlanması çok yüksek",
+        "reason": "Yüksek hızlanma köşelerin ve ayrıntıların çevresinde dalgalanmalara (ghosting) yol açar."
+      },
+      "ironing_standard": {
+        "label": "Ütüleme",
+        "title": "Standart kalitede ütüleme açık",
+        "reason": "Ütüleme üst yüzeylerin üzerinden yeniden geçer ve baskıyı belirgin şekilde uzatır; Standart kalitede nadiren değer."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Parça soğutma fanı (maks.)",
+        "title": "Soğutma bu filamente uygun değil",
+        "reason": "ABS ve ASA soğurken çeker: güçlü soğutma çatlaklara ve çarpılmaya yol açar."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Parça soğutma fanı (maks.)",
+        "title": "Soğutma bu filamente uygun değil",
+        "reason": "Fazla soğutulan PETG katmanlar arasında zayıf bağlanır; az soğutulunca ipliklenir ve sarkar."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Dış duvar Silk PLA için fazla hızlı",
+        "reason": "Silk'in parlaklığı yavaş ve düzenli ekstrüzyondan gelir: fazla hızlıda yüzey mat ve çizgili olur."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Parça soğutma fanı (maks.)",
+        "title": "Soğutma bu filamente uygun değil",
+        "reason": "PLA, çıkıntıların ve küçük ayrıntıların donması için güçlü soğutmaya ihtiyaç duyar."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Parça soğutma fanı (maks.)",
+        "title": "Soğutma bu filamente uygun değil",
+        "reason": "Esnek TPU baskı sırasında şeklini koruması için soğutmaya ihtiyaç duyar."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Destekler",
+        "title": "Destekler kapalı, {angle}° çıkıntılar algılandı",
+        "reason": "Destek olmadan bu çıkıntılı bölgeler baskı sırasında sarkar veya başarısız olur."
+      },
+      "small_contact_no_brim": {
+        "label": "Kenar",
+        "title": "Kenarsız küçük yatak temas yüzeyi",
+        "reason": "Temas yüzeyi küçükse parça kalkabilir veya devrilebilir; kenar tabanını genişletir."
+      },
+      "tall_thin": {
+        "label": "Uzun ve ince parça",
+        "title": "Kenarsız uzun ve ince parça",
+        "reason": "İnce bir parça nozulun altında sallanır ve baskı sırasında kopabilir; kenar onu sabitler."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Uzun ve ince parça (otomatik kenar)",
+        "title": "Otomatik kenarlı uzun ve ince parça",
+        "reason": "Otomatik modda Orca ince bir parçanın altına hiç kenar eklemeyebilir veya çok dar bir kenar ekleyebilir; 5 mm'lik bir kenar onu sabitler."
+      },
+      "flat_top_no_ironing": {
+        "label": "Ütüleme",
+        "title": "Ütülemesiz geniş düz üst yüzey",
+        "reason": "UHQ kalitede ütüleme, geniş düz üst yüzeyleri çok daha pürüzsüz yapar."
+      }
+    }
+  },
+  "settings": {
+    "enable_support": "Desteği etkinleştir",
+    "support_type": "Destek tipi",
+    "brim_type": "Kenar tipi",
+    "brim_width": "Kenar genişliği",
+    "ironing_type": "Ütüleme tipi",
+    "fan_max_speed": "Fan hızı (maksimum eşik)",
+    "layer_height": "Katman Yüksekliği",
+    "outer_wall_speed": "Dış duvar (hız)",
+    "inner_wall_speed": "İç duvar (hız)",
+    "outer_wall_acceleration": "Dış duvar (hızlanma)"
+  }
+}

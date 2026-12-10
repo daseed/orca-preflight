@@ -26,6 +26,12 @@ def test_no_hard_coded_ui_text_in_js():
                 assert literal not in js, (lang, key)
 
 
+def test_no_language_specific_separator_in_js():
+    js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
+    # le séparateur dépend de la langue (« : » espacé en français) : il vit dans les textes traduits
+    assert not re.search(r'\+ *" ?: "', js)
+
+
 def test_colors_only_from_orca_variables():
     css = open(os.path.join(UI, "page.css"), encoding="utf-8").read()
     # seules exceptions : les trois couleurs de gravité, déclarées une fois en variables --sev-*
