@@ -14,6 +14,7 @@ def test_baseline_deviation_is_information_only():
     f = one(check_baseline(s, RS, Level.STANDARD, "fr"), "baseline:outer_wall_speed")
     assert f.severity == Severity.INFO and f.checked is False
     assert f.corrections == [] and f.proposed is None and f.current is None
+    assert f.changes == []   # le titre dit déjà l'écart : pas de ligne « 100 → — »
     assert "50" in f.title and "100" in f.title and "50 %" in f.title
     assert f.id == "baseline:outer_wall_speed|process||"
 
