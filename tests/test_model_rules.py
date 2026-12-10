@@ -64,6 +64,27 @@ def test_tall_thin_without_brim():
     assert Correction(Target.PROCESS, "brim_type", "outer_only") in f.corrections
 
 
+def test_tall_thin_with_auto_brim():
+    # Bordure « Auto » (défaut Orca) : Orca peut n'en mettre aucune sur une pièce élancée.
+    fs = run(snap(process={"brim_type": "auto_brim"}, objects=[obj("pin", tris(pin()))]), Level.UHQ)
+    f = [x for x in fs if x.rule_id == "tall_thin_auto_brim"][0]
+    assert f.severity == Severity.ADVISED and f.checked
+    assert Correction(Target.PROCESS, "brim_type", "outer_only") in f.corrections
+    assert Correction(Target.PROCESS, "brim_width", "5") in f.corrections
+    assert "auto" in f.title.lower()
+    assert "tall_thin" not in ids(fs)
+
+
+def test_auto_brim_does_not_flag_small_contact_or_stocky_parts():
+    s = snap(process={"brim_type": "auto_brim"}, objects=[obj("m", tris(mushroom())), obj("c", tris(cube()))])
+    assert not {"tall_thin_auto_brim", "small_contact_no_brim"} & set(ids(run(s, Level.UHQ)))
+
+
+def test_no_brim_pin_not_flagged_twice_as_tall_thin():
+    fs = run(snap(process={"brim_type": "no_brim"}, objects=[obj("pin", tris(pin()))]), Level.UHQ)
+    assert "tall_thin_auto_brim" not in ids(fs)
+
+
 def test_flat_top_only_in_uhq():
     s = snap(objects=[obj("plaque", tris(plate_top()))])
     f = [x for x in run(s, Level.UHQ) if x.rule_id == "flat_top_no_ironing"][0]

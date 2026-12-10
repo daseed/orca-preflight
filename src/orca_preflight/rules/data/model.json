@@ -108,6 +108,41 @@
         }
       }
     },
+    "tall_thin_auto_brim": {
+      "detector": "slenderness",
+      "params": {
+        "ratio": 5
+      },
+      "severity": "advised",
+      "levels": [
+        "standard",
+        "hq",
+        "uhq"
+      ],
+      "condition": {
+        "brim_type": [
+          "auto_brim"
+        ]
+      },
+      "correction": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+      },
+      "label": {
+        "fr": "Pièce haute et fine (bordure auto)",
+        "en": "Tall, thin part (auto brim)"
+      },
+      "text": {
+        "fr": {
+          "title": "Pièce haute et fine avec bordure automatique",
+          "reason": "En mode Auto, Orca peut ne mettre aucune bordure, ou une trop étroite, sous une pièce élancée ; une bordure de 5 mm la stabilise."
+        },
+        "en": {
+          "title": "Tall, thin part with an automatic brim",
+          "reason": "In Auto mode, Orca may add no brim, or too narrow a one, under a slender part; a 5 mm brim steadies it."
+        }
+      }
+    },
     "flat_top_no_ironing": {
       "detector": "flat_top",
       "params": {
