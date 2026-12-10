@@ -31,3 +31,17 @@ def test_colors_only_from_orca_variables():
     # seules exceptions : les trois couleurs de gravité, déclarées une fois en variables --sev-*
     rest = re.sub(r"--sev-[a-z]+\s*:[^;]+;", "", re.sub(r"var\([^)]*\)", "", css))
     assert not re.search(r"#[0-9a-fA-F]{3,6}\b|rgba?\(", rest)
+
+
+def test_page_polls_freshness_only_when_idle():
+    # Orca ne signale pas une valeur modifiée dans Traitement : la page sonde, mais seulement avec une
+    # analyse affichée, ni périmée, ni en cours, et page visible.
+    js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
+    m = re.search(r"function pollFresh\(\) \{(.*?)\n  \}", js, re.S)
+    assert m, "pollFresh absent"
+    body = m.group(1)
+    for cond in ("S.analysis", "!S.stale", "!S.busy", "document.hidden"):
+        assert cond in body
+    assert 'cmd: "check_fresh"' in body
+    assert re.search(r"setInterval\(pollFresh, \d+\)", js)
+    assert 'addEventListener("focus", pollFresh)' in js

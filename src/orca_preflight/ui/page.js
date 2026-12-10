@@ -251,6 +251,15 @@
     }
   }
 
+  // ------------------------------------------------------------------ fraîcheur
+  // Orca 2.5.3 n'émet aucun événement quand une valeur change dans Traitement ou Filament : on sonde.
+  function pollFresh() {
+    if (S.analysis && !S.stale && !S.busy && !document.hidden) send({ cmd: "check_fresh" });
+  }
+  setInterval(pollFresh, 2000);
+  window.addEventListener("focus", pollFresh);
+  document.addEventListener("visibilitychange", pollFresh);
+
   // ------------------------------------------------------------------ actions
   $("tab-check").addEventListener("click", function () { switchTab("check"); });
   $("tab-rules").addEventListener("click", function () { switchTab("rules"); });

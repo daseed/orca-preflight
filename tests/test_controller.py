@@ -190,3 +190,43 @@ def test_apply_checks_fingerprint_before_async_and_writes_in_worker(monkeypatch,
     assert calls == ["snapshot", "async"] and x1c.writes == []
     jobs.pop()()
     assert x1c.writes and posted[-1]["cmd"] == "apply_result"
+
+
+def test_check_fresh_flags_unsaved_process_edit(ctl, x1c):
+    # Orca 2.5.3 n'émet aucun événement quand on modifie une valeur dans Traitement : la page sonde.
+    c, posted = ctl
+    _analysis(c, posted)
+    n = len(posted)
+    c.handle({"cmd": "check_fresh"})
+    assert len(posted) == n   # rien n'a changé : silence
+    x1c.process._config["outer_wall_speed"] = "150"
+    c.handle({"cmd": "check_fresh"})
+    assert posted[-1] == {"cmd": "stale"}
+    c.handle({"cmd": "check_fresh"})
+    assert posted.count({"cmd": "stale"}) == 1   # signalé une seule fois
+
+
+def test_check_fresh_flags_unsaved_filament_edit(ctl, x1c):
+    c, posted = ctl
+    _analysis(c, posted)
+    saved = x1c.filaments[0]
+    x1c.edited["filaments"] = orca.Preset(saved.name, {**saved._config, "fan_max_speed": "10"}, saved.is_system)
+    c.handle({"cmd": "check_fresh"})
+    assert posted[-1] == {"cmd": "stale"}
+
+
+def test_check_fresh_without_analysis_is_silent(ctl):
+    c, posted = ctl
+    c.handle({"cmd": "check_fresh"})
+    assert posted == []
+
+
+def test_check_fresh_does_not_read_the_model(ctl, x1c, monkeypatch):
+    # sondé toutes les 2 s sur le thread UI : ne doit jamais extraire les maillages
+    c, posted = ctl
+    _analysis(c, posted)
+    import orca_preflight.controller as mod
+    monkeypatch.setattr(mod, "take_snapshot", lambda *a, **k: (_ for _ in ()).throw(AssertionError("maillage lu")))
+    monkeypatch.setattr(orca.host, "model", lambda: (_ for _ in ()).throw(AssertionError("modèle lu")))
+    c.handle({"cmd": "check_fresh"})
+    assert all(p.get("cmd") != "error" for p in posted)

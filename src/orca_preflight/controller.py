@@ -13,7 +13,7 @@ from .engine import Analysis, analyze
 from .prefs import Prefs
 from .profiles import select_profile
 from .rules.loader import Rule, base_ruleset, deep_merge, load_ruleset
-from .snapshot import take_snapshot
+from .snapshot import presets_fingerprint, take_snapshot
 from .types import Finding, Level
 
 MODEL = "model"
@@ -36,6 +36,7 @@ class Controller:
         self._last: Analysis | None = None
         self._last_slot1_profile: str | None = None
         self._stale = False
+        self._presets_fp: str | None = None
 
     # ------------------------------------------------------------------ entrée
     def handle(self, msg: dict) -> None:
@@ -84,16 +85,26 @@ class Controller:
         level = Level(msg.get("level") or self.prefs.level().value)
         ruleset = self.ruleset
         snap = take_snapshot(self.orca, ruleset)
-        self._async(lambda: self._analyze(snap, ruleset, level))
+        fp = presets_fingerprint(self.orca, ruleset)
+        self._async(lambda: self._analyze(snap, ruleset, level, fp))
 
-    def _analyze(self, snap, ruleset, level: Level) -> None:
+    def _analyze(self, snap, ruleset, level: Level, presets_fp: str | None = None) -> None:
         a = analyze(snap, ruleset, level, self.lang)
         with self._lock:
-            self._last, self._stale = a, False
+            self._last, self._stale, self._presets_fp = a, False, presets_fp
             self._last_slot1_profile = (select_profile(snap.filaments[0], ruleset).id
                                         if snap.filaments else None)
         self.post({"cmd": "analysis", "id": a.id, "level": a.level.value, "header": a.header,
                    "findings": [self._finding(f) for f in a.findings]})
+
+    def _cmd_check_fresh(self, msg: dict) -> None:
+        """Sondé par la page (thread UI) : une valeur de preset modifiée depuis l'analyse la rend périmée."""
+        with self._lock:
+            ref, stale = (None if self._last is None else self._presets_fp), self._stale
+        if stale or ref is None:
+            return
+        if presets_fingerprint(self.orca, self.ruleset) != ref:
+            self.mark_stale()
 
     @staticmethod
     def _finding(f: Finding) -> dict:

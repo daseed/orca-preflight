@@ -198,3 +198,16 @@ def test_each_instance_kept_separately(x1c):
     x1c.set_objects([orca.ModelObject("two", [orca.ModelVolume(orca.TriangleMesh(v, t))], insts)])
     tris = snap().objects[0].triangles
     assert len(tris) == 2 and tris[1][..., 0].min() == pytest.approx(50.0)
+
+
+def test_unsaved_filament_edit_is_read(x1c):
+    # Orca relit current_filament_presets() par nom (version sauvegardée) : la copie éditée doit primer.
+    saved = x1c.filaments[0]
+    x1c.edited["filaments"] = orca.Preset(saved.name, {**saved._config, "fan_max_speed": "999"}, saved.is_system)
+    f = snap().filaments[0]
+    assert f.config["fan_max_speed"] == "999"
+
+
+def test_edited_copy_of_another_filament_is_ignored(x1c):
+    x1c.edited["filaments"] = orca.Preset("Autre filament", {"fan_max_speed": "999"})
+    assert snap().filaments[0].config.get("fan_max_speed") != "999"

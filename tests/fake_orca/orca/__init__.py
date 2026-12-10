@@ -17,6 +17,8 @@ class _State:
         self.filaments: list = []
         self.collections = {"prints": [], "filaments": [], "printers": []}
         self.objects: list = []
+        # comme Orca : la copie en cours d'édition (non sauvegardée) du preset sélectionné de chaque collection
+        self.edited: dict = {}
         self.fail_commit_for: set[str] = set()
         self.writes: list[tuple[str, str, str]] = []  # (cible, clé, valeur)
         self.registered: list = []
@@ -101,6 +103,18 @@ class _Collection:
 
     def preset_names(self):
         return [p.name for p in _state.collections[self._name]]
+
+    def get_selected_preset(self):
+        if self._name == "filaments":
+            return next((p for p in _state.filaments if p is not None), None)
+        return _state.process if self._name == "prints" else _state.printer
+
+    def get_selected_preset_name(self):
+        p = self.get_selected_preset()
+        return p.name if p is not None else ""
+
+    def get_edited_preset(self):
+        return _state.edited.get(self._name) or self.get_selected_preset()
 
 
 class _Bundle:

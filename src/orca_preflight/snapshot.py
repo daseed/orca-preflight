@@ -143,6 +143,18 @@ def _fingerprint(process_name, process, printer, filaments, objects, model) -> s
     return hashlib.sha1(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
+def _with_edited(presets: list, collection) -> list:
+    """current_filament_presets() relit chaque slot par nom, donc la version sauvegardée (v2.5.3) : on y
+    substitue la copie en cours d'édition, qui porte le même nom que le preset sélectionné."""
+    try:
+        edited = collection.get_edited_preset()
+    except Exception:
+        return list(presets)
+    if edited is None:
+        return list(presets)
+    return [edited if p is not None and p.name == edited.name else p for p in presets]
+
+
 def take_snapshot(orca_mod, ruleset: RuleSet) -> Snapshot:
     try:
         import numpy as np
@@ -160,7 +172,7 @@ def take_snapshot(orca_mod, ruleset: RuleSet) -> Snapshot:
     _, process_system = _chain(proc, bundle.prints, keys)
     printer = _read(bundle.current_printer_preset(), keys)
 
-    presets = bundle.current_filament_presets()
+    presets = _with_edited(bundle.current_filament_presets(), bundle.filaments)
     model = orca_mod.host.model()
     objects = [o for o in (_object_info(obj, keys, np, len(presets)) for obj in model.objects()) if o is not None]
     used = set().union(*(o.slots for o in objects)) if objects else {1}
@@ -183,3 +195,17 @@ def take_snapshot(orca_mod, ruleset: RuleSet) -> Snapshot:
     return Snapshot(process_name=proc.name, process=process, process_system=process_system, printer=printer,
                     filaments=filaments, objects=objects, numpy_available=np is not None,
                     fingerprint=_fingerprint(proc.name, process, printer, filaments, objects, model))
+
+
+def presets_fingerprint(orca_mod, ruleset: RuleSet) -> str:
+    """Empreinte légère des presets (Traitement, imprimante, tous les slots filament, copies éditées comprises),
+    sans lire le modèle : sondée par la page pour signaler une valeur modifiée, dont Orca 2.5.3 ne prévient pas."""
+    keys = sorted(useful_keys(ruleset))
+    bundle = orca_mod.host.preset_bundle()
+    proc = bundle.current_process_preset()
+    process = [[k, str(v)] for k in keys if (v := bundle.full_config_value(k)) is not None]
+    printer = sorted(_read(bundle.current_printer_preset(), keys).items())
+    filaments = [None if p is None else [p.name, sorted(_read(p, keys).items())]
+                 for p in _with_edited(bundle.current_filament_presets(), bundle.filaments)]
+    payload = [proc.name, process, printer, filaments]
+    return hashlib.sha1(json.dumps(payload, sort_keys=True).encode()).hexdigest()
