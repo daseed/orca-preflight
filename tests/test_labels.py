@@ -45,7 +45,7 @@ ORCA_CODES = ["ca", "cs", "de", "en", "es", "eu", "fr", "hu", "it", "ja", "ko", 
 
 
 @pytest.mark.parametrize("code", ORCA_CODES)
-def test_every_rule_key_and_value_has_orca_labels(code):
+def test_every_rule_key_and_value_has_orca_labels(code: str):
     settings = languages.orca(code).get("settings", {})
     for key, value in _used():
         entry = settings.get(key)

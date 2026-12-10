@@ -7,7 +7,8 @@ from orca_preflight.types import FilamentSlot
 rs = load_ruleset()
 
 
-def slot(type="PLA", vendor="", chain=("x",)):
+def slot(type: str = "PLA", vendor: str = "", chain: tuple[str, ...] = ("x",)) -> FilamentSlot:
+
     return FilamentSlot(slot=1, name=chain[0], filament_type=type, vendor=vendor,
                         chain_names=list(chain), config={}, system_config=None)
 

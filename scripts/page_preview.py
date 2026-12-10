@@ -6,27 +6,36 @@ import json
 import os
 import sys
 import tempfile
+from collections.abc import Callable
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "tests", "fake_orca"), os.path.join(ROOT, "tests"), os.path.join(ROOT, "src")]
 
-import orca  # noqa: E402
-from conftest import load_fixture  # noqa: E402
-from meshes import fake_object, mushroom  # noqa: E402
-from orca_preflight.controller import Controller  # noqa: E402
-from orca_preflight.ui import render_page  # noqa: E402
+import orca
+from conftest import load_fixture
+from meshes import fake_object, mushroom
+
+from orca_preflight.controller import Controller
+from orca_preflight.types import JSONObject
+from orca_preflight.ui import render_page
 
 out, extra = sys.argv[1], sys.argv[2:]
-orca._reset(tempfile.mkdtemp())
-st = orca._state
+orca.reset(tempfile.mkdtemp())
+st = orca.state
 st.set_printer(load_fixture("Bambu_Lab_X1_Carbon_0_4_nozzle"))
 st.set_process(load_fixture("0_20mm_Standard_BBL_X1C"))
 st.set_filaments([load_fixture("Bambu_PLA_Silk_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
-st.process._config["ironing_type"] = "top"
+st.selected_process().config_data["ironing_type"] = "top"
 st.set_objects([fake_object("Champignon", mesh=mushroom())])
-posted = []
+posted: list[JSONObject] = []
 lang = next((a[5:] for a in extra if a.startswith("lang=")), "fr")
-c = Controller(orca, posted.append, lambda fn: fn(), lang)
+
+
+def run_now(fn: Callable[[], None]) -> None:
+    fn()
+
+
+c = Controller(orca, posted.append, run_now, lang)
 for m in ({"cmd": "init"}, {"cmd": "analyze", "level": "uhq"}):
     c.handle(m)
 c.handle({"cmd": "rules_save", "profile_id": "pla-silk", "changes": {"layer_height": {"severity": "info"}}})

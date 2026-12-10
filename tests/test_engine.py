@@ -19,7 +19,9 @@ def test_dedup_same_key_keeps_most_severe():
     brim = [f for f in fs if any(c.key == "brim_type" for c in f.corrections)]
     assert len(brim) == 1
     others = [f for f in fs if f.rule_id in ("tall_thin", "small_contact_no_brim") and not f.corrections]
-    assert len(others) == 1 and others[0].note.startswith("Même correction que")
+    note = others[0].note if len(others) == 1 else None
+    assert note is not None and note.startswith("Même correction que")
+
 
 
 def test_two_objects_same_overhang_one_finding():

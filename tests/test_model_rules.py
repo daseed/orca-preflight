@@ -1,20 +1,27 @@
+from __future__ import annotations
+
 import dataclasses
+from types import ModuleType
+from typing import Any
+
+import pytest
+
 
 from factories import obj, one, snap
 import numpy as np
 from meshes import box, cube, mushroom, pin, plate_top, tris
 from orca_preflight.checks.model_rules import check_model
-from orca_preflight.rules.loader import load_ruleset
-from orca_preflight.types import Change, Correction, Level, Severity, Target
+from orca_preflight.rules.loader import RuleSet, load_ruleset
+from orca_preflight.types import Change, Correction, Finding, Level, Severity, Snapshot, Target
 
 RS = load_ruleset()
 
 
-def run(s, level=Level.UHQ, lang="fr", rs=RS):
+def run(s: Snapshot, level: Level = Level.UHQ, lang: str = "fr", rs: RuleSet = RS) -> list[Finding]:
     return check_model(s, rs, level, lang)
 
 
-def ids(fs):
+def ids(fs: list[Finding]) -> list[str]:
     return sorted(f.rule_id for f in fs)
 
 
@@ -109,11 +116,11 @@ def test_no_objects_no_findings():
     assert run(snap(objects=[])) == []
 
 
-def test_model_rules_import_without_numpy(monkeypatch):
+def test_model_rules_import_without_numpy(monkeypatch: pytest.MonkeyPatch):
     import builtins, importlib, sys
     real = builtins.__import__
 
-    def no_numpy(name, *a, **k):
+    def no_numpy(name: str, *a: Any, **k: Any) -> ModuleType:
         if name == "numpy" or name.startswith("numpy."):
             raise ImportError("no numpy")
         return real(name, *a, **k)
@@ -206,5 +213,5 @@ def test_same_named_objects_with_different_overrides_stay_separate():
     objs = [obj("b", tris(pin()), overrides={"brim_type": "no_brim", "brim_width": "3"}),
             obj("b", tris(pin()), overrides={"brim_type": "no_brim", "brim_width": "8"})]
     fs = [f for f in run(snap(objects=objs)) if f.rule_id == "tall_thin"]
-    widths = sorted(c.current for f in fs for c in f.changes if c.key == "brim_width")
+    widths = sorted(c.current or "" for f in fs for c in f.changes if c.key == "brim_width")
     assert widths == ["3", "8"] and len({f.id for f in fs}) == 2

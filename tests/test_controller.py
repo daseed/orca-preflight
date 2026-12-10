@@ -1,38 +1,55 @@
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, NoReturn
+
 import orca
 import pytest
 from orca_preflight.controller import Controller
 from orca_preflight.prefs import Prefs
-from orca_preflight.types import Level
+from orca_preflight.rules.loader import RuleSet
+from orca_preflight.types import JSONObject, Level, Snapshot
+
+if TYPE_CHECKING:
+    from orca_preflight.orca_api import OrcaModule
+
+
+Ctl = tuple[Controller, list[JSONObject]]   # contrôleur, messages postés à la page
+
+
+def _sync(fn: Callable[[], None]) -> None:
+    fn()
 
 
 @pytest.fixture
-def ctl(x1c):
-    posted = []
-    c = Controller(orca, posted.append, lambda fn: fn(), "fr")
+def ctl(x1c: orca.State) -> Ctl:
+    posted: list[JSONObject] = []
+    c = Controller(orca, posted.append, _sync, "fr")
     return c, posted
 
 
-def _analysis(c, posted, level="uhq"):
+def _analysis(c: Controller, posted: list[JSONObject], level: str = "uhq") -> Any:
     c.handle({"cmd": "analyze", "level": level})
     return posted[-1]
 
 
-def test_init_returns_state_with_saved_level(x1c):
+
+def test_init_returns_state_with_saved_level(x1c: orca.State):
     Prefs(orca.host.plugin.storage()).set_level(Level.HQ)
-    posted = []
-    Controller(orca, posted.append, lambda fn: fn(), "fr").handle({"cmd": "init"})
+    posted: list[JSONObject] = []
+    Controller(orca, posted.append, _sync, "fr").handle({"cmd": "init"})
     s = posted[-1]
     assert s["cmd"] == "state" and s["level"] == "hq" and s["lang"] == "fr"
     assert s["ui"]["tab_rules"] == "Règles" and {"id": "pla", "label": "PLA"} in s["profiles"]
 
 
-def test_set_level_persists(ctl):
+def test_set_level_persists(ctl: Ctl):
     c, posted = ctl
     c.handle({"cmd": "set_level", "level": "uhq"})
     assert Prefs(orca.host.plugin.storage()).level() == Level.UHQ and posted == []
 
 
-def test_analyze_posts_findings(ctl):
+def test_analyze_posts_findings(ctl: Ctl):
     c, posted = ctl
     a = _analysis(c, posted)
     assert a["cmd"] == "analysis" and a["header"]["process"] == "0.20mm Standard @BBL X1C"
@@ -43,7 +60,7 @@ def test_analyze_posts_findings(ctl):
     assert "current" not in f and "proposed" not in f
 
 
-def test_apply_failure_carries_readable_label(ctl, x1c):
+def test_apply_failure_carries_readable_label(ctl: Ctl, x1c: orca.State):
     c, posted = ctl
     a = _analysis(c, posted)
     ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
@@ -54,9 +71,9 @@ def test_apply_failure_carries_readable_label(ctl, x1c):
     assert res["failed"][0]["text"] == "Paroi extérieure (vitesse) : invalid value"
 
 
-def test_apply_failure_text_in_english(x1c):
-    posted = []
-    c = Controller(orca, posted.append, lambda fn: fn(), "en")
+def test_apply_failure_text_in_english(x1c: orca.State):
+    posted: list[JSONObject] = []
+    c = Controller(orca, posted.append, _sync, "en")
     a = _analysis(c, posted)
     ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
     x1c.fail_commit_for.add("process")
@@ -65,7 +82,7 @@ def test_apply_failure_text_in_english(x1c):
     assert res["failed"][0]["text"] == "Outer wall (speed): invalid value"
 
 
-def test_apply_only_checked_checkable_findings(ctl, x1c):
+def test_apply_only_checked_checkable_findings(ctl: Ctl, x1c: orca.State):
     c, posted = ctl
     a = _analysis(c, posted)
     ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
@@ -77,15 +94,15 @@ def test_apply_only_checked_checkable_findings(ctl, x1c):
     assert posted[-1]["cmd"] == "apply_result"   # la page relance l'analyse elle-même
 
 
-def test_apply_refused_when_stale(ctl, x1c):
+def test_apply_refused_when_stale(ctl: Ctl, x1c: orca.State):
     c, posted = ctl
     a = _analysis(c, posted)
-    x1c.process._config["outer_wall_speed"] = "150"
+    x1c.selected_process().config_data["outer_wall_speed"] = "150"
     c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [f["id"] for f in a["findings"]]})
     assert posted[-1] == {"cmd": "stale"} and x1c.writes == []
 
 
-def test_apply_refused_after_mark_stale(ctl, x1c):
+def test_apply_refused_after_mark_stale(ctl: Ctl, x1c: orca.State):
     c, posted = ctl
     a = _analysis(c, posted)
     c.mark_stale()
@@ -94,19 +111,19 @@ def test_apply_refused_after_mark_stale(ctl, x1c):
     assert posted[-1] == {"cmd": "stale"} and x1c.writes == []
 
 
-def test_apply_unknown_analysis_id_is_stale(ctl, x1c):
+def test_apply_unknown_analysis_id_is_stale(ctl: Ctl, x1c: orca.State):
     c, posted = ctl
     _analysis(c, posted)
     c.handle({"cmd": "apply", "analysis_id": "nope", "finding_ids": []})
     assert posted[-1] == {"cmd": "stale"} and x1c.writes == []
 
 
-def test_apply_deferred_filament_warns(ctl, x1c):
+def test_apply_deferred_filament_warns(ctl: Ctl, x1c: orca.State):
     from conftest import load_fixture
     x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
-    x1c.filaments[0]._config["fan_max_speed"] = "10"
-    x1c.filaments[1]._config["fan_max_speed"] = "100"
-    x1c.process._config["sparse_infill_filament_id"] = "2"
+    x1c.filament(1).config_data["fan_max_speed"] = "10"
+    x1c.filament(2).config_data["fan_max_speed"] = "100"
+    x1c.selected_process().config_data["sparse_infill_filament_id"] = "2"
     c, posted = ctl
     a = _analysis(c, posted)
     fans = [f["id"] for f in a["findings"] if f["key"] == "fan_max_speed" and f["checkable"]]
@@ -115,10 +132,10 @@ def test_apply_deferred_filament_warns(ctl, x1c):
     res = next(p for p in posted if p["cmd"] == "apply_result")
     assert len(res["applied"]) == 1
     w = next(w for w in res["warnings"] if "Un seul preset filament" in w)
-    assert x1c.filaments[0].name in w and "slot 2" in w and x1c.filaments[1].name in w
+    assert x1c.filament(1).name in w and "slot 2" in w and x1c.filament(2).name in w
 
 
-def test_rules_save_invalid_reports_cells(ctl):
+def test_rules_save_invalid_reports_cells(ctl: Ctl):
     c, posted = ctl
     c.handle({"cmd": "rules_save", "profile_id": "petg",
               "changes": {"fan_max_speed": {"levels": {"hq": {"min": 90, "max": 20}}}}})
@@ -127,7 +144,7 @@ def test_rules_save_invalid_reports_cells(ctl):
     assert Prefs(orca.host.plugin.storage()).overlay() == {}
 
 
-def test_rules_save_valid_then_used_by_analysis(ctl):
+def test_rules_save_valid_then_used_by_analysis(ctl: Ctl):
     c, posted = ctl
     c.handle({"cmd": "rules_save", "profile_id": "pla",
               "changes": {"outer_wall_speed": {"levels": {"uhq": {"max": 250}}}}})
@@ -136,7 +153,7 @@ def test_rules_save_valid_then_used_by_analysis(ctl):
     assert not [f for f in a["findings"] if f["rule_id"] == "outer_wall_speed"]
 
 
-def test_rules_get_marks_inherited_and_modified(ctl):
+def test_rules_get_marks_inherited_and_modified(ctl: Ctl):
     c, posted = ctl
     c.handle({"cmd": "rules_save", "profile_id": "pla-silk",
               "changes": {"layer_height": {"severity": "info"}}})
@@ -149,14 +166,14 @@ def test_rules_get_marks_inherited_and_modified(ctl):
     assert rows["outer_wall_speed"]["modified"] is False and rows["outer_wall_speed"]["levels"]["uhq"]["max"] == 50
 
 
-def test_rules_get_defaults_to_slot1_profile(ctl):
+def test_rules_get_defaults_to_slot1_profile(ctl: Ctl):
     c, posted = ctl
     _analysis(c, posted)
     c.handle({"cmd": "rules_get"})
     assert posted[-1]["profile_id"] == "pla"
 
 
-def test_rules_reset_one_rule(ctl):
+def test_rules_reset_one_rule(ctl: Ctl):
     c, posted = ctl
     ch = {"outer_wall_speed": {"severity": "info"}, "inner_wall_speed": {"severity": "info"}}
     c.handle({"cmd": "rules_save", "profile_id": "pla", "changes": ch})
@@ -165,7 +182,7 @@ def test_rules_reset_one_rule(ctl):
     assert not rows["outer_wall_speed"]["modified"] and rows["inner_wall_speed"]["modified"]
 
 
-def test_model_rules_editable(ctl):
+def test_model_rules_editable(ctl: Ctl):
     c, posted = ctl
     c.handle({"cmd": "rules_save", "profile_id": "model", "changes": {"tall_thin": {"enabled": False}}})
     c.handle({"cmd": "rules_get", "profile_id": "model"})
@@ -173,32 +190,46 @@ def test_model_rules_editable(ctl):
     assert rows["tall_thin"]["enabled"] is False and rows["tall_thin"]["modified"] is True
 
 
-def test_exception_is_reported_not_raised(ctl, monkeypatch, capsys):
+def test_exception_is_reported_not_raised(ctl: Ctl, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
     c, posted = ctl
     import orca_preflight.controller as m
-    monkeypatch.setattr(m, "take_snapshot", lambda *a: 1 / 0)
+    def boom(*_: object) -> float:
+        return 1 / 0
+
+    monkeypatch.setattr(m, "take_snapshot", boom)
     c.handle({"cmd": "analyze", "level": "hq"})
     assert posted[-1]["cmd"] == "error" and "division" in posted[-1]["message"]
     assert "Traceback" in capsys.readouterr().err
 
 
-def test_unknown_command_reports_error(ctl):
+def test_unknown_command_reports_error(ctl: Ctl):
     c, posted = ctl
     c.handle({"cmd": "bogus"})
     assert posted[-1]["cmd"] == "error"
 
 
-def _ordered(monkeypatch, x1c):
+def _ordered(monkeypatch: pytest.MonkeyPatch,
+             x1c: orca.State) -> tuple[Controller, list[JSONObject], list[str], list[Callable[[], None]]]:
     import orca_preflight.controller as m
-    calls, jobs = [], []
+    calls: list[str] = []
+    jobs: list[Callable[[], None]] = []
     real = m.take_snapshot
-    monkeypatch.setattr(m, "take_snapshot", lambda *a: calls.append("snapshot") or real(*a))
-    posted = []
-    c = Controller(orca, posted.append, lambda fn: (calls.append("async"), jobs.append(fn)), "fr")
+
+    def snapshot(orca_mod: OrcaModule, ruleset: RuleSet) -> Snapshot:
+        calls.append("snapshot")
+        return real(orca_mod, ruleset)
+
+    def run_async(fn: Callable[[], None]) -> None:
+        calls.append("async")
+        jobs.append(fn)
+
+    monkeypatch.setattr(m, "take_snapshot", snapshot)
+    posted: list[JSONObject] = []
+    c = Controller(orca, posted.append, run_async, "fr")
     return c, posted, calls, jobs
 
 
-def test_snapshot_taken_on_calling_thread_before_async(monkeypatch, x1c):
+def test_snapshot_taken_on_calling_thread_before_async(monkeypatch: pytest.MonkeyPatch, x1c: orca.State):
     c, posted, calls, jobs = _ordered(monkeypatch, x1c)
     c.handle({"cmd": "analyze", "level": "uhq"})
     assert calls == ["snapshot", "async"]
@@ -206,7 +237,7 @@ def test_snapshot_taken_on_calling_thread_before_async(monkeypatch, x1c):
     assert posted[-1]["cmd"] == "analysis"
 
 
-def test_apply_checks_fingerprint_before_async_and_writes_in_worker(monkeypatch, x1c):
+def test_apply_checks_fingerprint_before_async_and_writes_in_worker(monkeypatch: pytest.MonkeyPatch, x1c: orca.State):
     c, posted, calls, jobs = _ordered(monkeypatch, x1c)
     c.handle({"cmd": "analyze", "level": "uhq"})
     jobs.pop()()
@@ -218,58 +249,63 @@ def test_apply_checks_fingerprint_before_async_and_writes_in_worker(monkeypatch,
     assert x1c.writes and posted[-1]["cmd"] == "apply_result"
 
 
-def test_check_fresh_flags_unsaved_process_edit(ctl, x1c):
+def test_check_fresh_flags_unsaved_process_edit(ctl: Ctl, x1c: orca.State):
     # Orca 2.5.3 n'émet aucun événement quand on modifie une valeur dans Traitement : la page sonde.
     c, posted = ctl
     _analysis(c, posted)
     n = len(posted)
     c.handle({"cmd": "check_fresh"})
     assert len(posted) == n   # rien n'a changé : silence
-    x1c.process._config["outer_wall_speed"] = "150"
+    x1c.selected_process().config_data["outer_wall_speed"] = "150"
     c.handle({"cmd": "check_fresh"})
     assert posted[-1] == {"cmd": "stale"}
     c.handle({"cmd": "check_fresh"})
     assert posted.count({"cmd": "stale"}) == 1   # signalé une seule fois
 
 
-def test_check_fresh_flags_unsaved_filament_edit(ctl, x1c):
+def test_check_fresh_flags_unsaved_filament_edit(ctl: Ctl, x1c: orca.State):
     c, posted = ctl
     _analysis(c, posted)
-    saved = x1c.filaments[0]
-    x1c.edited["filaments"] = orca.Preset(saved.name, {**saved._config, "fan_max_speed": "10"}, saved.is_system)
+    saved = x1c.filament(1)
+    x1c.edited["filaments"] = orca.Preset(saved.name, {**saved.config_data, "fan_max_speed": "10"}, saved.is_system)
     c.handle({"cmd": "check_fresh"})
     assert posted[-1] == {"cmd": "stale"}
 
 
-def test_check_fresh_without_analysis_is_silent(ctl):
+def test_check_fresh_without_analysis_is_silent(ctl: Ctl):
     c, posted = ctl
     c.handle({"cmd": "check_fresh"})
     assert posted == []
 
 
-def test_check_fresh_does_not_read_the_model(ctl, x1c, monkeypatch):
+def test_check_fresh_does_not_read_the_model(ctl: Ctl, x1c: orca.State, monkeypatch: pytest.MonkeyPatch):
     # sondé toutes les 2 s sur le thread UI : ne doit jamais extraire les maillages
     c, posted = ctl
     _analysis(c, posted)
     import orca_preflight.controller as mod
-    monkeypatch.setattr(mod, "take_snapshot", lambda *a, **k: (_ for _ in ()).throw(AssertionError("maillage lu")))
-    monkeypatch.setattr(orca.host, "model", lambda: (_ for _ in ()).throw(AssertionError("modèle lu")))
+    def forbidden(what: str) -> Callable[..., NoReturn]:
+        def read(*_: object, **__: object) -> NoReturn:
+            raise AssertionError(what)
+        return read
+
+    monkeypatch.setattr(mod, "take_snapshot", forbidden("maillage lu"))
+    monkeypatch.setattr(orca.host, "model", forbidden("modèle lu"))
     c.handle({"cmd": "check_fresh"})
     assert all(p.get("cmd") != "error" for p in posted)
 
 
-def test_second_filament_waits_for_first_to_be_saved(ctl, x1c):
+def test_second_filament_waits_for_first_to_be_saved(ctl: Ctl, x1c: orca.State):
     # recette : 2e Appliquer → dialogue Orca « Transférer / Abandonner / Enregistrer » ; « Transférer » perdait la
     # 1re correction (boucle). Le plugin ne déclenche plus ce dialogue : il demande d'enregistrer d'abord.
     from conftest import load_fixture
     x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
-    x1c.filaments[0]._config["fan_max_speed"] = "10"
-    x1c.filaments[1]._config["fan_max_speed"] = "10"
-    x1c.process._config["sparse_infill_filament_id"] = "2"
+    x1c.filament(1).config_data["fan_max_speed"] = "10"
+    x1c.filament(2).config_data["fan_max_speed"] = "10"
+    x1c.selected_process().config_data["sparse_infill_filament_id"] = "2"
     c, posted = ctl
     a = _analysis(c, posted)
     c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [f["id"] for f in a["findings"] if f["checkable"]]})
-    assert x1c.filaments[0].is_dirty
+    assert x1c.filament(1).is_dirty
     n_writes = len(x1c.writes)
 
     a = _analysis(c, posted)
@@ -281,34 +317,34 @@ def test_second_filament_waits_for_first_to_be_saved(ctl, x1c):
     assert len(x1c.writes) == n_writes and res["failed"] == []
     w = next(w for w in res["warnings"] if "enregistrez d'abord" in w.lower())
     # recette : le message doit dire quel filament attend sa correction, pas seulement lequel enregistrer
-    assert x1c.filaments[0].name in w and "slot 2" in w and x1c.filaments[1].name in w
+    assert x1c.filament(1).name in w and "slot 2" in w and x1c.filament(2).name in w
 
-    x1c.filaments[0].is_dirty = False   # l'utilisateur enregistre le preset
+    x1c.filament(1).is_dirty = False   # l'utilisateur enregistre le preset
     a = _analysis(c, posted)
     fan2 = [f["id"] for f in a["findings"] if f["key"] == "fan_max_speed" and f["checkable"]]
     c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": fan2})
     assert x1c.writes[-1][0] == "filament:2"
 
 
-def test_filament_finding_names_its_slot_and_preset(ctl, x1c):
+def test_filament_finding_names_its_slot_and_preset(ctl: Ctl, x1c: orca.State):
     # recette : sans le slot, on ne sait pas quel preset filament la correction va modifier
     from conftest import load_fixture
     x1c.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_PETG_HF_BBL_X1C")])
-    x1c.filaments[1]._config["fan_max_speed"] = "10"
-    x1c.process._config["sparse_infill_filament_id"] = "2"
+    x1c.filament(2).config_data["fan_max_speed"] = "10"
+    x1c.selected_process().config_data["sparse_infill_filament_id"] = "2"
     c, posted = ctl
     a = _analysis(c, posted)
     fan = next(f for f in a["findings"] if f["key"] == "fan_max_speed")
-    assert fan["filament"] == "Slot 2 · " + x1c.filaments[1].name
+    assert fan["filament"] == "Slot 2 · " + x1c.filament(2).name
     assert all(f["filament"] is None for f in a["findings"] if f["key"] == "outer_wall_speed")
 
 
 
-def test_untranslated_orca_language_shows_orca_setting_names(x1c):
+def test_untranslated_orca_language_shows_orca_setting_names(x1c: orca.State):
     from orca_preflight import i18n, languages
     x1c.language = "hu_HU"
-    posted = []
-    c = Controller(orca, posted.append, lambda fn: fn(), lambda: i18n.lang_from(orca.host.app_info()["language"]))
+    posted: list[JSONObject] = []
+    c = Controller(orca, posted.append, _sync, lambda: i18n.lang_from(orca.host.app_info()["language"]))
     c.handle({"cmd": "init"})
     assert posted[-1]["lang"] == "hu" and posted[-1]["ui"]["tab_rules"] == "Rules"   # interface : anglais
     a = _analysis(c, posted)

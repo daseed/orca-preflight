@@ -1,20 +1,27 @@
 """Couche 3 : règles liées au modèle (model.json) × détecteurs géométriques, objet par objet."""
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from .. import i18n, values
 from ..rules.loader import Rule, RuleSet
 from ..types import Change, Correction, Finding, Level, ObjectInfo, Severity, Snapshot, Target
 from .common import finding_id, rule_text
 
+if TYPE_CHECKING:
+    from ..types import Triangles
 
-def _instances(o: ObjectInfo) -> list:
-    t = o.triangles
-    if t is None:
-        return []
-    return [x for x in (t if isinstance(t, list) else [t]) if len(x)]
+Fmt = dict[str, int]   # valeurs du titre du constat (« {angle} »)
+GroupKey = tuple[str, tuple[str, int] | None]   # (règle, (objet, rang) s'il surcharge localement la règle)
+Hit = tuple[Rule, ObjectInfo, Fmt]
 
 
-def _triggered(rule: Rule, o: ObjectInfo, snap: Snapshot) -> tuple[bool, dict]:
+def _instances(o: ObjectInfo) -> list[Triangles]:
+    return [t for t in (o.triangles or []) if len(t)]
+
+
+
+def _triggered(rule: Rule, o: ObjectInfo, snap: Snapshot) -> tuple[bool, Fmt]:
     """(déclenchée sur au moins une instance ?, valeurs du titre pour le pire cas)."""
     hits = [fmt for hit, fmt in (_triggered_one(rule, o, snap, t) for t in _instances(o)) if hit]
     if not hits:
@@ -22,7 +29,7 @@ def _triggered(rule: Rule, o: ObjectInfo, snap: Snapshot) -> tuple[bool, dict]:
     return True, max(hits, key=lambda f: f.get("angle", 0))
 
 
-def _triggered_one(rule: Rule, o: ObjectInfo, snap: Snapshot, tris) -> tuple[bool, dict]:
+def _triggered_one(rule: Rule, o: ObjectInfo, snap: Snapshot, tris: Triangles) -> tuple[bool, Fmt]:
     from . import geometry   # import tardif : numpy n'est requis que si des objets sont analysés
     p = rule.params
     if rule.detector == "overhang":
@@ -53,7 +60,7 @@ def check_model(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> li
     # Une règle déclenchée sur plusieurs objets donne UN constat : sa correction porte sur le Traitement, donc sur
     # tout le plateau (recette : un copier-coller crée un 2e objet de même nom). Un objet qui surcharge localement
     # une clé de la règle garde son propre constat, avec sa note.
-    groups: dict[tuple, list] = {}
+    groups: dict[GroupKey, list[Hit]] = {}
     for i, o in enumerate(snap.objects):
         if not _instances(o):
             continue
@@ -87,7 +94,8 @@ def _names(names: list[str]) -> str:
     return ", ".join(n if c == 1 else f"{n} ×{c}" for n, c in counts.items())
 
 
-def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str, label: str, fid: str,
+def _finding(rule: Rule, o: ObjectInfo, fmt: Fmt, lang: str, label: str, fid: str,
+
              process: dict[str, str]) -> Finding:
     txt = rule_text(rule, lang)
     title = txt["title"].format(**fmt) if fmt else txt["title"].replace("{angle}", "?")

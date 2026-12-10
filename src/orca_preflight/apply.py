@@ -4,22 +4,27 @@
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from . import i18n
 from .types import Correction, Target
 
+if TYPE_CHECKING:
+    from .orca_api import OrcaModule, PresetTransaction
+
 
 @dataclass
 class ApplyReport:
-    applied: list[Correction] = field(default_factory=list)
-    failed: list[tuple[Correction, str]] = field(default_factory=list)
-    shared_warnings: list[str] = field(default_factory=list)
-    deferred: list[Correction] = field(default_factory=list)   # autres slots filament : au prochain passage
+    applied: list[Correction] = field(default_factory=list[Correction])
+    failed: list[tuple[Correction, str]] = field(default_factory=list[tuple[Correction, str]])
+    shared_warnings: list[str] = field(default_factory=list[str])
+    deferred: list[Correction] = field(default_factory=list[Correction])   # autres slots filament : au prochain passage
     save_first: str | None = None   # preset filament à enregistrer avant de corriger un autre filament
 
 
-def _run(begin, group: list[Correction], report: ApplyReport, lang: str) -> None:
+def _run(begin: Callable[[], PresetTransaction], group: list[Correction], report: ApplyReport, lang: str) -> None:
     try:
         tx = begin()
         for c in group:
@@ -29,29 +34,34 @@ def _run(begin, group: list[Correction], report: ApplyReport, lang: str) -> None
         report.failed.extend((c, str(exc) or type(exc).__name__) for c in group)
         return
     report.applied.extend(group)
-    shared = list(getattr(res, "shared_slots", None) or [])
+    shared = list(res.shared_slots)
     if len(shared) > 1:
         report.shared_warnings.append(i18n.t(lang, "shared_preset", name=res.target_name,
                                              slots=", ".join(map(str, shared))))
 
 
-def apply_corrections(orca_mod, corrections: list[Correction], lang: str = "en", dirty_filament: str | None = None,
-                      slot_names: list[str] | None = None) -> ApplyReport:
+def apply_corrections(orca_mod: OrcaModule, corrections: list[Correction], lang: str = "en",
+                      dirty_filament: str | None = None, slot_names: list[str] | None = None) -> ApplyReport:
     """`dirty_filament` : preset filament en cours d'édition avec des modifications non enregistrées ; `slot_names` :
     nom du preset de chaque slot. Les deux se lisent sur le thread UI, avant l'appel."""
     report = ApplyReport()
-    seen: set[tuple] = set()
+    seen: set[tuple[Target, int | None, str]] = set()
     process: list[Correction] = []
     by_slot: dict[int, list[Correction]] = {}
     for c in corrections:
-        if c.target not in (Target.PROCESS, Target.FILAMENT) or (c.target is Target.FILAMENT and c.slot is None):
-            report.failed.append((c, f"unsupported target {getattr(c.target, 'value', c.target)!r}"))
+        target: object = c.target   # une correction mal formée peut porter n'importe quoi
+        if target is Target.PROCESS:
+            slot = None
+        elif target is Target.FILAMENT and c.slot is not None:
+            slot = c.slot
+        else:
+            report.failed.append((c, f"unsupported target {getattr(target, 'value', target)!r}"))
             continue
-        k = (c.target, c.slot, c.key)
+        k = (c.target, slot, c.key)
         if k in seen:
             continue
         seen.add(k)
-        (process if c.target is Target.PROCESS else by_slot.setdefault(c.slot, [])).append(c)
+        (process if slot is None else by_slot.setdefault(slot, [])).append(c)
 
     editor = orca_mod.host.preset
     if process:
@@ -64,9 +74,7 @@ def apply_corrections(orca_mod, corrections: list[Correction], lang: str = "en",
         report.save_first = dirty_filament
         report.deferred.extend(c for sl in slots for c in by_slot[sl])
         return report
-    for i, slot in enumerate(slots):
-        if i == 0:
-            _run(lambda s=slot: editor.filament.begin_update(slot_number=s), by_slot[slot], report, lang)
-        else:
-            report.deferred.extend(by_slot[slot])
+    if first is not None:   # un seul slot filament par passage, les autres attendent le suivant
+        _run(lambda: editor.filament.begin_update(slot_number=first), by_slot[first], report, lang)
+        report.deferred.extend(c for sl in slots[1:] for c in by_slot[sl])
     return report

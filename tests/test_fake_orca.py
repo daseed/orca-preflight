@@ -1,5 +1,10 @@
-def test_transaction_commit_updates_config(fake):
-    import orca
+import numpy as np
+import orca
+import pytest
+from meshes import cube
+
+
+def test_transaction_commit_updates_config(fake: orca.State):
     fake.set_process({"name": "P", "config": {"outer_wall_speed": "200"}})
     tx = orca.host.preset.process.begin_update()
     tx.set("outer_wall_speed", "60")
@@ -8,8 +13,7 @@ def test_transaction_commit_updates_config(fake):
     assert res.keys == ["outer_wall_speed"] and res.dirty is True
 
 
-def test_fail_commit_flag(fake):
-    import orca, pytest
+def test_fail_commit_flag(fake: orca.State):
     fake.set_process({"name": "P", "config": {"outer_wall_speed": "200"}})
     fake.fail_commit_for = {"process"}
     tx = orca.host.preset.process.begin_update()
@@ -19,8 +23,7 @@ def test_fail_commit_flag(fake):
     assert orca.host.preset_bundle().full_config_value("outer_wall_speed") == "200"
 
 
-def test_fake_mirrors_real_api_strictness(fake):
-    import orca, pytest
+def test_fake_mirrors_real_api_strictness(fake: orca.State):
     fake.set_process({"name": "P", "config": {"outer_wall_speed": "200", "ironing_type": "no ironing"}})
     tx = orca.host.preset.process.begin_update()
     tx.set("not_a_key", "1")
@@ -39,15 +42,12 @@ def test_fake_mirrors_real_api_strictness(fake):
         orca.host.preset.filament.begin_update(slot_number=3)
 
 
-def test_fake_mesh_arrays_like_real(fake):
-    import orca, numpy as np
-    from meshes import cube
+def test_fake_mesh_arrays_like_real(fake: orca.State):
     m = orca.TriangleMesh(*cube())
     assert m.vertices().dtype == np.float32 and m.triangles().dtype == np.int32
     assert not m.vertices().flags.writeable
 
 
-def test_fake_presets_hide_config_attribute(fake):
-    import orca
+def test_fake_presets_hide_config_attribute(fake: orca.State):
     fake.set_process({"name": "P", "config": {"a": "1"}})
     assert not hasattr(orca.host.preset_bundle().current_process_preset(), "config")

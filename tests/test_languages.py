@@ -1,16 +1,21 @@
 import json
 import re
 import string
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
 
 import pytest
 from orca_preflight import i18n, languages
 from orca_preflight.rules.loader import load_ruleset, validate_overlay
+from orca_preflight.types import JSONObject, is_object
+
 
 VAR = re.compile(r"\{(\w+)\}")
 
 
 @pytest.fixture
-def fake_dir(tmp_path, monkeypatch):
+def fake_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     for code, ui in (("en", {"a": "A {x}", "b": "B"}), ("fr", {"a": "Afr {x}"}), ("de", {"a": "Ade {x}", "b": "Bde"}),
                      ("pt_BR", {"a": "Apt {x}", "b": "Bpt"})):
         (tmp_path / f"{code}.json").write_text(json.dumps({"meta": {"name": code}, "ui": ui}), encoding="utf-8")
@@ -22,11 +27,11 @@ def fake_dir(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("orca_lang, code", [("fr_FR", "fr"), ("de_DE", "de"), ("pt_BR", "pt_BR"), ("pt_PT", "en"),
                                              ("zh_HK", "en"), ("", "en"), (None, "en"), ("de", "de")])
-def test_resolve(fake_dir, orca_lang, code):
+def test_resolve(fake_dir: Path, orca_lang: str | None, code: str):
     assert languages.resolve(orca_lang) == code
 
 
-def test_fallback_to_english_per_text(fake_dir):
+def test_fallback_to_english_per_text(fake_dir: Path):
     assert languages.text("fr", "ui", "a") == "Afr {x}"
     assert languages.text("fr", "ui", "b") == "B"          # absent en fr : anglais
     assert languages.text("xx", "ui", "b") == "B"          # langue inconnue : anglais
@@ -34,10 +39,10 @@ def test_fallback_to_english_per_text(fake_dir):
     assert languages.section("fr", "ui") == {"a": "Afr {x}", "b": "B"}
 
 
-def _flat(d, prefix=""):
-    out = {}
+def _flat(d: JSONObject, prefix: str = "") -> dict[str, Any]:
+    out: dict[str, Any] = {}
     for k, v in d.items():
-        if isinstance(v, dict):
+        if is_object(v):
             out.update(_flat(v, f"{prefix}{k}."))
         else:
             out[f"{prefix}{k}"] = v

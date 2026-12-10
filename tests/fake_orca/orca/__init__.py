@@ -1,29 +1,45 @@
 """Faux module `orca` pour les tests : reproduit les signatures vérifiées de l'API OrcaSlicer 2.5.3
-(cf. docs/notes/orca-2.5.3-plugin-api.md), rien de plus. Toutes les valeurs de config sont des chaînes."""
+(cf. docs/notes/orca-2.5.3-plugin-api.md), rien de plus. Toutes les valeurs de config sont des chaînes.
+
+Il suit les protocoles de src/orca_preflight/orca_api.py. Les attributs propres au faux (état `state`,
+`Preset.config_data`, `ModelVolume.mm_painted`…) servent à préparer les cas de test."""
 from __future__ import annotations
 
 import enum
 import os
-import types as _types
+from collections.abc import Callable, Iterable, Sequence
+from typing import Any, NotRequired, TypedDict
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
+
+from . import pages, script
+
+__all__ = ["pages", "script"]
+
+
+class PresetSpec(TypedDict):
+    """Preset à créer dans le faux : nom, config, preset système ou non."""
+    name: str
+    config: dict[str, str]
+    is_system: NotRequired[bool]
 
 
 # --------------------------------------------------------------------------- état
-class _State:
+class State:
     def __init__(self, storage_dir: str = ""):
-        self.process = None
-        self.printer = None
-        self.filaments: list = []
-        self.collections = {"prints": [], "filaments": [], "printers": []}
-        self.objects: list = []
+        self.process: Preset | None = None
+        self.printer: Preset | None = None
+        self.filaments: list[Preset | None] = []
+        self.collections: dict[str, list[Preset]] = {"prints": [], "filaments": [], "printers": []}
+        self.objects: list[ModelObject] = []
         # comme Orca : la copie en cours d'édition (non sauvegardée) du preset sélectionné de chaque collection
-        self.edited: dict = {}
+        self.edited: dict[str, Preset] = {}
         self.fail_commit_for: set[str] = set()
         self.writes: list[tuple[str, str, str]] = []  # (cible, clé, valeur)
-        self.registered: list = []
-        self.permissions: dict = {}
-        self.windows: list = []
+        self.registered: list[type] = []
+        self.permissions: dict[str, bool] = {}
+        self.windows: list[UiWindow] = []
         self.storage_dir = storage_dir
         self.language = "fr_FR"
         # comme Orca : storage() n'est permis que dans un callback de plugin (onglet, execute) ;
@@ -32,22 +48,23 @@ class _State:
         self.in_context = False
 
     # -- aides de peuplement
-    def _mk(self, d: dict, collection: str) -> "Preset":
-        p = Preset(d["name"], dict(d.get("config", {})), d.get("is_system", False))
+    def _mk(self, d: PresetSpec, collection: str) -> Preset:
+        p = Preset(d["name"], dict(d["config"]), d.get("is_system", False))
         self.collections[collection].append(p)
         return p
 
-    def add_preset(self, collection: str, d: dict) -> "Preset":
+    def add_preset(self, collection: str, d: PresetSpec) -> Preset:
         return self._mk(d, collection)
 
-    def set_process(self, d: dict):
+    def set_process(self, d: PresetSpec) -> None:
         self.process = self._mk(d, "prints")
 
-    def set_printer(self, d: dict):
+    def set_printer(self, d: PresetSpec) -> None:
         self.printer = self._mk(d, "printers")
 
-    def set_filaments(self, ds: list):
-        out, seen = [], {}
+    def set_filaments(self, ds: Iterable[PresetSpec | Preset | None]) -> None:
+        out: list[Preset | None] = []
+        seen: dict[str, Preset] = {}
         for d in ds:
             if d is None:
                 out.append(None)
@@ -60,61 +77,78 @@ class _State:
                 out.append(seen[d["name"]])
         self.filaments = out
 
-    def set_objects(self, objs: list):
+    def set_objects(self, objs: Iterable[ModelObject]) -> None:
         self.objects = list(objs)
 
+    # -- accès des faux objets Orca (en vrai : toujours un preset sélectionné)
+    def selected_process(self) -> Preset:
+        assert self.process is not None, "faux orca : aucun Traitement sélectionné"
+        return self.process
 
-_state = _State()
+    def selected_printer(self) -> Preset:
+        assert self.printer is not None, "faux orca : aucune imprimante sélectionnée"
+        return self.printer
+
+    def filament(self, slot: int) -> Preset:
+        """Preset filament du slot (1-based)."""
+        p = self.filaments[slot - 1]
+        assert p is not None, f"faux orca : slot {slot} vide"
+        return p
 
 
-def _reset(storage_dir: str = "") -> None:
-    global _state
-    _state = _State(storage_dir)
-    globals()["_state"] = _state
+
+state = State()
+
+
+def reset(storage_dir: str = "") -> State:
+    """Remet le faux à zéro et renvoie le nouvel état."""
+    global state
+    state = State(storage_dir)
+    return state
 
 
 # --------------------------------------------------------------------------- presets
 class Preset:
-    def __init__(self, name: str, config: dict, is_system: bool = False):
+    def __init__(self, name: str, config: dict[str, str], is_system: bool = False):
         self.name = name
-        self._config = config
+        self.config_data = config   # pas `config` : le vrai Preset n'expose pas sa config en dict
         self.is_system = is_system
         self.is_dirty = False
 
     def is_user(self) -> bool:
         return not self.is_system
 
-    def config_keys(self):
-        return list(self._config.keys())
+    def config_keys(self) -> list[str]:
+        return list(self.config_data.keys())
 
-    def config_value(self, key: str):
-        return self._config.get(key)
+    def config_value(self, key: str, /) -> str | None:
+        return self.config_data.get(key)
 
 
 class _Collection:
     def __init__(self, name: str):
         self._name = name
 
-    def find_preset(self, name: str):
-        for p in _state.collections[self._name]:
+    def find_preset(self, name: str, /) -> Preset | None:
+        for p in state.collections[self._name]:
             if p.name == name:
                 return p
         return None
 
-    def preset_names(self):
-        return [p.name for p in _state.collections[self._name]]
+    def preset_names(self) -> list[str]:
+        return [p.name for p in state.collections[self._name]]
 
-    def get_selected_preset(self):
+    def get_selected_preset(self) -> Preset | None:
         if self._name == "filaments":
-            return next((p for p in _state.filaments if p is not None), None)
-        return _state.process if self._name == "prints" else _state.printer
+            return next((p for p in state.filaments if p is not None), None)
+        return state.process if self._name == "prints" else state.printer
 
-    def get_selected_preset_name(self):
+    def get_selected_preset_name(self) -> str:
         p = self.get_selected_preset()
         return p.name if p is not None else ""
 
-    def get_edited_preset(self):
-        return _state.edited.get(self._name) or self.get_selected_preset()
+    def get_edited_preset(self) -> Preset | None:
+        return state.edited.get(self._name) or self.get_selected_preset()
 
 
 class _Bundle:
@@ -122,29 +156,30 @@ class _Bundle:
     filaments = _Collection("filaments")
     printers = _Collection("printers")
 
-    def current_process_preset(self):
-        return _state.process
+    def current_process_preset(self) -> Preset:
+        return state.selected_process()
 
-    current_print_preset = current_process_preset
+    def current_print_preset(self) -> Preset:
+        return state.selected_process()
 
-    def current_printer_preset(self):
-        return _state.printer
+    def current_printer_preset(self) -> Preset:
+        return state.selected_printer()
 
-    def current_filament_presets(self):
-        return list(_state.filaments)
+    def current_filament_presets(self) -> list[Preset | None]:
+        return list(state.filaments)
 
-    def current_filament_preset_names(self):
-        return [p.name for p in _state.filaments]
+    def current_filament_preset_names(self) -> list[str]:
+        return [p.name if p is not None else "" for p in state.filaments]
 
-    def full_config_value(self, key: str):
-        for p in [_state.process, _state.printer] + _state.filaments[:1]:
-            if p is not None and key in p._config:
-                return p._config[key]
+    def full_config_value(self, key: str, /) -> str | None:
+        for p in [state.process, state.printer] + state.filaments[:1]:
+            if p is not None and key in p.config_data:
+                return p.config_data[key]
         return None
 
 
 class PresetUpdateResult:
-    def __init__(self, target_name, keys, shared_slots, slot_number=-1):
+    def __init__(self, target_name: str, keys: list[str], shared_slots: list[int], slot_number: int = -1):
         self.target_name = target_name
         self.keys = keys
         self.dirty = True
@@ -163,7 +198,7 @@ class PresetTransaction:
         self.target_name = preset.name
         self._closed = False
 
-    def set(self, key: str, value: str):
+    def set(self, key: str, value: str, /) -> None:
         if self._closed:
             raise RuntimeError("transaction closed")
         if key in self.staged:
@@ -174,17 +209,18 @@ class PresetTransaction:
         if self._closed:
             raise RuntimeError("transaction closed")
         self._closed = True
-        if self._label in _state.fail_commit_for:
+        if self._label in state.fail_commit_for:
             raise ValueError("invalid value")
+        cfg = self._preset.config_data
         for k, v in self.staged.items():   # validation comme Orca : clé connue, valeur d'énumération valide
-            if k not in self._preset._config and k not in ENUMS:   # le vrai preset porte toutes les clés
+            if k not in cfg and k not in ENUMS:   # le vrai preset porte toutes les clés
                 raise ValueError(f"unknown setting {k}")
             if k in ENUMS and v not in ENUMS[k]:
                 raise ValueError(f"invalid value {v!r} for {k}")
-        changed = any(self._preset._config.get(k) != v for k, v in self.staged.items())
+        changed = any(cfg.get(k) != v for k, v in self.staged.items())
         for k, v in self.staged.items():
-            self._preset._config[k] = v
-            _state.writes.append((self._label, k, v))
+            cfg[k] = v
+            state.writes.append((self._label, k, v))
         self._preset.is_dirty = self._preset.is_dirty or changed
         res = PresetUpdateResult(self._preset.name, list(self.staged), self._shared, self._slot)
         res.dirty = self._preset.is_dirty
@@ -200,216 +236,266 @@ ENUMS = {
 }
 
 
-class _Editor:
-    def __init__(self, kind: str):
-        self._kind = kind
+class _ProcessEditor:
+    def begin_update(self, preset_name: str = "") -> PresetTransaction:
+        return PresetTransaction(state.selected_process(), "process", [])
 
-    def begin_update(self, *args, **kwargs):
-        if self._kind == "process":
-            return PresetTransaction(_state.process, "process", [])
-        if self._kind == "filament":
-            slot = kwargs.get("slot_number", args[0] if args else None)
-            if not slot or slot < 1 or slot > len(_state.filaments) or _state.filaments[slot - 1] is None:
-                raise IndexError("filament slot out of range")
-            p = _state.filaments[slot - 1]
-            # comme Orca : éditer un autre preset filament que celui en cours d'édition, s'il a des modifications non
-            # enregistrées, ouvre le dialogue « Transférer / Abandonner / Enregistrer » (bloquant, hors contrôle)
-            cur = _Bundle.filaments.get_edited_preset()
-            if cur is not None and cur.is_dirty and cur.name != p.name:
-                raise RuntimeError(f"dialogue Orca : modifications non enregistrées dans {cur.name}")
-            _state.edited["filaments"] = p
-            shared = [i + 1 for i, q in enumerate(_state.filaments) if q is p and q is not None]
-            return PresetTransaction(p, f"filament:{slot}", shared, slot)
+
+class _FilamentEditor:
+    def begin_update(self, slot_number: int, preset_name: str = "") -> PresetTransaction:
+        slot = slot_number
+        if slot < 1 or slot > len(state.filaments):
+            raise IndexError("filament slot out of range")
+        p = state.filaments[slot - 1]
+        if p is None:
+            raise IndexError("filament slot out of range")
+        # comme Orca : éditer un autre preset filament que celui en cours d'édition, s'il a des modifications non
+        # enregistrées, ouvre le dialogue « Transférer / Abandonner / Enregistrer » (bloquant, hors contrôle)
+        cur = _Bundle.filaments.get_edited_preset()
+        if cur is not None and cur.is_dirty and cur.name != p.name:
+            raise RuntimeError(f"dialogue Orca : modifications non enregistrées dans {cur.name}")
+        state.edited["filaments"] = p
+        shared = [i + 1 for i, q in enumerate(state.filaments) if q is p]
+        return PresetTransaction(p, f"filament:{slot}", shared, slot)
+
+
+class _PrinterEditor:
+    def begin_update(self, preset_name: str = "") -> PresetTransaction:
         raise ValueError("printer edits are not used by Preflight")
 
 
 # --------------------------------------------------------------------------- modèle
+Vec3 = tuple[float, float, float]
+
+
+def _vec3(xs: Iterable[float]) -> Vec3:
+    a, b, c = (float(x) for x in xs)
+    return a, b, c
+
+
 class BoundingBox:
-    def __init__(self, mn, mx):
-        self.min = tuple(float(x) for x in mn)
-        self.max = tuple(float(x) for x in mx)
-        self.size = tuple(b - a for a, b in zip(self.min, self.max))
-        self.center = tuple((a + b) / 2 for a, b in zip(self.min, self.max))
+    def __init__(self, mn: Iterable[float], mx: Iterable[float]):
+        self.min = _vec3(mn)
+        self.max = _vec3(mx)
+        self.size = _vec3(b - a for a, b in zip(self.min, self.max))
+        self.center = _vec3((a + b) / 2 for a, b in zip(self.min, self.max))
         self.defined = True
 
 
 class TriangleMesh:
-    def __init__(self, vertices, triangles):
+    def __init__(self, vertices: ArrayLike, triangles: ArrayLike):
         self._v = np.array(vertices, dtype=np.float32)
         self._t = np.array(triangles, dtype=np.int32)
         self._v.setflags(write=False)
         self._t.setflags(write=False)
 
-    def vertices(self):
+    def vertices(self) -> NDArray[np.float32]:
         return self._v
 
-    def triangles(self):
+    def triangles(self) -> NDArray[np.int32]:
         return self._t
 
-    def face_normals(self):
+    def face_normals(self) -> NDArray[np.float32]:
         tri = self._v[self._t]
         n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
         return n / np.linalg.norm(n, axis=1, keepdims=True)
 
-    def triangle_count(self):
+    def triangle_count(self) -> int:
         return len(self._t)
 
-    def bounding_box(self):
-        return BoundingBox(self._v.min(axis=0), self._v.max(axis=0))
+    def bounding_box(self) -> BoundingBox:
+        return BoundingBox(self._v.min(axis=0).tolist(), self._v.max(axis=0).tolist())
+
+
+def _matrix(m: ArrayLike | None) -> NDArray[np.float64]:
+    return np.eye(4) if m is None else np.asarray(m, dtype=np.float64)
 
 
 class ModelVolume:
-    def __init__(self, mesh: TriangleMesh, name="part", kind="model", extruder=0, matrix=None, config=None):
+    def __init__(self, mesh: TriangleMesh, name: str = "part", kind: str = "model", extruder: int = 0,
+                 matrix: ArrayLike | None = None, config: dict[str, str] | None = None):
         self.name = name
         self._mesh = mesh
         self._kind = kind
         self._extruder = extruder
-        self._matrix = np.eye(4) if matrix is None else np.asarray(matrix, dtype=np.float64)
-        self._config = dict(config or {})
-        self._owner = None
-        self._mm_painted = False
+        self._matrix = _matrix(matrix)
+        self.config_data = dict(config or {})
+        self.owner: ModelObject | None = None
+        self.mm_painted = False
 
-    def mesh(self):
+    def mesh(self) -> TriangleMesh:
         return self._mesh
 
-    def matrix(self):
+    def matrix(self) -> NDArray[np.float64]:
         return self._matrix
 
-    def extruder_id(self):
+    def extruder_id(self) -> int:
         # comme Model.cpp : -1 hors pièce ; 0 → extrudeur de l'objet → 1
         if self._kind != "model":
             return -1
         if self._extruder:
             return self._extruder
-        obj = int((self._owner._config.get("extruder") if self._owner else None) or 0)
+        obj = int((self.owner.config_data.get("extruder") if self.owner else None) or 0)
         return obj or 1
 
-    def is_mm_painted(self):
-        return self._mm_painted
+    def is_mm_painted(self) -> bool:
+        return self.mm_painted
 
-    def is_model_part(self):
+    def is_model_part(self) -> bool:
         return self._kind == "model"
 
-    def is_modifier(self):
+    def is_modifier(self) -> bool:
         return self._kind == "modifier"
 
-    def is_support_enforcer(self):
+    def is_support_enforcer(self) -> bool:
         return self._kind == "enforcer"
 
-    def is_support_blocker(self):
+    def is_support_blocker(self) -> bool:
         return self._kind == "blocker"
 
-    def config_keys(self):
-        return list(self._config)
+    def config_keys(self) -> list[str]:
+        return list(self.config_data)
 
-    def config_value(self, key):
-        return self._config.get(key)
+    def config_value(self, key: str, /) -> str | None:
+        return self.config_data.get(key)
 
 
 class ModelInstance:
-    def __init__(self, matrix=None, printable=True, inside=True):
-        self._matrix = np.eye(4) if matrix is None else np.asarray(matrix, dtype=np.float64)
+    def __init__(self, matrix: ArrayLike | None = None, printable: bool = True, inside: bool = True):
+        self._matrix = _matrix(matrix)
         self.printable = printable        # def_readonly : interrupteur « imprimable » de l'interface
         self._inside = inside
 
-    def matrix(self):
+    def matrix(self) -> NDArray[np.float64]:
         return self._matrix
 
-    def is_printable(self):
+    def is_printable(self) -> bool:
         # comme Model.hpp : faux aussi quand l'instance sort du volume d'impression
         return self.printable and self._inside
 
 
 class ModelObject:
-    def __init__(self, name, volumes, instances=None, config=None, support_painted=False):
+    def __init__(self, name: str, volumes: list[ModelVolume], instances: list[ModelInstance] | None = None,
+                 config: dict[str, str] | None = None, support_painted: bool = False):
         self.name = name
         self._volumes = volumes
         self._instances = instances if instances is not None else [ModelInstance()]
-        self._config = dict(config or {})
+        self.config_data = dict(config or {})
         self._painted = support_painted
         for v in volumes:
-            v._owner = self
+            v.owner = self
 
-    def volumes(self):
+    def volumes(self) -> list[ModelVolume]:
         return list(self._volumes)
 
-    def instances(self):
+    def instances(self) -> list[ModelInstance]:
         return list(self._instances)
 
-    def config_keys(self):
-        return list(self._config)
+    def config_keys(self) -> list[str]:
+        return list(self.config_data)
 
-    def config_value(self, key):
-        return self._config.get(key)
+    def config_value(self, key: str, /) -> str | None:
+        return self.config_data.get(key)
 
-    def is_fdm_support_painted(self):
+    def is_fdm_support_painted(self) -> bool:
         return self._painted
 
-    def bounding_box(self):
-        pts = []
+    def bounding_box(self) -> BoundingBox:
+        pts: list[NDArray[np.float64]] = []
         for inst in self._instances:
             for v in self._volumes:
                 m = inst.matrix() @ v.matrix()
                 vv = v.mesh().vertices().astype(np.float64)
                 pts.append(vv @ m[:3, :3].T + m[:3, 3])
         allp = np.concatenate(pts)
-        return BoundingBox(allp.min(axis=0), allp.max(axis=0))
+        return BoundingBox(allp.min(axis=0).tolist(), allp.max(axis=0).tolist())
 
 
 class _Model:
-    def objects(self):
-        return list(_state.objects)
+    def objects(self) -> list[ModelObject]:
+        return list(state.objects)
 
-    def current_plate_index(self):
+    def current_plate_index(self) -> int:
         return 0
 
 
 # --------------------------------------------------------------------------- UI
 class UiWindow:
-    def __init__(self, html, title, on_message, on_close, on_submit):
+    def __init__(self, html: str, title: str, on_message: Callable[[str], None] | None,
+                 on_close: Callable[[], None] | None, on_submit: Callable[[str], None] | None):
         self.html, self.title = html, title
         self.on_message, self.on_close, self.on_submit = on_message, on_close, on_submit
-        self.posted: list = []
+        self.posted: list[Any] = []
         self._open = True
 
-    def post(self, data):
+    def post(self, data: Any) -> None:
         self.posted.append(data)
 
-    def close(self):
+    def close(self) -> None:
         self._open = False
         if self.on_close:
             self.on_close()
 
-    def is_open(self):
+    def is_open(self) -> bool:
         return self._open
 
 
-def _create_window(html, title="OrcaSlicer", width=820, height=600, on_message=None, on_close=None,
-                   style=0, on_submit=None):
-    w = UiWindow(html, title, on_message, on_close, on_submit)
-    _state.windows.append(w)
-    return w
+class _Ui:
+    WINDOW_MODELESS = 0
+    WINDOW_MODAL = 1
+
+    def create_window(self, html: str, title: str = "OrcaSlicer", width: int = 820, height: int = 600,
+                      on_message: Callable[[str], None] | None = None, on_close: Callable[[], None] | None = None,
+                      style: int = 0, on_submit: Callable[[str], None] | None = None) -> UiWindow:
+        w = UiWindow(html, title, on_message, on_close, on_submit)
+        state.windows.append(w)
+        return w
+
+    def message(self, *args: Any, **kwargs: Any) -> str:
+        return "ok"
 
 
-def _storage():
-    if _state.context_required and not _state.in_context:
-        raise RuntimeError("plugin.storage() must be called from a plugin callback")
-    os.makedirs(_state.storage_dir, exist_ok=True)
-    return _state.storage_dir
+class _Bundles:
+    def list_ids(self) -> list[str]:
+        return []
+
+    def reload_local(self, bundle_id: str) -> None:
+        return None
 
 
-host = _types.SimpleNamespace(
-    preset_bundle=lambda: _Bundle(),
-    model=lambda: _Model(),
-    app_info=lambda: {"language": _state.language, "version": "2.5.3"},
-    preset=_types.SimpleNamespace(
-        process=_Editor("process"), filament=_Editor("filament"), printer=_Editor("printer"),
-        bundles=_types.SimpleNamespace(list_ids=lambda: [], reload_local=lambda bundle_id: None),
-    ),
-    ui=_types.SimpleNamespace(create_window=_create_window, message=lambda *a, **k: "ok",
-                              WINDOW_MODELESS=0, WINDOW_MODAL=1),
-    plugin=_types.SimpleNamespace(storage=_storage),
-)
+class _PresetEditors:
+    def __init__(self) -> None:
+        self.process = _ProcessEditor()
+        self.filament = _FilamentEditor()
+        self.printer = _PrinterEditor()
+        self.bundles = _Bundles()
+
+
+class _PluginHost:
+    def storage(self) -> str:
+        if state.context_required and not state.in_context:
+            raise RuntimeError("plugin.storage() must be called from a plugin callback")
+        os.makedirs(state.storage_dir, exist_ok=True)
+        return state.storage_dir
+
+
+class _Host:
+    def __init__(self) -> None:
+        self.preset = _PresetEditors()
+        self.ui = _Ui()
+        self.plugin = _PluginHost()
+
+    def preset_bundle(self) -> _Bundle:
+        return _Bundle()
+
+    def model(self) -> _Model:
+        return _Model()
+
+    def app_info(self) -> dict[str, str]:
+        return {"language": state.language, "version": "2.5.3"}
+
+
+host = _Host()
 
 
 # --------------------------------------------------------------------------- registre
@@ -420,20 +506,20 @@ class PluginResult(enum.Enum):
 
 
 class ExecutionResult:
-    def __init__(self, kind, message="", data=""):
+    def __init__(self, kind: str, message: str = "", data: str = ""):
         self.kind, self.message, self.data = kind, message, data
 
     @staticmethod
-    def success(message="", data=""):
+    def success(message: str = "", data: str = "") -> ExecutionResult:
         return ExecutionResult("success", message, data)
 
     @staticmethod
-    def skipped(message=""):
+    def skipped(message: str = "") -> ExecutionResult:
         return ExecutionResult("skipped", message)
 
     @staticmethod
-    def failure(status, message, data=""):
-        if not isinstance(status, PluginResult):
+    def failure(status: PluginResult, message: str, data: str = "") -> ExecutionResult:
+        if not isinstance(status, PluginResult):  # pyright: ignore[reportUnnecessaryIsInstance] (comme pybind11)
             raise TypeError("failure(): incompatible function arguments")
         return ExecutionResult("failure", message, data)
 
@@ -456,30 +542,15 @@ class base:
     pass
 
 
-def plugin(cls):
+def plugin[C: type](cls: C) -> C:
     return cls
 
 
-def register_capability(cls):
-    _state.registered.append(cls)
+def register_capability(cls: type) -> None:
+    state.registered.append(cls)
 
 
-def request_permissions(fs_read=(), fs_readwrite=(), network_http=(), network_socket=(), process=(),
-                        threading=False):
-    _state.permissions = {"threading": threading}
-
-
-class _PagesBase:
-    def __init__(self):
-        self.posted: list = []
-
-    def post_message(self, data):
-        self.posted.append(data)
-
-
-class _ScriptBase:
-    pass
-
-
-pages = _types.SimpleNamespace(PagesPluginCapabilityBase=_PagesBase)
-script = _types.SimpleNamespace(ScriptPluginCapabilityBase=_ScriptBase)
+def request_permissions(fs_read: Sequence[str] = (), fs_readwrite: Sequence[str] = (),
+                        network_http: Sequence[str] = (), network_socket: Sequence[str] = (),
+                        process: Sequence[str] = (), threading: bool = False) -> None:
+    state.permissions = {"threading": threading}

@@ -5,10 +5,24 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Callable, Iterable, Sequence
+from typing import TYPE_CHECKING
 
 from . import values
 from .rules.loader import RuleSet
 from .types import FilamentSlot, ObjectInfo, Snapshot
+
+if TYPE_CHECKING:
+    from .orca_api import (
+        ConfigSource,
+        Model,
+        ModelObject,
+        ModelVolume,
+        OrcaModule,
+        Preset,
+        PresetCollection,
+    )
+    from .types import Triangles
 
 # Réglages « filament par fonction » : 0 = filament de l'objet, sinon slot 1-based (PrintConfig.cpp v2.5.3)
 FEATURE_SLOT_KEYS = (
@@ -33,8 +47,8 @@ def useful_keys(ruleset: RuleSet) -> frozenset[str]:
     return frozenset(keys)
 
 
-def _read(preset, keys) -> dict[str, str]:
-    out = {}
+def _read(preset: ConfigSource, keys: Iterable[str]) -> dict[str, str]:
+    out: dict[str, str] = {}
     for k in keys:
         v = preset.config_value(k)
         if v is not None:
@@ -42,11 +56,12 @@ def _read(preset, keys) -> dict[str, str]:
     return out
 
 
-def _chain(preset, collection, keys) -> tuple[list[str], dict[str, str] | None]:
+def _chain(preset: Preset, collection: PresetCollection,
+           keys: Iterable[str]) -> tuple[list[str], dict[str, str] | None]:
     """Tous les noms de la chaîne `inherits` jusqu'à la racine (preset compris) et config du premier
     ancêtre système. Preset sélectionné lui-même système → None (la couche 1 ne produit rien)."""
     names = [preset.name]
-    system = None
+    system: dict[str, str] | None = None
     cur = preset
     for _ in range(_MAX_CHAIN):
         parent = cur.config_value("inherits") or ""
@@ -62,18 +77,18 @@ def _chain(preset, collection, keys) -> tuple[list[str], dict[str, str] | None]:
     return names, system
 
 
-def _positive_int(v) -> int:
+def _positive_int(v: str | None) -> int:
     try:
-        return int(float(values.first(str(v)))) if v is not None else 0
+        return int(float(values.first(str(v)))) if v is not None else 0   # str() : prudence face à Orca
     except ValueError:
         return 0
 
 
-def _feature_slots(cfg_reader) -> set[int]:
+def _feature_slots(cfg_reader: Callable[[str], str | None]) -> set[int]:
     return {n for n in (_positive_int(cfg_reader(k)) for k in FEATURE_SLOT_KEYS) if n > 0}
 
 
-def _object_info(obj, keys, np, n_slots: int) -> ObjectInfo | None:
+def _object_info(obj: ModelObject, keys: Iterable[str], use_numpy: bool, n_slots: int) -> ObjectInfo | None:
     # `printable` (interrupteur de l'interface) et non is_printable(), qui est faux aussi pour une instance
     # sortant du plateau : une telle pièce doit justement être analysée.
     instances = [i for i in obj.instances() if getattr(i, "printable", True)]
@@ -83,7 +98,7 @@ def _object_info(obj, keys, np, n_slots: int) -> ObjectInfo | None:
     obj_extruder = _positive_int(obj.config_value("extruder"))
     slots: set[int] = _feature_slots(obj.config_value)
     has_enforcer = False
-    parts = []
+    parts: list[ModelVolume] = []
     for vol in obj.volumes():
         if vol.is_support_enforcer():
             has_enforcer = True
@@ -98,16 +113,17 @@ def _object_info(obj, keys, np, n_slots: int) -> ObjectInfo | None:
         slots |= _feature_slots(vol.config_value)
         ext = vol.extruder_id()
         slots.add(ext if ext and ext > 0 else (obj_extruder or 1))
-        if getattr(vol, "is_mm_painted", lambda: False)():
+        if vol.is_mm_painted():
             slots |= set(range(1, n_slots + 1))   # l'API ne dit pas quels slots sont peints
         parts.append(vol)
     for k in _NOT_OVERRIDES:
         overrides.pop(k, None)
-    tris = None
-    if np is not None and parts:
+    tris: list[Triangles] | None = None
+    if use_numpy and parts:
+        import numpy as np
         tris = []
         for inst in instances:   # une instance = un tableau : les détecteurs prennent le pire cas
-            chunks = []
+            chunks: list[Triangles] = []
             for vol in parts:
                 m = inst.matrix() @ vol.matrix()
                 mesh = vol.mesh()
@@ -121,14 +137,15 @@ def _object_info(obj, keys, np, n_slots: int) -> ObjectInfo | None:
                       has_support_enforcer=has_enforcer, slots=slots, triangles=tris)
 
 
-def _fingerprint(process_name, process, printer, filaments, objects, model) -> str:
-    objs = []
+def _fingerprint(process_name: str, process: dict[str, str], printer: dict[str, str], filaments: list[FilamentSlot],
+                 objects: list[ObjectInfo], model: Model) -> str:
+    objs: list[object] = []
     for obj in model.objects():
         bb = obj.bounding_box()
-        mats = []
+        mats: list[list[float]] = []
         for inst in obj.instances():
             try:
-                mats.append([round(float(x), 3) for x in inst.matrix().ravel()])
+                mats.append([round(float(x), 3) for x in inst.matrix().ravel().tolist()])
             except Exception:   # numpy absent : la boîte englobante suffit
                 pass
         objs.append([obj.name, len(obj.instances()), [round(x, 1) for x in tuple(bb.min) + tuple(bb.max)], mats])
@@ -143,7 +160,7 @@ def _fingerprint(process_name, process, printer, filaments, objects, model) -> s
     return hashlib.sha1(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
-def _with_edited(presets: list, collection) -> list:
+def _with_edited(presets: Sequence[Preset | None], collection: PresetCollection) -> list[Preset | None]:
     """current_filament_presets() relit chaque slot par nom, donc la version sauvegardée (v2.5.3) : on y
     substitue la copie en cours d'édition, qui porte le même nom que le preset sélectionné."""
     try:
@@ -155,16 +172,21 @@ def _with_edited(presets: list, collection) -> list:
     return [edited if p is not None and p.name == edited.name else p for p in presets]
 
 
-def take_snapshot(orca_mod, ruleset: RuleSet) -> Snapshot:
+def _numpy_available() -> bool:
     try:
-        import numpy as np
+        import numpy  # noqa: F401  # pyright: ignore[reportUnusedImport] (on teste seulement sa présence)
     except ImportError:
-        np = None
+        return False
+    return True
+
+
+def take_snapshot(orca_mod: OrcaModule, ruleset: RuleSet) -> Snapshot:
+    use_numpy = _numpy_available()
     keys = useful_keys(ruleset)
     bundle = orca_mod.host.preset_bundle()
 
     proc = bundle.current_process_preset()
-    process = {}
+    process: dict[str, str] = {}
     for k in keys:
         v = bundle.full_config_value(k)
         if v is not None:
@@ -174,17 +196,18 @@ def take_snapshot(orca_mod, ruleset: RuleSet) -> Snapshot:
 
     presets = _with_edited(bundle.current_filament_presets(), bundle.filaments)
     model = orca_mod.host.model()
-    objects = [o for o in (_object_info(obj, keys, np, len(presets)) for obj in model.objects()) if o is not None]
-    used = set().union(*(o.slots for o in objects)) if objects else {1}
+    objects = [o for o in (_object_info(obj, keys, use_numpy, len(presets)) for obj in model.objects())
+               if o is not None]
+    used = set[int]().union(*(o.slots for o in objects)) if objects else {1}
     used |= _feature_slots(process.get)
     for k in FEATURE_SLOT_KEYS:
         process.pop(k, None)
 
-    filaments = []
+    filaments: list[FilamentSlot] = []
     for slot in sorted(used):
-        if slot < 1 or slot > len(presets) or presets[slot - 1] is None:
+        p = presets[slot - 1] if 0 < slot <= len(presets) else None
+        if p is None:
             continue
-        p = presets[slot - 1]
         cfg = _read(p, keys)
         chain, system = _chain(p, bundle.filaments, keys)
         filaments.append(FilamentSlot(slot=slot, name=p.name,
@@ -193,11 +216,12 @@ def take_snapshot(orca_mod, ruleset: RuleSet) -> Snapshot:
                                       chain_names=chain, config=cfg, system_config=system))
 
     return Snapshot(process_name=proc.name, process=process, process_system=process_system, printer=printer,
-                    filaments=filaments, objects=objects, numpy_available=np is not None,
+                    filaments=filaments, objects=objects, numpy_available=use_numpy,
                     fingerprint=_fingerprint(proc.name, process, printer, filaments, objects, model))
 
 
-def presets_fingerprint(orca_mod, ruleset: RuleSet) -> str:
+def presets_fingerprint(orca_mod: OrcaModule, ruleset: RuleSet) -> str:
+
     """Empreinte légère des presets (Traitement, imprimante, tous les slots filament, copies éditées comprises),
     sans lire le modèle : sondée par la page pour signaler une valeur modifiée, dont Orca 2.5.3 ne prévient pas."""
     keys = sorted(useful_keys(ruleset))

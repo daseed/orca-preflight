@@ -43,7 +43,7 @@ def strings(v: str) -> list[str]:
     while True:
         if i < n and s[i] == '"':
             i += 1
-            buf = []
+            buf: list[str] = []
             while i < n and s[i] != '"':
                 if s[i] == "\\" and i + 1 < n:
                     i += 1
@@ -70,7 +70,7 @@ def first_string(v: str) -> str:
 
 
 def escape_strings(lst: list[str]) -> str:
-    parts = []
+    parts: list[str] = []
     for x in lst:
         if (len(lst) == 1 and x == "") or any(c in _SPECIAL for c in x):
             esc = x.replace("\\", "\\\\").replace('"', '\\"').replace("\r", "\\r").replace("\n", "\\n")

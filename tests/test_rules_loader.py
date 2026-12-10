@@ -1,3 +1,4 @@
+from pathlib import Path
 import json
 
 import pytest
@@ -28,7 +29,7 @@ def test_overlay_applies_on_named_profile_only():
     assert rs.profiles["pla-silk"].rules["outer_wall_speed"].levels["uhq"]["max"] == 50
 
 
-def test_overlay_orphans_are_ignored(capsys):
+def test_overlay_orphans_are_ignored(capsys: pytest.CaptureFixture[str]):
     rs = load_ruleset({"profiles": {"nylon": {"rules": {}},
                                     "pla": {"rules": {"gone": {"enabled": False},
                                                       "outer_wall_speed": {"enabled": False}}}},
@@ -71,7 +72,7 @@ def test_base_rule_ignores_overlay():
     assert base_rule("pla", "outer_wall_speed").levels["uhq"]["max"] == 60
 
 
-def test_cycle_detected(tmp_path):
+def test_cycle_detected(tmp_path: Path):
     fil = tmp_path / "filaments"
     fil.mkdir()
     (tmp_path / "model.json").write_text('{"rules": {}}')
@@ -94,13 +95,13 @@ def test_returned_ruleset_does_not_alias_base_cache():
     {"severity": "panic"}, {"levels": "oops"}, {"levels": {"uhq": None}}, {"enabled": "false"},
     {"levels": {"uhq": {"max": "abc"}}}, {"levels": {"uhq": {"max": float("nan")}}}, {"levels": {"zzz": {"max": 1}}},
 ])
-def test_bad_overlay_field_is_ignored_not_fatal(bad):
+def test_bad_overlay_field_is_ignored_not_fatal(bad: object):
     r = load_ruleset({"profiles": {"pla": {"rules": {"outer_wall_speed": bad}}}}).profiles["pla"].rules["outer_wall_speed"]
     assert r.enabled is True and r.severity == Severity.ADVISED and r.levels["uhq"] == {"max": 60}
 
 
 @pytest.mark.parametrize("bad", [{"pla": "x"}, {"pla": {"rules": None}}, {"pla": {"rules": {"outer_wall_speed": None}}}])
-def test_malformed_overlay_structure_does_not_crash(bad):
+def test_malformed_overlay_structure_does_not_crash(bad: object):
     assert "outer_wall_speed" in load_ruleset({"profiles": bad, "model": "x"}).profiles["pla"].rules
 
 
@@ -130,7 +131,7 @@ def test_validate_overlay_rejects_nan_and_ratio_above_one():
     assert "pla/outer_wall_speed/hq" in errs and "pla/layer_height/hq" in errs
 
 
-def test_broken_extends_is_skipped_at_runtime(tmp_path, capsys):
+def test_broken_extends_is_skipped_at_runtime(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     fil = tmp_path / "filaments"
     fil.mkdir()
     (tmp_path / "model.json").write_text('{"rules": {}}')

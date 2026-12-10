@@ -1,12 +1,13 @@
 from factories import fil, obj, one, snap
 from orca_preflight.checks.settings import check_settings
-from orca_preflight.rules.loader import load_ruleset
-from orca_preflight.types import Change, Correction, Level, Severity, Target
+from orca_preflight.rules.loader import RuleSet, load_ruleset
+from orca_preflight.types import Change, Correction, Finding, Level, Severity, Snapshot, Target
+
 
 RS = load_ruleset()
 
 
-def run(s, level=Level.UHQ, lang="fr", rs=RS):
+def run(s: Snapshot, level: Level = Level.UHQ, lang: str = "fr", rs: RuleSet = RS) -> list[Finding]:
     return check_settings(s, rs, level, lang)
 
 
@@ -30,7 +31,7 @@ def test_variants_preserved():
 def test_most_restrictive_across_slots_cites_tpu():
     s = snap(process={"outer_wall_speed": "60"}, filaments=[fil(1, "PLA"), fil(3, "TPU")])
     f = one(run(s), "outer_wall_speed")
-    assert f.changes[0].proposed == "25" and "3" in f.note and "TPU" in f.note
+    assert f.changes[0].proposed == "25" and f.note is not None and "3" in f.note and "TPU" in f.note
 
 
 def test_no_limited_by_note_when_slot1_imposes():

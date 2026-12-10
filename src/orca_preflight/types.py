@@ -3,7 +3,25 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any
+from typing import TYPE_CHECKING, Any, TypeGuard
+
+if TYPE_CHECKING:   # numpy n'est requis qu'à l'analyse des objets
+    import numpy as np
+    from numpy.typing import NDArray
+
+    type Triangles = NDArray[np.float64]   # (n,3,3) en repère monde
+
+type JSONObject = dict[str, Any]   # objet JSON lu sur disque ou reçu de la page
+
+
+def is_object(v: object) -> TypeGuard[JSONObject]:
+    """`v` est-il un objet JSON (clés chaînes) ?"""
+    return isinstance(v, dict)
+
+
+def as_object(v: object) -> JSONObject:
+    """`v` s'il est un objet JSON, sinon un objet vide."""
+    return v if is_object(v) else {}
 
 
 class Level(str, Enum):
@@ -56,7 +74,7 @@ class Finding:
     object_name: str | None = None
     checked: bool = True
     slot: int | None = None   # slot filament visé par le constat (cible FILAMENT)
-    changes: list[Change] = field(default_factory=list)
+    changes: list[Change] = field(default_factory=list[Change])
 
 
 @dataclass
@@ -77,7 +95,7 @@ class ObjectInfo:
     support_painted: bool
     has_support_enforcer: bool
     slots: set[int]
-    triangles: Any = None  # np.ndarray (n,3,3) en repère monde, ou None
+    triangles: list[Triangles] | None = None  # un tableau par instance ; None sans numpy
 
 
 @dataclass
@@ -87,6 +105,6 @@ class Snapshot:
     process_system: dict[str, str] | None
     printer: dict[str, str]
     filaments: list[FilamentSlot]
-    objects: list[ObjectInfo] = field(default_factory=list)
+    objects: list[ObjectInfo] = field(default_factory=list[ObjectInfo])
     numpy_available: bool = True
     fingerprint: str = ""

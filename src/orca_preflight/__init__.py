@@ -8,6 +8,6 @@ __version__ = "0.1.0"
 
 @orca.plugin
 class PreflightPlugin(orca.base):
-    def register_capabilities(self):
+    def register_capabilities(self) -> None:
         orca.request_permissions(threading=True)   # analyse et transactions hors du thread UI
         orca.register_capability(PreflightTab)

@@ -5,27 +5,40 @@ import copy
 import sys
 import threading
 import traceback
-from typing import Callable
+from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 from . import i18n, labels
 from .apply import apply_corrections
-from .engine import Analysis, analyze
+from .engine import Analysis, Header, analyze
 from .prefs import Prefs
 from .profiles import select_profile
-from .rules.loader import Rule, base_ruleset, deep_merge, load_ruleset
+from .rules.loader import Profile, Rule, RuleSet, base_ruleset, deep_merge, load_ruleset
 from .snapshot import presets_fingerprint, take_snapshot
-from .types import Finding, Level, Target
+from .types import (
+    Correction,
+    Finding,
+    JSONObject,
+    Level,
+    Snapshot,
+    Target,
+    as_object,
+    is_object,
+)
+
+if TYPE_CHECKING:
+    from .orca_api import OrcaModule
 
 MODEL = "model"
 
 
-def _label(d: dict, lang: str, default: str) -> str:
+def _label(d: dict[str, str], lang: str, default: str) -> str:
     return d.get(lang) or d.get("en") or default
 
 
 class Controller:
-    def __init__(self, orca_mod, post: Callable[[dict], None], run_async: Callable[[Callable[[], None]], None],
-                 lang: str | Callable[[], str]):
+    def __init__(self, orca_mod: OrcaModule, post: Callable[[JSONObject], None],
+                 run_async: Callable[[Callable[[], None]], None], lang: str | Callable[[], str]):
         self.orca = orca_mod
         self.post = post
         self.run_async = run_async
@@ -41,7 +54,7 @@ class Controller:
         self._presets_fp: str | None = None
 
     # ------------------------------------------------------------------ entrée
-    def handle(self, msg: dict) -> None:
+    def handle(self, msg: JSONObject) -> None:
         try:
             cmd = msg.get("cmd")
             fn = getattr(self, f"_cmd_{cmd}", None) if isinstance(cmd, str) else None
@@ -49,7 +62,7 @@ class Controller:
                 raise ValueError(f"commande inconnue : {cmd!r}")
             fn(msg)
         except Exception as exc:
-            self._error(exc)
+            self.report_error(exc)
 
     def mark_stale(self) -> None:
         with self._lock:
@@ -58,20 +71,21 @@ class Controller:
             self._stale = True
         self.post({"cmd": "stale"})
 
-    def _error(self, exc: Exception) -> None:
+    def report_error(self, exc: Exception) -> None:
+        """Journalise l'erreur et l'affiche dans la page."""
         print("[preflight] " + "".join(traceback.format_exception(exc)), file=sys.stderr, flush=True)
         self.post({"cmd": "error", "message": i18n.t(self.lang, "error", message=str(exc) or type(exc).__name__)})
 
     def _async(self, job: Callable[[], None]) -> None:
-        def run():
+        def run() -> None:
             try:
                 job()
             except Exception as exc:
-                self._error(exc)
+                self.report_error(exc)
         self.run_async(run)
 
     # ------------------------------------------------------------------ vérification
-    def _cmd_init(self, msg: dict) -> None:
+    def _cmd_init(self, msg: JSONObject) -> None:
         if self._lang_source is not None:
             self.lang = self._lang_source()
         profiles = [{"id": p.id, "label": _label(p.label, self.lang, p.id)}
@@ -80,19 +94,19 @@ class Controller:
         self.post({"cmd": "state", "lang": self.lang, "level": self.prefs.level().value,
                    "ui": i18n.ui(self.lang), "profiles": profiles})
 
-    def _cmd_set_level(self, msg: dict) -> None:
+    def _cmd_set_level(self, msg: JSONObject) -> None:
         self.prefs.set_level(Level(msg["level"]))
 
     # Le modèle et les presets d'Orca ne sont lus que sur le thread appelant (thread UI : on_message) ;
     # seuls le calcul et les transactions (qu'Orca ramène lui-même sur le thread UI) partent en arrière-plan.
-    def _cmd_analyze(self, msg: dict) -> None:
+    def _cmd_analyze(self, msg: JSONObject) -> None:
         level = Level(msg.get("level") or self.prefs.level().value)
         ruleset = self.ruleset
         snap = take_snapshot(self.orca, ruleset)
         fp = presets_fingerprint(self.orca, ruleset)
         self._async(lambda: self._analyze(snap, ruleset, level, fp))
 
-    def _analyze(self, snap, ruleset, level: Level, presets_fp: str | None = None) -> None:
+    def _analyze(self, snap: Snapshot, ruleset: RuleSet, level: Level, presets_fp: str | None = None) -> None:
         a = analyze(snap, ruleset, level, self.lang)
         with self._lock:
             self._last, self._stale, self._presets_fp = a, False, presets_fp
@@ -101,7 +115,7 @@ class Controller:
         self.post({"cmd": "analysis", "id": a.id, "level": a.level.value, "header": a.header,
                    "findings": [self._finding(f, a.header) for f in a.findings]})
 
-    def _cmd_check_fresh(self, msg: dict) -> None:
+    def _cmd_check_fresh(self, msg: JSONObject) -> None:
         """Sondé par la page (thread UI) : une valeur de preset modifiée depuis l'analyse la rend périmée."""
         with self._lock:
             ref, stale = (None if self._last is None else self._presets_fp), self._stale
@@ -110,8 +124,8 @@ class Controller:
         if presets_fingerprint(self.orca, self.ruleset) != ref:
             self.mark_stale()
 
-    def _finding(self, f: Finding, header: dict) -> dict:
-        names = {s["slot"]: s["name"] for s in header.get("slots", [])}
+    def _finding(self, f: Finding, header: Header) -> JSONObject:
+        names = {s["slot"]: s["name"] for s in header["slots"]}
         filament = None
         if f.slot is not None:   # sans le slot, on ne sait pas quel preset filament la correction modifie
             filament = i18n.t(self.lang, "finding_slot", slot=f.slot, name=names.get(f.slot, "?"))
@@ -122,7 +136,7 @@ class Controller:
                 "object_name": f.object_name, "filament": filament, "checked": f.checked,
                 "checkable": bool(f.corrections)}
 
-    def _cmd_apply(self, msg: dict) -> None:
+    def _cmd_apply(self, msg: JSONObject) -> None:
         with self._lock:
             a, stale = self._last, self._stale
         if a is None or stale or msg.get("analysis_id") != a.id or \
@@ -134,19 +148,20 @@ class Controller:
         dirty, names = _filament_edit_state(self.orca)   # thread UI
         self._async(lambda: self._apply(corrections, dirty, names))
 
-    def _apply(self, corrections, dirty_filament=None, slot_names=None) -> None:
+    def _apply(self, corrections: list[Correction], dirty_filament: str | None = None,
+               slot_names: list[str] | None = None) -> None:
         """Hors thread UI (filament.begin_update y est refusé). La page relance ensuite l'analyse."""
         with self._lock:
             self._stale = True   # le projet vient de changer : la dernière analyse n'est plus applicable
         rep = apply_corrections(self.orca, corrections, lang=self.lang, dirty_filament=dirty_filament,
                                 slot_names=slot_names)
         warnings = list(rep.shared_warnings)
-        pending = _slots_label(sorted({c.slot for c in rep.deferred}), slot_names, self.lang)
+        pending = _slots_label(sorted({c.slot for c in rep.deferred if c.slot is not None}), slot_names, self.lang)
         if rep.save_first:
             warnings.append(i18n.t(self.lang, "filament_save_first", name=rep.save_first, pending=pending))
         elif rep.deferred:
-            done = _slots_label(sorted({c.slot for c in rep.applied if c.target is Target.FILAMENT}), slot_names,
-                                self.lang)
+            done = _slots_label(sorted({c.slot for c in rep.applied if c.target is Target.FILAMENT and c.slot is not None}),
+                                slot_names, self.lang)
             warnings.append(i18n.t(self.lang, "filament_deferred", done=done, pending=pending))
         self.post({"cmd": "apply_result",
                    "applied": [{"key": c.key, "value": c.value} for c in rep.applied],
@@ -155,10 +170,10 @@ class Controller:
                    "warnings": warnings})
 
     # ------------------------------------------------------------------ règles
-    def _rules_of(self, ruleset, pid: str) -> dict[str, Rule]:
+    def _rules_of(self, ruleset: RuleSet, pid: str) -> dict[str, Rule]:
         return ruleset.model_rules if pid == MODEL else ruleset.profiles[pid].rules
 
-    def _cmd_rules_get(self, msg: dict) -> None:
+    def _cmd_rules_get(self, msg: JSONObject) -> None:
         pid = msg.get("profile_id") or self._last_slot1_profile or "pla"
         self._post_rules(pid)
 
@@ -166,12 +181,13 @@ class Controller:
         if pid != MODEL and pid not in self.ruleset.profiles:
             raise ValueError(f"profil inconnu : {pid!r}")
         base = self._rules_of(base_ruleset(), pid)
+        prof: Profile | None = None
         if pid == MODEL:
-            chain, prof = [i18n.t(self.lang, "model_profile")], None
+            chain = [i18n.t(self.lang, "model_profile")]
         else:
             prof = self.ruleset.profiles[pid]
             chain = [_label(self.ruleset.profiles[c].label, self.lang, c) for c in prof.chain]
-        rows = []
+        rows: list[JSONObject] = []
         for rid, r in self._rules_of(self.ruleset, pid).items():
             inherited = None
             if prof and rid not in prof.own_rule_ids:
@@ -184,25 +200,26 @@ class Controller:
                          "params": copy.deepcopy(r.params), "inherited_from": inherited, "modified": modified})
         self.post({"cmd": "rules", "profile_id": pid, "chain": chain, "rows": rows})
 
-    def _overlay_slot(self, overlay: dict, pid: str) -> dict:
+    def _overlay_slot(self, overlay: JSONObject, pid: str) -> JSONObject:
+        """Partie du calque qui porte les règles du profil `pid` (créée au besoin)."""
         if pid == MODEL:
-            return overlay.setdefault(MODEL, {})
-        return overlay.setdefault("profiles", {}).setdefault(pid, {}).setdefault("rules", {})
+            return _child(overlay, MODEL)
+        return _child(_child(_child(overlay, "profiles"), pid), "rules")
 
-    def _store(self, overlay: dict) -> dict[str, str]:
+    def _store(self, overlay: JSONObject) -> dict[str, str]:
         errors = self.prefs.save_overlay(overlay, base_ruleset())
         if not errors:
             self.ruleset = load_ruleset(self.prefs.overlay())
         return errors
 
-    def _cmd_rules_save(self, msg: dict) -> None:
-        pid = msg["profile_id"]
+    def _cmd_rules_save(self, msg: JSONObject) -> None:
+        pid = str(msg["profile_id"])
         if pid != MODEL and pid not in self.ruleset.profiles:
             raise ValueError(f"profil inconnu : {pid!r}")
         overlay = self.prefs.overlay()
         slot = self._overlay_slot(overlay, pid)
-        for rid, change in (msg.get("changes") or {}).items():
-            slot[rid] = deep_merge(slot.get(rid, {}), change if isinstance(change, dict) else {})
+        for rid, change in as_object(msg.get("changes")).items():
+            slot[rid] = deep_merge(as_object(slot.get(rid)), as_object(change))
         errors = self._store(overlay)
         if errors:
             self.post({"cmd": "rules_error", "errors": i18n.validation(self.lang, errors)})
@@ -210,8 +227,8 @@ class Controller:
         self.post({"cmd": "rules_saved"})
         self._post_rules(pid)
 
-    def _cmd_rules_reset(self, msg: dict) -> None:
-        pid, rid = msg["profile_id"], msg.get("rule_id")
+    def _cmd_rules_reset(self, msg: JSONObject) -> None:
+        pid, rid = str(msg["profile_id"]), msg.get("rule_id")
         overlay = self.prefs.overlay()
         if rid:
             slot = self._overlay_slot(overlay, pid)
@@ -219,19 +236,27 @@ class Controller:
         elif pid == MODEL:
             overlay.pop(MODEL, None)
         else:
-            overlay.get("profiles", {}).pop(pid, None)
+            as_object(overlay.get("profiles")).pop(pid, None)
         self._store(_prune(overlay))
         self._post_rules(pid)
 
 
-def _prune(d):
-    if isinstance(d, dict):
-        out = {k: _prune(v) for k, v in d.items()}
-        return {k: v for k, v in out.items() if v != {}}
-    return d
+def _child(d: JSONObject, key: str) -> JSONObject:
+    """Objet `d[key]`, créé vide s'il manque ou n'est pas un objet."""
+    v = d.get(key)
+    if not is_object(v):
+        v = d[key] = {}
+    return v
 
 
-def _filament_edit_state(orca_mod) -> tuple[str | None, list[str]]:
+def _prune(d: JSONObject) -> JSONObject:
+    """Retire récursivement les objets vides."""
+    out = {k: _prune(v) if is_object(v) else v for k, v in d.items()}
+    return {k: v for k, v in out.items() if v != {}}
+
+
+def _filament_edit_state(orca_mod: OrcaModule) -> tuple[str | None, list[str]]:
+
     """(nom du preset filament en cours d'édition s'il a des modifications non enregistrées, noms des slots)."""
     try:
         bundle = orca_mod.host.preset_bundle()
