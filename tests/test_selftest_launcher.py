@@ -253,5 +253,108 @@ def test_scenario_without_cases_does_not_launch(tmp_path: Path, monkeypatch: pyt
         raise AssertionError("ne doit pas lancer Orca")
 
     monkeypatch.setattr(ost, "launch", no_launch)
-    outcomes, manual = ost.run_scenario(scen, tmp_path / "out", tmp_path / "w.whl", "/bin/orca", "0.1.0")
+    outcomes, manual = ost.run_scenario(scen, tmp_path / "out", tmp_path / "absent.whl", "/bin/orca", "0.1.0")
     assert outcomes == [] and manual == ["C1 : à la main"]
+
+
+# --------------------------------------------------------------------------- corrections après relecture
+def test_prepare_datadir_clears_previous_run(tmp_path: Path):
+    """I-4 : un --out réutilisé ne doit pas resservir l'ancien result.json ni imbriquer user/user."""
+    src, dest = tmp_path / "src", tmp_path / "dest"
+    _touch(src / "user" / "a.json")
+    _touch(dest / "preflight_selftest" / "result.json", "{}")
+    _touch(dest / "preflight_selftest" / "loaded")
+    _touch(dest / "user" / "a.json")
+    ost.prepare_datadir(src, dest)
+    assert not (dest / "preflight_selftest" / "result.json").exists()
+    assert not (dest / "preflight_selftest" / "loaded").exists()
+    assert not (dest / "user" / "user").exists()
+
+
+def _patch_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, **over: object) -> list[str]:
+    """Lanceur sans Orca ; renvoie le journal des appels."""
+    calls: list[str] = []
+    whl = tmp_path / "orca_preflight-0.1.0-py3-none-any.whl"
+    _touch(whl)
+
+    def launch(binary: str, datadir: Path) -> FakeProc:
+        calls.append("launch")
+        return FakeProc()
+
+    def wait_file(path: Path, proc: object, timeout_s: float) -> bool:
+        return True
+
+    def open_model(binary: str, model: Path) -> None:
+        calls.append("open")
+
+    def stop(proc: object) -> None:
+        calls.append("stop")
+
+    def nothing(*a: object, **k: object) -> None:
+        return None
+
+    def no_pids() -> list[int]:
+        return []
+
+    def not_running() -> bool:
+        return False
+
+    def idle(*a: object, **k: object) -> str:
+        return "idle"
+
+    defaults: dict[str, object] = {"launch": launch, "wait_file": wait_file, "open_model": open_model, "stop": stop,
+                                   "screenshot": nothing, "orca_pids": no_pids, "orca_running": not_running,
+                                   "wait_for": idle}
+    defaults.update(over)
+    monkeypatch.setattr(ost, "USER_DATADIR", tmp_path / "user-data")
+    for name, fn in defaults.items():
+        monkeypatch.setattr(ost, name, fn)
+    return calls
+
+
+def _one_case(tmp_path: Path) -> Path:
+    scen = tmp_path / "s.json"
+    scen.write_text('{"model": "test-models/x.stl", "cases": [{"id": "A1", "level": "hq"}]}')
+    return scen
+
+
+def test_orca_opened_between_files_is_check_without_launch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """I-5 : Orca ouvert par l'utilisateur entre deux fichiers : ne rien lancer, ne rien tuer."""
+    calls = _patch_run(monkeypatch, tmp_path, orca_running=lambda: True)
+    outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
+    assert calls == []
+    assert outcomes[0].status.value == "À VÉRIFIER"
+
+
+def test_no_open_if_test_orca_already_gone(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """I-5 : sans l'Orca de test, `open -a` lancerait un Orca sur les vraies données de l'utilisateur."""
+    def launch(binary: str, datadir: Path) -> FakeProc:
+        return FakeProc(0)   # déjà fermé
+    calls = _patch_run(monkeypatch, tmp_path, launch=launch)
+    outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
+    assert "open" not in calls
+    assert outcomes[0].status.value == "À VÉRIFIER"
+
+
+def test_other_orca_instance_after_open_is_reported_not_killed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """I-5 : si `open -a` a démarré un autre Orca, le signaler et ne pas le tuer."""
+    calls = _patch_run(monkeypatch, tmp_path, orca_pids=lambda: [111, 222])
+    outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
+    assert outcomes[0].status.value == "À VÉRIFIER"
+    assert "autre instance" in outcomes[0].messages[0]
+    assert calls.count("stop") == 1     # seulement le processus lancé par le test
+
+
+def test_case_missing_from_result_is_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Un cas du scénario absent de result.json ne doit pas disparaître du rapport."""
+    scen = tmp_path / "s.json"
+    scen.write_text('{"model": "test-models/x.stl", "cases": [{"id": "A1", "level": "hq"}, {"id": "A2", "level": "hq"}]}')
+    out = tmp_path / "out"
+
+    def wait_for(result: Path, *a: object, **k: object) -> str:
+        result.write_text('{"outcomes": [{"case_id": "A1", "model": "x", "status": "OK", "messages": []}], "manual": []}')
+        return "done"
+
+    _patch_run(monkeypatch, tmp_path, wait_for=wait_for)
+    outcomes, _ = ost.run_scenario(scen, out, tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
+    assert [(o.case_id, o.status.value) for o in outcomes] == [("A1", "OK"), ("A2", "À VÉRIFIER")]

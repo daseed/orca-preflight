@@ -214,3 +214,74 @@ def test_tab_creation_marks_loaded(fake: orca.State, monkeypatch: pytest.MonkeyP
     monkeypatch.setattr(selftest, "mark_loaded", fake_mark)
     PreflightTab()
     assert calls == ["loaded"]
+
+
+# --------------------------------------------------------------------------- corrections après relecture
+class _LateFirst(Controller):
+    """Ne répond pas à la première analyse dans les délais (réponse tardive envoyée par le test)."""
+    late: list[Callable[[], None]] = []
+
+    def handle(self, msg: JSONObject) -> None:
+        if msg.get("cmd") == "analyze" and not _LateFirst.late:
+            _LateFirst.late.append(lambda: Controller.handle(self, msg))
+            return
+        super().handle(msg)
+
+
+def test_timeout_makes_following_cases_check(x1c: orca.State, tmp_path: Path):
+    """I-1 : après une étape sans réponse, l'état est incertain (réponse tardive possible) : cas suivants À VÉRIFIER."""
+    _LateFirst.late = []
+    sc = load_scenario({"model": "m.stl", "cases": [
+        {"id": "C1", "level": "standard"},
+        {"id": "C2", "level": "standard", "expect": {"absent": ["wall_loops"]}}]})
+    pump, clock = FakePump(), Clock()
+    r = Runner(orca, sc, tmp_path, pump, lambda post: _LateFirst(orca, post, _sync, "fr"), clock=clock, spawn=_sync)
+    r.start()
+    assert pump.tick is not None
+    for _ in range(400):
+        if (tmp_path / "result.json").exists():
+            break
+        if r.current_case == "C2" and _LateFirst.late:
+            _LateFirst.late.pop()()        # la réponse de C1 arrive pendant C2
+        clock.t += 0.2
+        pump.tick()
+    res = json.loads((tmp_path / "result.json").read_text())
+    assert [o["status"] for o in res["outcomes"]] == ["À VÉRIFIER", "À VÉRIFIER"]
+    assert "incertain" in res["outcomes"][1]["messages"][0]
+
+
+class _ExtraKey(Controller):
+    """Ajoute à la correction de wall_loops une 2e clé, absente de expect_written (règle à plusieurs clés)."""
+    def _analyze(self, *a: Any, **k: Any) -> None:
+        super()._analyze(*a, **k)
+        from orca_preflight.types import Correction, Target
+        a2 = self.last_analysis()
+        assert a2 is not None
+        for f in a2.findings:
+            if f.rule_id == "wall_loops":
+                f.corrections.append(Correction(Target.PROCESS, "top_shell_layers", "9"))
+
+
+def test_restore_covers_keys_written_by_apply(x1c: orca.State, tmp_path: Path):
+    """I-2 : toute clé écrite par Appliquer est remise à sa valeur d'origine, même hors expect_written."""
+    before = x1c.selected_process().config_value("top_shell_layers")
+    _run(tmp_path, _scenario(), make_controller=lambda post: _ExtraKey(orca, post, _sync, "fr"))
+    assert ("process", "top_shell_layers", "9") in x1c.writes
+    assert x1c.selected_process().config_value("top_shell_layers") == before
+
+
+def test_preset_not_actually_selected_marks_all_check(x1c: orca.State, tmp_path: Path,
+                                                      monkeypatch: pytest.MonkeyPatch):
+    """I-3 : Orca ne lève rien mais garde un autre preset : précondition non tenue → À VÉRIFIER."""
+    x1c.add_preset("prints", {"name": "Autre", "config": {"wall_loops": "2"}, "is_system": True})
+    editor = orca.host.preset.process
+    real = type(editor).begin_update
+
+    def ignore_name(self: object, preset_name: str = "") -> orca.PresetTransaction:
+        return real(editor)            # le nom est ignoré
+
+    monkeypatch.setattr(type(editor), "begin_update", ignore_name)
+    sc = load_scenario({"model": "m.stl", "presets": {"process": "Autre"}, "cases": [{"id": "A1", "level": "hq"}]})
+    res, _, _ = _run(tmp_path, sc)
+    assert _status(res, "A1") == "À VÉRIFIER"
+    assert "Autre" in res["outcomes"][0]["messages"][0]

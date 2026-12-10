@@ -114,6 +114,8 @@ def _case(v: object, i: int) -> Case:
     unknown = [r for r in apply if r not in {e.rule_id for e in present}]
     if unknown:
         raise ScenarioError(f"{where} : apply cite {unknown} absents de expect.present")
+    if apply and not v.get("expect_written"):
+        raise ScenarioError(f"{where} : apply exige expect_written (sinon une application sans effet serait OK)")
     return Case(id=cid, level=level, set=_values(v.get("set"), f"{where}, set"), present=present,
                 absent=_str_list(expect.get("absent"), f"{where}, expect.absent"), apply=apply,
                 expect_written=_values(v.get("expect_written"), f"{where}, expect_written"),

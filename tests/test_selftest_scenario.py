@@ -89,3 +89,9 @@ def test_ignore_list():
     d["ignore"] = ["overhang_without_support"]
     assert load_scenario(d).ignore == ["overhang_without_support"]
     assert load_scenario(B1).ignore == []
+
+
+def test_apply_requires_expect_written():
+    """Sans valeur attendue, « Appliquer » serait jugé OK même si rien n'est écrit."""
+    with pytest.raises(ScenarioError, match="B1"):
+        load_scenario(_with(expect_written={}))

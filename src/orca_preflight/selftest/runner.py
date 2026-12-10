@@ -79,6 +79,7 @@ class Runner:
         self._step_id = 0   # un worker en retard (étape expirée) ne doit pas répondre à l'étape suivante
         self._done = False
         self.ctl: Controller | None = None
+        self._applied_originals: dict[Target, dict[str, str | None]] = {}
 
     # ------------------------------------------------------------------ cycle
     def start(self) -> None:
@@ -174,6 +175,10 @@ class Runner:
         with self._lock:
             self._posted.append(msg)
 
+    def _clear_posted(self) -> None:
+        with self._lock:
+            self._posted.clear()
+
     def _reply(self, cmds: set[str]) -> Callable[[], JSONObject | None]:
         def pred() -> JSONObject | None:
             with self._lock:
@@ -222,6 +227,18 @@ class Runner:
         for slot, name in enumerate(p.filaments, start=1):
             editors.filament.begin_update(slot_number=slot, preset_name=name).commit()
 
+    def _check_selection(self) -> None:
+        """Thread UI. Orca pourrait ignorer un nom ou choisir un preset voisin : on relit ce qui est sélectionné."""
+        p, b = self.scenario.presets, self.orca.host.preset_bundle()
+        got = {"printer": b.current_printer_preset().name, "process": b.current_process_preset().name}
+        names = list(b.current_filament_preset_names())
+        wrong = [f"{k} « {got[k]} » au lieu de « {want} »" for k, want in (("printer", p.printer), ("process", p.process))
+                 if want and got[k] != want]
+        wrong += [f"filament {i} « {names[i - 1] if i <= len(names) else '—'} » au lieu de « {want} »"
+                  for i, want in enumerate(p.filaments, start=1) if i > len(names) or names[i - 1] != want]
+        if wrong:
+            raise RuntimeError("sélection non conforme : " + "; ".join(wrong))
+
     def _mismatch(self, values: dict[Target, dict[str, str | None]]) -> list[str]:
         return [f"{t}.{k} = {got!r} au lieu de {v!r}" for t, kv in values.items() for k, v in kv.items()
                 if (got := self._read(t, k)) != v]
@@ -236,6 +253,7 @@ class Runner:
         if self.scenario.presets.printer or self.scenario.presets.process or self.scenario.presets.filaments:
             try:
                 yield Work(self._select_presets, "sélection des presets")
+                self._check_selection()
             except Exception as exc:
                 p = self.scenario.presets
                 names = ", ".join(n for n in [p.printer, p.process, *p.filaments] if n)
@@ -255,11 +273,16 @@ class Runner:
             if broken:
                 self.outcomes.append(check(c.id, self.model, broken, self._how(c)))
                 continue
+            self._applied_originals = {}
             try:
                 out = yield from self._case(c)
             except StepTimeout as exc:
                 out = check(c.id, self.model, f"étape « {exc} » sans réponse en {self.step_timeout_s:.0f} s",
                             self._how(c))
+                # une réponse ou une écriture tardive peut encore arriver : rien de ce qui suit n'est sûr
+                self.outcomes.append(out)
+                broken = f"état incertain après {c.id} (étape « {exc} » sans réponse) : cas non joué"
+                continue
             except Exception as exc:
                 log(f"{c.id} : " + "".join(traceback.format_exception(exc)))
                 out = check(c.id, self.model, f"erreur venue d'Orca : {exc!r}", self._how(c))
@@ -270,6 +293,9 @@ class Runner:
     def _restore(self, c: Case, originals: dict[Target, dict[str, str | None]]) -> Generator[Step, Any, str | None]:
         touched = {t: {k: v for k, v in originals.get(t, {}).items()
                        if k in c.set.get(t, {}) or k in c.expect_written.get(t, {})} for t in originals}
+        for t, kv in self._applied_originals.items():   # clés écrites par « Appliquer », hors scénario
+            for k, v in kv.items():
+                touched.setdefault(t, {}).setdefault(k, v)
         writable = {t: {k: v for k, v in kv.items() if v is not None} for t, kv in touched.items()}
         self.restoring = True
         try:
@@ -294,6 +320,7 @@ class Runner:
         if empty:
             return check(c.id, self.model, f"information absente du projet : {', '.join(empty)} (règle ignorée)",
                          self._how(c))
+        self._clear_posted()
         self.ctl.handle({"cmd": "analyze", "level": c.level.value})
         msg = yield Until(self._reply({"analysis", "error", "stale"}), "analyse")
         if msg.get("cmd") != "analysis":
@@ -309,6 +336,12 @@ class Runner:
         if len(ids) < len(c.apply):
             return merge(out, Outcome(c.id, self.model, Status.FAIL,
                                       ["constat à appliquer absent ou sans correction automatique"]))
+        for f in analysis.findings:
+            if f.id in ids:
+                for corr in f.corrections:
+                    t = "process" if corr.target.value == "process" else f"filament{corr.slot}"
+                    self._applied_originals.setdefault(t, {}).setdefault(corr.key, self._read(t, corr.key))
+        self._clear_posted()
         self.ctl.handle({"cmd": "apply", "analysis_id": analysis.id, "finding_ids": ids})
         res = yield Until(self._reply({"apply_result", "error", "stale"}), "application")
         if res.get("cmd") != "apply_result":

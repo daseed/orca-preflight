@@ -31,13 +31,20 @@ class Proc(Protocol):
     def poll(self) -> int | None: ...
 
 
+def orca_pids() -> list[int]:
+    r = subprocess.run(["pgrep", "-x", "OrcaSlicer"], capture_output=True, text=True)
+    return [int(x) for x in r.stdout.split()]
+
+
 def orca_running() -> bool:
-    return subprocess.run(["pgrep", "-x", "OrcaSlicer"], capture_output=True).returncode == 0
+    return bool(orca_pids())
 
 
 def prepare_datadir(src: Path, dest: Path) -> None:
-    """Dossier de données Orca jetable : copie de `COPIED` depuis `src` (s'ils existent) et dossier d'échange."""
-    dest.mkdir(parents=True, exist_ok=True)
+    """Dossier de données Orca jetable, recréé à neuf (un ancien result.json ou `loaded` fausserait le passage) :
+    copie de `COPIED` depuis `src` (s'ils existent) et dossier d'échange."""
+    shutil.rmtree(dest, ignore_errors=True)
+    dest.mkdir(parents=True)
     for name in COPIED:
         s = src / name
         if s.exists():   # cp -c : clone APFS, instantané et sans place disque (plugins/ pèse ~200 Mo)
@@ -178,30 +185,47 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str) 
     if not sc.cases:   # rien d'automatisable : seulement des vérifications manuelles
         return [], list(sc.manual)
     model = Path(sc.model).stem
+
+    def all_check(why: str, how: str) -> list[Any]:
+        return [check(c.id, model, why, how) for c in sc.cases]
+
+    if orca_running():   # ouvert par l'utilisateur entre deux fichiers : ne rien lancer, ne rien tuer
+        return all_check("OrcaSlicer a été ouvert pendant l'auto-test : fichier non joué",
+                         f"fermer OrcaSlicer et relancer {path.name}"), list(sc.manual)
     datadir = out / f"data-{path.stem}"
     prepare_datadir(USER_DATADIR, datadir)
     install_wheel(wheel, datadir, capabilities=["Preflight"], version=version)
     shutil.copy2(path, datadir / SELFTEST_DIR / "scenario.json")
     proc = launch(binary, datadir)
+    others: list[int] = []
     try:
         why: str
-        if wait_file(datadir / SELFTEST_DIR / "loaded", proc, LOAD_TIMEOUT_S):
-            open_model(binary, ROOT / sc.model)
-            why = wait_for(datadir / SELFTEST_DIR / "result.json", datadir / SELFTEST_DIR / "heartbeat", proc)
-        else:
+        if not wait_file(datadir / SELFTEST_DIR / "loaded", proc, LOAD_TIMEOUT_S):
             why = "not_loaded"
+        elif proc.poll() is not None:   # sans l'Orca de test, `open -a` lancerait un Orca sur les vraies données
+            why = "exited"
+        else:
+            open_model(binary, ROOT / sc.model)
+            others = [p for p in orca_pids() if p != getattr(proc, "pid", None)]
+            why = "other" if others else wait_for(datadir / SELFTEST_DIR / "result.json",
+                                                  datadir / SELFTEST_DIR / "heartbeat", proc)
         shot = screenshot(out / f"{path.stem}.png") if why != "done" else None
     finally:
-        stop(proc)
+        stop(proc)   # seulement le processus lancé ici
+    if others:
+        return all_check(f"une autre instance d'OrcaSlicer tourne (pid {', '.join(map(str, others))}) : "
+                         "le modèle a pu s'ouvrir ailleurs ; elle n'a pas été fermée",
+                         "fermer cette instance à la main puis relancer"), list(sc.manual)
     (out / f"{path.stem}.log").write_text("\n".join(log_excerpt(datadir)) + "\n")
     if why == "done":
         res = json.loads((datadir / SELFTEST_DIR / "result.json").read_text(encoding="utf-8"))
         outcomes = [Outcome(o["case_id"], o["model"], Status(o["status"]), list(o["messages"])) for o in res["outcomes"]]
+        seen = {o.case_id for o in outcomes}
+        outcomes += [check(c.id, model, "cas absent du résultat d'Orca", f"rejouer {path.name}")
+                     for c in sc.cases if c.id not in seen]
         return outcomes, list(res["manual"])
     hint = f" ({shot.name})" if shot else " (capture impossible : autoriser l'enregistrement de l'écran)"
-    outcomes = [check(c.id, model, WAIT_REASONS[why] + hint, f"rejouer {path.name} et regarder la fenêtre d'Orca")
-                for c in sc.cases]
-    return outcomes, list(sc.manual)
+    return all_check(WAIT_REASONS[why] + hint, f"rejouer {path.name} et regarder la fenêtre d'Orca"), list(sc.manual)
 
 
 def main(argv: list[str] | None = None) -> int:
