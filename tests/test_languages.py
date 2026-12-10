@@ -1,5 +1,6 @@
 import json
 import re
+import string
 
 import pytest
 from orca_preflight import i18n, languages
@@ -62,6 +63,11 @@ def test_shipped_languages_have_english_keys_and_variables():
         for k, v in flat.items():
             assert isinstance(v, str) and v.strip(), (code, k)
             assert sorted(VAR.findall(v)) == sorted(VAR.findall(en[k])), (code, k)
+            list(string.Formatter().parse(v))   # accolade isolée : ValueError, comme au formatage
+
+
+def test_resolve_accepts_orca_only_languages():
+    assert languages.resolve("hu_HU") == "hu" and languages.resolve("th_TH") == "th"
 
 
 def test_i18n_reads_language_files():

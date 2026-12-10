@@ -301,3 +301,18 @@ def test_filament_finding_names_its_slot_and_preset(ctl, x1c):
     fan = next(f for f in a["findings"] if f["key"] == "fan_max_speed")
     assert fan["filament"] == "Slot 2 · " + x1c.filaments[1].name
     assert all(f["filament"] is None for f in a["findings"] if f["key"] == "outer_wall_speed")
+
+
+
+def test_untranslated_orca_language_shows_orca_setting_names(x1c):
+    from orca_preflight import i18n, languages
+    x1c.language = "hu_HU"
+    posted = []
+    c = Controller(orca, posted.append, lambda fn: fn(), lambda: i18n.lang_from(orca.host.app_info()["language"]))
+    c.handle({"cmd": "init"})
+    assert posted[-1]["lang"] == "hu" and posted[-1]["ui"]["tab_rules"] == "Rules"   # interface : anglais
+    a = _analysis(c, posted)
+    f = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    hu = languages.orca("hu")["settings"]["outer_wall_speed"]
+    assert f["changes"][0]["text"].startswith(f"{hu['label']} ({hu['qualifier']}): ")   # réglage : hongrois
+    assert f["title"] == "Outer wall too fast for this level"

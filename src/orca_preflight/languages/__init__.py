@@ -39,12 +39,21 @@ def orca(code: str) -> dict:
 
 
 def available() -> list[str]:
+    """Langues traduites (fichier écrit à la main)."""
     return sorted(p.name[:-5] for p in DIR.iterdir() if p.name.endswith(".json"))
 
 
+def _orca_codes() -> set[str]:
+    folder = DIR / "orca"
+    return {p.name[:-5] for p in folder.iterdir() if p.name.endswith(".json")} if folder.is_dir() else set()
+
+
 def resolve(orca_language: str | None) -> str:
-    """Code de langue d'Orca (« de_DE », « pt_BR ») → fichier à utiliser : code exact, langue seule, sinon anglais."""
-    have = set(available())
+    """Code de langue d'Orca (« de_DE », « pt_BR ») → code exact, langue seule, sinon anglais.
+
+    Une langue d'Orca non traduite (« hu ») est gardée : ses textes retombent sur l'anglais, mais les noms de
+    réglages restent ceux de l'Orca de l'utilisateur (languages/orca/hu.json)."""
+    have = set(available()) | _orca_codes()
     code = (orca_language or "").replace("-", "_")
     for cand in (code, code.split("_")[0]):
         if cand in have:
