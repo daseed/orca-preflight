@@ -95,7 +95,7 @@ def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str, label: str, fid: s
     corrections = [] if overridden else [Correction(Target.PROCESS, k, v) for k, v in (rule.correction or {}).items()]
     first_key = next(iter(rule.correction or {}), None)
     all_changes = [Change(k, _current(k, o, process), v) for k, v in (rule.correction or {}).items()]
-    # une valeur déjà bonne ne s'affiche pas ; si aucune ne diffère (règle éditée), on montre tout plutôt que rien
+    # valeur déjà bonne masquée ; si aucune ne diffère (règle éditée), tout plutôt que rien
     changes = [c for c in all_changes if not _same(c.current, c.proposed)] or all_changes
     return Finding(id=fid, rule_id=rule.id, severity=rule.severity,
                    title=title, reason=txt["reason"], key=first_key,
