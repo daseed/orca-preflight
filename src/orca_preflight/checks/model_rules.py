@@ -50,7 +50,10 @@ def check_model(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> li
         return [Finding(id="model_unavailable|process||", rule_id="model_unavailable", severity=Severity.INFO,
                         title=i18n.t(lang, "model_unavailable"), reason="", key=None, current=None, proposed=None,
                         corrections=[], checked=False)]
-    out: list[Finding] = []
+    # Une règle déclenchée sur plusieurs objets donne UN constat : sa correction porte sur le Traitement, donc sur
+    # tout le plateau (recette : un copier-coller crée un 2e objet de même nom). Un objet qui surcharge localement
+    # une clé de la règle garde son propre constat, avec sa note.
+    groups: dict[tuple, list] = {}
     for o in snap.objects:
         if not _instances(o):
             continue
@@ -63,21 +66,35 @@ def check_model(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> li
             hit, fmt = _triggered(rule, o, snap)
             if not hit:
                 continue
-            out.append(_finding(rule, o, fmt, lang))
+            local = any(k in o.overrides for k in (*rule.condition, *(rule.correction or {})))
+            groups.setdefault((rid, o.name if local else None), []).append((rule, o, fmt))
+    out: list[Finding] = []
+    for (rid, _), hits in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1] or "")):
+        rule, o, _ = hits[0]
+        fmt = max((f for _, _, f in hits), key=lambda f: f.get("angle", 0))
+        out.append(_finding(rule, o, fmt, lang, _names([h[1].name for h in hits])))
     return out
 
 
-def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str) -> Finding:
+def _names(names: list[str]) -> str:
+    """« cube, tige ×2 » : noms dans l'ordre d'apparition, multiplicité si un nom revient."""
+    counts: dict[str, int] = {}
+    for n in names:
+        counts[n] = counts.get(n, 0) + 1
+    return ", ".join(n if c == 1 else f"{n} ×{c}" for n, c in counts.items())
+
+
+def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str, label: str) -> Finding:
     txt = rule_text(rule, lang)
     title = txt["title"].format(**fmt) if fmt else txt["title"].replace("{angle}", "?")
     overridden = [k for k in (rule.correction or {}) if k in o.overrides]
     corrections = [] if overridden else [Correction(Target.PROCESS, k, v) for k, v in (rule.correction or {}).items()]
     first_key, first_val = next(iter((rule.correction or {}).items()), (None, None))
     cond_key = next(iter(rule.condition), None)
-    return Finding(id=finding_id(rule.id, Target.PROCESS, None, o.name), rule_id=rule.id, severity=rule.severity,
+    return Finding(id=finding_id(rule.id, Target.PROCESS, None, label), rule_id=rule.id, severity=rule.severity,
                    title=title, reason=txt["reason"], key=first_key,
                    current=o.overrides.get(cond_key) if cond_key in o.overrides else None,
                    proposed=", ".join(f"{k}={v}" for k, v in (rule.correction or {}).items()),
                    corrections=corrections, note=i18n.t(lang, "object_override_note") if overridden else None,
-                   object_name=o.name, checked=rule.severity != Severity.INFO)
+                   object_name=label, checked=rule.severity != Severity.INFO)
 

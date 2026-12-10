@@ -1,4 +1,4 @@
-from factories import obj, snap
+from factories import obj, one, snap
 import numpy as np
 from meshes import box, cube, mushroom, pin, plate_top, tris
 from orca_preflight.checks.model_rules import check_model
@@ -135,3 +135,31 @@ def test_multi_instance_evaluated_per_instance():
     two = [one, one + np.array([50.0, 0, 0])]
     fs = check_model(snap(process={"brim_type": "no_brim"}, objects=[obj("c", two)]), RS, Level.STANDARD, "fr")
     assert "small_contact_no_brim" in [f.rule_id for f in fs]
+
+
+def test_same_rule_on_several_objects_is_one_finding():
+    # recette : un copier-coller crée un 2e objet de même nom ; la correction (process) vaut pour tout le plateau
+    pins = [obj("tige", tris(pin())), obj("tige", tris(pin()))]
+    fs = [f for f in run(snap(process={"brim_type": "no_brim"}, objects=pins)) if f.rule_id == "tall_thin"]
+    assert len(fs) == 1
+    assert fs[0].object_name == "tige ×2" and fs[0].title.startswith("Pièce haute")
+    assert len({f.id for f in run(snap(process={"brim_type": "no_brim"}, objects=pins))}) == \
+        len(run(snap(process={"brim_type": "no_brim"}, objects=pins)))   # identifiants uniques
+
+
+def test_distinct_objects_listed_in_one_finding():
+    objs = [obj("cube", tris(pin())), obj("tige", tris(pin())), obj("tige", tris(pin()))]
+    f = one(run(snap(process={"brim_type": "no_brim"}, objects=objs)), "tall_thin")
+    assert f.object_name == "cube, tige ×2"
+
+
+def test_object_with_local_override_stays_separate():
+    objs = [obj("a", tris(pin())), obj("b", tris(pin()), overrides={"brim_type": "no_brim"})]
+    fs = [f for f in run(snap(process={"brim_type": "no_brim"}, objects=objs)) if f.rule_id == "tall_thin"]
+    assert sorted((f.object_name, bool(f.corrections)) for f in fs) == [("a", True), ("b", False)]
+
+
+def test_overhang_title_uses_worst_angle_across_objects():
+    objs = [obj("m1", tris(mushroom())), obj("m2", tris(mushroom()))]
+    f = one(run(snap(objects=objs)), "overhang_without_support")
+    assert f.object_name == "m1, m2" and "90°" in f.title

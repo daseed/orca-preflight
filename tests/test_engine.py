@@ -22,10 +22,10 @@ def test_dedup_same_key_keeps_most_severe():
     assert len(others) == 1 and others[0].note.startswith("Même correction que")
 
 
-def test_two_objects_same_overhang_fix_once():
+def test_two_objects_same_overhang_one_finding():
     s = snap(objects=[obj("a", tris(mushroom())), obj("b", tris(mushroom()))])
     fs = [f for f in analyze(s, RS, Level.STANDARD, "fr").findings if f.rule_id == "overhang_without_support"]
-    assert len(fs) == 2 and sum(bool(f.corrections) for f in fs) == 1
+    assert len(fs) == 1 and fs[0].corrections and fs[0].object_name == "a, b"
 
 
 def test_baseline_not_duplicating_settings_finding():
