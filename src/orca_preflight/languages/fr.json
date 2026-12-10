@@ -165,5 +165,17 @@
         "reason": "En qualité UHQ, le lissage rend les grandes surfaces supérieures planes nettement plus lisses."
       }
     }
+  },
+  "settings": {
+    "enable_support": "Activer les supports",
+    "support_type": "Type de support",
+    "brim_type": "Type de bordure",
+    "brim_width": "Largeur de la bordure",
+    "ironing_type": "Type de lissage",
+    "fan_max_speed": "Vitesse du ventilateur (seuil maximal)",
+    "layer_height": "Hauteur de couche",
+    "outer_wall_speed": "Paroi extérieure (vitesse)",
+    "inner_wall_speed": "Paroi intérieure (vitesse)",
+    "outer_wall_acceleration": "Paroi extérieure (accélération)"
   }
 }

@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Тип кайми",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Авто",
+        "brim_ears": "Мишаче вушко",
+        "painted": "Мальована",
+        "outer_only": "Тільки зовні",
+        "inner_only": "Тільки всередині",
+        "outer_and_inner": "Зовні та всередині",
+        "no_brim": "Без кайми",
+        "leading_edge_only": "Тільки передній край"
+      }
+    },
+    "brim_width": {
+      "label": "Ширина кайми",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Увімкнути підтримку",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ні",
+        "1": "Так"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Швидкість вентилятора",
+      "qualifier": "Поріг максимальної швидкості вентилятора",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Внутрішня стінка",
+      "qualifier": "Швидкість",
+      "unit": "мм/с",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Тип розгладжування",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Немає Розгладжування",
+        "top": "Усі верхні поверхні",
+        "topmost": "Лише найвища поверхня",
+        "solid": "Усі суцільні шари"
+      }
+    },
+    "layer_height": {
+      "label": "Висота шару",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Зовнішня стінка",
+      "qualifier": "Прискорення",
+      "unit": "мм/с²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Зовнішня стінка",
+      "qualifier": "Швидкість",
+      "unit": "мм/с",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Тип",
+      "qualifier": "Підтримки",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Звичайні (авто)",
+        "tree(auto)": "Дерево (авто)",
+        "normal(manual)": "Звичайні (ручні)",
+        "tree(manual)": "Дерево (ручні)"
+      }
+    }
+  }
+}

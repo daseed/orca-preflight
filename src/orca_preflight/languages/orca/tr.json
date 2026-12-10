@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Kenar tipi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Otomatik",
+        "brim_ears": "Fare kulağı",
+        "painted": "Boyalı",
+        "outer_only": "Yalnızca dış kenar",
+        "inner_only": "Yalnızca iç kenar",
+        "outer_and_inner": "Dış ve iç kenar",
+        "no_brim": "Kenarsız",
+        "leading_edge_only": "Yalnızca ön kenar"
+      }
+    },
+    "brim_width": {
+      "label": "Kenar genişliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Desteği etkinleştir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Fan hızı",
+      "qualifier": "Maksimum fan hızı",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "İç duvar",
+      "qualifier": "Hız",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Ütüleme tipi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Ütüleme yok",
+        "top": "Üst yüzeyler",
+        "topmost": "En üst yüzey",
+        "solid": "Tamamı katı katman"
+      }
+    },
+    "layer_height": {
+      "label": "Katman Yüksekliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Dış duvar",
+      "qualifier": "Hızlanma",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Dış duvar",
+      "qualifier": "Hız",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Tür",
+      "qualifier": "Destek",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (Otomatik)",
+        "tree(auto)": "Ağaç (Otomatik)",
+        "normal(manual)": "Normal (Manuel)",
+        "tree(manual)": "Ağaç (Manuel)"
+      }
+    }
+  }
+}

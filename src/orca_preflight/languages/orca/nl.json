@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Rand type",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automatisch",
+        "brim_ears": "Muisoor",
+        "painted": "Geschilderd",
+        "outer_only": "Alleen buitenrand",
+        "inner_only": "Alleen binnenrand",
+        "outer_and_inner": "Buiten- en binnenrand",
+        "no_brim": "Geen extra rand (brim)",
+        "leading_edge_only": "Alleen voorrand"
+      }
+    },
+    "brim_width": {
+      "label": "Rand breedte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Support inschakelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Ventilator snelheid",
+      "qualifier": "Snelheidsdrempel ventilatorsnelheid",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Binnenste wand",
+      "qualifier": "Snelheid",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Strijk type",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Niet strijken",
+        "top": "Alle bovenoppervlakken",
+        "topmost": "Alleen het bovenste oppervlak",
+        "solid": "Alle vaste lagen"
+      }
+    },
+    "layer_height": {
+      "label": "Laaghoogte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Buitenste wand",
+      "qualifier": "Versnelling",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Buitenste wand",
+      "qualifier": "Snelheid",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Type",
+      "qualifier": "Ondersteuning",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normaal (automatisch)",
+        "tree(auto)": "Tree (automatisch)",
+        "normal(manual)": "normaal (handmatig)",
+        "tree(manual)": "tree (handmatig)"
+      }
+    }
+  }
+}

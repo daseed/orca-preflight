@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Tipus de Vora d'Adherència",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Automàtic",
+        "brim_ears": "Orella de ratolí",
+        "painted": "Pintat",
+        "outer_only": "Només la Vora d'Adherència exterior",
+        "inner_only": "Només la Vora d'Adherència interior",
+        "outer_and_inner": "Vora d'Adherència interior i exterior",
+        "no_brim": "Sense Vora d'Adherència",
+        "leading_edge_only": "Només a la vora d'atac"
+      }
+    },
+    "brim_width": {
+      "label": "Ample de la Vora d'Adherència",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Habilitar suports",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Velocitat del ventilador",
+      "qualifier": "Llindar de velocitat màxima del ventilador",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Perímetre interior",
+      "qualifier": "Velocitat",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Tipus de planxat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Sense planxat",
+        "top": "Totes les superfícies superiors",
+        "topmost": "Només la última superfície superior",
+        "solid": "Tota la capa sòlida"
+      }
+    },
+    "layer_height": {
+      "label": "Alçada de capa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Perímetre exterior",
+      "qualifier": "Acceleració",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Perímetre exterior",
+      "qualifier": "Velocitat",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Tipus",
+      "qualifier": "Suport",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (automàtic)",
+        "tree(auto)": "Arbre (automàtic)",
+        "normal(manual)": "Normal (manual)",
+        "tree(manual)": "Arbre (manual)"
+      }
+    }
+  }
+}

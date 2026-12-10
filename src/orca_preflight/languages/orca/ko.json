@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "브림 유형",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "자동",
+        "brim_ears": "생쥐 귀",
+        "painted": "칠해짐",
+        "outer_only": "외부 브림만",
+        "inner_only": "내부 브림만",
+        "outer_and_inner": "내부와 외부 브림",
+        "no_brim": "사용안함",
+        "leading_edge_only": "앞쪽 가장자리만"
+      }
+    },
+    "brim_width": {
+      "label": "브림 너비",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "서포트 사용",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "fan_max_speed": {
+      "label": "팬 속도",
+      "qualifier": "팬 최대 속도 임계값",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "내벽",
+      "qualifier": "속도",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "다림질 유형",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "사용안함",
+        "top": "상단 표면",
+        "topmost": "최상단 표면",
+        "solid": "모든 꽉찬 레이어"
+      }
+    },
+    "layer_height": {
+      "label": "레이어 높이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "외벽",
+      "qualifier": "가속도",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "외벽",
+      "qualifier": "속도",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "유형",
+      "qualifier": "서포트",
+      "unit": null,
+      "values": {
+        "normal(auto)": "일반(자동)",
+        "tree(auto)": "트리(자동)",
+        "normal(manual)": "일반(수동)",
+        "tree(manual)": "트리(수동)"
+      }
+    }
+  }
+}

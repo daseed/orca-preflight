@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Brim类型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "自动",
+        "brim_ears": "圆盘",
+        "painted": "绘制",
+        "outer_only": "仅外侧",
+        "inner_only": "仅内侧",
+        "outer_and_inner": "内侧和外侧",
+        "no_brim": "无Brim",
+        "leading_edge_only": "仅前缘"
+      }
+    },
+    "brim_width": {
+      "label": "Brim宽度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "开启支撑",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "fan_max_speed": {
+      "label": "风扇速度",
+      "qualifier": "最大风扇速度阈值",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "内墙",
+      "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "熨烫类型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "不熨烫",
+        "top": "所有顶面",
+        "topmost": "最顶面",
+        "solid": "所有实心层"
+      }
+    },
+    "layer_height": {
+      "label": "层高",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "外墙",
+      "qualifier": "加速度",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "外墙",
+      "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "类型",
+      "qualifier": "支撑",
+      "unit": null,
+      "values": {
+        "normal(auto)": "普通(自动)",
+        "tree(auto)": "树状(自动)",
+        "normal(manual)": "普通(手动)",
+        "tree(manual)": "树状(手动)"
+      }
+    }
+  }
+}

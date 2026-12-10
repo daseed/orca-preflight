@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Тип каймы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Авто",
+        "brim_ears": "Мышиные ушки",
+        "painted": "Вручную",
+        "outer_only": "Снаружи",
+        "inner_only": "Внутри",
+        "outer_and_inner": "Везде",
+        "no_brim": "Без каймы",
+        "leading_edge_only": "Только передний край"
+      }
+    },
+    "brim_width": {
+      "label": "Ширина каймы",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Включить поддержку",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Обдув",
+      "qualifier": "Максимальный обдув слоя",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Внутренние периметры",
+      "qualifier": "Скорость",
+      "unit": "мм/с",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Тип разглаживания",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "Отключено",
+        "top": "Поверхности",
+        "topmost": "Верхний слой",
+        "solid": "Сплошные слои"
+      }
+    },
+    "layer_height": {
+      "label": "Высота слоя",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Внешние периметры",
+      "qualifier": "Ускорение",
+      "unit": "мм/с²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Внешние периметры",
+      "qualifier": "Скорость",
+      "unit": "мм/с",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Тип",
+      "qualifier": "Поддержки",
+      "unit": null,
+      "values": {
+        "normal(auto)": "[А] обычная",
+        "tree(auto)": "[А] древовидная",
+        "normal(manual)": "[Р] обычная",
+        "tree(manual)": "[Р] древовидная"
+      }
+    }
+  }
+}

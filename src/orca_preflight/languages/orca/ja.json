@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "ブリムタイプ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "自動",
+        "brim_ears": "マウスイヤー",
+        "painted": "ペイント済み",
+        "outer_only": "外側ブリムのみ",
+        "inner_only": "内側ブリムのみ",
+        "outer_and_inner": "外側および内側ブリム",
+        "no_brim": "ブリム無し",
+        "leading_edge_only": "前縁のみ"
+      }
+    },
+    "brim_width": {
+      "label": "ブリム幅",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "有効化",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "fan_max_speed": {
+      "label": "ファン回転速度",
+      "qualifier": "ファン最大回転速度",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "内壁",
+      "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "アイロン面",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "アイロンなし",
+        "top": "全ての上面",
+        "topmost": "最上部のみ",
+        "solid": "全てのソリッド積層"
+      }
+    },
+    "layer_height": {
+      "label": "積層ピッチ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "外壁",
+      "qualifier": "加速度",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "外壁",
+      "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "タイプ",
+      "qualifier": "サポート",
+      "unit": null,
+      "values": {
+        "normal(auto)": "通常 (自動)",
+        "tree(auto)": "ツリー (自動)",
+        "normal(manual)": "通常 (手動)",
+        "tree(manual)": "ツリー (手動)"
+      }
+    }
+  }
+}

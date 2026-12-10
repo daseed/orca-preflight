@@ -165,5 +165,17 @@
         "reason": "At UHQ quality, ironing makes large flat top surfaces much smoother."
       }
     }
+  },
+  "settings": {
+    "enable_support": "Enable support",
+    "support_type": "Support type",
+    "brim_type": "Brim type",
+    "brim_width": "Brim width",
+    "ironing_type": "Ironing type",
+    "fan_max_speed": "Fan speed (max fan speed threshold)",
+    "layer_height": "Layer height",
+    "outer_wall_speed": "Outer wall (speed)",
+    "inner_wall_speed": "Inner wall (speed)",
+    "outer_wall_acceleration": "Outer wall (acceleration)"
   }
 }

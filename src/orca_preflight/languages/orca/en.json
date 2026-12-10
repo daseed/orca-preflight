@@ -1,0 +1,87 @@
+{
+  "source": "OrcaSlicer v2.5.3",
+  "settings": {
+    "brim_type": {
+      "label": "Brim type",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto_brim": "Auto",
+        "brim_ears": "Mouse ear",
+        "painted": "Painted",
+        "outer_only": "Outer brim only",
+        "inner_only": "Inner brim only",
+        "outer_and_inner": "Outer and inner brim",
+        "no_brim": "No-brim",
+        "leading_edge_only": "Leading edge only"
+      }
+    },
+    "brim_width": {
+      "label": "Brim width",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "enable_support": {
+      "label": "Enable support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Yes"
+      }
+    },
+    "fan_max_speed": {
+      "label": "Fan speed",
+      "qualifier": "Max fan speed threshold",
+      "unit": "%",
+      "values": {}
+    },
+    "inner_wall_speed": {
+      "label": "Inner wall",
+      "qualifier": "Speed",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_type": {
+      "label": "Ironing type",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "no ironing": "No ironing",
+        "top": "All top surfaces",
+        "topmost": "Topmost surface only",
+        "solid": "All solid layers"
+      }
+    },
+    "layer_height": {
+      "label": "Layer height",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "outer_wall_acceleration": {
+      "label": "Outer wall",
+      "qualifier": "Acceleration",
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "outer_wall_speed": {
+      "label": "Outer wall",
+      "qualifier": "Speed",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_type": {
+      "label": "Type",
+      "qualifier": "Support",
+      "unit": null,
+      "values": {
+        "normal(auto)": "Normal (auto)",
+        "tree(auto)": "Tree (auto)",
+        "normal(manual)": "Normal (manual)",
+        "tree(manual)": "Tree (manual)"
+      }
+    }
+  }
+}
