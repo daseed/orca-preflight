@@ -49,7 +49,7 @@ class PreflightTab(orca.pages.PagesPluginCapabilityBase):
 
     def _ctl(self) -> Controller:
         if self._controller is None:   # créé au premier message, sur le thread UI (app_info y est permis)
-            self._controller = Controller(orca, self.post_message, lambda fn: _run_async(fn), _lang())
+            self._controller = Controller(orca, self.post_message, lambda fn: _run_async(fn), _lang)
         return self._controller
 
     def get_name(self):

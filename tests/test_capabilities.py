@@ -55,3 +55,16 @@ def test_plugin_registers_only_the_tab_with_threading(fake):
     # une commande script « Preflight » en plus apparaissait en double (recette 2026-12-10).
     PreflightPlugin().register_capabilities()
     assert fake.registered == [PreflightTab] and fake.permissions == {"threading": True}
+
+
+def test_language_follows_live_switch(x1c):
+    # Orca 2.5.3 change de langue sans redémarrer (load_language initial=0) : la page se réinitialise,
+    # le plugin doit relire la langue à ce moment-là (recette 2026-12-10).
+    tab = PreflightTab()
+    tab.on_message('{"cmd":"init"}')
+    assert tab.posted[-1]["lang"] == "fr"
+    x1c.language = "en_US"
+    tab.on_message('{"cmd":"init"}')
+    assert tab.posted[-1]["lang"] == "en" and tab.posted[-1]["ui"]["tab_rules"] == "Rules"
+    tab.on_message('{"cmd":"analyze","level":"hq"}')
+    assert all("é" not in f["title"] for f in tab.posted[-1]["findings"])

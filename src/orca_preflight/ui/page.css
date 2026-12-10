@@ -29,7 +29,11 @@ select, input[type=number] {
 .banner, .status { border: 1px solid var(--sev-advised); border-radius: 4px; padding: 6px 10px; margin: 8px 0; }
 .status.error { border-color: var(--sev-blocking); }
 .group h3 { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin: 14px 0 6px; display: flex; align-items: center; gap: 6px; }
-.group summary { cursor: pointer; }
+.group summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+.group summary::-webkit-details-marker { display: none; }
+.group summary::before { content: "▸"; color: var(--orca-muted, GrayText); }
+.group[open] summary::before { content: "▾"; }
+.group summary h3 { margin: 0; }
 .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .sev-blocking .dot { background: var(--sev-blocking); }
 .sev-advised .dot { background: var(--sev-advised); }

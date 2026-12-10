@@ -25,11 +25,13 @@ def _label(d: dict, lang: str, default: str) -> str:
 
 class Controller:
     def __init__(self, orca_mod, post: Callable[[dict], None], run_async: Callable[[Callable[[], None]], None],
-                 lang: str):
+                 lang: str | Callable[[], str]):
         self.orca = orca_mod
         self.post = post
         self.run_async = run_async
-        self.lang = lang
+        # str fixe, ou fonction relue à chaque init de la page : Orca 2.5.3 change de langue sans redémarrer
+        self._lang_source = lang if callable(lang) else None
+        self.lang = lang() if callable(lang) else lang
         self.prefs = Prefs(orca_mod.host.plugin.storage())
         self.ruleset = load_ruleset(self.prefs.overlay())
         self._lock = threading.Lock()
@@ -70,6 +72,8 @@ class Controller:
 
     # ------------------------------------------------------------------ vérification
     def _cmd_init(self, msg: dict) -> None:
+        if self._lang_source is not None:
+            self.lang = self._lang_source()
         profiles = [{"id": p.id, "label": _label(p.label, self.lang, p.id)}
                     for p in sorted(self.ruleset.profiles.values(), key=lambda p: (p.id != "default", p.id))]
         profiles.append({"id": MODEL, "label": i18n.t(self.lang, "model_profile")})
