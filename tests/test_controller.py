@@ -122,7 +122,8 @@ def test_rules_save_invalid_reports_cells(ctl):
     c, posted = ctl
     c.handle({"cmd": "rules_save", "profile_id": "petg",
               "changes": {"fan_max_speed": {"levels": {"hq": {"min": 90, "max": 20}}}}})
-    assert posted[-1]["cmd"] == "rules_error" and "petg/fan_max_speed/hq" in posted[-1]["errors"]
+    assert posted[-1]["cmd"] == "rules_error"
+    assert posted[-1]["errors"] == {"petg/fan_max_speed/hq": "min supérieur à max"}
     assert Prefs(orca.host.plugin.storage()).overlay() == {}
 
 

@@ -78,7 +78,7 @@ class Controller:
                     for p in sorted(self.ruleset.profiles.values(), key=lambda p: (p.id != "default", p.id))]
         profiles.append({"id": MODEL, "label": i18n.t(self.lang, "model_profile")})
         self.post({"cmd": "state", "lang": self.lang, "level": self.prefs.level().value,
-                   "ui": dict(i18n.UI_TEXT.get(self.lang, i18n.UI_TEXT["en"])), "profiles": profiles})
+                   "ui": i18n.ui(self.lang), "profiles": profiles})
 
     def _cmd_set_level(self, msg: dict) -> None:
         self.prefs.set_level(Level(msg["level"]))
@@ -205,7 +205,7 @@ class Controller:
             slot[rid] = deep_merge(slot.get(rid, {}), change if isinstance(change, dict) else {})
         errors = self._store(overlay)
         if errors:
-            self.post({"cmd": "rules_error", "errors": errors})
+            self.post({"cmd": "rules_error", "errors": i18n.validation(self.lang, errors)})
             return
         self.post({"cmd": "rules_saved"})
         self._post_rules(pid)

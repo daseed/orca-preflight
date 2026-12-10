@@ -270,7 +270,8 @@ def base_rule(profile_id: str, rule_id: str) -> Rule:
 
 
 def validate_overlay(overlay: dict, ruleset: RuleSet) -> dict[str, str]:
-    """Erreurs par cellule ("profil/règle/niveau", ".../severity", ".../levels") ; dict vide si valide.
+    """Codes d'erreur par cellule ("profil/règle/niveau", ".../severity", ".../levels") ; dict vide si valide.
+    Les codes se traduisent par la section « validation » des fichiers de langue (i18n.validation).
     Les bornes sont contrôlées après fusion avec les valeurs de `ruleset`."""
     errors: dict[str, str] = {}
     overlay = _as_dict(overlay)
@@ -291,26 +292,26 @@ def validate_overlay(overlay: dict, ruleset: RuleSet) -> dict[str, str]:
 
 def _validate_rule_overlay(prefix: str, rule: Rule, rov: dict, errors: dict[str, str], model: bool = False) -> None:
     if "severity" in rov and rov["severity"] not in {s.value for s in Severity}:
-        errors[f"{prefix}/severity"] = "gravité inconnue"
+        errors[f"{prefix}/severity"] = "unknown_severity"
     if "enabled" in rov and not isinstance(rov["enabled"], bool):
-        errors[f"{prefix}/enabled"] = "valeur booléenne attendue"
+        errors[f"{prefix}/enabled"] = "bool_expected"
     if "levels" in rov and (model or not isinstance(rov["levels"], dict)):
-        errors[f"{prefix}/levels"] = "niveaux non modifiables ici" if model else "format de niveaux invalide"
+        errors[f"{prefix}/levels"] = "levels_locked" if model else "levels_format"
     else:
         for lv, b in (rov.get("levels") or {}).items():
             cell = f"{prefix}/{lv}"
             if lv not in LEVEL_IDS or not isinstance(b, dict):
-                errors[cell] = "niveau inconnu"
+                errors[cell] = "unknown_level"
                 continue
             merged = {**rule.levels.get(lv, {}), **b}
             lo, hi = merged.get("min"), merged.get("max")
             for v in (lo, hi):
                 if v is not None and (not _is_num(v) or v < 0):
-                    errors[cell] = "valeur positive attendue"
+                    errors[cell] = "positive_expected"
             if cell not in errors and rule.kind == "nozzle_ratio" and any(v is not None and v > 1 for v in (lo, hi)):
-                errors[cell] = "fraction du diamètre de buse attendue (≤ 1)"
+                errors[cell] = "nozzle_fraction"
             if cell not in errors and lo is not None and hi is not None and lo > hi:
-                errors[cell] = "min supérieur à max"
+                errors[cell] = "min_gt_max"
     for k, v in _as_dict(rov.get("params")).items():
         if not _is_num(v) or v < 0:
-            errors[f"{prefix}/params/{k}"] = "valeur positive attendue"
+            errors[f"{prefix}/params/{k}"] = "positive_expected"

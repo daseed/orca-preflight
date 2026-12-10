@@ -17,7 +17,7 @@ def test_page_is_self_contained():
 def test_no_hard_coded_ui_text_in_js():
     js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
     for lang in ("fr", "en"):
-        for key, text in i18n.UI_TEXT[lang].items():
+        for key, text in i18n.ui(lang).items():
             literal = text.split("{")[0].strip()
             if not literal or re.fullmatch(r"[a-z_]+", literal):   # "min"/"max" sont aussi des clés du protocole
                 continue
