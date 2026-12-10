@@ -1,0 +1,193 @@
+"""Exécuteur d'auto-test, joué contre le faux orca (pompe et threads simulés)."""
+from __future__ import annotations
+
+import json
+import sys
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+import orca
+import pytest
+from orca_preflight import selftest
+from orca_preflight.controller import Controller
+from orca_preflight.selftest.runner import Runner
+from orca_preflight.selftest.scenario import load_scenario
+from orca_preflight.types import JSONObject
+
+PROCESS = "0.20mm Standard @BBL X1C"
+
+
+class FakePump:
+    def __init__(self) -> None:
+        self.tick: Callable[[], None] | None = None
+        self.stopped = False
+
+    def start(self, tick: Callable[[], None]) -> None:
+        self.tick = tick
+
+    def stop(self) -> None:
+        self.stopped = True
+
+
+class Clock:
+    def __init__(self) -> None:
+        self.t = 0.0
+
+    def __call__(self) -> float:
+        return self.t
+
+
+def _sync(fn: Callable[[], None]) -> None:
+    fn()
+
+
+def _scenario(**case: Any) -> Any:
+    c: dict[str, Any] = {"id": "B1", "level": "standard", "set": {"process": {"wall_loops": "1"}},
+                         "expect": {"present": [{"rule_id": "wall_loops", "changes": {"wall_loops": ["1", "2"]}}]},
+                         "apply": ["wall_loops"], "expect_written": {"process": {"wall_loops": "2"}}}
+    c.update(case)
+    return load_scenario({"model": "test-models/7_bloc_coques.stl", "presets": {"process": PROCESS},
+                          "cases": [c], "manual": ["F1 : libellés"]})
+
+
+Post = Callable[[JSONObject], None]
+MakeCtl = Callable[[Post], Controller]
+
+
+def _real(post: Post) -> Controller:
+    return Controller(orca, post, _sync, "fr")
+
+
+def _mute(post: Post) -> Controller:
+    return _Mute(orca, post, _sync, "fr")
+
+
+def _run(tmp_path: Path, scenario: Any, make_controller: MakeCtl = _real,
+         max_ticks: int = 200) -> tuple[JSONObject, FakePump, Clock]:
+    pump, clock = FakePump(), Clock()
+    mk = make_controller
+    r = Runner(orca, scenario, tmp_path, pump, mk, step_timeout_s=20, clock=clock, spawn=_sync)
+    r.start()
+    assert pump.tick is not None
+    for _ in range(max_ticks):
+        if (tmp_path / "result.json").exists():
+            break
+        clock.t += 0.2
+        pump.tick()
+    return json.loads((tmp_path / "result.json").read_text()), pump, clock
+
+
+def _status(res: JSONObject, cid: str) -> str:
+    return next(o["status"] for o in res["outcomes"] if o["case_id"] == cid)
+
+
+def test_case_ok_end_to_end(x1c: orca.State, tmp_path: Path):
+    res, _, _ = _run(tmp_path, _scenario())
+    assert res["outcomes"] == [{"case_id": "B1", "model": "7_bloc_coques", "status": "OK", "messages": []}]
+    assert res["manual"] == ["F1 : libellés"]
+    assert [w for w in x1c.writes if w[1] == "wall_loops"] == [
+        ("process", "wall_loops", "1"),    # réglage du cas
+        ("process", "wall_loops", "2"),    # Appliquer
+        ("process", "wall_loops", "2")]    # remise en état (valeur d'origine)
+
+
+def test_values_restored_after_case(x1c: orca.State, tmp_path: Path):
+    _run(tmp_path, _scenario(apply=[], expect_written={}))
+    assert x1c.selected_process().config_value("wall_loops") == "2"    # valeur d'origine du preset
+    assert ("process", "wall_loops", "1") in x1c.writes
+
+
+def test_missing_preset_marks_all_check(x1c: orca.State, tmp_path: Path):
+    sc = load_scenario({"model": "m.stl", "presets": {"process": "Inconnu"},
+                        "cases": [{"id": "A1", "level": "hq"}, {"id": "A2", "level": "hq"}]})
+    res, _, _ = _run(tmp_path, sc)
+    assert [o["status"] for o in res["outcomes"]] == ["À VÉRIFIER", "À VÉRIFIER"]
+    assert "Inconnu" in res["outcomes"][0]["messages"][0]
+
+
+def test_restore_failure_marks_following_check(x1c: orca.State, tmp_path: Path):
+    sc = load_scenario({"model": "m.stl", "cases": [
+        {"id": "C1", "level": "standard", "set": {"process": {"wall_loops": "1"}}},
+        {"id": "C2", "level": "standard"}]})
+    pump, clock = FakePump(), Clock()
+    holder: list[Runner] = []
+
+    def spawn(fn: Callable[[], None]) -> None:
+        if holder[0].current_case == "C1" and holder[0].restoring:   # la remise en état de C1 échoue
+            x1c.fail_commit_for.add("process")
+        fn()
+
+    r = Runner(orca, sc, tmp_path, pump, _real, clock=clock, spawn=spawn)
+    holder.append(r)
+    r.start()
+    assert pump.tick is not None
+    for _ in range(200):
+        if (tmp_path / "result.json").exists():
+            break
+        clock.t += 0.2
+        pump.tick()
+    res = json.loads((tmp_path / "result.json").read_text())
+    assert _status(res, "C2") == "À VÉRIFIER"
+    assert "remise en état" in res["outcomes"][1]["messages"][0]
+
+
+class _Mute(Controller):
+    def handle(self, msg: JSONObject) -> None:   # ne répond jamais
+        return None
+
+
+def test_step_timeout_marks_check(x1c: orca.State, tmp_path: Path):
+    res, _, clock = _run(tmp_path, _scenario(apply=[], expect_written={}),
+                         make_controller=_mute)
+    assert _status(res, "B1") == "À VÉRIFIER"
+    assert "analyse" in res["outcomes"][0]["messages"][0]
+    assert clock.t >= 20
+
+
+def test_needs_empty_marks_check(x1c: orca.State, tmp_path: Path):
+    res, _, _ = _run(tmp_path, _scenario(needs=["curr_bed_type"], apply=[], expect_written={}))
+    assert _status(res, "B1") == "À VÉRIFIER" and "curr_bed_type" in res["outcomes"][0]["messages"][0]
+
+
+def test_result_written_last_and_heartbeat_touched(x1c: orca.State, tmp_path: Path):
+    res, pump, _ = _run(tmp_path, _scenario())
+    assert (tmp_path / "heartbeat").exists()
+    assert pump.stopped
+    assert set(res) == {"outcomes", "manual"}
+
+
+def test_no_scenario_no_start(fake: orca.State, tmp_path: Path):
+    plugin_file = tmp_path / "data" / "orca_plugins" / "orca-preflight" / "x" / "orca_preflight" / "selftest" / "__init__.py"
+    plugin_file.parent.mkdir(parents=True)
+    assert selftest.scenario_dir(str(plugin_file)) == tmp_path / "data" / "preflight_selftest"
+    assert selftest.maybe_start(orca, module_file=str(plugin_file)) is None
+    assert fake.windows == []
+
+
+def test_scenario_dir_outside_orca_is_none(tmp_path: Path):
+    assert selftest.scenario_dir(str(tmp_path / "a" / "b.py")) is None
+
+
+def test_lifecycle_without_selftest_module_is_noop(fake: orca.State, monkeypatch: pytest.MonkeyPatch):
+    from orca_preflight.capabilities import PreflightTab
+    monkeypatch.setitem(sys.modules, "orca_preflight.selftest", None)   # wheel publié : module absent
+    tab = PreflightTab()
+    tab.on_lifecycle_event(orca.LifecycleEvent.ObjectAdded)
+    assert fake.windows == []
+
+
+def test_lifecycle_starts_selftest_once(fake: orca.State, monkeypatch: pytest.MonkeyPatch):
+    from orca_preflight.capabilities import PreflightTab
+    calls: list[object] = []
+
+    def fake_start(orca_mod: object) -> None:
+        calls.append(orca_mod)
+
+    monkeypatch.setattr(selftest, "maybe_start", fake_start)
+    tab = PreflightTab()
+    tab.on_lifecycle_event(orca.LifecycleEvent.ObjectAdded)
+    tab.on_lifecycle_event(orca.LifecycleEvent.ProjectOpened)
+    tab.on_lifecycle_event(orca.LifecycleEvent.PresetSelected)
+    assert len(calls) == 1
+

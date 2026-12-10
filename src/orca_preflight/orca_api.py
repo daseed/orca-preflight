@@ -5,7 +5,7 @@ de types contrôle qu'il en respecte la forme. Les tests le remplacent par tests
 Toutes les valeurs de config sont des chaînes sérialisées (`opt_serialize`)."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:   # numpy peut manquer dans Orca : il n'est importé que pour le typage
@@ -56,11 +56,12 @@ class PresetTransaction(Protocol):
 
 
 class ProcessEditor(Protocol):
-    def begin_update(self) -> PresetTransaction: ...
+    """Aussi l'éditeur imprimante. `preset_name` sélectionne d'abord ce preset (ValueError s'il est inconnu)."""
+    def begin_update(self, preset_name: str = "") -> PresetTransaction: ...
 
 
 class FilamentEditor(Protocol):
-    def begin_update(self, *, slot_number: int) -> PresetTransaction: ...
+    def begin_update(self, slot_number: int, preset_name: str = "") -> PresetTransaction: ...
 
 
 class PresetEditors(Protocol):
@@ -68,6 +69,8 @@ class PresetEditors(Protocol):
     def process(self) -> ProcessEditor: ...
     @property
     def filament(self) -> FilamentEditor: ...
+    @property
+    def printer(self) -> ProcessEditor: ...
 
 
 class TriangleMesh(Protocol):
@@ -111,6 +114,15 @@ class Model(Protocol):
     def objects(self) -> Sequence[ModelObject]: ...
 
 
+class UiWindow(Protocol):
+    def close(self) -> None: ...
+
+
+class Ui(Protocol):
+    def create_window(self, html: str, title: str = ..., width: int = ..., height: int = ...,
+                      on_message: Callable[[str], None] | None = ...) -> UiWindow: ...
+
+
 class PluginHost(Protocol):
     def storage(self) -> str: ...
 
@@ -120,6 +132,8 @@ class Host(Protocol):
     def preset(self) -> PresetEditors: ...
     @property
     def plugin(self) -> PluginHost: ...
+    @property
+    def ui(self) -> Ui: ...
     def preset_bundle(self) -> PresetBundle: ...
     def model(self) -> Model: ...
 

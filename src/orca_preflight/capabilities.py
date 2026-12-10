@@ -22,6 +22,21 @@ STALE_EVENTS = {"PresetSelected", "PresetSaved", "NewProject", "ProjectOpened", 
                 "ObjectAdded", "ObjectDeleted", "ObjectChanged", "ObjectTransformed"}
 
 
+# Le modèle vient d'être chargé : l'auto-test (wheel de test seulement) peut démarrer.
+SELFTEST_EVENTS = {"ObjectAdded", "ProjectOpened"}
+
+
+def _maybe_selftest() -> None:
+    try:
+        from . import selftest   # absent du wheel publié
+    except ImportError:
+        return
+    try:
+        selftest.maybe_start(orca)
+    except Exception as exc:   # jamais d'exception vers Orca
+        print(f"[preflight-selftest] démarrage : {exc!r}", file=sys.stderr, flush=True)
+
+
 def _run_async(fn: Callable[[], None]) -> None:
     threading.Thread(target=fn, name="orca-preflight", daemon=True).start()
 
@@ -48,6 +63,7 @@ class PreflightTab(orca.pages.PagesPluginCapabilityBase):
     def __init__(self) -> None:
         super().__init__()
         self._controller: Controller | None = None
+        self._selftest_tried = False
 
     def _ctl(self) -> Controller:
         if self._controller is None:   # créé au premier message, sur le thread UI (app_info y est permis)
@@ -70,6 +86,9 @@ class PreflightTab(orca.pages.PagesPluginCapabilityBase):
             print(f"[preflight] on_message : {exc!r}", file=sys.stderr, flush=True)
 
     def on_lifecycle_event(self, event: object, ctx: object = None) -> None:
-
-        if self._controller is not None and getattr(event, "name", str(event)) in STALE_EVENTS:
+        name = getattr(event, "name", str(event))
+        if name in SELFTEST_EVENTS and not self._selftest_tried:
+            self._selftest_tried = True
+            _maybe_selftest()
+        if self._controller is not None and name in STALE_EVENTS:
             self._controller.mark_stale()

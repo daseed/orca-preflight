@@ -1,0 +1,318 @@
+"""Exécuteur d'un scénario dans Orca : pilote le vrai `Controller`, comme la page, et juge chaque cas.
+
+Le script est un générateur qui tourne sur le thread UI (lectures du modèle et des presets) et qui « cède » :
+- `Work(fn)` : `fn` part sur un worker (transactions : `filament.begin_update` est refusé sur le thread UI) ;
+- `Until(pred, label)` : attendre qu'une réponse du contrôleur arrive.
+Chaque tick de la pompe le fait avancer. Une étape qui dépasse `step_timeout_s` reçoit `StepTimeout`."""
+from __future__ import annotations
+
+import json
+import sys
+import threading
+import time
+import traceback
+from collections.abc import Callable, Generator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from ..controller import Controller
+from ..types import JSONObject
+from .scenario import Case, Scenario, Target
+from .verdict import Outcome, Status, check, judge_apply, judge_findings, merge
+
+if TYPE_CHECKING:
+    from ..orca_api import OrcaModule
+    from .pump import Pump
+
+
+def log(msg: str) -> None:
+    print(f"[preflight-selftest] {msg}", file=sys.stderr, flush=True)
+
+
+class StepTimeout(Exception):
+    pass
+
+
+@dataclass
+class Work:
+    fn: Callable[[], object]
+    label: str
+
+
+@dataclass
+class Until:
+    pred: Callable[[], JSONObject | None]
+    label: str
+
+
+type Step = Work | Until
+type Script = Generator[Step, Any, None]
+
+
+def _spawn_thread(fn: Callable[[], None]) -> None:
+    threading.Thread(target=fn, name="orca-preflight-selftest", daemon=True).start()
+
+
+class Runner:
+    def __init__(self, orca_mod: OrcaModule, scenario: Scenario, out_dir: Path, pump: Pump,
+                 make_controller: Callable[[Callable[[JSONObject], None]], Controller], step_timeout_s: float = 20,
+                 clock: Callable[[], float] = time.monotonic, spawn: Callable[[Callable[[], None]], None] = _spawn_thread):
+        self.orca = orca_mod
+        self.scenario = scenario
+        self.model = Path(scenario.model).stem
+        self.out_dir = out_dir
+        self.pump = pump
+        self.make_controller = make_controller
+        self.step_timeout_s = step_timeout_s
+        self.clock = clock
+        self.spawn = spawn
+        self.outcomes: list[Outcome] = []
+        self.current_case: str | None = None
+        self.restoring = False
+        self._posted: list[JSONObject] = []
+        self._lock = threading.Lock()
+        self._script: Script | None = None
+        self._step: Step | None = None
+        self._step_t0 = 0.0
+        self._work: tuple[bool, object] | None = None   # (réussi, valeur ou exception)
+        self._step_id = 0   # un worker en retard (étape expirée) ne doit pas répondre à l'étape suivante
+        self._done = False
+        self.ctl: Controller | None = None
+
+    # ------------------------------------------------------------------ cycle
+    def start(self) -> None:
+        """Thread UI, dans l'événement de démarrage : `storage()` n'y est permis que là (contexte plugin)."""
+        self.ctl = self.make_controller(self._post)
+        self._script = self._main()
+        self._advance(None)
+        self.pump.start(self.tick)
+
+    def tick(self) -> None:
+        if self._done:
+            return
+        try:
+            self._touch("heartbeat")
+            step = self._step
+            if isinstance(step, Work):
+                with self._lock:
+                    work, self._work = self._work, None
+                if work is not None:
+                    ok, value = work
+                    if ok:
+                        self._advance(value)
+                    else:
+                        self._throw(value if isinstance(value, BaseException) else RuntimeError(str(value)))
+                    return
+            elif isinstance(step, Until):
+                got = step.pred()
+                if got is not None:
+                    self._advance(got)
+                    return
+            if step is not None and self.clock() - self._step_t0 > self.step_timeout_s:
+                self._throw(StepTimeout(step.label))
+        except Exception as exc:   # jamais d'exception vers Orca
+            log("erreur de l'exécuteur : " + "".join(traceback.format_exception(exc)))
+            self._abort(f"erreur de l'exécuteur : {exc!r}")
+
+    def _advance(self, value: object) -> None:
+        self._resume(lambda s: s.send(value))
+
+    def _throw(self, exc: BaseException) -> None:
+        self._resume(lambda s: s.throw(exc))
+
+    def _resume(self, go: Callable[[Script], Step]) -> None:
+        assert self._script is not None
+        try:
+            step = go(self._script)
+        except StopIteration:
+            self._finish()
+            return
+        self._step, self._step_t0 = step, self.clock()
+        self._step_id += 1
+        with self._lock:
+            self._work = None
+        if isinstance(step, Work):
+            fn, sid = step.fn, self._step_id
+
+            def job() -> None:
+                try:
+                    res: tuple[bool, object] = (True, fn())
+                except Exception as exc:
+                    res = (False, exc)
+                with self._lock:
+                    if sid == self._step_id:
+                        self._work = res
+            self.spawn(job)
+            if self._work is not None:   # worker synchrone (tests) : résultat déjà là
+                self.tick()
+
+    def _abort(self, why: str) -> None:
+        done = {o.case_id for o in self.outcomes}
+        for c in self.scenario.cases:
+            if c.id not in done:
+                self.outcomes.append(check(c.id, self.model, why, self._how(c)))
+        self._finish()
+
+    def _finish(self) -> None:
+        if self._done:
+            return
+        self._done = True
+        self.pump.stop()
+        result = {"outcomes": [{"case_id": o.case_id, "model": o.model, "status": o.status.value,
+                                "messages": o.messages} for o in self.outcomes],
+                  "manual": self.scenario.manual}
+        tmp = self.out_dir / "result.json.tmp"
+        tmp.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(self.out_dir / "result.json")   # écrit en dernier, d'un coup
+        log(f"terminé : {len(self.outcomes)} cas")
+
+    def _touch(self, name: str) -> None:
+        (self.out_dir / name).write_text(str(time.time()))
+
+    def _post(self, msg: JSONObject) -> None:
+        with self._lock:
+            self._posted.append(msg)
+
+    def _reply(self, cmds: set[str]) -> Callable[[], JSONObject | None]:
+        def pred() -> JSONObject | None:
+            with self._lock:
+                for i, m in enumerate(self._posted):
+                    if m.get("cmd") in cmds:
+                        del self._posted[: i + 1]
+                        return m
+            return None
+        return pred
+
+    # ------------------------------------------------------------------ accès Orca
+    def _read(self, target: Target, key: str) -> str | None:
+        b = self.orca.host.preset_bundle()
+        if target == "process":
+            return b.current_process_preset().config_value(key)
+        if target == "printer":
+            return b.current_printer_preset().config_value(key)
+        slot = int(target.removeprefix("filament"))
+        presets = b.current_filament_presets()
+        p = presets[slot - 1] if slot <= len(presets) else None
+        return p.config_value(key) if p is not None else None
+
+    def _write(self, values: dict[Target, dict[str, str]]) -> None:
+        """Worker. Une transaction par cible."""
+        editors = self.orca.host.preset
+        for target, kv in values.items():
+            if not kv:
+                continue
+            if target == "process":
+                tx = editors.process.begin_update()
+            elif target == "printer":
+                tx = editors.printer.begin_update()
+            else:
+                tx = editors.filament.begin_update(slot_number=int(target.removeprefix("filament")))
+            for k, v in kv.items():
+                tx.set(k, v)
+            tx.commit()
+
+    def _select_presets(self) -> None:
+        """Worker, avant toute modification : la sélection n'ouvre alors aucun dialogue."""
+        p, editors = self.scenario.presets, self.orca.host.preset
+        if p.printer:
+            editors.printer.begin_update(preset_name=p.printer).commit()
+        if p.process:
+            editors.process.begin_update(preset_name=p.process).commit()
+        for slot, name in enumerate(p.filaments, start=1):
+            editors.filament.begin_update(slot_number=slot, preset_name=name).commit()
+
+    def _mismatch(self, values: dict[Target, dict[str, str | None]]) -> list[str]:
+        return [f"{t}.{k} = {got!r} au lieu de {v!r}" for t, kv in values.items() for k, v in kv.items()
+                if (got := self._read(t, k)) != v]
+
+    # ------------------------------------------------------------------ script
+    def _how(self, c: Case) -> str:
+        sets = ", ".join(f"{t}.{k} = {v}" for t, kv in c.set.items() for k, v in kv.items()) or "rien"
+        return (f"ouvrir {Path(self.scenario.model).name}, régler {sets}, puis Preflight › Vérifier au niveau "
+                f"{c.level.value} › Analyser")
+
+    def _main(self) -> Script:
+        if self.scenario.presets.printer or self.scenario.presets.process or self.scenario.presets.filaments:
+            try:
+                yield Work(self._select_presets, "sélection des presets")
+            except Exception as exc:
+                p = self.scenario.presets
+                names = ", ".join(n for n in [p.printer, p.process, *p.filaments] if n)
+                for c in self.scenario.cases:
+                    self.outcomes.append(check(c.id, self.model, f"preset absent ou non sélectionnable ({names}) : "
+                                               f"{exc}", "vérifier que ces presets existent, ou adapter le scénario"))
+                return
+        keys: dict[Target, set[str]] = {}
+        for c in self.scenario.cases:
+            for t, kv in [*c.set.items(), *c.expect_written.items()]:
+                keys.setdefault(t, set()).update(kv)
+        originals: dict[Target, dict[str, str | None]] = {t: {k: self._read(t, k) for k in ks}
+                                                         for t, ks in keys.items()}
+        broken: str | None = None
+        for c in self.scenario.cases:
+            self.current_case = c.id
+            if broken:
+                self.outcomes.append(check(c.id, self.model, broken, self._how(c)))
+                continue
+            try:
+                out = yield from self._case(c)
+            except StepTimeout as exc:
+                out = check(c.id, self.model, f"étape « {exc} » sans réponse en {self.step_timeout_s:.0f} s",
+                            self._how(c))
+            except Exception as exc:
+                log(f"{c.id} : " + "".join(traceback.format_exception(exc)))
+                out = check(c.id, self.model, f"erreur venue d'Orca : {exc!r}", self._how(c))
+            self.outcomes.append(out)
+            broken = yield from self._restore(c, originals)
+        self.current_case = None
+
+    def _restore(self, c: Case, originals: dict[Target, dict[str, str | None]]) -> Generator[Step, Any, str | None]:
+        touched = {t: {k: v for k, v in originals.get(t, {}).items()
+                       if k in c.set.get(t, {}) or k in c.expect_written.get(t, {})} for t in originals}
+        writable = {t: {k: v for k, v in kv.items() if v is not None} for t, kv in touched.items()}
+        self.restoring = True
+        try:
+            yield Work(lambda: self._write(writable), "remise en état")
+            bad = self._mismatch(touched)
+            return f"remise en état ratée après {c.id} : {'; '.join(bad)}" if bad else None
+        except Exception as exc:
+            return f"remise en état ratée après {c.id} : {exc!r}"
+        finally:
+            self.restoring = False
+
+    def _case(self, c: Case) -> Generator[Step, Any, Outcome]:
+        assert self.ctl is not None
+        if c.set:
+            yield Work(lambda: self._write(c.set), "écriture des réglages")
+            bad = self._mismatch({t: dict(kv) for t, kv in c.set.items()})
+            if bad:
+                return check(c.id, self.model, f"réglage relu différent après écriture : {'; '.join(bad)}",
+                             self._how(c))
+        b = self.orca.host.preset_bundle()
+        empty = [k for k in c.needs if not b.full_config_value(k)]
+        if empty:
+            return check(c.id, self.model, f"information absente du projet : {', '.join(empty)} (règle ignorée)",
+                         self._how(c))
+        self.ctl.handle({"cmd": "analyze", "level": c.level.value})
+        msg = yield Until(self._reply({"analysis", "error", "stale"}), "analyse")
+        if msg.get("cmd") != "analysis":
+            return check(c.id, self.model, f"le contrôleur a répondu « {msg.get('cmd')} » "
+                                            f"{msg.get('message') or ''}".strip(), self._how(c))
+        analysis = self.ctl.last_analysis()
+        if analysis is None or analysis.id != msg.get("id"):
+            return check(c.id, self.model, "analyse introuvable après la réponse du contrôleur", self._how(c))
+        out = judge_findings(c, self.model, analysis)
+        if not c.apply:
+            return out
+        ids = [f.id for f in analysis.findings if f.rule_id in c.apply and f.corrections]
+        if len(ids) < len(c.apply):
+            return merge(out, Outcome(c.id, self.model, Status.FAIL,
+                                      ["constat à appliquer absent ou sans correction automatique"]))
+        self.ctl.handle({"cmd": "apply", "analysis_id": analysis.id, "finding_ids": ids})
+        res = yield Until(self._reply({"apply_result", "error", "stale"}), "application")
+        if res.get("cmd") != "apply_result":
+            return merge(out, check(c.id, self.model, f"application : le contrôleur a répondu « {res.get('cmd')} »",
+                                    self._how(c) + ", cocher le constat › Appliquer"))
+        written = {t: {k: self._read(t, k) for k in kv} for t, kv in c.expect_written.items()}
+        return merge(out, judge_apply(c, self.model, res, written))

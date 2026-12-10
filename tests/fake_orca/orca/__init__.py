@@ -236,8 +236,21 @@ ENUMS = {
 }
 
 
+def _select(collection: str, preset_name: str) -> Preset | None:
+    """Comme Orca : `preset_name` sélectionne d'abord ce preset (ValueError s'il est introuvable)."""
+    if not preset_name:
+        return None
+    p = next((q for q in state.collections[collection] if q.name == preset_name), None)
+    if p is None:
+        raise ValueError(f"unknown preset {preset_name!r}")
+    return p
+
+
 class _ProcessEditor:
     def begin_update(self, preset_name: str = "") -> PresetTransaction:
+        p = _select("prints", preset_name)
+        if p is not None:
+            state.process = p
         return PresetTransaction(state.selected_process(), "process", [])
 
 
@@ -246,6 +259,9 @@ class _FilamentEditor:
         slot = slot_number
         if slot < 1 or slot > len(state.filaments):
             raise IndexError("filament slot out of range")
+        chosen = _select("filaments", preset_name)
+        if chosen is not None:
+            state.filaments[slot - 1] = chosen
         p = state.filaments[slot - 1]
         if p is None:
             raise IndexError("filament slot out of range")
@@ -261,7 +277,10 @@ class _FilamentEditor:
 
 class _PrinterEditor:
     def begin_update(self, preset_name: str = "") -> PresetTransaction:
-        raise ValueError("printer edits are not used by Preflight")
+        p = _select("printers", preset_name)
+        if p is not None:
+            state.printer = p
+        return PresetTransaction(state.selected_printer(), "printer", [])
 
 
 # --------------------------------------------------------------------------- modèle
