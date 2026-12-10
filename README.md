@@ -96,6 +96,15 @@ uv run --python 3.12 --with-requirements requirements-dev.txt python scripts/pag
 | `src/orca_preflight/rules/` | rules as JSON (schema: `rules/schema.json`) |
 | `src/orca_preflight/languages/` | texts, one file per language; `orca/` is generated from Orca |
 
+### Self-test in Orca (macOS)
+
+`uv run --python 3.12 python scripts/orca_selftest.py [scenario.json …]` plays the scenarios of
+`tests/orca_selftest/scenarios/` in the real OrcaSlicer 2.5.3, on a throwaway copy of your Orca data folder (your
+presets and settings are never touched). Close OrcaSlicer first. Each case is **OK**, **FAIL** (ÉCHEC) or
+**TO CHECK** (À VÉRIFIER: the test could not conclude, look in Orca), plus the manual checks; the report goes to
+a temporary folder. Exit code: 0 all OK, 1 a failure, 2 only items to check, 3 Orca already open. The test code
+(`src/orca_preflight/selftest/`) is excluded from the released wheel.
+
 ## Contributing rules
 
 Check profiles are JSON files in `src/orca_preflight/rules/data/filaments/`:
