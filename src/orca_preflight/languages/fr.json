@@ -67,5 +67,103 @@
     "positive_expected": "valeur positive attendue",
     "nozzle_fraction": "fraction du diamètre de buse attendue (≤ 1)",
     "min_gt_max": "min supérieur à max"
+  },
+  "profiles": {
+    "default": "Défaut",
+    "abs-asa": "ABS/ASA",
+    "petg": "PETG",
+    "pla-silk": "PLA Silk",
+    "pla": "PLA",
+    "tpu": "TPU"
+  },
+  "rules": {
+    "default": {
+      "layer_height": {
+        "label": "Hauteur de couche",
+        "title": "Hauteur de couche inadaptée au niveau visé",
+        "reason": "La hauteur de couche fixe la finesse des détails et la visibilité des strates : elle doit correspondre au niveau de qualité choisi, en proportion du diamètre de buse."
+      },
+      "outer_wall_speed": {
+        "label": "Vitesse paroi externe",
+        "title": "Paroi externe trop rapide pour ce niveau",
+        "reason": "La paroi externe est la surface visible : plus elle est imprimée lentement, plus les flancs sont lisses et précis."
+      },
+      "inner_wall_speed": {
+        "label": "Vitesse paroi interne",
+        "title": "Parois internes trop rapides pour ce niveau",
+        "reason": "Des parois internes trop rapides créent des vibrations et des écarts de débit qui se voient à travers la paroi externe."
+      },
+      "outer_wall_acceleration": {
+        "label": "Accélération paroi externe",
+        "title": "Accélération de paroi externe trop élevée",
+        "reason": "Une forte accélération provoque des ondulations (ghosting) autour des angles et des détails."
+      },
+      "ironing_standard": {
+        "label": "Lissage",
+        "title": "Lissage activé en qualité Standard",
+        "reason": "Le lissage repasse sur les surfaces supérieures et allonge nettement l'impression ; en qualité Standard, il est rarement utile."
+      }
+    },
+    "abs-asa": {
+      "fan_max_speed": {
+        "label": "Ventilateur pièce (max)",
+        "title": "Ventilation inadaptée à ce filament",
+        "reason": "L'ABS et l'ASA se rétractent en refroidissant : une ventilation forte provoque fissures et décollement."
+      }
+    },
+    "petg": {
+      "fan_max_speed": {
+        "label": "Ventilateur pièce (max)",
+        "title": "Ventilation inadaptée à ce filament",
+        "reason": "Le PETG trop ventilé adhère mal entre couches ; pas assez, il file et s'affaisse."
+      }
+    },
+    "pla-silk": {
+      "outer_wall_speed": {
+        "title": "Paroi externe trop rapide pour du PLA Silk",
+        "reason": "Le brillant du silk vient d'une extrusion lente et régulière : trop vite, la surface devient mate et striée."
+      }
+    },
+    "pla": {
+      "fan_max_speed": {
+        "label": "Ventilateur pièce (max)",
+        "title": "Ventilation inadaptée à ce filament",
+        "reason": "Le PLA a besoin d'un refroidissement fort pour figer les surplombs et les petits détails."
+      }
+    },
+    "tpu": {
+      "fan_max_speed": {
+        "label": "Ventilateur pièce (max)",
+        "title": "Ventilation inadaptée à ce filament",
+        "reason": "Le TPU souple a besoin d'être refroidi pour garder sa forme pendant l'impression."
+      }
+    },
+    "model": {
+      "overhang_without_support": {
+        "label": "Supports",
+        "title": "Supports désactivés, surplombs de {angle}° détectés",
+        "reason": "Sans support, ces zones en surplomb s'affaisseront ou casseront pendant l'impression."
+      },
+      "small_contact_no_brim": {
+        "label": "Bordure (brim)",
+        "title": "Petite surface de contact au plateau sans bordure",
+        "reason": "Avec peu de surface au sol, la pièce risque de se décoller ou de basculer ; une bordure élargit l'appui."
+      },
+      "tall_thin": {
+        "label": "Pièce haute et fine",
+        "title": "Pièce haute et fine sans bordure",
+        "reason": "Une pièce élancée oscille sous la buse et peut se décrocher en cours d'impression ; une bordure la stabilise."
+      },
+      "tall_thin_auto_brim": {
+        "label": "Pièce haute et fine (bordure auto)",
+        "title": "Pièce haute et fine avec bordure automatique",
+        "reason": "En mode Auto, Orca peut ne mettre aucune bordure, ou une trop étroite, sous une pièce élancée ; une bordure de 5 mm la stabilise."
+      },
+      "flat_top_no_ironing": {
+        "label": "Lissage",
+        "title": "Grande surface supérieure plane sans lissage",
+        "reason": "En qualité UHQ, le lissage rend les grandes surfaces supérieures planes nettement plus lisses."
+      }
+    }
   }
 }

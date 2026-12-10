@@ -1,10 +1,6 @@
 {
   "id": "tpu",
   "extends": "default",
-  "label": {
-    "fr": "TPU",
-    "en": "TPU"
-  },
   "match": {
     "filament_type": [
       "TPU",
@@ -68,21 +64,7 @@
       },
       "severity": "advised",
       "baseline": false,
-      "decimals": 0,
-      "label": {
-        "fr": "Ventilateur pièce (max)",
-        "en": "Part cooling fan (max)"
-      },
-      "text": {
-        "fr": {
-          "title": "Ventilation inadaptée à ce filament",
-          "reason": "Le TPU souple a besoin d'être refroidi pour garder sa forme pendant l'impression."
-        },
-        "en": {
-          "title": "Cooling not suited to this filament",
-          "reason": "Flexible TPU needs cooling to keep its shape while printing."
-        }
-      }
+      "decimals": 0
     }
   }
 }

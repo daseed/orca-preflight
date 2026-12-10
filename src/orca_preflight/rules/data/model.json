@@ -21,20 +21,6 @@
       "correction": {
         "enable_support": "1",
         "support_type": "tree(auto)"
-      },
-      "label": {
-        "fr": "Supports",
-        "en": "Supports"
-      },
-      "text": {
-        "fr": {
-          "title": "Supports désactivés, surplombs de {angle}° détectés",
-          "reason": "Sans support, ces zones en surplomb s'affaisseront ou casseront pendant l'impression."
-        },
-        "en": {
-          "title": "Supports disabled, {angle}° overhangs detected",
-          "reason": "Without supports, these overhanging areas will sag or fail during the print."
-        }
       }
     },
     "small_contact_no_brim": {
@@ -57,20 +43,6 @@
       "correction": {
         "brim_type": "outer_only",
         "brim_width": "5"
-      },
-      "label": {
-        "fr": "Bordure (brim)",
-        "en": "Brim"
-      },
-      "text": {
-        "fr": {
-          "title": "Petite surface de contact au plateau sans bordure",
-          "reason": "Avec peu de surface au sol, la pièce risque de se décoller ou de basculer ; une bordure élargit l'appui."
-        },
-        "en": {
-          "title": "Small bed contact area without a brim",
-          "reason": "With little contact area the part may detach or tip over; a brim widens its footprint."
-        }
       }
     },
     "tall_thin": {
@@ -92,20 +64,6 @@
       "correction": {
         "brim_type": "outer_only",
         "brim_width": "5"
-      },
-      "label": {
-        "fr": "Pièce haute et fine",
-        "en": "Tall, thin part"
-      },
-      "text": {
-        "fr": {
-          "title": "Pièce haute et fine sans bordure",
-          "reason": "Une pièce élancée oscille sous la buse et peut se décrocher en cours d'impression ; une bordure la stabilise."
-        },
-        "en": {
-          "title": "Tall, thin part without a brim",
-          "reason": "A slender part wobbles under the nozzle and can break loose mid-print; a brim steadies it."
-        }
       }
     },
     "tall_thin_auto_brim": {
@@ -127,20 +85,6 @@
       "correction": {
         "brim_type": "outer_only",
         "brim_width": "5"
-      },
-      "label": {
-        "fr": "Pièce haute et fine (bordure auto)",
-        "en": "Tall, thin part (auto brim)"
-      },
-      "text": {
-        "fr": {
-          "title": "Pièce haute et fine avec bordure automatique",
-          "reason": "En mode Auto, Orca peut ne mettre aucune bordure, ou une trop étroite, sous une pièce élancée ; une bordure de 5 mm la stabilise."
-        },
-        "en": {
-          "title": "Tall, thin part with an automatic brim",
-          "reason": "In Auto mode, Orca may add no brim, or too narrow a one, under a slender part; a 5 mm brim steadies it."
-        }
       }
     },
     "flat_top_no_ironing": {
@@ -159,20 +103,6 @@
       },
       "correction": {
         "ironing_type": "top"
-      },
-      "label": {
-        "fr": "Lissage",
-        "en": "Ironing"
-      },
-      "text": {
-        "fr": {
-          "title": "Grande surface supérieure plane sans lissage",
-          "reason": "En qualité UHQ, le lissage rend les grandes surfaces supérieures planes nettement plus lisses."
-        },
-        "en": {
-          "title": "Large flat top surface without ironing",
-          "reason": "At UHQ quality, ironing makes large flat top surfaces much smoother."
-        }
       }
     }
   }

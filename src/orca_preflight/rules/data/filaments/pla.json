@@ -1,10 +1,6 @@
 {
   "id": "pla",
   "extends": "default",
-  "label": {
-    "fr": "PLA",
-    "en": "PLA"
-  },
   "match": {
     "filament_type": [
       "PLA"
@@ -28,21 +24,7 @@
       },
       "severity": "advised",
       "baseline": false,
-      "decimals": 0,
-      "label": {
-        "fr": "Ventilateur pièce (max)",
-        "en": "Part cooling fan (max)"
-      },
-      "text": {
-        "fr": {
-          "title": "Ventilation inadaptée à ce filament",
-          "reason": "Le PLA a besoin d'un refroidissement fort pour figer les surplombs et les petits détails."
-        },
-        "en": {
-          "title": "Cooling not suited to this filament",
-          "reason": "PLA needs strong cooling to set overhangs and small details."
-        }
-      }
+      "decimals": 0
     }
   }
 }

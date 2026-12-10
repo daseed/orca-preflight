@@ -1,11 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
-    "i18n": {"type": "object", "required": ["fr", "en"],
-             "properties": {"fr": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}},
-    "text": {"type": "object", "required": ["fr", "en"], "additionalProperties": false,
-             "patternProperties": {"^(fr|en)$": {"type": "object", "required": ["title", "reason"],
-               "properties": {"title": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}}}}},
     "severity": {"enum": ["blocking", "advised", "info"]},
     "levelId": {"enum": ["standard", "hq", "uhq"]},
     "bounds": {"type": "object", "additionalProperties": false, "minProperties": 1,
@@ -22,14 +17,11 @@
                "enabled": {"type": "boolean"},
                "baseline": {"type": "boolean"},
                "baseline_tolerance": {"type": "number", "exclusiveMinimum": 0},
-               "decimals": {"type": "integer", "minimum": 0, "maximum": 4},
-               "label": {"$ref": "#/$defs/i18n"},
-               "text": {"$ref": "#/$defs/text"}}},
-    "profile": {"type": "object", "required": ["id", "label", "match", "rules"], "additionalProperties": false,
+               "decimals": {"type": "integer", "minimum": 0, "maximum": 4}}},
+    "profile": {"type": "object", "required": ["id", "match", "rules"], "additionalProperties": false,
                 "properties": {
                   "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
                   "extends": {"type": "string"},
-                  "label": {"$ref": "#/$defs/i18n"},
                   "match": {"type": "object", "additionalProperties": false,
                             "properties": {"filament_type": {"type": "array", "items": {"type": "string"}},
                                            "vendor": {"type": "array", "items": {"type": "string"}},
@@ -38,7 +30,7 @@
     "model": {"type": "object", "required": ["rules"],
               "properties": {"rules": {"type": "object", "additionalProperties": {
                 "type": "object", "additionalProperties": false,
-                "required": ["detector", "params", "severity", "levels", "condition", "correction", "label", "text"],
+                "required": ["detector", "params", "severity", "levels", "condition", "correction"],
                 "properties": {
                   "detector": {"enum": ["overhang", "contact_area", "slenderness", "flat_top"]},
                   "params": {"type": "object", "additionalProperties": {"type": "number"}},
@@ -46,8 +38,6 @@
                   "enabled": {"type": "boolean"},
                   "levels": {"type": "array", "items": {"$ref": "#/$defs/levelId"}, "minItems": 1},
                   "condition": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
-                  "correction": {"type": "object", "additionalProperties": {"type": "string"}},
-                  "label": {"$ref": "#/$defs/i18n"},
-                  "text": {"$ref": "#/$defs/text"}}}}}}
+                  "correction": {"type": "object", "additionalProperties": {"type": "string"}}}}}}}
   }
 }
