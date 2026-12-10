@@ -38,8 +38,20 @@ def test_analyze_posts_findings(ctl):
     assert a["cmd"] == "analysis" and a["header"]["process"] == "0.20mm Standard @BBL X1C"
     f = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
     assert f["severity"] == "advised" or f["severity"] in ("blocking", "info")
-    assert f["checkable"] is True and f["proposed"] == "60" and set(f) >= {"id", "title", "reason", "current", "note",
-                                                                          "object_name", "checked"}
+    assert f["checkable"] is True and set(f) >= {"id", "title", "reason", "note", "object_name", "checked"}
+    assert f["changes"] == [{"key": "outer_wall_speed", "text": "Paroi extérieure (vitesse) : 200 → 60 mm/s"}]
+    assert "current" not in f and "proposed" not in f
+
+
+def test_apply_failure_carries_readable_label(ctl, x1c):
+    c, posted = ctl
+    a = _analysis(c, posted)
+    ows = next(f for f in a["findings"] if f["key"] == "outer_wall_speed")
+    x1c.fail_commit_for.add("process")
+    c.handle({"cmd": "apply", "analysis_id": a["id"], "finding_ids": [ows["id"]]})
+    res = next(p for p in posted if p["cmd"] == "apply_result")
+    assert res["failed"] and res["failed"][0]["key"] == "outer_wall_speed"
+    assert res["failed"][0]["label"] == "Paroi extérieure (vitesse)"
 
 
 def test_apply_only_checked_checkable_findings(ctl, x1c):

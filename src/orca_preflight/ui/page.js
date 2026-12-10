@@ -98,13 +98,10 @@
       box.checked = !!S.selected[f.id];
     }
     var title = (f.object_name ? "[" + f.object_name + "] " : "") + (f.filament ? "[" + f.filament + "] " : "") + f.title;
-    var change = null;
-    if (f.current != null || f.proposed != null) {
-      change = el("div", { cls: "change", text: (f.current != null ? f.current + " → " : "→ ") + (f.proposed != null ? f.proposed : "—") });
-    }
-    return el("div", { cls: "finding" }, [box || el("span"), el("div", { cls: "title", text: title }), change,
+    var changes = (f.changes || []).map(function (c) { return el("div", { cls: "change", title: c.key, text: c.text }); });
+    return el("div", { cls: "finding" }, [box || el("span"), el("div", { cls: "title", text: title })].concat(changes).concat([
       f.reason ? el("div", { cls: "reason muted", text: f.reason }) : null,
-      f.note ? el("div", { cls: "note muted", text: f.note }) : null]);
+      f.note ? el("div", { cls: "note muted", text: f.note }) : null]));
   }
 
   function renderAnalysis() {
@@ -145,7 +142,7 @@
     r.appendChild(el("div", { text: t("apply_done", { n: m.applied.length }) }));
     if (m.failed.length) {
       r.appendChild(el("div", { cls: "err", text: t("apply_failed", { n: m.failed.length }) }));
-      r.appendChild(el("ul", {}, m.failed.map(function (f) { return el("li", { text: f.key + " : " + f.error }); })));
+      r.appendChild(el("ul", {}, m.failed.map(function (f) { return el("li", { title: f.key, text: f.label + " : " + f.error }); })));
     }
     if (m.warnings.length) r.appendChild(el("ul", {}, m.warnings.map(function (w) { return el("li", { text: w }); })));
   }

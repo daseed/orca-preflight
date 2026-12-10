@@ -176,4 +176,10 @@ def test_model_finding_change_current_from_object_override():
     objs = [obj("b", tris(pin()), overrides={"brim_type": "no_brim"})]
     f = one(run(snap(process={"brim_type": "auto_brim"}, objects=objs)), "tall_thin")
     assert Change("brim_type", "no_brim", "outer_only") in f.changes
-    assert Change("brim_width", "5", "5") in f.changes
+    assert [c.key for c in f.changes] == ["brim_type"]   # brim_width vaut déjà 5 : rien à montrer
+
+
+def test_model_finding_hides_unchanged_values():
+    f = one(run(snap(objects=[obj("Champignon", tris(mushroom()))])), "overhang_without_support")
+    assert f.changes == [Change("enable_support", "0", "1")]   # support_type est déjà tree(auto)
+    assert Correction(Target.PROCESS, "support_type", "tree(auto)") in f.corrections

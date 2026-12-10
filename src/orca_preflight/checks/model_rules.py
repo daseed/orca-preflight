@@ -97,7 +97,8 @@ def _finding(rule: Rule, o: ObjectInfo, fmt: dict, lang: str, label: str, proces
                    proposed=", ".join(f"{k}={v}" for k, v in (rule.correction or {}).items()),
                    corrections=corrections, note=i18n.t(lang, "object_override_note") if overridden else None,
                    object_name=label, checked=rule.severity != Severity.INFO,
-                   changes=[Change(k, _current(k, o, process), v) for k, v in (rule.correction or {}).items()])
+                   changes=[Change(k, cur, v) for k, v in (rule.correction or {}).items()
+                            if (cur := _current(k, o, process)) != v])   # une valeur déjà bonne ne s'affiche pas
 
 
 def _current(key: str, o: ObjectInfo, process: dict[str, str]) -> str | None:
