@@ -1,6 +1,7 @@
 # Orca Preflight
 
-A preflight checklist for your prints, as an OrcaSlicer plugin (OrcaSlicer ≥ 2.5.3).
+A preflight checklist for your prints, as an OrcaSlicer plugin (OrcaSlicer ≥ 2.5.3). Tested on macOS; it is pure Python
+and should also run on Windows and Linux, but has not been tested there yet.
 
 > Version 0.1.0 · [Français](README.fr.md)
 
@@ -45,7 +46,7 @@ Findings are grouped by severity:
    (macOS: `~/Library/Application Support/OrcaSlicer/orca_plugins/orca-preflight/`).
 3. Restart OrcaSlicer and grant the **threads** permission.
 
-Requires `numpy` (bundled with Orca). Without it, only the model analysis is disabled.
+Requires `numpy`: the plugin declares it, so Orca installs it on first load. Without it, only the model analysis is disabled.
 
 ## Usage
 
@@ -140,3 +141,7 @@ To add or improve a language:
 `languages/orca/` is generated, do not edit it: `python scripts/extract_orca_labels.py <Orca source>`
 (OrcaSlicer at the matching tag) rebuilds it.
 
+## License
+
+Copyright © 2026 Pierre-emmanuel Legrain. Released under the [GNU Affero General Public License v3.0](LICENSE).
+Setting names and their translations in `src/orca_preflight/languages/orca/` come from OrcaSlicer (AGPL-3.0).

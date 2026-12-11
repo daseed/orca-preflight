@@ -5,8 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "orca-preflight"
 version = "0.1.0"
-description = "Check-list d'avant-vol pour OrcaSlicer : vérifie les réglages selon le niveau de qualité, le filament et le modèle."
+description = "Preflight checklist for OrcaSlicer: checks your settings against the quality level, the filament and the model before you slice."
 readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Pierre-emmanuel Legrain" }]
 requires-python = ">=3.12"
 dependencies = ["numpy>=1.26"]
 

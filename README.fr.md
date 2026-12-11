@@ -1,6 +1,7 @@
 # Orca Preflight
 
-Plugin OrcaSlicer (≥ 2.5.3) : la check-list d'avant-vol de vos impressions.
+Plugin OrcaSlicer (≥ 2.5.3) : la check-list d'avant-vol de vos impressions. Testé sur macOS ; écrit en Python pur,
+il devrait aussi fonctionner sous Windows et Linux, mais n'y a pas encore été testé.
 
 Choisissez le niveau de qualité visé (Standard, HQ, UHQ). Preflight passe en revue les réglages
 Traitement et Filament au regard du modèle et du filament, propose des corrections expliquées, et
@@ -45,7 +46,7 @@ la permission « threads ».
 
 Sur macOS : `~/Library/Application Support/OrcaSlicer/orca_plugins/orca-preflight/`.
 
-Dépendance : `numpy` (déjà fourni avec Orca). Sans numpy, seule l'analyse du modèle est désactivée.
+Dépendance : `numpy` : le plugin la déclare, Orca l'installe donc au premier chargement. Sans numpy, seule l'analyse du modèle est désactivée.
 
 ## Développement
 
@@ -112,3 +113,7 @@ Pour ajouter ou améliorer une langue :
 `languages/orca/` est généré, ne le modifiez pas : `python scripts/extract_orca_labels.py <source d'Orca>`
 (OrcaSlicer au tag correspondant) le reconstruit.
 
+## Licence
+
+Copyright © 2026 Pierre-emmanuel Legrain. Publié sous [GNU Affero General Public License v3.0](LICENSE).
+Les noms de réglages et leurs traductions de `src/orca_preflight/languages/orca/` viennent d'OrcaSlicer (AGPL-3.0).
