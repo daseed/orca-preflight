@@ -100,3 +100,23 @@ def test_ignored_extra_findings_do_not_count():
     o = judge_findings(c, "m", _a(_f("wall_loops"), _f("overhang_without_support")),
                        ignore=["overhang_without_support"])
     assert o.status is Status.OK
+
+
+def _fs(rule_id: str, slot: int, *changes: tuple[str, str, str]) -> Finding:
+    f = _f(rule_id, *changes)
+    return Finding(id=f"{rule_id}|filament|{slot}|", rule_id=f.rule_id, severity=f.severity, title=f.title,
+                   reason=f.reason, key=f.key, corrections=f.corrections, changes=f.changes)
+
+
+def test_several_findings_same_rule_one_matching_is_check():
+    """Une règle qui produit plusieurs constats : chacun est vu ; l'attendu est trouvé, mais le doublon est signalé."""
+    c = _case(present=[Expected("temp", {"t": ("1", "2")})])
+    o = judge_findings(c, "m", _a(_fs("temp", 1, ("t", "5", "6")), _fs("temp", 2, ("t", "1", "2"))))
+    assert o.status is Status.CHECK
+    assert any("2 constats" in m for m in o.messages)
+
+
+def test_several_findings_same_rule_none_matching_fails():
+    c = _case(present=[Expected("temp", {"t": ("1", "2")})])
+    o = judge_findings(c, "m", _a(_fs("temp", 1, ("t", "5", "6")), _fs("temp", 2, ("t", "7", "8"))))
+    assert o.status is Status.FAIL

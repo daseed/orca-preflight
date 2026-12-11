@@ -41,9 +41,10 @@ plus lente du cycle.
 
 ## Contraintes (vérifiées dans le source v2.5.3 et dans le projet)
 
-- **Pas d'API pour charger un modèle.** On ouvre Orca avec le fichier en argument. Le plugin reçoit alors
-  `on_lifecycle_event` (`ObjectAdded`, `ProjectOpened`), distribué sur le thread UI (`PluginManager.cpp`,
-  `CallAfter`).
+- **Pas d'API pour charger un modèle.** On l'ouvre par le système (`open -a`), une fois le plugin chargé. Le
+  plugin reçoit alors `on_lifecycle_event` (`ObjectAdded`, `ProjectOpened`), distribué sur le thread UI
+  (`PluginManager.cpp`, `CallAfter`). Un modèle passé en argument est chargé **avant** les plugins :
+  l'événement est perdu (constaté à l'essai).
 - **Isolation possible** : l'option `--datadir` d'Orca (`OrcaSlicer.cpp:1187`). Les plugins vivent dans
   `<datadir>/orca_plugins`.
 - **Threads** (pièges déjà connus du plugin) : modèle et presets se lisent sur le thread UI ;
@@ -71,21 +72,32 @@ plus lente du cycle.
 
 1. Refuse de démarrer si OrcaSlicer tourne déjà : on ne touche pas à la session de l'utilisateur. Le message
    lui demande de fermer Orca.
-2. Construit le wheel **de test** (voir §4) et prépare un datadir jetable dans le scratchpad. Il y copie, depuis
-   `~/Library/Application Support/OrcaSlicer`, ce qu'il faut pour retrouver les imprimantes et presets de
-   l'utilisateur (`OrcaSlicer.conf`, `user/`, `system/`). Il n'y copie ni les logs, ni le cache, ni le stockage
-   du plugin, qui repart vide, donc avec les règles par défaut. Il installe le wheel de test dans
-   `<datadir>/orca_plugins/orca-preflight/` et écrit le scénario dans `<datadir>/preflight_selftest/scenario.json`.
-3. Lance le binaire `/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer --datadir <dir> <modèle>` en
-   sous-processus et attend `<datadir>/preflight_selftest/result.json`. Il surveille aussi un **battement**
-   (`heartbeat` réécrit à chaque étape).
+2. Construit le wheel **de test** (voir §4) et prépare, pour chaque fichier de scénario, un datadir jetable
+   recréé à neuf (`<out>/data-<scénario>/`). Il y copie par clone APFS (`cp -cR`), depuis
+   `~/Library/Application Support/OrcaSlicer` (lecture seule) : `OrcaSlicer.conf`, `user/` et `system/`
+   (imprimantes et presets), `python/` (paquets des plugins, dont numpy) et `plugins/` (plugin réseau Bambu,
+   sinon Orca ouvre un dialogue d'installation). Il n'y copie ni les logs, ni le cache, ni le stockage du plugin,
+   qui repart vide, donc avec les règles par défaut. Il installe le wheel de test dans
+   `<datadir>/orca_plugins/orca-preflight/` avec un `.install_state.json` qui l'active (Orca désactive un plugin
+   local découvert), et écrit le scénario dans `<datadir>/preflight_selftest/scenario.json`. Un modèle absent
+   (`test-models/` n'est pas versionné) rend les cas du fichier À VÉRIFIER, sans lancer Orca.
+3. Lance `/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer --datadir <dir>` **sans modèle** (binaire
+   réglable par `ORCA_BIN`) et attend le fichier `<datadir>/preflight_selftest/loaded`, écrit par le plugin à son
+   chargement (90 s au plus). Il ouvre ensuite le modèle par `open -a OrcaSlicer.app <modèle>`, seulement si
+   l'Orca de test tourne encore (sinon `open` démarrerait un Orca sur les vraies données) ; si une autre instance
+   d'Orca apparaît, les cas passent en À VÉRIFIER et elle n'est pas fermée. Il attend enfin
+   `<datadir>/preflight_selftest/result.json` en surveillant un **battement** (`heartbeat` réécrit à chaque
+   tick).
 4. Délais : pas de battement pendant 60 s, ou 5 min au total par fichier de scénario → l'étape en cours et les
    suivantes passent en À VÉRIFIER (« Orca bloqué, probablement sur un dialogue »). Le lanceur fait alors une
    capture d'écran (`screencapture`) jointe au rapport.
 5. Ferme Orca (`terminate`, puis `kill` si besoin) : seulement le processus qu'il a lancé. Il joint au rapport
    les lignes `[preflight]` du `python_*.log`.
-6. Écrit le rapport : `selftest-report.md` (lisible) et `.json` dans le scratchpad. Le code de sortie vaut 0
-   seulement si aucun ÉCHEC et aucun À VÉRIFIER ; 1 s'il y a un ÉCHEC ; 2 s'il ne reste que des À VÉRIFIER.
+6. Écrit le rapport : `report.md` (lisible) et `report.json` dans `--out`, par défaut
+   `$TMPDIR/orca-selftest/<horodatage>/` (avec les captures et extraits de log par scénario). Une erreur du
+   lanceur sur un fichier (JSON illisible, exception) rend ce fichier À VÉRIFIER et la série continue. Le code de
+   sortie vaut 0 seulement si aucun ÉCHEC et aucun À VÉRIFIER ; 1 s'il y a un ÉCHEC ; 2 s'il ne reste que des
+   À VÉRIFIER ; 3 si OrcaSlicer était ouvert.
 
 Un lancement d'Orca par **fichier de scénario**, c'est-à-dire par modèle (~30 s chacun). Les cas d'un même
 modèle s'enchaînent dans la même session.
@@ -117,6 +129,10 @@ Un fichier par modèle, qui reprend un tableau de `RECETTE_*.md` :
 - `expect.present` / `expect.absent` : constats attendus ou interdits, identifiés par `rule_id` (stable),
   pas par le titre traduit. Les valeurs proposées, `changes`, sont optionnelles.
 - `apply` + `expect_written` : coche ces constats, envoie `apply`, puis relit les presets.
+- `needs` : préconditions lues dans la config complète, `["clé"]` (non vide) ou `{"clé": "valeur exigée"}`
+  (ex. D2 : `{"curr_bed_type": "Textured PEI Plate"}`). Non tenue → À VÉRIFIER, jamais ÉCHEC.
+- Une règle qui produit plusieurs constats (un par slot, par exemple) : l'attendu est tenu si l'un d'eux
+  correspond, mais le cas passe en À VÉRIFIER, puisque le scénario n'en prévoit qu'un.
 - Entre deux cas, chaque valeur modifiée reprend la valeur lue au démarrage. Si la remise en état échoue ou ne
   se relit pas à l'identique, les cas suivants du fichier passent en À VÉRIFIER.
 - `manual` : vérifications impossibles à automatiser (visuel, langue). Elles sont recopiées telles quelles dans
@@ -127,7 +143,8 @@ Un fichier par modèle, qui reprend un tableau de `RECETTE_*.md` :
 ### 3. Exécuteur côté Orca — `orca_preflight/selftest/` (dans le wheel de test seulement)
 
 - **Déclenchement** : au premier `ObjectAdded` ou `ProjectOpened`, et seulement si
-  `<datadir>/preflight_selftest/scenario.json` existe (`datadir` déduit de `storage()` ou d'`app_info`). Sans ce
+  `<datadir>/preflight_selftest/scenario.json` existe (`datadir` déduit du chemin du module, sous
+  `orca_plugins`). Sans ce
   fichier, rien ne se passe, même dans le wheel de test.
 - Il crée un `Controller` réel, avec `post` capturé dans une file au lieu de la page, `run_async` réel et
   `lang = "fr"`. Il joue les cas pas à pas : machine à états, une étape = une action plus son attente.
@@ -153,7 +170,9 @@ Un fichier par modèle, qui reprend un tableau de `RECETTE_*.md` :
   - une précondition non tenue (preset introuvable, valeur de départ différente de celle supposée par le cas).
 
   Chaque À VÉRIFIER porte une phrase qui dit **quoi regarder dans Orca** et comment reproduire le cas.
-- Écrit `heartbeat` à chaque étape et `result.json` à la fin. Il ne ferme pas Orca : c'est le rôle du lanceur.
+- Écrit `heartbeat` à chaque étape et `result.json` à la fin, **avant** de fermer sa petite fenêtre (un échec
+  de fermeture ne perd pas le résultat). Une erreur avant le premier pas écrit aussi `result.json`, avec sa
+  cause (« erreur au démarrage »). Il ne ferme pas Orca : c'est le rôle du lanceur.
 - Toute exception de l'exécuteur est attrapée : elle va dans le log et dans le résultat, jamais vers Orca.
 
 ### 4. Séparation livraison / test

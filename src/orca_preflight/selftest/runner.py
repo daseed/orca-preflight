@@ -84,10 +84,16 @@ class Runner:
     # ------------------------------------------------------------------ cycle
     def start(self) -> None:
         """Thread UI, dans l'événement de démarrage : `storage()` n'y est permis que là (contexte plugin)."""
-        self.ctl = self.make_controller(self._post)
-        self._script = self._main()
-        self._advance(None)
-        self.pump.start(self.tick)
+        try:
+            self.ctl = self.make_controller(self._post)
+            self._script = self._main()
+            self._advance(None)
+        except Exception as exc:   # sans ce result.json, le lanceur conclurait à tort « Orca bloqué »
+            log("erreur au démarrage : " + "".join(traceback.format_exception(exc)))
+            self._abort(f"erreur au démarrage : {exc!r}")
+            return
+        if not self._done:
+            self.pump.start(self.tick)
 
     def tick(self) -> None:
         if self._done:
@@ -159,7 +165,6 @@ class Runner:
         if self._done:
             return
         self._done = True
-        self.pump.stop()
         result = {"outcomes": [{"case_id": o.case_id, "model": o.model, "status": o.status.value,
                                 "messages": o.messages} for o in self.outcomes],
                   "manual": self.scenario.manual}
@@ -167,6 +172,10 @@ class Runner:
         tmp.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(self.out_dir / "result.json")   # écrit en dernier, d'un coup
         log(f"terminé : {len(self.outcomes)} cas")
+        try:   # après le résultat : un échec de fermeture de la fenêtre ne doit pas le perdre
+            self.pump.stop()
+        except Exception as exc:
+            log(f"fermeture de la pompe : {exc!r}")
 
     def _touch(self, name: str) -> None:
         (self.out_dir / name).write_text(str(time.time()))
@@ -316,9 +325,11 @@ class Runner:
                 return check(c.id, self.model, f"réglage relu différent après écriture : {'; '.join(bad)}",
                              self._how(c))
         b = self.orca.host.preset_bundle()
-        empty = [k for k in c.needs if not b.full_config_value(k)]
-        if empty:
-            return check(c.id, self.model, f"information absente du projet : {', '.join(empty)} (règle ignorée)",
+        unmet = [f"{k} = {got!r} au lieu de {want!r}" if want is not None else f"{k} absent du projet"
+                 for k, want in c.needs.items()
+                 if not (got := b.full_config_value(k)) or (want is not None and got != want)]
+        if unmet:
+            return check(c.id, self.model, f"précondition non tenue : {'; '.join(unmet)} (cas non jugé)",
                          self._how(c))
         self._clear_posted()
         self.ctl.handle({"cmd": "analyze", "level": c.level.value})

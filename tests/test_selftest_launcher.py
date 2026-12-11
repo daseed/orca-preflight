@@ -201,7 +201,7 @@ def test_main_idle_turns_cases_into_check(tmp_path: Path, monkeypatch: pytest.Mo
         return None
 
     for name, fn in [("build_wheel", build_wheel), ("launch", launch), ("wait_for", wait_for),
-                     ("wait_file", wait_file), ("open_model", open_model),
+                     ("wait_file", wait_file), ("open_model", open_model), ("find_model", _found),
                      ("screenshot", screenshot), ("stop", stop)]:
         monkeypatch.setattr(ost, name, fn)
     out = tmp_path / "out"
@@ -238,7 +238,8 @@ def test_main_plugin_never_loaded_is_check(tmp_path: Path, monkeypatch: pytest.M
     monkeypatch.setattr(ost, "USER_DATADIR", tmp_path / "user-data")
     monkeypatch.setattr(ost, "orca_running", lambda: False)
     for name, fn in [("build_wheel", build_wheel), ("launch", launch), ("wait_file", wait_file),
-                     ("open_model", open_model), ("screenshot", nothing), ("stop", nothing)]:
+                     ("open_model", open_model), ("screenshot", nothing), ("stop", nothing),
+                     ("find_model", _found)]:
         monkeypatch.setattr(ost, name, fn)
     assert ost.main([str(scen), "--out", str(tmp_path / "out")]) == 2
     assert opened == []
@@ -269,6 +270,10 @@ def test_prepare_datadir_clears_previous_run(tmp_path: Path):
     assert not (dest / "preflight_selftest" / "result.json").exists()
     assert not (dest / "preflight_selftest" / "loaded").exists()
     assert not (dest / "user" / "user").exists()
+
+
+def _found(model: str) -> Path:
+    return Path("/models") / model
 
 
 def _patch_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, **over: object) -> list[str]:
@@ -304,7 +309,7 @@ def _patch_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, **over: object) 
 
     defaults: dict[str, object] = {"launch": launch, "wait_file": wait_file, "open_model": open_model, "stop": stop,
                                    "screenshot": nothing, "orca_pids": no_pids, "orca_running": not_running,
-                                   "wait_for": idle}
+                                   "wait_for": idle, "find_model": _found}
     defaults.update(over)
     monkeypatch.setattr(ost, "USER_DATADIR", tmp_path / "user-data")
     for name, fn in defaults.items():
@@ -358,3 +363,38 @@ def test_case_missing_from_result_is_check(tmp_path: Path, monkeypatch: pytest.M
     _patch_run(monkeypatch, tmp_path, wait_for=wait_for)
     outcomes, _ = ost.run_scenario(scen, out, tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
     assert [(o.case_id, o.status.value) for o in outcomes] == [("A1", "OK"), ("A2", "À VÉRIFIER")]
+
+
+def test_missing_model_is_check_without_launch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """test-models/ n'est pas versionné : un modèle absent ne doit ni lancer Orca ni arrêter la série."""
+    def none(model: str) -> None:
+        return None
+    calls = _patch_run(monkeypatch, tmp_path, find_model=none)
+    outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "w.whl", "/bin/orca", "0.1.0")
+    assert calls == []
+    assert outcomes[0].status.value == "À VÉRIFIER" and "x.stl" in outcomes[0].messages[0]
+
+
+def test_launcher_errors_do_not_stop_the_series(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """JSON invalide puis erreur du lanceur : chaque fichier a son verdict, la série va au bout avec un rapport."""
+    bad = tmp_path / "a_bad.json"
+    bad.write_text("{ pas du json")
+    boom = tmp_path / "b_boom.json"
+    boom.write_text('{"model": "test-models/y.stl", "cases": [{"id": "Y1", "level": "hq"}]}')
+    good = _one_case(tmp_path)
+
+    def launch(binary: str, datadir: Path) -> FakeProc:
+        if "b_boom" in str(datadir):
+            raise OSError("binaire introuvable")
+        return FakeProc()
+
+    def build_wheel(outdir: Path, selftest: bool) -> Path:
+        return tmp_path / "orca_preflight-0.1.0-py3-none-any.whl"
+
+    _patch_run(monkeypatch, tmp_path, launch=launch, build_wheel=build_wheel)
+    out = tmp_path / "out"
+    assert ost.main([str(bad), str(boom), str(good), "--out", str(out)]) == 2
+    report = (out / "report.md").read_text()
+    assert "a_bad.json" in report and "scénario illisible" in report
+    assert "Y1" in report and "binaire introuvable" in report
+    assert "A1" in report and "Orca bloqué" in report

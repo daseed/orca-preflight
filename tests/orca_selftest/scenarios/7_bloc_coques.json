@@ -27,7 +27,7 @@
     {"id": "D1", "level": "standard", "set": {"filament1": {"nozzle_temperature": "260"}},
      "expect": {"present": [{"rule_id": "nozzle_temperature", "changes": {"nozzle_temperature": ["260", "245"]}}]},
      "apply": ["nozzle_temperature"], "expect_written": {"filament1": {"nozzle_temperature": "245"}}},
-    {"id": "D2", "level": "standard", "needs": ["curr_bed_type"], "set": {"filament1": {"textured_plate_temp": "90"}},
+    {"id": "D2", "level": "standard", "needs": {"curr_bed_type": "Textured PEI Plate"}, "set": {"filament1": {"textured_plate_temp": "90"}},
      "expect": {"present": [{"rule_id": "bed_temp_textured_pei", "changes": {"textured_plate_temp": ["90", "75"]}}]}}
   ],
   "manual": [

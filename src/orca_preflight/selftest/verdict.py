@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from ..engine import Analysis
-from ..types import JSONObject, is_object
-from .scenario import Case, Target
+from ..types import Finding, JSONObject, Level, is_object
+from .scenario import Case, Expected, Target
 
 
 class Status(Enum):
@@ -51,27 +51,43 @@ class _Acc:
             self.add(Status.FAIL, f"{what} : {got!r} au lieu de {expected!r}")
 
 
+def _mismatches(e: Expected, f: Finding) -> list[tuple[Status, str]]:
+    sub = _Acc(Case(id="", level=Level.STANDARD), "")
+    changes = {c.key: c for c in f.changes}
+    for key, (cur, prop) in (e.changes or {}).items():
+        c = changes.get(key)
+        if c is None:
+            sub.add(Status.FAIL, f"« {e.rule_id} » ne propose pas de changer {key}")
+            continue
+        sub.compare(f"« {e.rule_id} », {key} actuel", cur, c.current)
+        sub.compare(f"« {e.rule_id} », {key} proposé", prop, c.proposed)
+    return [(sub.out.status, m) for m in sub.out.messages]
+
+
 def judge_findings(case: Case, model: str, analysis: Analysis, ignore: list[str] | None = None) -> Outcome:
+    """Une règle peut produire plusieurs constats (un par slot, par exemple) : l'attendu est tenu si l'un d'eux
+    correspond, mais le scénario n'en prévoit qu'un, donc les autres rendent le cas À VÉRIFIER (jamais ignorés)."""
     acc = _Acc(case, model)
-    by_rule = {f.rule_id: f for f in analysis.findings}
+    by_rule: dict[str, list[Finding]] = {}
+    for f in analysis.findings:
+        by_rule.setdefault(f.rule_id, []).append(f)
     for e in case.present:
-        f = by_rule.get(e.rule_id)
-        if f is None:
+        found = by_rule.get(e.rule_id, [])
+        if not found:
             acc.add(Status.FAIL, f"constat « {e.rule_id} » absent")
             continue
-        changes = {c.key: c for c in f.changes}
-        for key, (cur, prop) in (e.changes or {}).items():
-            c = changes.get(key)
-            if c is None:
-                acc.add(Status.FAIL, f"« {e.rule_id} » ne propose pas de changer {key}")
-                continue
-            acc.compare(f"« {e.rule_id} », {key} actuel", cur, c.current)
-            acc.compare(f"« {e.rule_id} », {key} proposé", prop, c.proposed)
+        judged = [_mismatches(e, f) for f in found]
+        best = min(judged, key=lambda ms: (max((_RANK[s] for s, _ in ms), default=0), len(ms)))
+        for status, msg in best:
+            acc.add(status, msg)
+        if len(found) > 1:
+            acc.add(Status.CHECK, f"« {e.rule_id} » produit {len(found)} constats ({', '.join(f.id for f in found)}) "
+                                  "alors que le scénario en attend un")
     for rid in case.absent:
         if rid in by_rule:
             acc.add(Status.FAIL, f"constat « {rid} » présent alors qu'il ne devrait pas")
     known = {e.rule_id for e in case.present} | set(case.absent) | set(ignore or [])
-    extra = sorted({f.rule_id for f in analysis.findings} - known)
+    extra = sorted(set(by_rule) - known)
     if extra:
         acc.add(Status.CHECK, f"constats en plus, non prévus par le scénario : {', '.join(extra)}")
     return acc.out

@@ -69,10 +69,10 @@ def _run(tmp_path: Path, scenario: Any, make_controller: MakeCtl = _real,
     mk = make_controller
     r = Runner(orca, scenario, tmp_path, pump, mk, step_timeout_s=20, clock=clock, spawn=_sync)
     r.start()
-    assert pump.tick is not None
     for _ in range(max_ticks):
         if (tmp_path / "result.json").exists():
             break
+        assert pump.tick is not None
         clock.t += 0.2
         pump.tick()
     return json.loads((tmp_path / "result.json").read_text()), pump, clock
@@ -285,3 +285,54 @@ def test_preset_not_actually_selected_marks_all_check(x1c: orca.State, tmp_path:
     res, _, _ = _run(tmp_path, sc)
     assert _status(res, "A1") == "À VÉRIFIER"
     assert "Autre" in res["outcomes"][0]["messages"][0]
+
+
+def test_needs_value_mismatch_is_check_not_fail(x1c: orca.State, tmp_path: Path):
+    """D2 : le plateau sélectionné n'est pas celui que le cas suppose → précondition non tenue, pas un ÉCHEC."""
+    assert x1c.printer is not None
+    x1c.printer.config_data["curr_bed_type"] = "Cool Plate"
+    res, _, _ = _run(tmp_path, _scenario(needs={"curr_bed_type": "Textured PEI Plate"}, apply=[],
+                                         expect_written={}))
+    msg = res["outcomes"][0]["messages"][0]
+    assert _status(res, "B1") == "À VÉRIFIER"
+    assert "précondition non tenue" in msg and "Cool Plate" in msg and "Textured PEI Plate" in msg
+
+
+def test_needs_value_met_runs_case(x1c: orca.State, tmp_path: Path):
+    assert x1c.printer is not None
+    x1c.printer.config_data["curr_bed_type"] = "Textured PEI Plate"
+    res, _, _ = _run(tmp_path, _scenario(needs={"curr_bed_type": "Textured PEI Plate"}))
+    assert _status(res, "B1") == "OK"
+
+
+class _BadStopPump(FakePump):
+    def stop(self) -> None:
+        raise RuntimeError("fenêtre déjà détruite")
+
+
+def test_result_written_even_if_pump_stop_fails(x1c: orca.State, tmp_path: Path):
+    pump, clock = _BadStopPump(), Clock()
+    r = Runner(orca, _scenario(), tmp_path, pump, _real, clock=clock, spawn=_sync)
+    r.start()
+    assert pump.tick is not None
+    for _ in range(200):
+        if (tmp_path / "result.json").exists():
+            break
+        clock.t += 0.2
+        pump.tick()
+    res = json.loads((tmp_path / "result.json").read_text())
+    assert _status(res, "B1") == "OK"
+
+
+def _broken_ctl(post: Post) -> Controller:
+    raise RuntimeError("stockage indisponible")
+
+
+def test_error_before_first_step_is_reported(x1c: orca.State, tmp_path: Path):
+    """Une erreur avant le premier pas doit écrire result.json avec la vraie cause, pas laisser croire Orca bloqué."""
+    r = Runner(orca, _scenario(), tmp_path, FakePump(), _broken_ctl, clock=Clock(), spawn=_sync)
+    r.start()   # ne lève pas vers Orca
+    res = json.loads((tmp_path / "result.json").read_text())
+    assert _status(res, "B1") == "À VÉRIFIER"
+    assert "erreur au démarrage" in res["outcomes"][0]["messages"][0]
+    assert "stockage indisponible" in res["outcomes"][0]["messages"][0]

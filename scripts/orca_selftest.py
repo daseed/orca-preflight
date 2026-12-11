@@ -168,6 +168,12 @@ WAIT_REASONS = {
 LOAD_TIMEOUT_S = 90
 
 
+def find_model(model: str) -> Path | None:
+    """Chemin du modèle (relatif au dépôt) s'il existe : test-models/ n'est pas versionné."""
+    p = ROOT / model
+    return p if p.is_file() else None
+
+
 def _package() -> None:
     """Le paquet importe `orca`, qui n'existe que dans Orca : hors Orca, le faux des tests en tient lieu."""
     for p in (ROOT / "tests" / "fake_orca", ROOT / "src"):
@@ -189,6 +195,10 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str) 
     def all_check(why: str, how: str) -> list[Any]:
         return [check(c.id, model, why, how) for c in sc.cases]
 
+    model_file = find_model(sc.model)
+    if model_file is None:
+        return all_check(f"modèle introuvable : {sc.model} (test-models/ n'est pas versionné) : fichier non joué",
+                         f"remettre {sc.model} puis relancer {path.name}"), list(sc.manual)
     if orca_running():   # ouvert par l'utilisateur entre deux fichiers : ne rien lancer, ne rien tuer
         return all_check("OrcaSlicer a été ouvert pendant l'auto-test : fichier non joué",
                          f"fermer OrcaSlicer et relancer {path.name}"), list(sc.manual)
@@ -205,7 +215,7 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str) 
         elif proc.poll() is not None:   # sans l'Orca de test, `open -a` lancerait un Orca sur les vraies données
             why = "exited"
         else:
-            open_model(binary, ROOT / sc.model)
+            open_model(binary, model_file)
             others = [p for p in orca_pids() if p != getattr(proc, "pid", None)]
             why = "other" if others else wait_for(datadir / SELFTEST_DIR / "result.json",
                                                   datadir / SELFTEST_DIR / "heartbeat", proc)
@@ -228,6 +238,24 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str) 
     return all_check(WAIT_REASONS[why] + hint, f"rejouer {path.name} et regarder la fenêtre d'Orca"), list(sc.manual)
 
 
+def run_file(path: Path, out: Path, wheel: Path, binary: str, version: str) -> tuple[list[Any], list[str]]:
+    """`run_scenario` sans jamais lever : une erreur du lanceur rend les cas du fichier À VÉRIFIER et la série
+    continue (un scénario illisible donne une ligne À VÉRIFIER à son nom)."""
+    from orca_preflight.selftest.scenario import scenario_from_file
+    from orca_preflight.selftest.verdict import check
+    try:
+        return run_scenario(path, out, wheel, binary, version)
+    except Exception as exc:
+        try:
+            sc = scenario_from_file(path)
+        except Exception as bad:
+            return [check("scénario", path.name, f"scénario illisible, rien n'a été joué : {bad}",
+                          f"corriger {path.name}")], []
+        model = Path(sc.model).stem
+        return [check(c.id, model, f"erreur du lanceur : {exc!r}", f"rejouer {path.name}") for c in sc.cases], \
+            list(sc.manual)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Auto-test du plugin dans OrcaSlicer 2.5.3 (dossier de données jetable).")
     ap.add_argument("scenarios", nargs="*", type=Path, help="fichiers de scénario (défaut : tous)")
@@ -248,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
     manual: list[str] = []
     for f in files:
         print(f"… {f.name}", flush=True)
-        o, m = run_scenario(f, out, wheel, ORCA_BIN, version)
+        o, m = run_file(f, out, wheel, ORCA_BIN, version)
         outcomes += o
         manual += m
     text = render(outcomes, manual, "Auto-test Orca 2.5.3")

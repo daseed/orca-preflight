@@ -75,7 +75,7 @@ def test_values_must_be_strings():
 def test_defaults():
     s = load_scenario({"model": "m.stl", "cases": [{"id": "A1", "level": "hq"}]})
     c = s.cases[0]
-    assert (c.set, c.present, c.absent, c.apply, c.expect_written, c.needs) == ({}, [], [], [], {}, [])
+    assert (c.set, c.present, c.absent, c.apply, c.expect_written, c.needs) == ({}, [], [], [], {}, {})
     assert s.manual == [] and s.presets.filaments == [] and s.presets.process is None
 
 
@@ -95,3 +95,16 @@ def test_apply_requires_expect_written():
     """Sans valeur attendue, « Appliquer » serait jugé OK même si rien n'est écrit."""
     with pytest.raises(ScenarioError, match="B1"):
         load_scenario(_with(expect_written={}))
+
+
+def test_needs_list_or_expected_values():
+    a = load_scenario({"model": "m.stl", "cases": [{"id": "A", "level": "standard", "needs": ["curr_bed_type"]}]})
+    b = load_scenario({"model": "m.stl", "cases": [{"id": "A", "level": "standard",
+                                         "needs": {"curr_bed_type": "Textured PEI Plate"}}]})
+    assert a.cases[0].needs == {"curr_bed_type": None}
+    assert b.cases[0].needs == {"curr_bed_type": "Textured PEI Plate"}
+
+
+def test_needs_values_must_be_strings():
+    with pytest.raises(ScenarioError, match="needs"):
+        load_scenario({"model": "m.stl", "cases": [{"id": "A", "level": "standard", "needs": {"curr_bed_type": 1}}]})
