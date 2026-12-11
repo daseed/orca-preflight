@@ -51,6 +51,7 @@ td input[type=number], th .bound { width: 64px; box-sizing: border-box; }
 th .bound { display: inline-block; padding: 0 5px; font-weight: normal; }
 th.sub { padding-top: 0; }
 td.lv { white-space: nowrap; }
+td.lv .bounds.mm { margin-top: 3px; }
 .mark { color: var(--orca-accent, Highlight); margin-left: 4px; }
 .invalid { outline: 2px solid var(--sev-blocking); }
 .err { color: var(--sev-blocking); font-size: 11px; display: block; }

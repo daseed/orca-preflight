@@ -15,6 +15,7 @@ from .prefs import Prefs
 from .profiles import select_profile
 from .rules.loader import Profile, Rule, RuleSet, base_ruleset, deep_merge, load_ruleset
 from .snapshot import presets_fingerprint, take_snapshot
+from .values import to_float
 from .types import (
     Correction,
     Finding,
@@ -202,8 +203,26 @@ class Controller:
                 (b.levels, b.severity, b.enabled, b.params)
             rows.append({"rule_id": rid, "label": _label(r.label, self.lang, rid), "kind": r.kind, "key": r.key,
                          "levels": copy.deepcopy(r.levels), "severity": r.severity.value, "enabled": r.enabled,
-                         "params": copy.deepcopy(r.params), "inherited_from": inherited, "modified": modified})
-        self.post({"cmd": "rules", "profile_id": pid, "chain": chain, "rows": rows})
+                         "params": copy.deepcopy(r.params), "inherited_from": inherited, "modified": modified,
+                         "unit": self._unit(r)})
+        self.post({"cmd": "rules", "profile_id": pid, "chain": chain, "rows": rows, "nozzle": self._nozzle()})
+
+    def _unit(self, r: Rule) -> str | None:
+        """Unité des bornes affichées dans l'onglet Règles : celle du réglage, sauf pour les kinds qui comparent
+        autre chose que sa valeur (multiple du diamètre de buse, épaisseur de coque en mm)."""
+        if r.kind == "nozzle_ratio":
+            return i18n.t(self.lang, "unit_nozzle_ratio")
+        if r.kind == "shell_thickness":
+            return "mm"
+        return labels.unit(r.key, self.lang) if r.key else None
+
+    def _nozzle(self) -> float | None:
+        """Diamètre de la buse en cours (thread UI), pour traduire les multiples de buse en mm."""
+        try:
+            raw = self.orca.host.preset_bundle().current_printer_preset().config_value("nozzle_diameter")
+        except Exception:
+            return None
+        return to_float(raw) if raw else None
 
     def _overlay_slot(self, overlay: JSONObject, pid: str) -> JSONObject:
         """Partie du calque qui porte les règles du profil `pid` (créée au besoin)."""

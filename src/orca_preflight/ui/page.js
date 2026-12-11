@@ -22,6 +22,9 @@
     Object.keys(fmt || {}).forEach(function (k) { s = s.split("{" + k + "}").join(String(fmt[k])); });
     return s;
   }
+  function num(x) {   // 2 décimales au plus, séparateur décimal de la langue
+    return String(Math.round(x * 100) / 100).replace(/\./, t("decimal_sep"));
+  }
   function send(o) { window.orca.postMessage(o); }
   function profileLabel(id) {
     for (var i = 0; i < S.profiles.length; i++) if (S.profiles[i].id === id) return S.profiles[i].label;
@@ -159,16 +162,16 @@
   }
   function errorFor(cell) { return S.errors[S.rules.profile_id + "/" + cell]; }
 
-  function levelCell(row, lv) {
-    var td = el("td", { cls: "lv" });
-    if (row.kind === "model") { td.textContent = row.levels[lv] ? "✓" : "—"; return td; }
-    if (!EDITABLE[row.kind]) { td.textContent = row.levels[lv] ? (row.levels[lv].propose ? "→ " + row.levels[lv].propose : "✓") : "—"; return td; }
+  // Champs min – max d'une cellule ; valeur affichée = borne × scale (arrondie à 1/round), saisie ramenée à la borne.
+  function boundInputs(row, lv, scale, round, suffix) {
+    var line = el("div", { cls: scale === 1 ? "bounds" : "bounds mm" });
     ["min", "max"].forEach(function (which, i) {
       var v = boundValue(row, lv, which);
       var input = el("input", { type: "number", step: "any", min: "0", placeholder: which === "min" ? "≥" : "≤",
         onchange: function (e) {
           var ed = editOf(row.rule_id); ed.levels = ed.levels || {}; ed.levels[lv] = ed.levels[lv] || {};
           var x = e.target.value === "" ? null : Number(e.target.value);
+          if (x !== null && scale !== 1) x = Math.round(x / scale * 1e6) / 1e6;
           if (x === ((row.levels[lv] || {})[which] == null ? null : row.levels[lv][which])) {
             delete ed.levels[lv][which];
             if (!Object.keys(ed.levels[lv]).length) delete ed.levels[lv];
@@ -177,11 +180,23 @@
           } else ed.levels[lv][which] = x;
           renderRules();
         } });
-      input.value = v == null ? "" : v;
+      input.value = v == null ? "" : String(Math.round(v * scale * round) / round);
       if (errorFor(row.rule_id + "/" + lv)) input.classList.add("invalid");
-      if (i === 1) td.appendChild(document.createTextNode(" – "));
-      td.appendChild(input);
+      if (i === 1) line.appendChild(document.createTextNode(" – "));
+      line.appendChild(input);
     });
+    if (suffix) line.appendChild(document.createTextNode(suffix));
+    return line;
+  }
+
+  function levelCell(row, lv) {
+    var td = el("td", { cls: "lv" });
+    if (row.kind === "model") { td.textContent = row.levels[lv] ? "✓" : "—"; return td; }
+    if (!EDITABLE[row.kind]) { td.textContent = row.levels[lv] ? (row.levels[lv].propose ? "→ " + row.levels[lv].propose : "✓") : "—"; return td; }
+    // Multiples de buse : la règle stocke le multiple ; une 2e ligne permet de saisir la hauteur en mm, l'autre suit.
+    var mm = row.kind === "nozzle_ratio" && S.rules.nozzle ? S.rules.nozzle : null;
+    td.appendChild(boundInputs(row, lv, 1, 1000));
+    if (mm) td.appendChild(boundInputs(row, lv, mm, 1000, " mm"));
     var err = errorFor(row.rule_id + "/" + lv);
     if (err) td.appendChild(el("span", { cls: "err", text: err }));
     return td;
@@ -197,6 +212,8 @@
     r.rows.forEach(function (row) {
       var ed = S.edits[row.rule_id] || {};
       var label = el("td", {}, [row.label]);
+      if (row.unit) label.appendChild(el("div", { cls: "muted", text: row.kind !== "nozzle_ratio" ? t("unit_of", { unit: row.unit })
+        : S.rules.nozzle ? t("unit_nozzle_ratio_now", { nozzle: num(S.rules.nozzle) }) : row.unit }));
       if (row.inherited_from) label.appendChild(el("div", { cls: "muted", text: t("inherited_from", { profile: profileLabel(row.inherited_from) }) }));
       if (row.modified || S.edits[row.rule_id]) label.appendChild(el("span", { cls: "mark", title: t("modified"), text: "✎" }));
       var sev = el("select", { onchange: function (e) {

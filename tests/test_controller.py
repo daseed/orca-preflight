@@ -360,3 +360,15 @@ def test_last_analysis_none_then_set(ctl: Ctl):
     c.handle({"cmd": "analyze", "level": "standard"})
     a = c.last_analysis()
     assert a is not None and a.id == posted[-1]["id"]
+
+
+def test_rules_rows_carry_unit_and_nozzle(ctl: Ctl):
+    """Hauteur de couche : bornes en multiples de buse, pas en mm ; la page les traduit avec la buse en cours."""
+    c, posted = ctl
+    c.handle({"cmd": "rules_get", "profile_id": "pla"})
+    r = posted[-1]
+    rows = {x["rule_id"]: x for x in r["rows"]}
+    assert r["nozzle"] == 0.4
+    assert rows["layer_height"]["unit"] == "× diamètre de buse"
+    assert rows["outer_wall_speed"]["unit"] == "mm/s"
+    assert rows["bed_temp_smooth_pei"]["unit"] == "℃"

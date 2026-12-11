@@ -47,6 +47,12 @@ def value_text(key: str, value: str | None, lang: str) -> str | None:
     return value
 
 
+def unit(key: str, lang: str) -> str | None:
+    """Unité du réglage dans Orca (« mm/s », « ℃ », « couches »), None si sans unité."""
+    u = _orca(key, lang).get("unit")
+    return u if isinstance(u, str) and u else None
+
+
 def change_text(key: str, current: str | None, proposed: str | None, lang: str) -> str:
     """« Libellé : actuel → proposé unité ».
 
