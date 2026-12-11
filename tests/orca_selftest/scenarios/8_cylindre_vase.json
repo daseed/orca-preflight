@@ -14,6 +14,7 @@
   ],
   "cases": [],
   "manual": [
-    "C1 : 8_cylindre_vase.stl, Autres › Mode spécial › Vase spirale coché (accepter l'ajustement proposé par Orca) : pas de constat parois / coques. Non automatisé : l'activation du mode vase par l'API ouvre un dialogue bloquant même avec les valeurs exigées (ConfigManipulation.cpp:474) ; à reprendre quand la capture d'écran est autorisée"
+    {"fr": "C1 : 8_cylindre_vase.stl, Autres › Mode spécial › Vase spirale coché (accepter l'ajustement proposé par Orca) : pas de constat parois / coques. Non automatisé : l'activation du mode vase par l'API ouvre un dialogue bloquant même avec les valeurs exigées (ConfigManipulation.cpp:474) ; à reprendre quand la capture d'écran est autorisée",
+     "en": "C1: 8_cylindre_vase.stl, Others › Special mode › Spiral vase ticked (accept the adjustment Orca offers): no walls / shells finding. Not automated: turning vase mode on through the API opens a blocking dialog even with the required values (ConfigManipulation.cpp:474); to revisit once screen capture is allowed"}
   ]
 }

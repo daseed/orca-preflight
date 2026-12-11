@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING, Protocol
 if TYPE_CHECKING:
     from ..orca_api import OrcaModule, UiWindow
 
-HTML = """<!DOCTYPE html><html><body style="font:12px sans-serif">Preflight : auto-test en cours…
+from .texts import tr
+
+HTML = """<!DOCTYPE html><html><body style="font:12px sans-serif">{text}
 <script>setInterval(function () { window.orca.postMessage({t: "tick"}); }, 200);</script></body></html>"""
 
 
@@ -26,7 +28,7 @@ class WindowPump:
         self._win: UiWindow | None = None
 
     def start(self, tick: Callable[[], None]) -> None:
-        self._win = self._orca.host.ui.create_window(HTML, "Preflight auto-test", 260, 120,
+        self._win = self._orca.host.ui.create_window(HTML.replace("{text}", tr("pump")), "Preflight auto-test", 260, 120,
                                                      on_message=lambda _msg: tick())
 
     def stop(self) -> None:

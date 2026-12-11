@@ -5,7 +5,9 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+
 from ..types import JSONObject, Level, is_object
+from .texts import lang, tr
 
 type Target = str   # "process", "printer" ou "filament1" … "filament9"
 _TARGET = re.compile(r"process|printer|filament[1-9]")
@@ -54,7 +56,7 @@ def _list(v: object, where: str) -> list[object]:
     if v is None:
         return []
     if not isinstance(v, list):
-        raise ScenarioError(f"{where} : liste attendue")
+        raise ScenarioError(tr("sc_list", where=where))
     items: list[object] = list(v)   # pyright: ignore[reportUnknownArgumentType]
     return items
 
@@ -62,21 +64,35 @@ def _list(v: object, where: str) -> list[object]:
 def _str_list(v: object, where: str) -> list[str]:
     items = _list(v, where)
     if not all(isinstance(x, str) for x in items):
-        raise ScenarioError(f"{where} : liste de textes attendue")
+        raise ScenarioError(tr("sc_str_list", where=where))
     return [str(x) for x in items]
+
+
+def _texts(v: object, where: str) -> list[str]:
+    """Textes libres (vérifications manuelles) : `"texte"` ou `{"fr": "…", "en": "…"}`, pris dans la langue
+    du rapport, sinon dans l'autre."""
+    out: list[str] = []
+    for x in _list(v, where):
+        if isinstance(x, str):
+            out.append(x)
+        elif is_object(x) and all(isinstance(t, str) for t in x.values()) and (x.get("fr") or x.get("en")):
+            out.append(str(x.get(lang()) or x.get("fr") or x.get("en")))
+        else:
+            raise ScenarioError(tr("sc_texts", where=where))
+    return out
 
 
 def _values(v: object, where: str) -> dict[Target, dict[str, str]]:
     if v is None:
         return {}
     if not is_object(v):
-        raise ScenarioError(f"{where} : objet attendu")
+        raise ScenarioError(tr("sc_object", where=where))
     out: dict[Target, dict[str, str]] = {}
     for target, kv in v.items():
         if not _TARGET.fullmatch(target):
-            raise ScenarioError(f"{where} : cible inconnue {target!r} (process, printer, filament1…9)")
+            raise ScenarioError(tr("sc_target", where=where, target=repr(target)))
         if not is_object(kv) or not all(isinstance(x, str) for x in kv.values()):
-            raise ScenarioError(f"{where} : valeurs de {target!r} à donner en texte (ex. \"2\")")
+            raise ScenarioError(tr("sc_values_text", where=where, target=repr(target)))
         out[target] = {k: str(x) for k, x in kv.items()}
     return out
 
@@ -85,47 +101,47 @@ def _needs(v: object, where: str) -> dict[str, str | None]:
     """`["clé", …]` (non vide) ou `{"clé": "valeur exigée", …}`."""
     if is_object(v):
         if not all(isinstance(x, str) for x in v.values()):
-            raise ScenarioError(f"{where} : valeurs exigées à donner en texte")
+            raise ScenarioError(tr("sc_needs_text", where=where))
         return {k: str(x) for k, x in v.items()}
     return {k: None for k in _str_list(v, where)}
 
 
 def _expected(v: object, where: str) -> Expected:
     if not is_object(v) or not isinstance(v.get("rule_id"), str):
-        raise ScenarioError(f"{where} : constat attendu sans rule_id")
+        raise ScenarioError(tr("sc_rule_id", where=where))
     changes = v.get("changes")
     if changes is None:
         return Expected(str(v["rule_id"]))
     if not is_object(changes):
-        raise ScenarioError(f"{where} : changes doit être un objet clé → [actuelle, proposée]")
+        raise ScenarioError(tr("sc_changes", where=where))
     out: dict[str, tuple[str, str]] = {}
     for k, pair in changes.items():
         p = _str_list(pair, f"{where}, changes[{k!r}]")
         if len(p) != 2:
-            raise ScenarioError(f"{where} : changes[{k!r}] doit être [\"actuelle\", \"proposée\"]")
+            raise ScenarioError(tr("sc_pair", where=where, key=repr(k)))
         out[k] = (p[0], p[1])
     return Expected(str(v["rule_id"]), out)
 
 
 def _case(v: object, i: int) -> Case:
     if not is_object(v) or not isinstance(v.get("id"), str):
-        raise ScenarioError(f"cas n° {i + 1} : id manquant")
+        raise ScenarioError(tr("sc_no_id", n=i + 1))
     cid = str(v["id"])
-    where = f"cas {cid}"
+    where = tr("sc_case", cid=cid)
     try:
         level = Level(v.get("level"))
     except ValueError:
-        raise ScenarioError(f"{where} : niveau inconnu {v.get('level')!r} (standard, hq, uhq)") from None
+        raise ScenarioError(tr("sc_level", where=where, level=repr(v.get("level")))) from None
     expect: object = v.get("expect") or {}
     if not is_object(expect):
-        raise ScenarioError(f"{where} : expect doit être un objet")
+        raise ScenarioError(tr("sc_expect", where=where))
     present = [_expected(e, where) for e in _list(expect.get("present"), f"{where}, expect.present")]
     apply = _str_list(v.get("apply"), f"{where}, apply")
     unknown = [r for r in apply if r not in {e.rule_id for e in present}]
     if unknown:
-        raise ScenarioError(f"{where} : apply cite {unknown} absents de expect.present")
+        raise ScenarioError(tr("sc_apply_unknown", where=where, rules=unknown))
     if apply and not v.get("expect_written"):
-        raise ScenarioError(f"{where} : apply exige expect_written (sinon une application sans effet serait OK)")
+        raise ScenarioError(tr("sc_apply_written", where=where))
     return Case(id=cid, level=level, set=_values(v.get("set"), f"{where}, set"), present=present,
                 absent=_str_list(expect.get("absent"), f"{where}, expect.absent"), apply=apply,
                 expect_written=_values(v.get("expect_written"), f"{where}, expect_written"),
@@ -135,27 +151,27 @@ def _case(v: object, i: int) -> Case:
 def load_scenario(data: JSONObject) -> Scenario:
     model = data.get("model")
     if not isinstance(model, str) or not model:
-        raise ScenarioError("scénario : model manquant")
+        raise ScenarioError(tr("sc_model"))
     pr: object = data.get("presets") or {}
     if not is_object(pr):
-        raise ScenarioError("scénario : presets doit être un objet")
+        raise ScenarioError(tr("sc_presets"))
     presets = Presets(printer=pr.get("printer"), process=pr.get("process"),
                       filaments=_str_list(pr.get("filament"), "presets.filament"))
-    cases = [_case(c, i) for i, c in enumerate(_list(data.get("cases"), "scénario, cases"))]
+    cases = [_case(c, i) for i, c in enumerate(_list(data.get("cases"), tr("sc_cases")))]
     seen: set[str] = set()
     for c in cases:
         if c.id in seen:
-            raise ScenarioError(f"cas {c.id} : id en double")
+            raise ScenarioError(tr("sc_dup", where=tr("sc_case", cid=c.id)))
         seen.add(c.id)
-    return Scenario(model=model, presets=presets, cases=cases, manual=_str_list(data.get("manual"), "manual"),
+    return Scenario(model=model, presets=presets, cases=cases, manual=_texts(data.get("manual"), "manual"),
                     ignore=_str_list(data.get("ignore"), "ignore"))
 
 
 def scenario_from_file(path: Path) -> Scenario:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not is_object(data):
-        raise ScenarioError(f"{path.name} : objet JSON attendu")
+        raise ScenarioError(tr("sc_json", file=path.name))
     try:
         return load_scenario(data)
     except ScenarioError as exc:
-        raise ScenarioError(f"{path.name} : {exc}") from None
+        raise ScenarioError(tr("sc_in_file", file=path.name, exc=exc)) from None

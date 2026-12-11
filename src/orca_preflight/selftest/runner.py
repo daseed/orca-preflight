@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, Any
 from ..controller import Controller
 from ..types import JSONObject
 from .scenario import Case, Scenario, Target
+from .texts import tr
 from .verdict import Outcome, Status, check, judge_apply, judge_findings, merge
 
 if TYPE_CHECKING:
@@ -90,7 +91,7 @@ class Runner:
             self._advance(None)
         except Exception as exc:   # sans ce result.json, le lanceur conclurait à tort « Orca bloqué »
             log("erreur au démarrage : " + "".join(traceback.format_exception(exc)))
-            self._abort(f"erreur au démarrage : {exc!r}")
+            self._abort(tr("start_error", exc=repr(exc)))
             return
         if not self._done:
             self.pump.start(self.tick)
@@ -120,7 +121,7 @@ class Runner:
                 self._throw(StepTimeout(step.label))
         except Exception as exc:   # jamais d'exception vers Orca
             log("erreur de l'exécuteur : " + "".join(traceback.format_exception(exc)))
-            self._abort(f"erreur de l'exécuteur : {exc!r}")
+            self._abort(tr("runner_error", exc=repr(exc)))
 
     def _advance(self, value: object) -> None:
         self._resume(lambda s: s.send(value))
@@ -241,34 +242,33 @@ class Runner:
         p, b = self.scenario.presets, self.orca.host.preset_bundle()
         got = {"printer": b.current_printer_preset().name, "process": b.current_process_preset().name}
         names = list(b.current_filament_preset_names())
-        wrong = [f"{k} « {got[k]} » au lieu de « {want} »" for k, want in (("printer", p.printer), ("process", p.process))
-                 if want and got[k] != want]
-        wrong += [f"filament {i} « {names[i - 1] if i <= len(names) else '—'} » au lieu de « {want} »"
+        wrong = [tr("selection_item", what=k, got=got[k], want=want)
+                 for k, want in (("printer", p.printer), ("process", p.process)) if want and got[k] != want]
+        wrong += [tr("selection_item", what=f"filament {i}", got=names[i - 1] if i <= len(names) else "—", want=want)
                   for i, want in enumerate(p.filaments, start=1) if i > len(names) or names[i - 1] != want]
         if wrong:
-            raise RuntimeError("sélection non conforme : " + "; ".join(wrong))
+            raise RuntimeError(tr("selection_wrong", wrong="; ".join(wrong)))
 
     def _mismatch(self, values: dict[Target, dict[str, str | None]]) -> list[str]:
-        return [f"{t}.{k} = {got!r} au lieu de {v!r}" for t, kv in values.items() for k, v in kv.items()
+        return [tr("mismatch", target=t, key=k, got=repr(got), want=repr(v)) for t, kv in values.items() for k, v in kv.items()
                 if (got := self._read(t, k)) != v]
 
     # ------------------------------------------------------------------ script
     def _how(self, c: Case) -> str:
-        sets = ", ".join(f"{t}.{k} = {v}" for t, kv in c.set.items() for k, v in kv.items()) or "rien"
-        return (f"ouvrir {Path(self.scenario.model).name}, régler {sets}, puis Preflight › Vérifier au niveau "
-                f"{c.level.value} › Analyser")
+        sets = ", ".join(f"{t}.{k} = {v}" for t, kv in c.set.items() for k, v in kv.items()) or tr("nothing")
+        return tr("how", model=Path(self.scenario.model).name, sets=sets, level=c.level.value)
 
     def _main(self) -> Script:
         if self.scenario.presets.printer or self.scenario.presets.process or self.scenario.presets.filaments:
             try:
-                yield Work(self._select_presets, "sélection des presets")
+                yield Work(self._select_presets, tr("step_select"))
                 self._check_selection()
             except Exception as exc:
                 p = self.scenario.presets
                 names = ", ".join(n for n in [p.printer, p.process, *p.filaments] if n)
                 for c in self.scenario.cases:
-                    self.outcomes.append(check(c.id, self.model, f"preset absent ou non sélectionnable ({names}) : "
-                                               f"{exc}", "vérifier que ces presets existent, ou adapter le scénario"))
+                    self.outcomes.append(check(c.id, self.model, tr("preset_missing", names=names, exc=exc),
+                                               tr("preset_missing_how")))
                 return
         keys: dict[Target, set[str]] = {}
         for c in self.scenario.cases:
@@ -286,15 +286,15 @@ class Runner:
             try:
                 out = yield from self._case(c)
             except StepTimeout as exc:
-                out = check(c.id, self.model, f"étape « {exc} » sans réponse en {self.step_timeout_s:.0f} s",
+                out = check(c.id, self.model, tr("step_timeout", step=exc, s=f"{self.step_timeout_s:.0f}"),
                             self._how(c))
                 # une réponse ou une écriture tardive peut encore arriver : rien de ce qui suit n'est sûr
                 self.outcomes.append(out)
-                broken = f"état incertain après {c.id} (étape « {exc} » sans réponse) : cas non joué"
+                broken = tr("uncertain", cid=c.id, step=exc)
                 continue
             except Exception as exc:
                 log(f"{c.id} : " + "".join(traceback.format_exception(exc)))
-                out = check(c.id, self.model, f"erreur venue d'Orca : {exc!r}", self._how(c))
+                out = check(c.id, self.model, tr("orca_error", exc=repr(exc)), self._how(c))
             self.outcomes.append(out)
             broken = yield from self._restore(c, originals)
         self.current_case = None
@@ -308,45 +308,45 @@ class Runner:
         writable = {t: {k: v for k, v in kv.items() if v is not None} for t, kv in touched.items()}
         self.restoring = True
         try:
-            yield Work(lambda: self._write(writable), "remise en état")
+            yield Work(lambda: self._write(writable), tr("step_restore"))
             bad = self._mismatch(touched)
-            return f"remise en état ratée après {c.id} : {'; '.join(bad)}" if bad else None
+            return tr("restore_failed", cid=c.id, what="; ".join(bad)) if bad else None
         except Exception as exc:
-            return f"remise en état ratée après {c.id} : {exc!r}"
+            return tr("restore_failed", cid=c.id, what=repr(exc))
         finally:
             self.restoring = False
 
     def _case(self, c: Case) -> Generator[Step, Any, Outcome]:
         assert self.ctl is not None
         if c.set:
-            yield Work(lambda: self._write(c.set), "écriture des réglages")
+            yield Work(lambda: self._write(c.set), tr("step_write"))
             bad = self._mismatch({t: dict(kv) for t, kv in c.set.items()})
             if bad:
-                return check(c.id, self.model, f"réglage relu différent après écriture : {'; '.join(bad)}",
+                return check(c.id, self.model, tr("reread_differs", bad="; ".join(bad)),
                              self._how(c))
         b = self.orca.host.preset_bundle()
-        unmet = [f"{k} = {got!r} au lieu de {want!r}" if want is not None else f"{k} absent du projet"
+        unmet = [tr("need_value", key=k, got=repr(got), want=repr(want)) if want is not None else tr("need_missing", key=k)
                  for k, want in c.needs.items()
                  if not (got := b.full_config_value(k)) or (want is not None and got != want)]
         if unmet:
-            return check(c.id, self.model, f"précondition non tenue : {'; '.join(unmet)} (cas non jugé)",
+            return check(c.id, self.model, tr("precondition", unmet="; ".join(unmet)),
                          self._how(c))
         self._clear_posted()
         self.ctl.handle({"cmd": "analyze", "level": c.level.value})
-        msg = yield Until(self._reply({"analysis", "error", "stale"}), "analyse")
+        msg = yield Until(self._reply({"analysis", "error", "stale"}), tr("step_analyze"))
         if msg.get("cmd") != "analysis":
-            return check(c.id, self.model, f"le contrôleur a répondu « {msg.get('cmd')} » "
-                                            f"{msg.get('message') or ''}".strip(), self._how(c))
+            return check(c.id, self.model, tr("ctl_answered", cmd=msg.get("cmd"), msg=msg.get("message") or "").strip(),
+                         self._how(c))
         analysis = self.ctl.last_analysis()
         if analysis is None or analysis.id != msg.get("id"):
-            return check(c.id, self.model, "analyse introuvable après la réponse du contrôleur", self._how(c))
+            return check(c.id, self.model, tr("analysis_lost"), self._how(c))
         out = judge_findings(c, self.model, analysis, self.scenario.ignore)
         if not c.apply:
             return out
         ids = [f.id for f in analysis.findings if f.rule_id in c.apply and f.corrections]
         if len(ids) < len(c.apply):
             return merge(out, Outcome(c.id, self.model, Status.FAIL,
-                                      ["constat à appliquer absent ou sans correction automatique"]))
+                                      [tr("apply_missing")]))
         for f in analysis.findings:
             if f.id in ids:
                 for corr in f.corrections:
@@ -354,9 +354,9 @@ class Runner:
                     self._applied_originals.setdefault(t, {}).setdefault(corr.key, self._read(t, corr.key))
         self._clear_posted()
         self.ctl.handle({"cmd": "apply", "analysis_id": analysis.id, "finding_ids": ids})
-        res = yield Until(self._reply({"apply_result", "error", "stale"}), "application")
+        res = yield Until(self._reply({"apply_result", "error", "stale"}), tr("step_apply"))
         if res.get("cmd") != "apply_result":
-            return merge(out, check(c.id, self.model, f"application : le contrôleur a répondu « {res.get('cmd')} »",
-                                    self._how(c) + ", cocher le constat › Appliquer"))
+            return merge(out, check(c.id, self.model, tr("apply_answered", cmd=res.get("cmd")),
+                                    self._how(c) + tr("how_apply")))
         written = {t: {k: self._read(t, k) for k in kv} for t, kv in c.expect_written.items()}
         return merge(out, judge_apply(c, self.model, res, written))

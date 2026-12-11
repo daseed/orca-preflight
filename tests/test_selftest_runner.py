@@ -102,7 +102,7 @@ def test_missing_preset_marks_all_check(x1c: orca.State, tmp_path: Path):
     sc = load_scenario({"model": "m.stl", "presets": {"process": "Inconnu"},
                         "cases": [{"id": "A1", "level": "hq"}, {"id": "A2", "level": "hq"}]})
     res, _, _ = _run(tmp_path, sc)
-    assert [o["status"] for o in res["outcomes"]] == ["À VÉRIFIER", "À VÉRIFIER"]
+    assert [o["status"] for o in res["outcomes"]] == ["CHECK", "CHECK"]
     assert "Inconnu" in res["outcomes"][0]["messages"][0]
 
 
@@ -128,7 +128,7 @@ def test_restore_failure_marks_following_check(x1c: orca.State, tmp_path: Path):
         clock.t += 0.2
         pump.tick()
     res = json.loads((tmp_path / "result.json").read_text())
-    assert _status(res, "C2") == "À VÉRIFIER"
+    assert _status(res, "C2") == "CHECK"
     assert "remise en état" in res["outcomes"][1]["messages"][0]
 
 
@@ -140,14 +140,14 @@ class _Mute(Controller):
 def test_step_timeout_marks_check(x1c: orca.State, tmp_path: Path):
     res, _, clock = _run(tmp_path, _scenario(apply=[], expect_written={}),
                          make_controller=_mute)
-    assert _status(res, "B1") == "À VÉRIFIER"
+    assert _status(res, "B1") == "CHECK"
     assert "analyse" in res["outcomes"][0]["messages"][0]
     assert clock.t >= 20
 
 
 def test_needs_empty_marks_check(x1c: orca.State, tmp_path: Path):
     res, _, _ = _run(tmp_path, _scenario(needs=["curr_bed_type"], apply=[], expect_written={}))
-    assert _status(res, "B1") == "À VÉRIFIER" and "curr_bed_type" in res["outcomes"][0]["messages"][0]
+    assert _status(res, "B1") == "CHECK" and "curr_bed_type" in res["outcomes"][0]["messages"][0]
 
 
 def test_result_written_last_and_heartbeat_touched(x1c: orca.State, tmp_path: Path):
@@ -246,7 +246,7 @@ def test_timeout_makes_following_cases_check(x1c: orca.State, tmp_path: Path):
         clock.t += 0.2
         pump.tick()
     res = json.loads((tmp_path / "result.json").read_text())
-    assert [o["status"] for o in res["outcomes"]] == ["À VÉRIFIER", "À VÉRIFIER"]
+    assert [o["status"] for o in res["outcomes"]] == ["CHECK", "CHECK"]
     assert "incertain" in res["outcomes"][1]["messages"][0]
 
 
@@ -283,7 +283,7 @@ def test_preset_not_actually_selected_marks_all_check(x1c: orca.State, tmp_path:
     monkeypatch.setattr(type(editor), "begin_update", ignore_name)
     sc = load_scenario({"model": "m.stl", "presets": {"process": "Autre"}, "cases": [{"id": "A1", "level": "hq"}]})
     res, _, _ = _run(tmp_path, sc)
-    assert _status(res, "A1") == "À VÉRIFIER"
+    assert _status(res, "A1") == "CHECK"
     assert "Autre" in res["outcomes"][0]["messages"][0]
 
 
@@ -294,7 +294,7 @@ def test_needs_value_mismatch_is_check_not_fail(x1c: orca.State, tmp_path: Path)
     res, _, _ = _run(tmp_path, _scenario(needs={"curr_bed_type": "Textured PEI Plate"}, apply=[],
                                          expect_written={}))
     msg = res["outcomes"][0]["messages"][0]
-    assert _status(res, "B1") == "À VÉRIFIER"
+    assert _status(res, "B1") == "CHECK"
     assert "précondition non tenue" in msg and "Cool Plate" in msg and "Textured PEI Plate" in msg
 
 
@@ -333,6 +333,20 @@ def test_error_before_first_step_is_reported(x1c: orca.State, tmp_path: Path):
     r = Runner(orca, _scenario(), tmp_path, FakePump(), _broken_ctl, clock=Clock(), spawn=_sync)
     r.start()   # ne lève pas vers Orca
     res = json.loads((tmp_path / "result.json").read_text())
-    assert _status(res, "B1") == "À VÉRIFIER"
+    assert _status(res, "B1") == "CHECK"
     assert "erreur au démarrage" in res["outcomes"][0]["messages"][0]
     assert "stockage indisponible" in res["outcomes"][0]["messages"][0]
+
+
+def test_maybe_start_uses_orca_language(fake: orca.State, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Orca en allemand : messages du résultat en anglais, contrôleur dans la langue d'Orca."""
+    plugin_file = tmp_path / "data" / "orca_plugins" / "p" / "orca_preflight" / "selftest" / "__init__.py"
+    d = tmp_path / "data" / "preflight_selftest"
+    d.mkdir(parents=True)
+    (d / "scenario.json").write_text("{}")
+    monkeypatch.setattr(selftest, "_runner", None)
+    fake.language = "de_DE"
+    runner = selftest.maybe_start(orca, module_file=str(plugin_file))
+    assert runner is not None and runner.ctl is not None and runner.ctl.lang == "de"
+    res = json.loads((d / "result.json").read_text(encoding="utf-8"))
+    assert res["manual"][0].startswith("invalid scenario, nothing was run")

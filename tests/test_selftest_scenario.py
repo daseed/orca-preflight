@@ -108,3 +108,20 @@ def test_needs_list_or_expected_values():
 def test_needs_values_must_be_strings():
     with pytest.raises(ScenarioError, match="needs"):
         load_scenario({"model": "m.stl", "cases": [{"id": "A", "level": "standard", "needs": {"curr_bed_type": 1}}]})
+
+
+def test_errors_in_english_when_orca_not_french():
+    from orca_preflight.selftest import texts
+    texts.set_lang("en")
+    with pytest.raises(ScenarioError, match=r"^case B1: unknown level 'xx'"):
+        load_scenario({"model": "m.stl", "cases": [{"id": "B1", "level": "xx"}]})
+
+
+def test_manual_texts_follow_report_language():
+    from orca_preflight.selftest import texts
+    data = {"model": "m.stl", "manual": ["libre", {"fr": "D3 : plateau", "en": "D3: plate"}, {"fr": "seul"}]}
+    assert load_scenario(data).manual == ["libre", "D3 : plateau", "seul"]
+    texts.set_lang("en")
+    assert load_scenario(data).manual == ["libre", "D3: plate", "seul"]
+    with pytest.raises(ScenarioError, match="manual"):
+        load_scenario({"model": "m.stl", "manual": [{"de": "x"}]})

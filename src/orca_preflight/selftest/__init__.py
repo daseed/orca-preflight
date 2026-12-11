@@ -44,16 +44,23 @@ def maybe_start(orca_mod: OrcaModule, module_file: str = __file__) -> Runner | N
     if _runner is not None or d is None or not (d / "scenario.json").is_file():
         return None
     from ..controller import Controller
+    from ..i18n import lang_from
     from .pump import make_pump
     from .runner import Runner, log
     from .scenario import Presets, Scenario, ScenarioError, scenario_from_file
+    from .texts import set_lang, tr
+    try:   # langue d'Orca : celle du contrôleur (textes des constats) et, fr ou en, celle du rapport
+        lang = lang_from(orca_mod.host.app_info().get("language", ""))
+    except Exception:
+        lang = "en"
+    set_lang(lang)
     try:
         scenario = scenario_from_file(d / "scenario.json")
     except (ScenarioError, ValueError) as exc:
         log(f"scénario invalide : {exc}")
-        scenario = Scenario(model="scénario invalide", presets=Presets(), cases=[],
-                            manual=[f"scénario invalide, rien n'a été joué : {exc}"])
+        scenario = Scenario(model=tr("scenario_invalid_model"), presets=Presets(), cases=[],
+                            manual=[tr("scenario_invalid", exc=exc)])
     _runner = Runner(orca_mod, scenario, d, make_pump(orca_mod),
-                     lambda post: Controller(orca_mod, post, _run_async, "fr"))
+                     lambda post: Controller(orca_mod, post, _run_async, lang))
     _runner.start()
     return _runner

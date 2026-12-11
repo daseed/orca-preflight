@@ -76,8 +76,8 @@ Organisation :
 `uv run --python 3.12 python scripts/orca_selftest.py [scenario.json …]` joue les scénarios de
 `tests/orca_selftest/scenarios/` dans le vrai OrcaSlicer 2.5.3, sur une copie jetable de votre dossier de données
 Orca (vos presets et réglages ne sont jamais modifiés). Fermez OrcaSlicer avant. Chaque cas est **OK**, **ÉCHEC**
-ou **À VÉRIFIER** (le test n'a pas pu conclure : regarder dans Orca), plus les vérifications manuelles ; le
-rapport est écrit dans `selftest-reports/<horodatage>/` (ignoré par git). Code de sortie : 0 tout OK, 1 un échec, 2 seulement des points à
+ou **À VÉRIFIER** (le test n'a pas pu conclure : regarder dans Orca), plus les vérifications manuelles. Le
+rapport est en français si Orca est en français, en anglais sinon ; il est écrit dans `selftest-reports/<horodatage>/` (ignoré par git). Code de sortie : 0 tout OK, 1 un échec, 2 seulement des points à
 vérifier, 3 Orca déjà ouvert. Le code de test (`src/orca_preflight/selftest/`) est exclu du wheel publié.
 
 ## Contribuer aux règles

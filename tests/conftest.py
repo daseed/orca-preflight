@@ -33,3 +33,12 @@ def x1c(fake: orca.State) -> orca.State:
     fake.set_process(load_fixture("0_20mm_Standard_BBL_X1C"))
     fake.set_filaments([load_fixture("Bambu_PLA_Basic_BBL_X1C")])
     return fake
+
+
+@pytest.fixture(autouse=True)
+def _selftest_lang_fr():
+    """Les textes de l'auto-test suivent une langue globale au processus : français par défaut dans les tests."""
+    from orca_preflight.selftest import texts
+    texts.set_lang("fr")
+    yield
+    texts.set_lang("fr")

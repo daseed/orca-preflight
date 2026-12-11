@@ -1,23 +1,28 @@
 """Rapport d'auto-test lisible et code de sortie du lanceur."""
 from __future__ import annotations
 
+from .texts import tr
 from .verdict import Outcome, Status
+
+
+def label(status: Status) -> str:
+    return tr(f"status_{status.name}")
 
 
 def render(outcomes: list[Outcome], manual: list[str], title: str) -> str:
     n = {s: sum(o.status is s for o in outcomes) for s in Status}
-    head = (f"{title} — {len(outcomes)} cas : {n[Status.OK]} OK, {n[Status.FAIL]} ÉCHEC, "
-            f"{n[Status.CHECK]} À VÉRIFIER")
+    head = tr("report_head", title=title, n=len(outcomes), ok=n[Status.OK], fail=n[Status.FAIL],
+              check=n[Status.CHECK])
     if manual:
-        head += f" (+ {len(manual)} manuel)"
+        head += tr("report_manual_count", n=len(manual))
     lines = [head]
     for status in (Status.FAIL, Status.CHECK):
         bad = [o for o in outcomes if o.status is status]
         if bad:
-            lines += ["", f"## {status.value}"]
-            lines += [f"- {o.case_id} ({o.model}) : {' ; '.join(o.messages)}" for o in bad]
+            lines += ["", f"## {label(status)}"]
+            lines += [tr("report_item", cid=o.case_id, model=o.model, msgs=" ; ".join(o.messages)) for o in bad]
     if manual:
-        lines += ["", "## Manuel"] + [f"- {m}" for m in manual]
+        lines += ["", f"## {tr('report_manual')}"] + [f"- {m}" for m in manual]
     return "\n".join(lines) + "\n"
 
 

@@ -160,13 +160,17 @@ def log_excerpt(datadir: Path) -> list[str]:
 # --------------------------------------------------------------------------- jeu des scénarios
 SCENARIOS = ROOT / "tests" / "orca_selftest" / "scenarios"
 REPORTS = ROOT / "selftest-reports"   # ignoré par git
-WAIT_REASONS = {
-    "idle": "Orca bloqué (plus de battement), probablement sur un dialogue : voir la capture",
-    "total": "durée maximale dépassée, Orca semble bloqué : voir la capture",
-    "exited": "Orca s'est fermé avant la fin",
-    "not_loaded": "plugin non chargé par Orca (pas de signal « loaded » en 90 s)",
-}
+WAIT_REASONS = {"idle": "wait_idle", "total": "wait_total", "exited": "wait_exited", "not_loaded": "wait_not_loaded"}
 LOAD_TIMEOUT_S = 90
+
+
+def orca_language(datadir: Path) -> str:
+    """Langue d'Orca (« fr », « de »…) lue dans son OrcaSlicer.conf, « » si illisible."""
+    try:
+        conf = json.loads((datadir / "OrcaSlicer.conf").read_text(encoding="utf-8"))
+        return str(conf.get("app", {}).get("language", ""))
+    except (OSError, ValueError, AttributeError):
+        return ""
 
 
 def find_model(model: str) -> Path | None:
@@ -188,6 +192,7 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str,
     `work` (défaut : `out`), le log et la capture dans `out`."""
     _package()
     from orca_preflight.selftest.scenario import scenario_from_file
+    from orca_preflight.selftest.texts import tr
     from orca_preflight.selftest.verdict import Outcome, Status, check
 
     sc = scenario_from_file(path)
@@ -200,11 +205,9 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str,
 
     model_file = find_model(sc.model)
     if model_file is None:
-        return all_check(f"modèle introuvable : {sc.model} (test-models/ n'est pas versionné) : fichier non joué",
-                         f"remettre {sc.model} puis relancer {path.name}"), list(sc.manual)
+        return all_check(tr("model_missing", model=sc.model), tr("model_missing_how", model=sc.model, file=path.name)), list(sc.manual)
     if orca_running():   # ouvert par l'utilisateur entre deux fichiers : ne rien lancer, ne rien tuer
-        return all_check("OrcaSlicer a été ouvert pendant l'auto-test : fichier non joué",
-                         f"fermer OrcaSlicer et relancer {path.name}"), list(sc.manual)
+        return all_check(tr("orca_opened"), tr("orca_opened_how", file=path.name)), list(sc.manual)
     datadir = (work or out) / f"data-{path.stem}"
     prepare_datadir(USER_DATADIR, datadir)
     install_wheel(wheel, datadir, capabilities=["Preflight"], version=version)
@@ -226,19 +229,17 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str,
     finally:
         stop(proc)   # seulement le processus lancé ici
     if others:
-        return all_check(f"une autre instance d'OrcaSlicer tourne (pid {', '.join(map(str, others))}) : "
-                         "le modèle a pu s'ouvrir ailleurs ; elle n'a pas été fermée",
-                         "fermer cette instance à la main puis relancer"), list(sc.manual)
+        return all_check(tr("other_instance", pids=", ".join(map(str, others))), tr("other_instance_how")), list(sc.manual)
     (out / f"{path.stem}.log").write_text("\n".join(log_excerpt(datadir)) + "\n")
     if why == "done":
         res = json.loads((datadir / SELFTEST_DIR / "result.json").read_text(encoding="utf-8"))
         outcomes = [Outcome(o["case_id"], o["model"], Status(o["status"]), list(o["messages"])) for o in res["outcomes"]]
         seen = {o.case_id for o in outcomes}
-        outcomes += [check(c.id, model, "cas absent du résultat d'Orca", f"rejouer {path.name}")
+        outcomes += [check(c.id, model, tr("case_missing"), tr("rerun", file=path.name))
                      for c in sc.cases if c.id not in seen]
         return outcomes, list(res["manual"])
-    hint = f" ({shot.name})" if shot else " (capture impossible : autoriser l'enregistrement de l'écran)"
-    return all_check(WAIT_REASONS[why] + hint, f"rejouer {path.name} et regarder la fenêtre d'Orca"), list(sc.manual)
+    hint = tr("shot", name=shot.name) if shot else tr("no_shot")
+    return all_check(tr(WAIT_REASONS[why]) + hint, tr("rerun_watch", file=path.name)), list(sc.manual)
 
 
 def run_file(path: Path, out: Path, wheel: Path, binary: str, version: str,
@@ -246,6 +247,7 @@ def run_file(path: Path, out: Path, wheel: Path, binary: str, version: str,
     """`run_scenario` sans jamais lever : une erreur du lanceur rend les cas du fichier À VÉRIFIER et la série
     continue (un scénario illisible donne une ligne À VÉRIFIER à son nom)."""
     from orca_preflight.selftest.scenario import scenario_from_file
+    from orca_preflight.selftest.texts import tr
     from orca_preflight.selftest.verdict import check
     try:
         return run_scenario(path, out, wheel, binary, version, work)
@@ -253,10 +255,9 @@ def run_file(path: Path, out: Path, wheel: Path, binary: str, version: str,
         try:
             sc = scenario_from_file(path)
         except Exception as bad:
-            return [check("scénario", path.name, f"scénario illisible, rien n'a été joué : {bad}",
-                          f"corriger {path.name}")], []
+            return [check(tr("scenario"), path.name, tr("unreadable", exc=bad), tr("fix_file", file=path.name))], []
         model = Path(sc.model).stem
-        return [check(c.id, model, f"erreur du lanceur : {exc!r}", f"rejouer {path.name}") for c in sc.cases], \
+        return [check(c.id, model, tr("launcher_error", exc=repr(exc)), tr("rerun", file=path.name)) for c in sc.cases], \
             list(sc.manual)
 
 
@@ -265,11 +266,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("scenarios", nargs="*", type=Path, help="fichiers de scénario (défaut : tous)")
     ap.add_argument("--out", type=Path, default=None, help="dossier du rapport (défaut : selftest-reports/<horodatage>)")
     args = ap.parse_args(argv)
-    if orca_running():
-        print("OrcaSlicer est ouvert : fermez OrcaSlicer puis relancez (l'auto-test ne touche pas à votre session).")
-        return 3
     _package()
-    from orca_preflight.selftest.report import exit_code, render
+    from orca_preflight.selftest.report import exit_code, label, render
+    from orca_preflight.selftest.texts import set_lang, tr
+    set_lang(orca_language(USER_DATADIR))   # l'Orca de test reçoit ce même OrcaSlicer.conf
+    if orca_running():
+        print(tr("orca_open"))
+        return 3
 
     files: list[Path] = args.scenarios or sorted(SCENARIOS.glob("*.json"))
     stamp = time.strftime("%Y%m%d-%H%M%S")
@@ -287,13 +290,13 @@ def main(argv: list[str] | None = None) -> int:
         o, m = run_file(f, out, wheel, ORCA_BIN, version, work)
         outcomes += o
         manual += m
-    text = render(outcomes, manual, "Auto-test Orca 2.5.3")
+    text = render(outcomes, manual, tr("report_title"))
     (out / "report.md").write_text(text, encoding="utf-8")
     (out / "report.json").write_text(json.dumps(
-        {"outcomes": [{"case_id": o.case_id, "model": o.model, "status": o.status.value, "messages": o.messages}
+        {"outcomes": [{"case_id": o.case_id, "model": o.model, "status": label(o.status), "messages": o.messages}
                       for o in outcomes], "manual": manual}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(text)
-    print(f"Rapport : {out / 'report.md'}")
+    print(tr("report_saved", path=out / "report.md"))
     return exit_code(outcomes, manual)
 
 

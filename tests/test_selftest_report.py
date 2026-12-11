@@ -27,3 +27,16 @@ def test_exit_codes():
 
 def test_exit_code_manual_only_is_2():
     assert exit_code([_o("A", Status.OK)], ["F1"]) == 2
+
+
+def test_render_in_english_when_orca_not_french():
+    from orca_preflight.selftest import texts
+    assert texts.set_lang("de_DE") == "en"
+    txt = render([_o("B5", Status.FAIL, "x"), _o("D2", Status.CHECK, "y")], ["F1"], "Self-test")
+    assert txt.splitlines()[0] == "Self-test — 2 cases: 0 OK, 1 FAIL, 1 TO CHECK (+ 1 manual)"
+    assert "## FAIL" in txt and "## TO CHECK" in txt and "## Manual" in txt and "- B5 (7_bloc_coques): x" in txt
+    assert texts.set_lang("fr_FR") == "fr" and texts.set_lang("fr") == "fr"
+
+
+def test_status_codes_are_language_neutral():
+    assert [s.value for s in Status] == ["OK", "FAIL", "CHECK"]

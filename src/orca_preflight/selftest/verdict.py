@@ -7,12 +7,13 @@ from enum import Enum
 from ..engine import Analysis
 from ..types import Finding, JSONObject, Level, is_object
 from .scenario import Case, Expected, Target
+from .texts import tr
 
 
 class Status(Enum):
     OK = "OK"
-    FAIL = "ÉCHEC"
-    CHECK = "À VÉRIFIER"
+    FAIL = "FAIL"
+    CHECK = "CHECK"   # codes du result.json ; libellé selon la langue : report.label()
 
 
 _RANK = {Status.OK: 0, Status.CHECK: 1, Status.FAIL: 2}
@@ -46,9 +47,9 @@ class _Acc:
         if got == expected:
             return
         if _same_number(expected, got):
-            self.add(Status.CHECK, f"{what} : {got!r} au lieu de {expected!r} (même nombre, forme différente)")
+            self.add(Status.CHECK, tr("same_number", what=what, got=repr(got), expected=repr(expected)))
         else:
-            self.add(Status.FAIL, f"{what} : {got!r} au lieu de {expected!r}")
+            self.add(Status.FAIL, tr("differs", what=what, got=repr(got), expected=repr(expected)))
 
 
 def _mismatches(e: Expected, f: Finding) -> list[tuple[Status, str]]:
@@ -57,10 +58,10 @@ def _mismatches(e: Expected, f: Finding) -> list[tuple[Status, str]]:
     for key, (cur, prop) in (e.changes or {}).items():
         c = changes.get(key)
         if c is None:
-            sub.add(Status.FAIL, f"« {e.rule_id} » ne propose pas de changer {key}")
+            sub.add(Status.FAIL, tr("no_change", rule=e.rule_id, key=key))
             continue
-        sub.compare(f"« {e.rule_id} », {key} actuel", cur, c.current)
-        sub.compare(f"« {e.rule_id} », {key} proposé", prop, c.proposed)
+        sub.compare(tr("current", rule=e.rule_id, key=key), cur, c.current)
+        sub.compare(tr("proposed", rule=e.rule_id, key=key), prop, c.proposed)
     return [(sub.out.status, m) for m in sub.out.messages]
 
 
@@ -74,22 +75,22 @@ def judge_findings(case: Case, model: str, analysis: Analysis, ignore: list[str]
     for e in case.present:
         found = by_rule.get(e.rule_id, [])
         if not found:
-            acc.add(Status.FAIL, f"constat « {e.rule_id} » absent")
+            acc.add(Status.FAIL, tr("finding_missing", rule=e.rule_id))
             continue
         judged = [_mismatches(e, f) for f in found]
         best = min(judged, key=lambda ms: (max((_RANK[s] for s, _ in ms), default=0), len(ms)))
         for status, msg in best:
             acc.add(status, msg)
         if len(found) > 1:
-            acc.add(Status.CHECK, f"« {e.rule_id} » produit {len(found)} constats ({', '.join(f.id for f in found)}) "
-                                  "alors que le scénario en attend un")
+            acc.add(Status.CHECK, tr("finding_many", rule=e.rule_id, n=len(found),
+                                     ids=", ".join(f.id for f in found)))
     for rid in case.absent:
         if rid in by_rule:
-            acc.add(Status.FAIL, f"constat « {rid} » présent alors qu'il ne devrait pas")
+            acc.add(Status.FAIL, tr("finding_unwanted", rule=rid))
     known = {e.rule_id for e in case.present} | set(case.absent) | set(ignore or [])
     extra = sorted(set(by_rule) - known)
     if extra:
-        acc.add(Status.CHECK, f"constats en plus, non prévus par le scénario : {', '.join(extra)}")
+        acc.add(Status.CHECK, tr("finding_extra", ids=", ".join(extra)))
     return acc.out
 
 
@@ -105,12 +106,12 @@ def judge_apply(case: Case, model: str, apply_result: JSONObject,
     acc = _Acc(case, model)
     for f in _items(apply_result.get("failed")):
         text = f.get("text") or f.get("key") if is_object(f) else f
-        acc.add(Status.FAIL, f"application refusée : {text}")
+        acc.add(Status.FAIL, tr("apply_refused", text=text))
     for w in _items(apply_result.get("warnings")):
-        acc.add(Status.CHECK, f"avertissement à l'application : {w}")
+        acc.add(Status.CHECK, tr("apply_warning", text=w))
     for target, kv in case.expect_written.items():
         for key, val in kv.items():
-            acc.compare(f"valeur écrite {target}.{key}", val, written.get(target, {}).get(key))
+            acc.compare(tr("written", target=target, key=key), val, written.get(target, {}).get(key))
     return acc.out
 
 
@@ -120,4 +121,4 @@ def merge(a: Outcome, b: Outcome) -> Outcome:
 
 
 def check(case_id: str, model: str, why: str, how: str) -> Outcome:
-    return Outcome(case_id, model, Status.CHECK, [f"{why} — dans Orca : {how}"])
+    return Outcome(case_id, model, Status.CHECK, [tr("in_orca", why=why, how=how)])

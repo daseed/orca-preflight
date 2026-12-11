@@ -273,6 +273,14 @@ def test_prepare_datadir_clears_previous_run(tmp_path: Path):
     assert not (dest / "user" / "user").exists()
 
 
+_ORCA_LANGUAGE = ost.orca_language   # avant la fixture qui la remplace
+
+
+@pytest.fixture(autouse=True)
+def _orca_in_french(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(ost, "orca_language", lambda datadir: "fr")
+
+
 def _found(model: str) -> Path:
     return Path("/models") / model
 
@@ -329,7 +337,7 @@ def test_orca_opened_between_files_is_check_without_launch(tmp_path: Path, monke
     calls = _patch_run(monkeypatch, tmp_path, orca_running=lambda: True)
     outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
     assert calls == []
-    assert outcomes[0].status.value == "À VÉRIFIER"
+    assert outcomes[0].status.value == "CHECK"
 
 
 def test_no_open_if_test_orca_already_gone(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -339,14 +347,14 @@ def test_no_open_if_test_orca_already_gone(tmp_path: Path, monkeypatch: pytest.M
     calls = _patch_run(monkeypatch, tmp_path, launch=launch)
     outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
     assert "open" not in calls
-    assert outcomes[0].status.value == "À VÉRIFIER"
+    assert outcomes[0].status.value == "CHECK"
 
 
 def test_other_orca_instance_after_open_is_reported_not_killed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """I-5 : si `open -a` a démarré un autre Orca, le signaler et ne pas le tuer."""
     calls = _patch_run(monkeypatch, tmp_path, orca_pids=lambda: [111, 222])
     outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
-    assert outcomes[0].status.value == "À VÉRIFIER"
+    assert outcomes[0].status.value == "CHECK"
     assert "autre instance" in outcomes[0].messages[0]
     assert calls.count("stop") == 1     # seulement le processus lancé par le test
 
@@ -363,7 +371,7 @@ def test_case_missing_from_result_is_check(tmp_path: Path, monkeypatch: pytest.M
 
     _patch_run(monkeypatch, tmp_path, wait_for=wait_for)
     outcomes, _ = ost.run_scenario(scen, out, tmp_path / "orca_preflight-0.1.0-py3-none-any.whl", "/bin/orca", "0.1.0")
-    assert [(o.case_id, o.status.value) for o in outcomes] == [("A1", "OK"), ("A2", "À VÉRIFIER")]
+    assert [(o.case_id, o.status.value) for o in outcomes] == [("A1", "OK"), ("A2", "CHECK")]
 
 
 def test_missing_model_is_check_without_launch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -373,7 +381,7 @@ def test_missing_model_is_check_without_launch(tmp_path: Path, monkeypatch: pyte
     calls = _patch_run(monkeypatch, tmp_path, find_model=none)
     outcomes, _ = ost.run_scenario(_one_case(tmp_path), tmp_path / "out", tmp_path / "w.whl", "/bin/orca", "0.1.0")
     assert calls == []
-    assert outcomes[0].status.value == "À VÉRIFIER" and "x.stl" in outcomes[0].messages[0]
+    assert outcomes[0].status.value == "CHECK" and "x.stl" in outcomes[0].messages[0]
 
 
 def test_launcher_errors_do_not_stop_the_series(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -415,3 +423,17 @@ def test_default_report_in_project_and_data_in_temp(tmp_path: Path, monkeypatch:
     assert not any(run.glob("data-*"))
     (work,) = (tmp_path / "tmp" / "orca-selftest").iterdir()
     assert (work / "data-s" / "preflight_selftest" / "scenario.json").is_file()
+
+
+def test_orca_language_read_from_conf(tmp_path: Path):
+    (tmp_path / "OrcaSlicer.conf").write_text('{"app": {"language": "de_DE"}}')
+    assert _ORCA_LANGUAGE(tmp_path) == "de_DE"
+    assert _ORCA_LANGUAGE(tmp_path / "absent") == ""
+
+
+def test_report_in_english_when_orca_not_french(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                                capsys: pytest.CaptureFixture[str]):
+    monkeypatch.setattr(ost, "orca_language", lambda datadir: "de")
+    monkeypatch.setattr(ost, "orca_running", lambda: True)
+    assert ost.main([]) == 3
+    assert "OrcaSlicer is open" in capsys.readouterr().out

@@ -86,7 +86,7 @@ def test_merge_worst_wins():
     ok, chk, fail = (Outcome("B1", "m", s, [s.value]) for s in (Status.OK, Status.CHECK, Status.FAIL))
     assert merge(ok, chk).status is Status.CHECK
     assert merge(chk, fail).status is Status.FAIL
-    assert merge(chk, fail).messages == ["À VÉRIFIER", "ÉCHEC"]
+    assert merge(chk, fail).messages == ["CHECK", "FAIL"]
 
 
 def test_check_carries_how_to():

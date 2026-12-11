@@ -31,12 +31,19 @@
      "expect": {"present": [{"rule_id": "bed_temp_textured_pei", "changes": {"textured_plate_temp": ["90", "75"]}}]}}
   ],
   "manual": [
-    "D3 : plateau « PEI lisse / haute température » dans Type de plaque, plateau texturé à 90 °C : le constat D2 disparaît (le type de plaque n'est pas modifiable par l'API)",
-    "D4 : plateau PEI lisse, Plateau PEI lisse / haute température › Autres couches = 20 : constat, 20 → 35",
-    "E1 : surcharge sur l'objet (Couches supérieures = 1, Épaisseur = 0) : constat sur « bloc_coques » avec note de surcharge locale, sans correction automatique",
-    "F1 : libellés lisibles (Couche initiale (vitesse), Température de la buse (autres couches), Température du plateau PEI texturé (autres couches), unité ℃)",
-    "F2 : onglet Règles, profil Défaut : nouvelles lignes Nombre de parois, Coque supérieure, Coque inférieure, Vitesse de la première couche, Couture aléatoire",
-    "F3 : onglet Règles, profil PLA : modifier un seuil, enregistrer, relancer : le nouveau seuil est pris en compte",
-    "F4 : langue d'Orca en anglais : textes en anglais"
+    {"fr": "D3 : plateau « PEI lisse / haute température » dans Type de plaque, plateau texturé à 90 °C : le constat D2 disparaît (le type de plaque n'est pas modifiable par l'API)",
+     "en": "D3: “Smooth PEI Plate / High Temp Plate” in Plate type, textured plate at 90 ℃: finding D2 disappears (the plate type cannot be changed through the API)"},
+    {"fr": "D4 : plateau PEI lisse, Plateau PEI lisse / haute température › Autres couches = 20 : constat, 20 → 35",
+     "en": "D4: smooth PEI plate, Smooth PEI Plate / High Temp Plate › Other layers = 20: finding, 20 → 35"},
+    {"fr": "E1 : surcharge sur l'objet (Couches supérieures = 1, Épaisseur = 0) : constat sur « bloc_coques » avec note de surcharge locale, sans correction automatique",
+     "en": "E1: override on the object (Top shell layers = 1, Top shell thickness = 0): finding on “bloc_coques” with a local override note, no automatic correction"},
+    {"fr": "F1 : libellés lisibles (Couche initiale (vitesse), Température de la buse (autres couches), Température du plateau PEI texturé (autres couches), unité ℃)",
+     "en": "F1: readable labels (First layer (Speed), Other layers (Nozzle temperature), Other layers (Textured PEI Plate), unit ℃)"},
+    {"fr": "F2 : onglet Règles, profil Défaut : nouvelles lignes Nombre de parois, Coque supérieure, Coque inférieure, Vitesse de la première couche, Couture aléatoire",
+     "en": "F2: Rules tab, Default profile: new rows Wall loops, Top shell, Bottom shell, First layer speed, Random seam"},
+    {"fr": "F3 : onglet Règles, profil PLA : modifier un seuil, enregistrer, relancer : le nouveau seuil est pris en compte",
+     "en": "F3: Rules tab, PLA profile: change a threshold, save, run again: the new threshold is used"},
+    {"fr": "F4 : langue d'Orca en anglais : textes en anglais",
+     "en": "F4: Orca language set to French: texts in French"}
   ]
 }
