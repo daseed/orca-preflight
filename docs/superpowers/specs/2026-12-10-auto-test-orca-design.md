@@ -73,7 +73,7 @@ plus lente du cycle.
 1. Refuse de démarrer si OrcaSlicer tourne déjà : on ne touche pas à la session de l'utilisateur. Le message
    lui demande de fermer Orca.
 2. Construit le wheel **de test** (voir §4) et prépare, pour chaque fichier de scénario, un datadir jetable
-   recréé à neuf (`<out>/data-<scénario>/`). Il y copie par clone APFS (`cp -cR`), depuis
+   recréé à neuf (`$TMPDIR/orca-selftest/<horodatage>/data-<scénario>/`). Il y copie par clone APFS (`cp -cR`), depuis
    `~/Library/Application Support/OrcaSlicer` (lecture seule) : `OrcaSlicer.conf`, `user/` et `system/`
    (imprimantes et presets), `python/` (paquets des plugins, dont numpy) et `plugins/` (plugin réseau Bambu,
    sinon Orca ouvre un dialogue d'installation). Il n'y copie ni les logs, ni le cache, ni le stockage du plugin,
@@ -94,7 +94,8 @@ plus lente du cycle.
 5. Ferme Orca (`terminate`, puis `kill` si besoin) : seulement le processus qu'il a lancé. Il joint au rapport
    les lignes `[preflight]` du `python_*.log`.
 6. Écrit le rapport : `report.md` (lisible) et `report.json` dans `--out`, par défaut
-   `$TMPDIR/orca-selftest/<horodatage>/` (avec les captures et extraits de log par scénario). Une erreur du
+   `selftest-reports/<horodatage>/` dans le projet, ignoré par git (avec les captures et extraits de log par
+   scénario). Les datadirs jetables et le wheel restent dans `$TMPDIR/orca-selftest/<horodatage>/`. Une erreur du
    lanceur sur un fichier (JSON illisible, exception) rend ce fichier À VÉRIFIER et la série continue. Le code de
    sortie vaut 0 seulement si aucun ÉCHEC et aucun À VÉRIFIER ; 1 s'il y a un ÉCHEC ; 2 s'il ne reste que des
    À VÉRIFIER ; 3 si OrcaSlicer était ouvert.

@@ -204,13 +204,14 @@ def test_main_idle_turns_cases_into_check(tmp_path: Path, monkeypatch: pytest.Mo
                      ("wait_file", wait_file), ("open_model", open_model), ("find_model", _found),
                      ("screenshot", screenshot), ("stop", stop)]:
         monkeypatch.setattr(ost, name, fn)
+    monkeypatch.setattr(ost.tempfile, "gettempdir", lambda: str(tmp_path / "tmp"))
     out = tmp_path / "out"
     assert ost.main([str(scen), "--out", str(out)]) == 2
     report = (out / "report.md").read_text()
     assert "A1" in report and "A2" in report and "Orca bloqué" in report
-    data = (out / "data-s" / "preflight_selftest" / "scenario.json")
-    assert data.is_file()
-    assert (out / "data-s" / "orca_plugins" / "orca-preflight" / ".install_state.json").is_file()
+    (work,) = (tmp_path / "tmp" / "orca-selftest").iterdir()
+    assert (work / "data-s" / "preflight_selftest" / "scenario.json").is_file()
+    assert (work / "data-s" / "orca_plugins" / "orca-preflight" / ".install_state.json").is_file()
 
 
 def test_main_plugin_never_loaded_is_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -398,3 +399,19 @@ def test_launcher_errors_do_not_stop_the_series(tmp_path: Path, monkeypatch: pyt
     assert "a_bad.json" in report and "scénario illisible" in report
     assert "Y1" in report and "binaire introuvable" in report
     assert "A1" in report and "Orca bloqué" in report
+
+
+def test_default_report_in_project_and_data_in_temp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Sans --out : rapport, logs et captures dans selftest-reports/<horodatage>/ ; datadir jetable hors du projet."""
+    def build_wheel(outdir: Path, selftest: bool) -> Path:
+        return tmp_path / "orca_preflight-0.1.0-py3-none-any.whl"
+
+    _patch_run(monkeypatch, tmp_path, build_wheel=build_wheel)
+    monkeypatch.setattr(ost, "REPORTS", tmp_path / "selftest-reports")
+    monkeypatch.setattr(ost.tempfile, "gettempdir", lambda: str(tmp_path / "tmp"))
+    assert ost.main([str(_one_case(tmp_path))]) == 2
+    (run,) = (tmp_path / "selftest-reports").iterdir()
+    assert (run / "report.md").is_file() and (run / "report.json").is_file() and (run / "s.log").is_file()
+    assert not any(run.glob("data-*"))
+    (work,) = (tmp_path / "tmp" / "orca-selftest").iterdir()
+    assert (work / "data-s" / "preflight_selftest" / "scenario.json").is_file()

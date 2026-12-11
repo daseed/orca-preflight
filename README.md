@@ -102,7 +102,7 @@ uv run --python 3.12 --with-requirements requirements-dev.txt python scripts/pag
 `tests/orca_selftest/scenarios/` in the real OrcaSlicer 2.5.3, on a throwaway copy of your Orca data folder (your
 presets and settings are never touched). Close OrcaSlicer first. Each case is **OK**, **FAIL** (ÉCHEC) or
 **TO CHECK** (À VÉRIFIER: the test could not conclude, look in Orca), plus the manual checks; the report goes to
-a temporary folder. Exit code: 0 all OK, 1 a failure, 2 only items to check, 3 Orca already open. The test code
+`selftest-reports/<timestamp>/` (git-ignored). Exit code: 0 all OK, 1 a failure, 2 only items to check, 3 Orca already open. The test code
 (`src/orca_preflight/selftest/`) is excluded from the released wheel.
 
 ## Contributing rules

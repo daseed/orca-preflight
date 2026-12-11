@@ -159,6 +159,7 @@ def log_excerpt(datadir: Path) -> list[str]:
 
 # --------------------------------------------------------------------------- jeu des scénarios
 SCENARIOS = ROOT / "tests" / "orca_selftest" / "scenarios"
+REPORTS = ROOT / "selftest-reports"   # ignoré par git
 WAIT_REASONS = {
     "idle": "Orca bloqué (plus de battement), probablement sur un dialogue : voir la capture",
     "total": "durée maximale dépassée, Orca semble bloqué : voir la capture",
@@ -181,8 +182,10 @@ def _package() -> None:
             sys.path.insert(0, str(p))
 
 
-def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str) -> tuple[list[Any], list[str]]:
-    """Joue un fichier de scénario dans un Orca neuf ; renvoie (outcomes, manuel)."""
+def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str,
+                 work: Path | None = None) -> tuple[list[Any], list[str]]:
+    """Joue un fichier de scénario dans un Orca neuf ; renvoie (outcomes, manuel). Le datadir jetable va dans
+    `work` (défaut : `out`), le log et la capture dans `out`."""
     _package()
     from orca_preflight.selftest.scenario import scenario_from_file
     from orca_preflight.selftest.verdict import Outcome, Status, check
@@ -202,7 +205,7 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str) 
     if orca_running():   # ouvert par l'utilisateur entre deux fichiers : ne rien lancer, ne rien tuer
         return all_check("OrcaSlicer a été ouvert pendant l'auto-test : fichier non joué",
                          f"fermer OrcaSlicer et relancer {path.name}"), list(sc.manual)
-    datadir = out / f"data-{path.stem}"
+    datadir = (work or out) / f"data-{path.stem}"
     prepare_datadir(USER_DATADIR, datadir)
     install_wheel(wheel, datadir, capabilities=["Preflight"], version=version)
     shutil.copy2(path, datadir / SELFTEST_DIR / "scenario.json")
@@ -238,13 +241,14 @@ def run_scenario(path: Path, out: Path, wheel: Path, binary: str, version: str) 
     return all_check(WAIT_REASONS[why] + hint, f"rejouer {path.name} et regarder la fenêtre d'Orca"), list(sc.manual)
 
 
-def run_file(path: Path, out: Path, wheel: Path, binary: str, version: str) -> tuple[list[Any], list[str]]:
+def run_file(path: Path, out: Path, wheel: Path, binary: str, version: str,
+             work: Path | None = None) -> tuple[list[Any], list[str]]:
     """`run_scenario` sans jamais lever : une erreur du lanceur rend les cas du fichier À VÉRIFIER et la série
     continue (un scénario illisible donne une ligne À VÉRIFIER à son nom)."""
     from orca_preflight.selftest.scenario import scenario_from_file
     from orca_preflight.selftest.verdict import check
     try:
-        return run_scenario(path, out, wheel, binary, version)
+        return run_scenario(path, out, wheel, binary, version, work)
     except Exception as exc:
         try:
             sc = scenario_from_file(path)
@@ -259,7 +263,7 @@ def run_file(path: Path, out: Path, wheel: Path, binary: str, version: str) -> t
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Auto-test du plugin dans OrcaSlicer 2.5.3 (dossier de données jetable).")
     ap.add_argument("scenarios", nargs="*", type=Path, help="fichiers de scénario (défaut : tous)")
-    ap.add_argument("--out", type=Path, default=None, help="dossier du rapport")
+    ap.add_argument("--out", type=Path, default=None, help="dossier du rapport (défaut : selftest-reports/<horodatage>)")
     args = ap.parse_args(argv)
     if orca_running():
         print("OrcaSlicer est ouvert : fermez OrcaSlicer puis relancez (l'auto-test ne touche pas à votre session).")
@@ -268,15 +272,19 @@ def main(argv: list[str] | None = None) -> int:
     from orca_preflight.selftest.report import exit_code, render
 
     files: list[Path] = args.scenarios or sorted(SCENARIOS.glob("*.json"))
-    out: Path = args.out or Path(tempfile.gettempdir()) / "orca-selftest" / time.strftime("%Y%m%d-%H%M%S")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    out: Path = args.out or REPORTS / stamp
+    # datadirs jetables (~200 Mo chacun) et wheel : hors du projet
+    work = Path(tempfile.gettempdir()) / "orca-selftest" / stamp
     out.mkdir(parents=True, exist_ok=True)
-    wheel = build_wheel(out / "wheel", selftest=True)
+    work.mkdir(parents=True, exist_ok=True)
+    wheel = build_wheel(work / "wheel", selftest=True)
     version = wheel.name.split("-")[1]
     outcomes: list[Any] = []
     manual: list[str] = []
     for f in files:
         print(f"… {f.name}", flush=True)
-        o, m = run_file(f, out, wheel, ORCA_BIN, version)
+        o, m = run_file(f, out, wheel, ORCA_BIN, version, work)
         outcomes += o
         manual += m
     text = render(outcomes, manual, "Auto-test Orca 2.5.3")
