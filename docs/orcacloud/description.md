@@ -13,8 +13,9 @@
 - **Per-level ranges**: layer height relative to the nozzle, wall speeds and acceleration, ironing, part cooling, number of walls, top and bottom solid layers, first layer speed, seam position, nozzle and bed temperatures (smooth or textured PEI).
 - **Per filament**: PLA, PLA Silk, PETG, ABS/ASA, TPU, or a default profile. Proposals never exceed the machine limits of your printer preset.
 - **Drift from the original preset**: values far from the system preset are reported, for information only.
+- **Only what prints the part counts**: a support or support interface filament does not constrain Process settings, except those of Orca's Support tab.
 
-The ranges are editable in the **Rules** sub-tab.
+The ranges are editable in the **Rules** sub-tab, where you can also **add your own checks** on any Process or Filament setting, for the filament types you choose (marked **Custom**).
 
 ## Good to know
 

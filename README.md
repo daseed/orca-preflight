@@ -3,7 +3,7 @@
 A preflight checklist for your prints, as an OrcaSlicer plugin (OrcaSlicer ≥ 2.5.3). Tested on macOS; it is pure Python
 and should also run on Windows and Linux, but has not been tested there yet.
 
-> Version 0.1.5 · [Français](README.fr.md)
+> Version 0.2.0 · [Français](README.fr.md)
 
 ## Why
 
@@ -30,9 +30,12 @@ explains *why*, not just *what*.
     first layer speed, random seam (HQ, UHQ);
   - nozzle temperature, and bed temperature for the plate in use (smooth or textured PEI);
   - ranges depend on the filament selected in Orca: PLA, PLA Silk, PETG, ABS/ASA, TPU, or a default profile;
+  - for a Process setting, only the filaments that print the part count (its walls): a support or support interface
+    filament is ignored, except for settings of Orca's Support tab, which follow the dedicated support filament;
   - proposals never exceed the machine limits read from the Printer preset.
 - **Drift from the original preset**
   - a value far from the system preset it inherits from is reported, for information only.
+- **Your own custom rules**: any Process or Filament setting you add yourself (see Usage).
 
 Findings are grouped by severity:
 
@@ -64,6 +67,13 @@ Open the **Preflight** tab in the top bar, or press **Space** (Quick access) and
 - Browse each check profile and the ranges it uses per level, including inherited values.
 - Edit ranges, severity or turn a rule off, then **Save**.
 - **Reset** restores one rule, **Reset profile** the whole profile.
+- **+ Add a setting** adds your own check on any Process or Filament setting not checked yet: pick Orca's tab,
+  then the setting, tick at least one filament type, then enter a minimum and/or maximum (numbers) or an
+  expected value / a value to avoid (lists, yes/no). Custom rules carry a **Custom** badge: they are yours, not
+  validated against sources. **Delete** removes one for every filament type.
+- If a later version of the plugin checks a setting you had added yourself, the built-in rule takes over and
+  your rule is put on standby: a banner warns you in both sub-tabs; **Reactivate** or **Delete** it, or
+  **Got it** to leave it on standby.
 - Your changes are stored separately and survive plugin updates.
 
 Good to know:

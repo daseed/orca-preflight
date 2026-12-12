@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "orca-preflight"
-version = "0.1.5"
+version = "0.2.0"
 description = "Preflight checklist for OrcaSlicer: checks your settings against the quality level, the filament and the model before you slice."
 readme = "README.md"
 license = "AGPL-3.0-only"

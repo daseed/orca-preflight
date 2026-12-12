@@ -125,3 +125,12 @@ def test_manual_texts_follow_report_language():
     assert load_scenario(data).manual == ["libre", "D3: plate", "seul"]
     with pytest.raises(ScenarioError, match="manual"):
         load_scenario({"model": "m.stl", "manual": [{"de": "x"}]})
+
+
+def test_scenario_overlay_parsed():
+    ov = {"custom": {"sparse_infill_speed": {"kind": "range", "groups": ["pla"], "severity": "advised",
+                                             "levels": {"standard": {"max": 100}}}}}
+    assert load_scenario({**copy.deepcopy(B1), "overlay": ov}).overlay == ov
+    assert load_scenario(copy.deepcopy(B1)).overlay is None
+    with pytest.raises(ScenarioError):
+        load_scenario({**copy.deepcopy(B1), "overlay": ["x"]})

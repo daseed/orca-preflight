@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from ..controller import Controller
+from ..rules.loader import load_ruleset
 from ..types import JSONObject
 from .scenario import Case, Scenario, Target
 from .texts import tr
@@ -87,6 +88,9 @@ class Runner:
         """Thread UI, dans l'événement de démarrage : `storage()` n'y est permis que là (contexte plugin)."""
         try:
             self.ctl = self.make_controller(self._post)
+            if self.scenario.overlay is not None:   # dossier de données jetable : rien à restaurer
+                self.ctl.prefs._write("overlay.json", self.scenario.overlay)
+                self.ctl.ruleset = load_ruleset(self.scenario.overlay)
             self._script = self._main()
             self._advance(None)
         except Exception as exc:   # sans ce result.json, le lanceur conclurait à tort « Orca bloqué »

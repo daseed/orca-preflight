@@ -50,6 +50,7 @@ class Scenario:
     cases: list[Case]
     manual: list[str]
     ignore: list[str] = field(default_factory=lambda: [])   # constats sans rapport avec les cas : non jugés
+    overlay: JSONObject | None = None   # calque utilisateur (règles perso…) posé avant les cas
 
 
 def _list(v: object, where: str) -> list[object]:
@@ -163,8 +164,11 @@ def load_scenario(data: JSONObject) -> Scenario:
         if c.id in seen:
             raise ScenarioError(tr("sc_dup", where=tr("sc_case", cid=c.id)))
         seen.add(c.id)
+    overlay = data.get("overlay")
+    if overlay is not None and not is_object(overlay):
+        raise ScenarioError(tr("sc_object", where="overlay"))
     return Scenario(model=model, presets=presets, cases=cases, manual=_texts(data.get("manual"), "manual"),
-                    ignore=_str_list(data.get("ignore"), "ignore"))
+                    ignore=_str_list(data.get("ignore"), "ignore"), overlay=overlay)
 
 
 def scenario_from_file(path: Path) -> Scenario:

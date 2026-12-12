@@ -1,0 +1,38 @@
+{
+  "model": "test-models/7_bloc_coques.stl",
+  "presets": {"printer": "Bambu Lab P2S 0.4 nozzle", "process": "0.20mm Standard @BBL P2S",
+              "filament": ["Bambu PLA Basic @BBL P2S"]},
+  "overlay": {"custom": {
+    "sparse_infill_speed": {"kind": "range", "groups": ["pla", "pla-silk"], "severity": "advised",
+                            "levels": {"standard": {"max": 100}, "hq": {"max": 100}, "uhq": {"max": 100}}},
+    "top_surface_speed": {"kind": "range", "groups": ["petg"], "severity": "advised",
+                          "levels": {"standard": {"max": 50}, "hq": {"max": 50}, "uhq": {"max": 50}}},
+    "enable_pressure_advance": {"kind": "enum_expect", "groups": ["pla"], "severity": "advised",
+                                "levels": {"standard": {"expect": "1"}, "hq": {"expect": "1"}, "uhq": {"expect": "1"}}},
+    "outer_wall_speed": {"kind": "range", "groups": ["pla"], "severity": "advised",
+                         "levels": {"standard": {"max": 10}, "hq": {"max": 10}, "uhq": {"max": 10}}}
+  }},
+  "ignore": ["inner_wall_speed", "outer_wall_speed", "outer_wall_acceleration"],
+  "cases": [
+    {"id": "P1", "level": "standard", "set": {"process": {"sparse_infill_speed": "270"}},
+     "expect": {"present": [{"rule_id": "custom:sparse_infill_speed", "changes": {"sparse_infill_speed": ["270", "100"]}}]},
+     "apply": ["custom:sparse_infill_speed"], "expect_written": {"process": {"sparse_infill_speed": "100"}}},
+    {"id": "P2", "level": "standard", "set": {"process": {"top_surface_speed": "200"}},
+     "expect": {"absent": ["custom:top_surface_speed"]}},
+    {"id": "P3", "level": "standard", "set": {"filament1": {"enable_pressure_advance": "0"}},
+     "expect": {"present": [{"rule_id": "custom:enable_pressure_advance", "changes": {"enable_pressure_advance": ["0", "1"]}}]},
+     "apply": ["custom:enable_pressure_advance"], "expect_written": {"filament1": {"enable_pressure_advance": "1"}}},
+    {"id": "P4", "level": "standard", "set": {"process": {"outer_wall_speed": "200"}},
+     "expect": {"absent": ["custom:outer_wall_speed"]}}
+  ],
+  "manual": [
+    {"fr": "G1 : Règles › « + Ajouter un réglage » : menus Onglet puis Réglage (libellés d'Orca), cocher PLA coche aussi PLA Silk, Ajouter sans filament coché → message « cochez au moins un type de filament »",
+     "en": "G1: Rules › “+ Add a setting”: Tab then Setting menus (Orca labels), ticking PLA also ticks PLA Silk, Add with no filament ticked → “tick at least one filament type”"},
+    {"fr": "G2 : ajouter « Remplissage (Vitesse › Autres couches) » max 100 pour PLA, Vérifier : constat avec badge Perso, appliqué d'un clic",
+     "en": "G2: add “Sparse infill (Speed › Other layers speed)” max 100 for PLA, Check: finding with the Custom badge, fixed in one click"},
+    {"fr": "G3 : bandeau d'alerte en haut de Vérifier et de Règles (règle perso sur Paroi extérieure (vitesse) en veille) ; « J'ai vu » le retire, Réactiver rend la règle perso active",
+     "en": "G3: alert banner at the top of Check and Rules (custom rule on Outer wall (speed) on standby); “Got it” removes it, Reactivate makes the custom rule active"},
+    {"fr": "G4 : Supprimer une règle perso (confirmation) : elle disparaît de tous les types de filament",
+     "en": "G4: Delete a custom rule (confirmation): it disappears from every filament type"}
+  ]
+}

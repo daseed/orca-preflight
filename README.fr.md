@@ -8,7 +8,7 @@ Traitement et Filament au regard du modèle et du filament, propose des correcti
 applique d'un clic celles que vous cochez. Les modifications restent non sauvegardées (en orange dans
 Orca) : vous gardez la main.
 
-> Statut : 0.1.5 · [English](README.md)
+> Statut : 0.2.0 · [English](README.md)
 
 ## Ce qui est vérifié
 
@@ -18,8 +18,11 @@ Orca) : vous gardez la main.
   des parois, lissage, ventilation, nombre de parois, couches pleines du dessus et du dessous (en
   tenant compte de l'épaisseur minimale de coque d'Orca), vitesse de la première couche, couture aléatoire
   (HQ, UHQ), température de buse et température du plateau en cours (PEI lisse ou texturé). Les plages dépendent du filament choisi dans Orca (PLA, PLA Silk,
-  PETG, ABS/ASA, TPU, ou défaut), et sont limitées par les capacités de la machine.
+  PETG, ABS/ASA, TPU, ou défaut), et sont limitées par les capacités de la machine. Pour un réglage Traitement,
+  seuls comptent les filaments qui impriment la pièce (ses parois) : un filament de support ou d'interface est
+  ignoré, sauf pour les réglages de l'onglet Support d'Orca, qui suivent le filament de support dédié.
 - **Les écarts au preset d'origine** : une valeur très éloignée du preset système est signalée.
+- **Vos règles perso** : tout réglage Traitement ou Filament que vous ajoutez vous-même (voir Utilisation).
 
 Rien n'est jamais écrit dans le preset Imprimante. Si plusieurs filaments demandent des corrections,
 un seul preset filament est modifié par application : relancez l'analyse pour les suivants.
@@ -30,6 +33,13 @@ un seul preset filament est modifié par application : relancez l'analyse pour l
   - **Vérifier** : choisir le niveau, **Analyser**, cocher, **Appliquer la sélection**.
   - **Règles** : consulter et ajuster les plages de chaque profil de vérification, puis **Enregistrer**.
     Vos réglages sont stockés à part et survivent aux mises à jour du plugin. ↺ rétablit une règle.
+  - **+ Ajouter un réglage** (Règles) : choisir l'onglet d'Orca puis le réglage (parmi ceux pas encore
+    vérifiés), cocher au moins un type de filament, puis un minimum et/ou un maximum (nombres) ou une valeur
+    attendue / à éviter (listes, oui/non). Une règle perso porte le badge **Perso** : elle est la vôtre, non
+    validée par des sources. **Supprimer** la retire de tous les types de filament.
+  - Si une version ultérieure du plugin vérifie un réglage que vous aviez ajouté, la règle officielle prend le
+    dessus et votre règle est mise en veille : un bandeau vous prévient dans les deux sous-onglets ;
+    **Réactiver**, **Supprimer**, ou **J'ai vu** pour la laisser en veille.
 - Ou **Accès rapide** (touche Espace) → « Preflight » : ouvre l'onglet.
 
 Si vous changez de preset ou de modèle après une analyse, la page vous demande de la relancer avant

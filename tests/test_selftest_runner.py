@@ -350,3 +350,15 @@ def test_maybe_start_uses_orca_language(fake: orca.State, tmp_path: Path, monkey
     assert runner is not None and runner.ctl is not None and runner.ctl.lang == "de"
     res = json.loads((d / "result.json").read_text(encoding="utf-8"))
     assert res["manual"][0].startswith("invalid scenario, nothing was run")
+
+
+def test_runner_applies_overlay(x1c: orca.State, tmp_path: Path):
+    lv = {"max": 100}
+    data = {"model": "test-models/7_bloc_coques.stl", "presets": {"process": PROCESS},
+            "overlay": {"custom": {"sparse_infill_speed": {"kind": "range", "groups": ["pla"], "severity": "advised",
+                                                           "levels": {k: lv for k in ("standard", "hq", "uhq")}}}},
+            "cases": [{"id": "C1", "level": "standard", "set": {"process": {"sparse_infill_speed": "270"}},
+                       "expect": {"present": [{"rule_id": "custom:sparse_infill_speed",
+                                               "changes": {"sparse_infill_speed": ["270", "100"]}}]}}]}
+    res, _, _ = _run(tmp_path, load_scenario(data))
+    assert _status(res, "C1") == "OK", res
