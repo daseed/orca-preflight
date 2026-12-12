@@ -474,3 +474,11 @@ def test_default_group_has_no_cascade(ctl: Ctl):
     c.handle({"cmd": "catalog_get"})
     groups = {g["id"]: g for g in posted[-1]["groups"]}
     assert groups["default"]["children"] == []
+
+
+def test_builtin_rows_use_orca_label_like_custom_rows(ctl: Ctl):
+    c, posted = ctl
+    c.handle({"cmd": "rules_get", "profile_id": "pla"})
+    rows = {r["rule_id"]: r for r in posted[-1]["rows"]}
+    assert rows["outer_wall_speed"]["label"] == "Paroi extérieure (vitesse)"
+    assert rows["seam_random"]["label"] == "Position de la couture"

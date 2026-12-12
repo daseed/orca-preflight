@@ -1,7 +1,7 @@
 """Couche 1 : écart fort aux presets système d'origine, uniquement sur les règles marquées `baseline`."""
 from __future__ import annotations
 
-from .. import i18n, values
+from .. import catalog, i18n, values
 from ..profiles import select_profile
 from ..rules.loader import Rule, RuleSet
 from ..types import Finding, Level, Severity, Snapshot, Target
@@ -69,7 +69,8 @@ def _compare(rule: Rule, rules: list[Rule], raw: str | None, raw_ref: str | None
         return None
     if not all(_in_range(r, level, snap.printer, ref) for r in rules):
         return None
-    label = rule.label.get(lang) or rule.label.get("en") or setting_key(rule)
+    label = (catalog.display_label(rule.key, lang) if rule.key
+             else rule.label.get(lang) or rule.label.get("en") or setting_key(rule))
 
     pct = round(abs(cur - ref) / abs(ref) * 100) if ref else 100
     # Information seule : la plage du niveau est la seule référence de correction (recette 2026-12-10).

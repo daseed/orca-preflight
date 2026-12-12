@@ -51,3 +51,9 @@ def test_baseline_reference_outside_level_range_is_skipped():
 def test_rule_without_baseline_flag_ignored():
     s = snap(process={"layer_height": "0.3"}, process_system={"layer_height": "0.1"})
     assert check_baseline(s, RS, Level.STANDARD, "fr") == []
+
+
+def test_baseline_title_uses_orca_label():
+    s = snap(process={"outer_wall_speed": "50"}, process_system=SYS)
+    f = one(check_baseline(s, RS, Level.STANDARD, "fr"), "baseline:outer_wall_speed")
+    assert "Paroi extérieure (vitesse)" in f.title
