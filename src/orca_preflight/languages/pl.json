@@ -55,7 +55,7 @@
     "col_enabled": "Wł.",
     "unit_of": "w {unit}",
     "unit_nozzle_ratio": "× średnica dyszy",
-    "unit_nozzle_ratio_now": "jako wielokrotność średnicy dyszy lub w mm w 2. wierszu (obecna dysza: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "jako wielokrotność średnicy dyszy (obecna dysza: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "odziedziczone po {profile}",
     "modified": "zmienione",

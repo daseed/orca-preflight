@@ -55,7 +55,7 @@
     "col_enabled": "Açık",
     "unit_of": "{unit} cinsinden",
     "unit_nozzle_ratio": "× nozul çapı",
-    "unit_nozzle_ratio_now": "nozul çapının katı olarak veya 2. satırda mm cinsinden (mevcut nozul: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "nozul çapının katı olarak (mevcut nozul: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "{profile} profilinden devralındı",
     "modified": "değiştirildi",

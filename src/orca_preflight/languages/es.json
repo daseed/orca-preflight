@@ -55,7 +55,7 @@
     "col_enabled": "Activa",
     "unit_of": "en {unit}",
     "unit_nozzle_ratio": "× diámetro de boquilla",
-    "unit_nozzle_ratio_now": "como múltiplo del diámetro de boquilla, o en mm en la 2.ª línea (boquilla actual: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "como múltiplo del diámetro de boquilla (boquilla actual: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "heredado de {profile}",
     "modified": "modificado",

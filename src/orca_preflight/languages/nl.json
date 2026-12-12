@@ -55,7 +55,7 @@
     "col_enabled": "Aan",
     "unit_of": "in {unit}",
     "unit_nozzle_ratio": "× mondstukdiameter",
-    "unit_nozzle_ratio_now": "als veelvoud van de mondstukdiameter, of in mm op de 2e regel (huidig mondstuk: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "als veelvoud van de mondstukdiameter (huidig mondstuk: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "geërfd van {profile}",
     "modified": "gewijzigd",

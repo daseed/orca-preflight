@@ -55,7 +55,7 @@
     "col_enabled": "På",
     "unit_of": "i {unit}",
     "unit_nozzle_ratio": "× munstyckets diameter",
-    "unit_nozzle_ratio_now": "som multipel av munstyckets diameter, eller i mm på rad 2 (nuvarande munstycke: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "som multipel av munstyckets diameter (nuvarande munstycke: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "ärvd från {profile}",
     "modified": "ändrad",

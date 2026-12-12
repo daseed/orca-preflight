@@ -55,7 +55,7 @@
     "col_enabled": "Ativa",
     "unit_of": "em {unit}",
     "unit_nozzle_ratio": "× diâmetro do bico",
-    "unit_nozzle_ratio_now": "como múltiplo do diâmetro do bico, ou em mm na 2ª linha (bico atual: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "como múltiplo do diâmetro do bico (bico atual: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "herdado de {profile}",
     "modified": "modificado",

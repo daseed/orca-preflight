@@ -77,7 +77,7 @@
      [t("col_severity"), 2], [t("col_enabled"), 2], ["", 2]]
       .forEach(function (h) { head.appendChild(el("th", { text: h[0], rowspan: String(h[1]) })); });
     LEVELS.forEach(function () {
-      sub.appendChild(el("th", { cls: "lv sub muted" }, [el("span", { cls: "bound", text: t("col_min") }), " – ",
+      sub.appendChild(el("th", { cls: "lv sub muted" }, [el("span", { cls: "bound", text: t("col_min") }),
         el("span", { cls: "bound", text: t("col_max") })]));
     });
   }
@@ -162,12 +162,14 @@
   }
   function errorFor(cell) { return S.errors[S.rules.profile_id + "/" + cell]; }
 
-  // Champs min – max d'une cellule ; valeur affichée = borne × scale (arrondie à 1/round), saisie ramenée à la borne.
+  var STEP = 0.01;   // pas des boutons − / + (dans l'unité affichée)
+
+  // Champs min et max d'une cellule ; valeur affichée = borne × scale (arrondie à 1/round), saisie ramenée à la borne.
   function boundInputs(row, lv, scale, round, suffix) {
     var line = el("div", { cls: scale === 1 ? "bounds" : "bounds mm" });
     ["min", "max"].forEach(function (which, i) {
       var v = boundValue(row, lv, which);
-      var input = el("input", { type: "number", step: "any", min: "0", placeholder: which === "min" ? "≥" : "≤",
+      var input = el("input", { type: "number", step: "0.01", min: "0", placeholder: which === "min" ? "≥" : "≤",
         onchange: function (e) {
           var ed = editOf(row.rule_id); ed.levels = ed.levels || {}; ed.levels[lv] = ed.levels[lv] || {};
           var x = e.target.value === "" ? null : Number(e.target.value);
@@ -182,21 +184,31 @@
         } });
       input.value = v == null ? "" : String(Math.round(v * scale * round) / round);
       if (errorFor(row.rule_id + "/" + lv)) input.classList.add("invalid");
-      if (i === 1) line.appendChild(document.createTextNode(" – "));
-      line.appendChild(input);
+      function nudge(dir) {
+        var cur = input.value === "" ? 0 : Number(input.value);
+        var x = Math.max(0, Math.round((cur + dir * STEP) * 100) / 100);
+        input.value = String(x);
+        input.dispatchEvent(new Event("change"));
+      }
+      line.appendChild(el("span", { cls: "stepper" }, [
+        el("button", { cls: "step", type: "button", text: "−", onclick: function () { nudge(-1); } }),
+        input,
+        el("button", { cls: "step", type: "button", text: "+", onclick: function () { nudge(1); } })
+      ]));
     });
     if (suffix) line.appendChild(document.createTextNode(suffix));
     return line;
   }
 
-  function levelCell(row, lv) {
+  // part : undefined = cellule unique ; "ratio" / "mm" = 1re / 2e ligne d'une règle en multiples de buse.
+  function levelCell(row, lv, part) {
     var td = el("td", { cls: "lv" });
     if (row.kind === "model") { td.textContent = row.levels[lv] ? "✓" : "—"; return td; }
     if (!EDITABLE[row.kind]) { td.textContent = row.levels[lv] ? (row.levels[lv].propose ? "→ " + row.levels[lv].propose : "✓") : "—"; return td; }
-    // Multiples de buse : la règle stocke le multiple ; une 2e ligne permet de saisir la hauteur en mm, l'autre suit.
-    var mm = row.kind === "nozzle_ratio" && S.rules.nozzle ? S.rules.nozzle : null;
-    td.appendChild(boundInputs(row, lv, 1, 1000));
-    if (mm) td.appendChild(boundInputs(row, lv, mm, 1000, " mm"));
+    // Multiples de buse : la règle stocke le multiple ; la 2e ligne permet de saisir la hauteur en mm, l'autre suit.
+    if (part === "mm") td.appendChild(boundInputs(row, lv, S.rules.nozzle, 1000, " mm"));
+    else td.appendChild(boundInputs(row, lv, 1, 1000));
+    if (part === "ratio") return td;
     var err = errorFor(row.rule_id + "/" + lv);
     if (err) td.appendChild(el("span", { cls: "err", text: err }));
     return td;
@@ -211,11 +223,19 @@
     $("chain").textContent = r.chain.length > 1 ? t("rules_chain", { chain: r.chain.join(" → ") }) : "";
     r.rows.forEach(function (row) {
       var ed = S.edits[row.rule_id] || {};
-      var label = el("td", {}, [row.label]);
-      if (row.unit) label.appendChild(el("div", { cls: "muted", text: row.kind !== "nozzle_ratio" ? t("unit_of", { unit: row.unit })
-        : S.rules.nozzle ? t("unit_nozzle_ratio_now", { nozzle: num(S.rules.nozzle) }) : row.unit }));
-      if (row.inherited_from) label.appendChild(el("div", { cls: "muted", text: t("inherited_from", { profile: profileLabel(row.inherited_from) }) }));
+      // Multiples de buse avec buse connue : deux lignes de tableau, chaque commentaire en face de ses champs.
+      var split = row.kind === "nozzle_ratio" && !!S.rules.nozzle;
+      var label = el("td", split ? { cls: "split-top" } : {}, [row.label]);
       if (row.modified || S.edits[row.rule_id]) label.appendChild(el("span", { cls: "mark", title: t("modified"), text: "✎" }));
+      var inherited = row.inherited_from ? el("div", { cls: "muted", text: t("inherited_from", { profile: profileLabel(row.inherited_from) }) }) : null;
+      var label2 = null;
+      if (split) {
+        label.appendChild(el("div", { cls: "muted hint", text: t("unit_nozzle_ratio_now", { nozzle: num(S.rules.nozzle) }) }));
+        label2 = el("td", { cls: "split-bottom" }, [el("div", { cls: "muted hint", text: t("unit_of", { unit: "mm" }) }), inherited]);
+      } else {
+        if (row.unit) label.appendChild(el("div", { cls: "muted unit", text: row.kind !== "nozzle_ratio" ? t("unit_of", { unit: row.unit }) : row.unit }));
+        if (inherited) label.appendChild(inherited);
+      }
       var sev = el("select", { onchange: function (e) {
         var x = editOf(row.rule_id);
         if (e.target.value === row.severity) delete x.severity; else x.severity = e.target.value;
@@ -234,11 +254,21 @@
           if (S.edits[row.rule_id]) { delete S.edits[row.rule_id]; renderRules(); }
           else send({ cmd: "rules_reset", profile_id: r.profile_id, rule_id: row.rule_id });
         } }) : null;
-      var sevTd = el("td", {}, [sev]);
+      var span = split ? { rowspan: "2" } : {};   // gravité, activation, ↺ : sur les deux lignes
+      var sevTd = el("td", span, [sev]);
       var sevErr = errorFor(row.rule_id + "/severity");
       if (sevErr) sevTd.appendChild(el("span", { cls: "err", text: sevErr }));
-      body.appendChild(el("tr", {}, [label].concat(LEVELS.map(function (lv) { return levelCell(row, lv); }))
-        .concat([sevTd, el("td", {}, [on]), el("td", {}, [reset])])));
+      var tail = [sevTd, el("td", span, [on]), el("td", span, [reset])];
+      if (!split) {
+        body.appendChild(el("tr", {}, [label].concat(LEVELS.map(function (lv) { return levelCell(row, lv); })).concat(tail)));
+        return;
+      }
+      body.appendChild(el("tr", {}, [label].concat(LEVELS.map(function (lv) {
+        var td = levelCell(row, lv, "ratio"); td.classList.add("split-top"); return td;
+      })).concat(tail)));
+      body.appendChild(el("tr", {}, [label2].concat(LEVELS.map(function (lv) {
+        var td = levelCell(row, lv, "mm"); td.classList.add("split-bottom"); return td;
+      }))));
     });
     $("legend").textContent = "✎ " + t("modified") + " · ↺ " + t("btn_reset_rule");
     $("save").disabled = !dirty();

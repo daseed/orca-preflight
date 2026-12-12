@@ -55,7 +55,7 @@
     "col_enabled": "Вкл.",
     "unit_of": "в {unit}",
     "unit_nozzle_ratio": "× диаметр сопла",
-    "unit_nozzle_ratio_now": "в долях диаметра сопла или в мм во 2-й строке (текущее сопло: {nozzle} мм)",
+    "unit_nozzle_ratio_now": "в долях диаметра сопла (текущее сопло: {nozzle} мм)",
     "decimal_sep": ",",
     "inherited_from": "унаследовано от {profile}",
     "modified": "изменено",

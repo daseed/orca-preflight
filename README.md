@@ -3,7 +3,7 @@
 A preflight checklist for your prints, as an OrcaSlicer plugin (OrcaSlicer ≥ 2.5.3). Tested on macOS; it is pure Python
 and should also run on Windows and Linux, but has not been tested there yet.
 
-> Version 0.1.0 · [Français](README.fr.md)
+> Version 0.1.5 · [Français](README.fr.md)
 
 ## Why
 

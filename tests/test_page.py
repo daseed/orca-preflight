@@ -64,3 +64,29 @@ def test_rules_table_has_min_max_subheader():
 def test_finding_title_prefixed_with_filament():
     js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
     assert "f.filament" in js
+
+
+def test_bound_steppers_move_by_hundredths():
+    # recette 0.1.5 : les flèches natives avançaient d'une unité (step "any") et étaient trop petites
+    js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
+    m = re.search(r"function boundInputs\(.*?\n  \}", js, re.S)
+    assert m, "boundInputs absent"
+    body = m.group(0)
+    assert 'step: "any"' not in body and 'step: "0.01"' in body
+    assert "STEP" in body and re.search(r"var STEP = 0\.01;", js)
+    assert 'cls: "step"' in body
+    css = open(os.path.join(UI, "page.css"), encoding="utf-8").read()
+    assert "::-webkit-inner-spin-button" in css and ".step" in css
+
+
+def test_nozzle_ratio_hints_sit_on_their_own_input_line():
+    # recette 0.1.5 : « en multiple… ou en mm sur la 2e ligne » formait un seul bloc, pas en face des bonnes lignes
+    js = open(os.path.join(UI, "page.js"), encoding="utf-8").read()
+    assert 'cls: "muted hint"' in js and 't("unit_of", { unit: "mm" })' in js
+    assert 'rowspan: "2"' in js
+    css = open(os.path.join(UI, "page.css"), encoding="utf-8").read()
+    assert re.search(r"\.hint \{[^}]*min-height: 30px", css)
+    for lang in ("fr", "en"):
+        assert "{nozzle}" in i18n.ui(lang)["unit_nozzle_ratio_now"]
+    assert "ligne" not in i18n.ui("fr")["unit_nozzle_ratio_now"]
+    assert "line" not in i18n.ui("en")["unit_nozzle_ratio_now"]

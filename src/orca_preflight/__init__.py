@@ -3,7 +3,7 @@ import orca
 
 from .capabilities import PreflightTab
 
-__version__ = "0.1.0"
+__version__ = "0.1.5"
 
 
 @orca.plugin

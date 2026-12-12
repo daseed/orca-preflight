@@ -55,7 +55,7 @@
     "col_enabled": "启用",
     "unit_of": "单位：{unit}",
     "unit_nozzle_ratio": "× 喷嘴直径",
-    "unit_nozzle_ratio_now": "喷嘴直径的倍数，或在第2行以 mm 输入（当前喷嘴：{nozzle} mm）",
+    "unit_nozzle_ratio_now": "喷嘴直径的倍数（当前喷嘴：{nozzle} mm）",
     "decimal_sep": ".",
     "inherited_from": "继承自 {profile}",
     "modified": "已修改",

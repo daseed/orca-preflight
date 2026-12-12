@@ -55,7 +55,7 @@
     "col_enabled": "Aktiv",
     "unit_of": "in {unit}",
     "unit_nozzle_ratio": "× Düsendurchmesser",
-    "unit_nozzle_ratio_now": "als Vielfaches des Düsendurchmessers oder in mm in der 2. Zeile (aktuelle Düse: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "als Vielfaches des Düsendurchmessers (aktuelle Düse: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "geerbt von {profile}",
     "modified": "geändert",

@@ -47,11 +47,24 @@ select, input[type=number] {
 .result ul { margin: 4px 0; padding-left: 18px; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--orca-border, GrayText); vertical-align: middle; }
-td input[type=number], th .bound { width: 64px; box-sizing: border-box; }
-th .bound { display: inline-block; padding: 0 5px; font-weight: normal; }
+td input[type=number] { width: 64px; box-sizing: border-box; }
+td input[type=number] { -moz-appearance: textfield; text-align: center; }
+td input[type=number]::-webkit-inner-spin-button, td input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--orca-fg, CanvasText); border-radius: 5px; padding: 1px; }
+.stepper input[type=number] { border-radius: 0; }
+.step { width: 26px; min-height: 26px; padding: 0; font-size: 16px; line-height: 1; }
+.stepper .step:first-child { border-radius: 4px 0 0 4px; border-right: none; }
+.stepper .step:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+th .bound { display: inline-block; width: 120px; text-align: center; font-weight: normal; }
+th .bound + .bound, .stepper + .stepper { margin-left: 12px; }
 th.sub { padding-top: 0; }
 td.lv { white-space: nowrap; }
-td.lv .bounds.mm { margin-top: 3px; }
+/* Multiples de buse sur deux lignes : chaque commentaire a la hauteur d'un champ à boutons (26 + 2×1 + 2×1 = 30 px),
+   collé en bas (1re ligne) ou en haut (2e ligne), donc pile en face de ses champs. */
+.hint { min-height: 30px; display: flex; align-items: center; justify-content: flex-end; text-align: right; }
+.unit { text-align: right; }   /* commentaires d'unité calés à droite, contre les champs */
+td.split-top { border-bottom: none; padding-bottom: 0; vertical-align: bottom; }
+td.split-bottom { padding-top: 3px; vertical-align: top; }
 .mark { color: var(--orca-accent, Highlight); margin-left: 4px; }
 .invalid { outline: 2px solid var(--sev-blocking); }
 .err { color: var(--sev-blocking); font-size: 11px; display: block; }

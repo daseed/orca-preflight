@@ -55,7 +55,7 @@
     "col_enabled": "Zap.",
     "unit_of": "v {unit}",
     "unit_nozzle_ratio": "× průměr trysky",
-    "unit_nozzle_ratio_now": "jako násobek průměru trysky, nebo v mm na 2. řádku (aktuální tryska: {nozzle} mm)",
+    "unit_nozzle_ratio_now": "jako násobek průměru trysky (aktuální tryska: {nozzle} mm)",
     "decimal_sep": ",",
     "inherited_from": "zděděno z {profile}",
     "modified": "změněno",
