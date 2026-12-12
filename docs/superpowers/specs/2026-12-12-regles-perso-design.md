@@ -120,9 +120,15 @@ pièce, pas un filament secondaire (ex. pièce en PLA, interface de support en P
 ### Règle livrée et règle perso sur le même réglage
 
 Décision de l'utilisateur : si une future version livre une règle sur un réglage qui a déjà une règle perso,
-**la règle livrée prend le dessus** ; la règle perso est mise en veille, avec un message dans l'onglet Règles,
-et l'utilisateur peut la supprimer ou la réactiver (elle redevient alors prioritaire sur la règle livrée pour ce
-réglage dans les groupes cochés).
+**la règle livrée prend le dessus** ; la règle perso est mise en veille, et l'utilisateur peut la supprimer ou
+la réactiver (elle redevient alors prioritaire sur la règle livrée pour ce réglage dans les groupes cochés
+*(choix de Claude)*).
+
+La mise en veille doit **attirer l'attention** (demande de l'utilisateur) : un bandeau d'avertissement bien
+visible en tête de l'onglet Vérifier et de l'onglet Règles (« N réglage(s) perso mis en veille : une règle
+officielle les vérifie désormais »), avec un lien vers la règle concernée ; la ligne de la règle perso porte
+l'état « En veille » et les boutons Réactiver / Supprimer. Le bandeau disparaît quand chaque règle en veille a
+été réactivée, supprimée ou explicitement laissée en veille (« J'ai vu »).
 
 ### Pourcentages
 
