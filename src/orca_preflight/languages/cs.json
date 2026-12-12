@@ -113,81 +113,66 @@
   "rules": {
     "default": {
       "layer_height": {
-        "label": "Výška vrstvy",
         "title": "Výška vrstvy neodpovídá zvolené úrovni",
         "reason": "Výška vrstvy určuje jemnost detailů a viditelnost vrstev: musí odpovídat zvolené úrovni kvality v poměru k průměru trysky."
       },
       "outer_wall_speed": {
-        "label": "Rychlost vnější stěny",
         "title": "Vnější stěna je pro tuto úroveň příliš rychlá",
         "reason": "Vnější stěna je viditelný povrch: pomalejší tisk dává hladší a přesnější boky."
       },
       "inner_wall_speed": {
-        "label": "Rychlost vnitřních stěn",
         "title": "Vnitřní stěny jsou pro tuto úroveň příliš rychlé",
         "reason": "Příliš rychle tištěné vnitřní stěny způsobují vibrace a kolísání průtoku, které prosvítají vnější stěnou."
       },
       "outer_wall_acceleration": {
-        "label": "Zrychlení vnější stěny",
         "title": "Příliš vysoké zrychlení vnější stěny",
         "reason": "Vysoké zrychlení způsobuje vlnky (ghosting) kolem rohů a detailů."
       },
       "ironing_standard": {
-        "label": "Vyhlazování",
         "title": "Vyhlazování zapnuté v kvalitě Standard",
         "reason": "Vyhlazování znovu přejíždí horní plochy a citelně prodlužuje tisk; v kvalitě Standard se málokdy vyplatí."
       },
       "wall_loops": {
-        "label": "Počet stěn",
         "title": "Příliš málo stěn",
         "reason": "Jediná stěna je křehká a prosvítá jí výplň; všechny referenční profily používají aspoň dvě."
       },
       "top_shell": {
-        "label": "Horní skořepina",
         "title": "Horní plocha příliš tenká",
         "reason": "Příliš tenká horní skořepina nechává nad výplní díry a boule (pillowing): mířte aspoň na 0,6 mm plných vrstev."
       },
       "bottom_shell": {
-        "label": "Spodní skořepina",
         "title": "Spodek příliš tenký",
         "reason": "Příliš tenká spodní skořepina odhaluje výplň zespodu a oslabuje díl: mířte aspoň na 3 plné vrstvy."
       },
       "initial_layer_speed": {
-        "label": "Rychlost první vrstvy",
         "title": "První vrstva příliš rychlá",
         "reason": "Přilnavost k podložce zajišťuje pomalá první vrstva: návody i výrobci zůstávají nejvýše na 60 mm/s."
       },
       "seam_random": {
-        "label": "Náhodný šev",
         "title": "Náhodný šev ve vysoké kvalitě",
         "reason": "Náhodný šev rozsévá drobné pupínky po všech stěnách; zarovnaný zůstává na jedné čáře, kterou lze snadno skrýt."
       },
       "nozzle_temperature": {
-        "label": "Teplota trysky",
         "title": "Teplota trysky mimo obvyklý rozsah tohoto filamentu",
         "reason": "Mimo rozsah výrobců filamentu materiál špatně teče nebo se pálí: slabé vrstvy, vlákna nebo ucpání."
       },
       "bed_temp_smooth_pei": {
-        "label": "Teplota podložky (hladký PEI)",
         "title": "Teplota podložky mimo obvyklý rozsah tohoto filamentu",
         "reason": "Příliš studená – díl se odlepí; příliš horká – první vrstvy se rozplácnou (sloní noha) nebo drží příliš."
       },
       "bed_temp_textured_pei": {
-        "label": "Teplota podložky (texturovaný PEI)",
         "title": "Teplota podložky mimo obvyklý rozsah tohoto filamentu",
         "reason": "Příliš studená – díl se odlepí; příliš horká – první vrstvy se rozplácnou (sloní noha) nebo drží příliš."
       }
     },
     "abs-asa": {
       "fan_max_speed": {
-        "label": "Ventilátor chlazení dílu (max.)",
         "title": "Chlazení nevhodné pro tento filament",
         "reason": "ABS a ASA se při chladnutí smršťují: silné chlazení způsobuje praskliny a kroucení."
       }
     },
     "petg": {
       "fan_max_speed": {
-        "label": "Ventilátor chlazení dílu (max.)",
         "title": "Chlazení nevhodné pro tento filament",
         "reason": "Příliš chlazený PETG špatně spojuje vrstvy; málo chlazený táhne vlákna a prověšuje se."
       }
@@ -200,14 +185,12 @@
     },
     "pla": {
       "fan_max_speed": {
-        "label": "Ventilátor chlazení dílu (max.)",
         "title": "Chlazení nevhodné pro tento filament",
         "reason": "PLA potřebuje silné chlazení, aby převisy a drobné detaily ztuhly."
       }
     },
     "tpu": {
       "fan_max_speed": {
-        "label": "Ventilátor chlazení dílu (max.)",
         "title": "Chlazení nevhodné pro tento filament",
         "reason": "Pružné TPU potřebuje chlazení, aby si při tisku udrželo tvar."
       }

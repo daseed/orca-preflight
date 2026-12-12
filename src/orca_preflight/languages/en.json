@@ -113,81 +113,66 @@
   "rules": {
     "default": {
       "layer_height": {
-        "label": "Layer height",
         "title": "Layer height does not match the target level",
         "reason": "Layer height sets detail and how visible the layers are: it must match the chosen quality level, relative to the nozzle diameter."
       },
       "outer_wall_speed": {
-        "label": "Outer wall speed",
         "title": "Outer wall too fast for this level",
         "reason": "The outer wall is the visible surface: printing it slower gives smoother, more accurate sides."
       },
       "inner_wall_speed": {
-        "label": "Inner wall speed",
         "title": "Inner walls too fast for this level",
         "reason": "Inner walls printed too fast cause vibrations and flow variations that show through the outer wall."
       },
       "outer_wall_acceleration": {
-        "label": "Outer wall acceleration",
         "title": "Outer wall acceleration too high",
         "reason": "High acceleration causes ripples (ghosting) around corners and details."
       },
       "ironing_standard": {
-        "label": "Ironing",
         "title": "Ironing enabled at Standard quality",
         "reason": "Ironing passes over top surfaces again and noticeably lengthens the print; at Standard quality it is rarely worth it."
       },
       "wall_loops": {
-        "label": "Wall loops",
         "title": "Too few walls",
         "reason": "A single wall is fragile and lets the infill show through; every reference profile uses at least two."
       },
       "top_shell": {
-        "label": "Top shell",
         "title": "Top surface too thin",
         "reason": "Too thin a top shell leaves holes and bumps above the infill (pillowing): aim for at least 0.6 mm of solid top layers."
       },
       "bottom_shell": {
-        "label": "Bottom shell",
         "title": "Bottom too thin",
         "reason": "Too thin a bottom shell lets the infill show under the part and weakens it: aim for at least 3 solid bottom layers."
       },
       "initial_layer_speed": {
-        "label": "First layer speed",
         "title": "First layer too fast",
         "reason": "A slow first layer is what makes the part stick to the bed: guides and printer makers stay at or below 60 mm/s."
       },
       "seam_random": {
-        "label": "Random seam",
         "title": "Random seam at high quality",
         "reason": "A random seam scatters small bumps over all the walls; aligned, the seam stays on one line that is easy to hide."
       },
       "nozzle_temperature": {
-        "label": "Nozzle temperature",
         "title": "Nozzle temperature outside this filament's usual range",
         "reason": "Outside the range used by filament makers, the filament flows badly or burns: weak layers, stringing or clogs."
       },
       "bed_temp_smooth_pei": {
-        "label": "Bed temperature (smooth PEI)",
         "title": "Bed temperature outside this filament's usual range",
         "reason": "Too cold, the part comes loose; too hot, the first layers sag (elephant's foot) or stick too hard."
       },
       "bed_temp_textured_pei": {
-        "label": "Bed temperature (textured PEI)",
         "title": "Bed temperature outside this filament's usual range",
         "reason": "Too cold, the part comes loose; too hot, the first layers sag (elephant's foot) or stick too hard."
       }
     },
     "abs-asa": {
       "fan_max_speed": {
-        "label": "Part cooling fan (max)",
         "title": "Cooling not suited to this filament",
         "reason": "ABS and ASA shrink as they cool: strong cooling causes cracks and warping."
       }
     },
     "petg": {
       "fan_max_speed": {
-        "label": "Part cooling fan (max)",
         "title": "Cooling not suited to this filament",
         "reason": "Over-cooled PETG bonds poorly between layers; under-cooled, it strings and sags."
       }
@@ -200,14 +185,12 @@
     },
     "pla": {
       "fan_max_speed": {
-        "label": "Part cooling fan (max)",
         "title": "Cooling not suited to this filament",
         "reason": "PLA needs strong cooling to set overhangs and small details."
       }
     },
     "tpu": {
       "fan_max_speed": {
-        "label": "Part cooling fan (max)",
         "title": "Cooling not suited to this filament",
         "reason": "Flexible TPU needs cooling to keep its shape while printing."
       }

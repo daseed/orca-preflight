@@ -113,81 +113,66 @@
   "rules": {
     "default": {
       "layer_height": {
-        "label": "Altezza strato",
         "title": "Altezza strato non adatta al livello scelto",
         "reason": "L'altezza dello strato determina la finezza dei dettagli e la visibilità degli strati: deve corrispondere al livello di qualità scelto, in proporzione al diametro dell'ugello."
       },
       "outer_wall_speed": {
-        "label": "Velocità parete esterna",
         "title": "Parete esterna troppo veloce per questo livello",
         "reason": "La parete esterna è la superficie visibile: stamparla più lentamente dà fianchi più lisci e precisi."
       },
       "inner_wall_speed": {
-        "label": "Velocità pareti interne",
         "title": "Pareti interne troppo veloci per questo livello",
         "reason": "Pareti interne troppo veloci causano vibrazioni e variazioni di flusso che si vedono attraverso la parete esterna."
       },
       "outer_wall_acceleration": {
-        "label": "Accelerazione parete esterna",
         "title": "Accelerazione della parete esterna troppo alta",
         "reason": "Un'accelerazione elevata causa ondulazioni (ghosting) attorno agli angoli e ai dettagli."
       },
       "ironing_standard": {
-        "label": "Stiratura",
         "title": "Stiratura attiva in qualità Standard",
         "reason": "La stiratura ripassa sulle superfici superiori e allunga sensibilmente la stampa; in qualità Standard raramente ne vale la pena."
       },
       "wall_loops": {
-        "label": "Perimetri",
         "title": "Troppo poche pareti",
         "reason": "Una sola parete è fragile e lascia vedere il riempimento; tutti i profili di riferimento ne usano almeno due."
       },
       "top_shell": {
-        "label": "Guscio superiore",
         "title": "Superficie superiore troppo sottile",
         "reason": "Un guscio superiore troppo sottile lascia buchi e bozzi sopra il riempimento (pillowing): puntare ad almeno 0,6 mm di strati pieni."
       },
       "bottom_shell": {
-        "label": "Guscio inferiore",
         "title": "Fondo troppo sottile",
         "reason": "Un guscio inferiore troppo sottile lascia vedere il riempimento sotto il pezzo e lo indebolisce: puntare ad almeno 3 strati pieni."
       },
       "initial_layer_speed": {
-        "label": "Velocità primo strato",
         "title": "Primo strato troppo veloce",
         "reason": "È un primo strato lento a far aderire il pezzo al piano: guide e produttori restano a 60 mm/s al massimo."
       },
       "seam_random": {
-        "label": "Cucitura casuale",
         "title": "Cucitura casuale in alta qualità",
         "reason": "Una cucitura casuale sparge piccoli bozzi su tutte le pareti; allineata, resta su una linea facile da nascondere."
       },
       "nozzle_temperature": {
-        "label": "Temperatura ugello",
         "title": "Temperatura ugello fuori dall'intervallo abituale di questo filamento",
         "reason": "Fuori dall'intervallo dei produttori, il materiale scorre male o brucia: strati deboli, filamenti o intasamenti."
       },
       "bed_temp_smooth_pei": {
-        "label": "Temperatura piano (PEI liscio)",
         "title": "Temperatura del piano fuori dall'intervallo abituale di questo filamento",
         "reason": "Troppo fredda, il pezzo si stacca; troppo calda, i primi strati si schiacciano (piede d'elefante) o aderiscono troppo."
       },
       "bed_temp_textured_pei": {
-        "label": "Temperatura piano (PEI testurizzato)",
         "title": "Temperatura del piano fuori dall'intervallo abituale di questo filamento",
         "reason": "Troppo fredda, il pezzo si stacca; troppo calda, i primi strati si schiacciano (piede d'elefante) o aderiscono troppo."
       }
     },
     "abs-asa": {
       "fan_max_speed": {
-        "label": "Ventola di raffreddamento (max)",
         "title": "Raffreddamento non adatto a questo filamento",
         "reason": "ABS e ASA si ritirano raffreddandosi: un raffreddamento forte causa crepe e deformazioni."
       }
     },
     "petg": {
       "fan_max_speed": {
-        "label": "Ventola di raffreddamento (max)",
         "title": "Raffreddamento non adatto a questo filamento",
         "reason": "Troppo raffreddato, il PETG aderisce male tra gli strati; poco raffreddato, fa fili e cede."
       }
@@ -200,14 +185,12 @@
     },
     "pla": {
       "fan_max_speed": {
-        "label": "Ventola di raffreddamento (max)",
         "title": "Raffreddamento non adatto a questo filamento",
         "reason": "Il PLA ha bisogno di un raffreddamento forte per fissare sporgenze e piccoli dettagli."
       }
     },
     "tpu": {
       "fan_max_speed": {
-        "label": "Ventola di raffreddamento (max)",
         "title": "Raffreddamento non adatto a questo filamento",
         "reason": "Il TPU flessibile ha bisogno di raffreddamento per mantenere la forma durante la stampa."
       }

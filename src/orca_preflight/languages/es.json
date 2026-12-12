@@ -113,81 +113,66 @@
   "rules": {
     "default": {
       "layer_height": {
-        "label": "Altura de la capa",
         "title": "Altura de capa inadecuada para el nivel elegido",
         "reason": "La altura de capa determina la finura de los detalles y lo visibles que son las capas: debe corresponder al nivel de calidad elegido, en proporción al diámetro de la boquilla."
       },
       "outer_wall_speed": {
-        "label": "Velocidad del perímetro externo",
         "title": "Perímetro externo demasiado rápido para este nivel",
         "reason": "El perímetro externo es la superficie visible: imprimirlo más despacio da laterales más lisos y precisos."
       },
       "inner_wall_speed": {
-        "label": "Velocidad del perímetro interno",
         "title": "Perímetros internos demasiado rápidos para este nivel",
         "reason": "Unos perímetros internos demasiado rápidos provocan vibraciones y variaciones de flujo que se notan a través del perímetro externo."
       },
       "outer_wall_acceleration": {
-        "label": "Aceleración del perímetro externo",
         "title": "Aceleración del perímetro externo demasiado alta",
         "reason": "Una aceleración alta provoca ondulaciones (ghosting) alrededor de las esquinas y los detalles."
       },
       "ironing_standard": {
-        "label": "Alisado",
         "title": "Alisado activado en calidad Estándar",
         "reason": "El alisado vuelve a pasar por las superficies superiores y alarga bastante la impresión; en calidad Estándar rara vez compensa."
       },
       "wall_loops": {
-        "label": "Bucles de pared",
         "title": "Muy pocas paredes",
         "reason": "Una sola pared es frágil y deja ver el relleno; todos los perfiles de referencia usan al menos dos."
       },
       "top_shell": {
-        "label": "Capa superior",
         "title": "Superficie superior demasiado fina",
         "reason": "Una carcasa superior demasiado fina deja agujeros y bultos sobre el relleno (pillowing): apunte a al menos 0,6 mm de capas sólidas."
       },
       "bottom_shell": {
-        "label": "Capa inferior",
         "title": "Base demasiado fina",
         "reason": "Una carcasa inferior demasiado fina deja ver el relleno bajo la pieza y la debilita: apunte a al menos 3 capas sólidas."
       },
       "initial_layer_speed": {
-        "label": "Velocidad de la primera capa",
         "title": "Primera capa demasiado rápida",
         "reason": "Una primera capa lenta es lo que hace que la pieza se adhiera a la cama: guías y fabricantes se quedan en 60 mm/s como máximo."
       },
       "seam_random": {
-        "label": "Costura aleatoria",
         "title": "Costura aleatoria en alta calidad",
         "reason": "Una costura aleatoria reparte pequeños granos por todas las paredes; alineada, queda en una línea fácil de ocultar."
       },
       "nozzle_temperature": {
-        "label": "Temperatura de la boquilla",
         "title": "Temperatura de boquilla fuera del rango habitual de este filamento",
         "reason": "Fuera del rango de los fabricantes, el material fluye mal o se quema: capas débiles, hilos o atascos."
       },
       "bed_temp_smooth_pei": {
-        "label": "Temperatura de la cama (PEI liso)",
         "title": "Temperatura de la cama fuera del rango habitual de este filamento",
         "reason": "Demasiado fría, la pieza se despega; demasiado caliente, las primeras capas se aplastan (pata de elefante) o se pegan demasiado."
       },
       "bed_temp_textured_pei": {
-        "label": "Temperatura de la cama (PEI texturizado)",
         "title": "Temperatura de la cama fuera del rango habitual de este filamento",
         "reason": "Demasiado fría, la pieza se despega; demasiado caliente, las primeras capas se aplastan (pata de elefante) o se pegan demasiado."
       }
     },
     "abs-asa": {
       "fan_max_speed": {
-        "label": "Ventilador de capa (máx.)",
         "title": "Refrigeración inadecuada para este filamento",
         "reason": "El ABS y el ASA se contraen al enfriarse: una refrigeración fuerte provoca grietas y deformaciones."
       }
     },
     "petg": {
       "fan_max_speed": {
-        "label": "Ventilador de capa (máx.)",
         "title": "Refrigeración inadecuada para este filamento",
         "reason": "Demasiado refrigerado, el PETG se une mal entre capas; poco refrigerado, deja hilos y se deforma."
       }
@@ -200,14 +185,12 @@
     },
     "pla": {
       "fan_max_speed": {
-        "label": "Ventilador de capa (máx.)",
         "title": "Refrigeración inadecuada para este filamento",
         "reason": "El PLA necesita una refrigeración fuerte para fijar los voladizos y los detalles pequeños."
       }
     },
     "tpu": {
       "fan_max_speed": {
-        "label": "Ventilador de capa (máx.)",
         "title": "Refrigeración inadecuada para este filamento",
         "reason": "El TPU flexible necesita refrigeración para mantener su forma durante la impresión."
       }

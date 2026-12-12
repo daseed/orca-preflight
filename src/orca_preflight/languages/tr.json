@@ -113,81 +113,66 @@
   "rules": {
     "default": {
       "layer_height": {
-        "label": "Katman Yüksekliği",
         "title": "Katman yüksekliği seçilen seviyeye uygun değil",
         "reason": "Katman yüksekliği ayrıntıların inceliğini ve katmanların ne kadar görüneceğini belirler: nozul çapıyla orantılı olarak seçilen kalite seviyesine uymalıdır."
       },
       "outer_wall_speed": {
-        "label": "Dış duvar hızı",
         "title": "Dış duvar bu seviye için fazla hızlı",
         "reason": "Dış duvar görünen yüzeydir: daha yavaş basıldığında yanlar daha pürüzsüz ve hassas olur."
       },
       "inner_wall_speed": {
-        "label": "İç duvar hızı",
         "title": "İç duvarlar bu seviye için fazla hızlı",
         "reason": "Fazla hızlı basılan iç duvarlar, dış duvardan görünen titreşimlere ve akış dalgalanmalarına yol açar."
       },
       "outer_wall_acceleration": {
-        "label": "Dış duvar hızlanması",
         "title": "Dış duvar hızlanması çok yüksek",
         "reason": "Yüksek hızlanma köşelerin ve ayrıntıların çevresinde dalgalanmalara (ghosting) yol açar."
       },
       "ironing_standard": {
-        "label": "Ütüleme",
         "title": "Standart kalitede ütüleme açık",
         "reason": "Ütüleme üst yüzeylerin üzerinden yeniden geçer ve baskıyı belirgin şekilde uzatır; Standart kalitede nadiren değer."
       },
       "wall_loops": {
-        "label": "Duvar döngüleri",
         "title": "Çok az duvar",
         "reason": "Tek duvar kırılgandır ve dolguyu gösterir; tüm referans profiller en az iki duvar kullanır."
       },
       "top_shell": {
-        "label": "Üst kabuk",
         "title": "Üst yüzey çok ince",
         "reason": "Çok ince bir üst kabuk dolgunun üstünde delik ve kabarıklık bırakır (pillowing): en az 0,6 mm katı katman hedefleyin."
       },
       "bottom_shell": {
-        "label": "Alt kabuk",
         "title": "Alt yüzey çok ince",
         "reason": "Çok ince bir alt kabuk dolguyu alttan gösterir ve parçayı zayıflatır: en az 3 katı katman hedefleyin."
       },
       "initial_layer_speed": {
-        "label": "İlk katman hızı",
         "title": "İlk katman çok hızlı",
         "reason": "Parçanın tablaya yapışmasını sağlayan yavaş bir ilk katmandır: kılavuzlar ve üreticiler en fazla 60 mm/s kullanır."
       },
       "seam_random": {
-        "label": "Rastgele dikiş",
         "title": "Yüksek kalitede rastgele dikiş",
         "reason": "Rastgele dikiş tüm duvarlara küçük kabarcıklar serper; hizalı dikiş gizlenmesi kolay tek bir çizgide kalır."
       },
       "nozzle_temperature": {
-        "label": "Nozul sıcaklığı",
         "title": "Nozul sıcaklığı bu filamentin olağan aralığının dışında",
         "reason": "Filament üreticilerinin aralığı dışında malzeme kötü akar veya yanar: zayıf katmanlar, ipliklenme veya tıkanma."
       },
       "bed_temp_smooth_pei": {
-        "label": "Tabla sıcaklığı (düz PEI)",
         "title": "Tabla sıcaklığı bu filamentin olağan aralığının dışında",
         "reason": "Çok soğuksa parça kalkar; çok sıcaksa ilk katmanlar ezilir (fil ayağı) veya fazla yapışır."
       },
       "bed_temp_textured_pei": {
-        "label": "Tabla sıcaklığı (dokulu PEI)",
         "title": "Tabla sıcaklığı bu filamentin olağan aralığının dışında",
         "reason": "Çok soğuksa parça kalkar; çok sıcaksa ilk katmanlar ezilir (fil ayağı) veya fazla yapışır."
       }
     },
     "abs-asa": {
       "fan_max_speed": {
-        "label": "Parça soğutma fanı (maks.)",
         "title": "Soğutma bu filamente uygun değil",
         "reason": "ABS ve ASA soğurken çeker: güçlü soğutma çatlaklara ve çarpılmaya yol açar."
       }
     },
     "petg": {
       "fan_max_speed": {
-        "label": "Parça soğutma fanı (maks.)",
         "title": "Soğutma bu filamente uygun değil",
         "reason": "Fazla soğutulan PETG katmanlar arasında zayıf bağlanır; az soğutulunca ipliklenir ve sarkar."
       }
@@ -200,14 +185,12 @@
     },
     "pla": {
       "fan_max_speed": {
-        "label": "Parça soğutma fanı (maks.)",
         "title": "Soğutma bu filamente uygun değil",
         "reason": "PLA, çıkıntıların ve küçük ayrıntıların donması için güçlü soğutmaya ihtiyaç duyar."
       }
     },
     "tpu": {
       "fan_max_speed": {
-        "label": "Parça soğutma fanı (maks.)",
         "title": "Soğutma bu filamente uygun değil",
         "reason": "Esnek TPU baskı sırasında şeklini koruması için soğutmaya ihtiyaç duyar."
       }

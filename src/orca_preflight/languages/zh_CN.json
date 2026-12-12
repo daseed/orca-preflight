@@ -113,81 +113,66 @@
   "rules": {
     "default": {
       "layer_height": {
-        "label": "层高",
         "title": "层高不适合所选等级",
         "reason": "层高决定细节的精细程度和层纹的明显程度:应按喷嘴直径的比例与所选质量等级相匹配。"
       },
       "outer_wall_speed": {
-        "label": "外墙速度",
         "title": "外墙速度对此等级过快",
         "reason": "外墙是可见表面:打印得更慢,侧面会更光滑、更精确。"
       },
       "inner_wall_speed": {
-        "label": "内墙速度",
         "title": "内墙速度对此等级过快",
         "reason": "内墙打印过快会产生振动和流量波动,并透过外墙显现出来。"
       },
       "outer_wall_acceleration": {
-        "label": "外墙加速度",
         "title": "外墙加速度过高",
         "reason": "加速度过高会在拐角和细节周围产生波纹(振纹)。"
       },
       "ironing_standard": {
-        "label": "熨烫",
         "title": "标准质量下开启了熨烫",
         "reason": "熨烫会再次经过顶面,明显延长打印时间;在标准质量下很少值得。"
       },
       "wall_loops": {
-        "label": "墙层数",
         "title": "墙太少",
         "reason": "单层墙很脆弱，还会透出填充；所有参考配置都至少使用两层墙。"
       },
       "top_shell": {
-        "label": "顶部外壳",
         "title": "顶面太薄",
         "reason": "顶部外壳太薄会在填充上方留下孔洞和鼓包（枕状缺陷）：实心层至少应有 0.6 mm。"
       },
       "bottom_shell": {
-        "label": "底部外壳",
         "title": "底面太薄",
         "reason": "底部外壳太薄会从底部透出填充并削弱零件：实心层至少应有 3 层。"
       },
       "initial_layer_speed": {
-        "label": "首层速度",
         "title": "首层太快",
         "reason": "让零件粘在热床上的是缓慢的首层：指南和厂商都不超过 60 mm/s。"
       },
       "seam_random": {
-        "label": "随机接缝",
         "title": "高质量下使用随机接缝",
         "reason": "随机接缝会在所有墙面上散布小疙瘩；对齐后，接缝集中在一条容易隐藏的线上。"
       },
       "nozzle_temperature": {
-        "label": "喷嘴温度",
         "title": "喷嘴温度超出该耗材的常用范围",
         "reason": "超出耗材厂商的范围，材料流动不畅或烧焦：层间结合弱、拉丝或堵头。"
       },
       "bed_temp_smooth_pei": {
-        "label": "热床温度（光滑 PEI）",
         "title": "热床温度超出该耗材的常用范围",
         "reason": "太冷零件会脱落；太热首几层会被压扁（象脚）或粘得太牢。"
       },
       "bed_temp_textured_pei": {
-        "label": "热床温度（纹理 PEI）",
         "title": "热床温度超出该耗材的常用范围",
         "reason": "太冷零件会脱落；太热首几层会被压扁（象脚）或粘得太牢。"
       }
     },
     "abs-asa": {
       "fan_max_speed": {
-        "label": "部件冷却风扇(最大)",
         "title": "冷却不适合此耗材丝",
         "reason": "ABS 和 ASA 冷却时会收缩:强冷却会导致开裂和翘曲。"
       }
     },
     "petg": {
       "fan_max_speed": {
-        "label": "部件冷却风扇(最大)",
         "title": "冷却不适合此耗材丝",
         "reason": "PETG 冷却过强时层间结合差;冷却不足时会拉丝和塌陷。"
       }
@@ -200,14 +185,12 @@
     },
     "pla": {
       "fan_max_speed": {
-        "label": "部件冷却风扇(最大)",
         "title": "冷却不适合此耗材丝",
         "reason": "PLA 需要强冷却,才能让悬垂和小细节及时定型。"
       }
     },
     "tpu": {
       "fan_max_speed": {
-        "label": "部件冷却风扇(最大)",
         "title": "冷却不适合此耗材丝",
         "reason": "柔性 TPU 需要冷却才能在打印时保持形状。"
       }

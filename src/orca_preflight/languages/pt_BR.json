@@ -113,81 +113,66 @@
   "rules": {
     "default": {
       "layer_height": {
-        "label": "Altura da camada",
         "title": "Altura da camada inadequada para o nível escolhido",
         "reason": "A altura da camada define a finura dos detalhes e a visibilidade das camadas: deve corresponder ao nível de qualidade escolhido, em proporção ao diâmetro do bico."
       },
       "outer_wall_speed": {
-        "label": "Velocidade da parede externa",
         "title": "Parede externa rápida demais para este nível",
         "reason": "A parede externa é a superfície visível: imprimi-la mais devagar dá laterais mais lisas e precisas."
       },
       "inner_wall_speed": {
-        "label": "Velocidade das paredes internas",
         "title": "Paredes internas rápidas demais para este nível",
         "reason": "Paredes internas rápidas demais causam vibrações e variações de fluxo que aparecem através da parede externa."
       },
       "outer_wall_acceleration": {
-        "label": "Aceleração da parede externa",
         "title": "Aceleração da parede externa alta demais",
         "reason": "Uma aceleração alta causa ondulações (ghosting) em torno dos cantos e detalhes."
       },
       "ironing_standard": {
-        "label": "Alisamento",
         "title": "Alisamento ativado na qualidade Padrão",
         "reason": "O alisamento passa de novo sobre as superfícies superiores e alonga bastante a impressão; na qualidade Padrão raramente compensa."
       },
       "wall_loops": {
-        "label": "Voltas de parede",
         "title": "Poucas paredes",
         "reason": "Uma única parede é frágil e deixa o preenchimento aparecer; todos os perfis de referência usam pelo menos duas."
       },
       "top_shell": {
-        "label": "Casca superior",
         "title": "Topo fino demais",
         "reason": "Uma casca superior fina demais deixa furos e bolhas acima do preenchimento (pillowing): busque pelo menos 0,6 mm de camadas sólidas."
       },
       "bottom_shell": {
-        "label": "Casca inferior",
         "title": "Base fina demais",
         "reason": "Uma casca inferior fina demais deixa o preenchimento aparecer embaixo e enfraquece a peça: busque pelo menos 3 camadas sólidas."
       },
       "initial_layer_speed": {
-        "label": "Velocidade da primeira camada",
         "title": "Primeira camada rápida demais",
         "reason": "É uma primeira camada lenta que faz a peça aderir à mesa: guias e fabricantes ficam em no máximo 60 mm/s."
       },
       "seam_random": {
-        "label": "Costura aleatória",
         "title": "Costura aleatória em alta qualidade",
         "reason": "Uma costura aleatória espalha pequenas bolinhas por todas as paredes; alinhada, fica numa linha fácil de esconder."
       },
       "nozzle_temperature": {
-        "label": "Temperatura do bico",
         "title": "Temperatura do bico fora da faixa usual deste filamento",
         "reason": "Fora da faixa dos fabricantes de filamento, o material flui mal ou queima: camadas fracas, fiapos ou entupimento."
       },
       "bed_temp_smooth_pei": {
-        "label": "Temperatura da mesa (PEI liso)",
         "title": "Temperatura da mesa fora da faixa usual deste filamento",
         "reason": "Fria demais, a peça descola; quente demais, as primeiras camadas achatam (pé de elefante) ou grudam demais."
       },
       "bed_temp_textured_pei": {
-        "label": "Temperatura da mesa (PEI texturizado)",
         "title": "Temperatura da mesa fora da faixa usual deste filamento",
         "reason": "Fria demais, a peça descola; quente demais, as primeiras camadas achatam (pé de elefante) ou grudam demais."
       }
     },
     "abs-asa": {
       "fan_max_speed": {
-        "label": "Ventoinha de resfriamento (máx.)",
         "title": "Resfriamento inadequado para este filamento",
         "reason": "ABS e ASA encolhem ao esfriar: um resfriamento forte causa rachaduras e empenamento."
       }
     },
     "petg": {
       "fan_max_speed": {
-        "label": "Ventoinha de resfriamento (máx.)",
         "title": "Resfriamento inadequado para este filamento",
         "reason": "Resfriado demais, o PETG adere mal entre camadas; resfriado de menos, forma fios e cede."
       }
@@ -200,14 +185,12 @@
     },
     "pla": {
       "fan_max_speed": {
-        "label": "Ventoinha de resfriamento (máx.)",
         "title": "Resfriamento inadequado para este filamento",
         "reason": "O PLA precisa de resfriamento forte para firmar saliências e pequenos detalhes."
       }
     },
     "tpu": {
       "fan_max_speed": {
-        "label": "Ventoinha de resfriamento (máx.)",
         "title": "Resfriamento inadequado para este filamento",
         "reason": "O TPU flexível precisa de resfriamento para manter a forma durante a impressão."
       }

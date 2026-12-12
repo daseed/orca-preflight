@@ -5,6 +5,7 @@ from pathlib import Path
 import jsonschema
 import pytest
 
+from orca_preflight import catalog
 from orca_preflight.rules.loader import load_ruleset
 
 DATA = resources.files("orca_preflight.rules") / "data"
@@ -33,7 +34,9 @@ def test_every_rule_has_fr_and_en():
     rules = [r for p in rs.profiles.values() for r in p.rules.values()] + list(rs.model_rules.values())
     for r in rules:
         for lang in ("fr", "en"):
-            assert r.label[lang] and r.text[lang]["title"] and r.text[lang]["reason"], (r.id, lang)
+            assert r.text[lang]["title"] and r.text[lang]["reason"], (r.id, lang)
+            # règle liée à un réglage : libellé exact d'Orca ; règle modèle : libellé écrit à la main
+            assert (catalog.display_label(r.key, lang) != r.key) if r.key else r.label[lang], (r.id, lang)
 
 
 def test_extends_targets_exist_and_default_is_root():
@@ -102,7 +105,6 @@ def test_texts_follow_profile_chain():
     rs = load_ruleset()
     silk = rs.profiles["pla-silk"].rules["outer_wall_speed"]
     assert "Silk" in silk.text["fr"]["title"] and "Silk" in silk.text["en"]["title"]
-    assert silk.label["fr"] == rs.profiles["default"].rules["outer_wall_speed"].label["fr"]
     assert rs.profiles["petg"].rules["outer_wall_speed"].text == rs.profiles["default"].rules["outer_wall_speed"].text
     assert rs.model_rules["tall_thin"].label["en"]
     assert rs.profiles["pla"].label["fr"] == "PLA"
