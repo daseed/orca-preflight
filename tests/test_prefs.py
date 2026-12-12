@@ -61,3 +61,44 @@ def test_missing_storage_dir_is_created(tmp_path: Path):
     d = tmp_path / "a" / "b"
     Prefs(str(d)).set_level(Level.HQ)
     assert Prefs(str(d)).level() == Level.HQ
+
+
+def _version_dir(root: Path, version: str, files: dict[str, object] | None = None) -> Path:
+    d = root / f"orca_preflight-{version}-py3-none-any"
+    d.mkdir()
+    for name, data in (files or {}).items():
+        (d / name).write_text(json.dumps(data))
+    return d
+
+
+def test_new_version_inherits_latest_previous_settings(tmp_path: Path):
+    _version_dir(tmp_path, "0.1.0", {"prefs.json": {"level": "hq"}, "overlay.json": {}})
+    _version_dir(tmp_path, "0.1.10", {"prefs.json": {"level": "uhq"}, "overlay.json": OV})
+    _version_dir(tmp_path, "0.1.5")  # dossier vide : ignoré
+    new = _version_dir(tmp_path, "0.2.0")
+    p = Prefs(str(new))
+    assert p.level() == Level.UHQ and p.overlay() == OV
+    assert (tmp_path / "orca_preflight-0.1.10-py3-none-any" / "overlay.json").exists()
+
+
+def test_existing_settings_are_never_replaced(tmp_path: Path):
+    _version_dir(tmp_path, "0.1.0", {"prefs.json": {"level": "uhq"}, "overlay.json": OV})
+    new = _version_dir(tmp_path, "0.2.0", {"overlay.json": {}})
+    p = Prefs(str(new))
+    assert p.overlay() == {} and p.level() == Level.STANDARD
+
+
+def test_newer_or_foreign_folders_are_not_inherited(tmp_path: Path):
+    _version_dir(tmp_path, "0.3.0", {"prefs.json": {"level": "uhq"}})
+    (tmp_path / "other_plugin-0.1.0-py3-none-any").mkdir()
+    (tmp_path / "other_plugin-0.1.0-py3-none-any" / "prefs.json").write_text('{"level": "hq"}')
+    new = _version_dir(tmp_path, "0.2.0")
+    assert Prefs(str(new)).level() == Level.STANDARD
+    assert not (new / "prefs.json").exists()
+
+
+def test_storage_without_version_in_name_is_left_alone(tmp_path: Path):
+    _version_dir(tmp_path, "0.1.0", {"prefs.json": {"level": "uhq"}})
+    sub = tmp_path / "34c1321c-7d46-4c5a-a8e9-f6c78fa9898e"
+    sub.mkdir()
+    assert Prefs(str(sub)).level() == Level.STANDARD
