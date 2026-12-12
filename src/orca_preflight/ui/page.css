@@ -70,6 +70,7 @@ td.split-bottom { padding-top: 3px; vertical-align: top; }
 .err { color: var(--sev-blocking); font-size: 11px; display: block; }
 .icon { border: none; padding: 0 4px; }
 .legend { margin-top: 6px; font-size: 11px; }
+[hidden] { display: none !important; }
 .banner.alert { border-width: 2px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .banner.alert::before { content: "⚠"; color: var(--sev-advised); font-size: 16px; }
 .badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 600;
