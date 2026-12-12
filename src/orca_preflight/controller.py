@@ -317,7 +317,8 @@ class Controller:
                 "min": e.min, "max": e.max})
         profs = self.ruleset.profiles
         groups = [{"id": p.id, "label": _label(p.label, self.lang, p.id),
-                   "children": sorted(c.id for c in profs.values() if c.extends == p.id)}
+                   # « Défaut » vaut pour les filaments non reconnus seulement : cocher ne coche pas ses enfants
+                   "children": [] if p.id == "default" else sorted(c.id for c in profs.values() if c.extends == p.id)}
                   for p in sorted(profs.values(), key=lambda p: (p.id == "default", p.id))]
         self.post({"cmd": "catalog", "pages": list(pages.values()), "groups": groups})
 
@@ -333,8 +334,15 @@ class Controller:
             return
         overlay = self.prefs.overlay()
         _child(overlay, "custom")[key] = entry
-        self._store(overlay)
-        self._post_rules(str(as_object(entry)["groups"][0]))
+        if self._store_or_report(overlay):
+            self._post_rules(str(as_object(entry)["groups"][0]))
+
+    def _store_or_report(self, overlay: JSONObject) -> bool:
+        """Enregistre le calque ; en cas de refus, le signale à la page au lieu de faire comme si c'était fait."""
+        errors = self._store(overlay)
+        if errors:
+            self.post({"cmd": "custom_error", "errors": i18n.validation(self.lang, errors)})
+        return not errors
 
     def _custom_entry(self, overlay: JSONObject, msg: JSONObject) -> JSONObject:
         key = str(msg.get("key") or "")
@@ -346,8 +354,8 @@ class Controller:
     def _custom_flag(self, msg: JSONObject, flag: str) -> None:
         overlay = self.prefs.overlay()
         self._custom_entry(overlay, msg)[flag] = True
-        self._store(overlay)
-        self._post_rules(str(msg.get("profile_id") or self._shown_profile()))
+        if self._store_or_report(overlay):
+            self._post_rules(str(msg.get("profile_id") or self._shown_profile()))
 
     def _cmd_custom_ack(self, msg: JSONObject) -> None:
         self._custom_flag(msg, "acknowledged")
@@ -362,8 +370,10 @@ class Controller:
         as_object(overlay.get("custom")).pop(key, None)
         for pov in as_object(overlay.get("profiles")).values():   # ajustements par profil : partent avec la règle
             as_object(as_object(pov).get("rules")).pop(CUSTOM_PREFIX + key, None)
-        self._store(_prune(overlay))
-        self._post_rules(str(msg.get("profile_id") or as_object(entry).get("groups", ["pla"])[0]))
+        if self._store_or_report(_prune(overlay)):
+            groups = as_object(entry).get("groups")
+            first = groups[0] if isinstance(groups, list) and groups else self._shown_profile()
+            self._post_rules(str(msg.get("profile_id") or first))
 
     def _shown_profile(self) -> str:
         return self._last_slot1_profile or "pla"

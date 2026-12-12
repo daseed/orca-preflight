@@ -456,3 +456,21 @@ def test_standby_reported_until_ack(ctl: Ctl):
     c.handle({"cmd": "custom_reactivate", "key": "outer_wall_speed"})
     a = _analysis(c, posted)
     assert any(f["rule_id"] == "custom:outer_wall_speed" for f in a["findings"]) and a["standby"] == []
+
+
+def test_stale_custom_entry_does_not_block_saves(ctl: Ctl):
+    c, posted = ctl
+    Prefs(orca.host.plugin.storage())._write("overlay.json", {"custom": {"gone_key": {
+        "kind": "range", "groups": ["pla"], "levels": {"standard": {"max": 1}}, "severity": "advised"}}})
+    c = Controller(orca, posted.append, _sync, "fr")
+    c.handle({"cmd": "rules_save", "profile_id": "pla", "changes": {"outer_wall_speed": {"severity": "info"}}})
+    assert {"cmd": "rules_saved"} in posted
+    _add(c)
+    assert "sparse_infill_speed" in Prefs(orca.host.plugin.storage()).overlay()["custom"]
+
+
+def test_default_group_has_no_cascade(ctl: Ctl):
+    c, posted = ctl
+    c.handle({"cmd": "catalog_get"})
+    groups = {g["id"]: g for g in posted[-1]["groups"]}
+    assert groups["default"]["children"] == []

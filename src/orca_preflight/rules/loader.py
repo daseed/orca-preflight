@@ -373,6 +373,9 @@ def load_ruleset(overlay: JSONObject | None = None, data_dir: str | None = None,
                 continue
             rules_raw[rid] = deep_merge(rules_raw[rid], _sanitize_overlay(f"{pid}/{rid}", ov,
                                                                           allow_negative=rid.startswith(CUSTOM_PREFIX)))
+        for key in standby:   # en veille : un ajustement par profil ne la rallume pas (Réactiver le fait)
+            if CUSTOM_PREFIX + key in rules_raw:
+                rules_raw[CUSTOM_PREFIX + key]["enabled"] = False
         rules: dict[str, Rule] = {}
         for rid, rr in rules_raw.items():
             r = _rule_from_raw(rid, rr) or (_rule_from_raw(rid, base_raw[rid]) if rr != base_raw[rid] else None)
@@ -430,8 +433,6 @@ def validate_overlay(overlay: JSONObject, ruleset: RuleSet) -> dict[str, str]:
             rule = prof.rules.get(rid)
             if rule:
                 _validate_rule_overlay(f"{pid}/{rid}", rule, as_object(rov), errors)
-    for key, entry in as_object(overlay.get("custom")).items():
-        errors.update(validate_custom(key, entry, list(ruleset.profiles)))
     for rid, rov in as_object(overlay.get("model")).items():
         rule = ruleset.model_rules.get(rid)
         if rule:

@@ -242,6 +242,14 @@ def test_validate_custom_already_checked_only_when_adding():
         {"custom/outer_wall_speed/key": "already_checked"}
 
 
-def test_validate_overlay_includes_custom():
-    errors = validate_overlay({"custom": {"sparse_infill_speed": _custom(groups=[])}}, load_ruleset())
-    assert errors == {"custom/sparse_infill_speed/groups": "no_group"}
+def test_validate_overlay_ignores_stale_custom():
+    # une règle perso devenue invalide (catalogue d'une autre version d'Orca) est ignorée au chargement ; elle ne
+    # doit pas bloquer l'enregistrement du reste du calque (validée à l'ajout seulement, par validate_custom)
+    assert validate_overlay({"custom": {"gone_key": _custom()}}, load_ruleset()) == {}
+
+
+def test_standby_rule_cannot_be_enabled_by_adjustment():
+    rs = load_ruleset({"custom": {"outer_wall_speed": _custom()},
+                       "profiles": {"pla": {"rules": {"custom:outer_wall_speed": {"enabled": True}}}}})
+    assert not rs.profiles["pla"].rules["custom:outer_wall_speed"].enabled
+    assert rs.profiles["pla"].rules["outer_wall_speed"].enabled

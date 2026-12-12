@@ -271,6 +271,7 @@
         cleanEdit(row.rule_id); renderRules();
       } });
       on.checked = "enabled" in ed ? ed.enabled : row.enabled;
+      on.disabled = !!row.standby;   // en veille : seul le bouton de réactivation la rallume
       var reset = (row.modified || S.edits[row.rule_id]) ? el("button", { cls: "icon", title: t("btn_reset_rule"), text: "↺",
         onclick: function () {
           if (S.edits[row.rule_id]) { delete S.edits[row.rule_id]; renderRules(); }
