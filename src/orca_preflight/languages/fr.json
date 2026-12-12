@@ -60,7 +60,10 @@
     "inherited_from": "hérité de {profile}",
     "modified": "modifié",
     "model_profile": "Règles liées au modèle",
-    "error": "Erreur : {message}"
+    "error": "Erreur : {message}",
+    "custom_reason_range": "Règle perso : hors de la plage que vous avez fixée pour ce réglage.",
+    "custom_reason_enum_expect": "Règle perso : ce n'est pas la valeur que vous attendez pour ce réglage.",
+    "custom_reason_enum_avoid": "Règle perso : une valeur que vous avez choisi d'éviter pour ce réglage."
   },
   "validation": {
     "unknown_severity": "gravité inconnue",

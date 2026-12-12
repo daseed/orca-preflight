@@ -60,7 +60,10 @@
     "inherited_from": "успадковано від {profile}",
     "modified": "змінено",
     "model_profile": "Правила моделі",
-    "error": "Помилка: {message}"
+    "error": "Помилка: {message}",
+    "custom_reason_range": "Власне правило: поза діапазоном, який ви задали для цього параметра.",
+    "custom_reason_enum_expect": "Власне правило: це не те значення, яке ви очікуєте для цього параметра.",
+    "custom_reason_enum_avoid": "Власне правило: значення, якого ви вирішили уникати для цього параметра."
   },
   "validation": {
     "unknown_severity": "невідома важливість",

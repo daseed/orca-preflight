@@ -213,3 +213,65 @@ def test_bed_temperature_follows_selected_plate():
     assert [x for x in run(snap(process=GOOD, filaments=[abs_])) if x.rule_id == "bed_temp_smooth_pei"] == []
     smooth = run(snap(process={**GOOD, "curr_bed_type": "High Temp Plate"}, filaments=[abs_]))
     assert [x.rule_id for x in smooth if x.rule_id.startswith("bed_temp")] == []
+
+
+# ------------------------------------------------------------------ règles perso, pourcentages, listes
+from orca_preflight.rules.loader import Rule  # noqa: E402
+
+ALL = {"standard": {}, "hq": {}, "uhq": {}}
+
+
+def _with(rule: Rule, profile: str = "pla") -> RuleSet:
+    rs = load_ruleset()
+    rs.profiles[profile].rules[rule.id] = rule
+    return rs
+
+
+def _rule(rid: str, key: str, kind: str, bounds: dict[str, object], target: Target = Target.PROCESS,
+          **kw: object) -> Rule:
+    return Rule(id=rid, target=target, key=key, kind=kind, levels={lv: dict(bounds) for lv in ALL},
+                severity=Severity.ADVISED, **kw)  # type: ignore[arg-type]
+
+
+def test_percent_rule_proposes_percent():
+    rs = _with(_rule("custom:sparse_infill_density", "sparse_infill_density", "range", {"max": 20}, percent=True))
+    f = one(run(snap(process={"sparse_infill_density": "30%"}), rs=rs), "custom:sparse_infill_density")
+    assert f.changes[0].proposed == "20%"
+    assert f.corrections == [Correction(Target.PROCESS, "sparse_infill_density", "20%")]
+    assert [x for x in run(snap(process={"sparse_infill_density": "15%"}), rs=rs) if x.rule_id.startswith("custom")] == []
+
+
+def test_enum_expect_process():
+    rs = _with(_rule("custom:seam_position", "seam_position", "enum_expect", {"expect": "aligned"}))
+    f = one(run(snap(process={"seam_position": "nearest"}), rs=rs), "custom:seam_position")
+    assert f.changes[0].proposed == "aligned"
+    assert [x for x in run(snap(process={"seam_position": "aligned"}), rs=rs) if x.rule_id.startswith("custom")] == []
+
+
+def test_enum_expect_filament():
+    rs = _with(_rule("custom:enable_pressure_advance", "enable_pressure_advance", "enum_expect", {"expect": "1"},
+                     target=Target.FILAMENT))
+    f = one(run(snap(filaments=[fil(1, "PLA", enable_pressure_advance="0")]), rs=rs), "custom:enable_pressure_advance")
+    assert f.slot == 1 and f.corrections == [Correction(Target.FILAMENT, "enable_pressure_advance", "1", 1)]
+
+
+def test_enum_avoid_filament():
+    rs = _with(_rule("custom:enable_pressure_advance", "enable_pressure_advance", "enum_avoid",
+                     {"avoid": ["0"], "propose": "1"}, target=Target.FILAMENT))
+    f = one(run(snap(filaments=[fil(1, "PLA", enable_pressure_advance="0")]), rs=rs), "custom:enable_pressure_advance")
+    assert f.changes[0].proposed == "1"
+    assert run(snap(filaments=[fil(1, "PLA", enable_pressure_advance="1")]), rs=rs) == []
+
+
+def test_custom_finding_flag_and_text():
+    rs = _with(_rule("custom:sparse_infill_speed", "sparse_infill_speed", "range", {"max": 100}, custom=True))
+    f = one(run(snap(process={"sparse_infill_speed": "270"}), rs=rs), "custom:sparse_infill_speed")
+    assert f.custom and f.title == "Remplissage (Vitesse › Autres couches)"
+    assert f.reason and f.reason != "custom_reason_range"
+    builtin = one(run(snap(process={"outer_wall_speed": "200"})), "outer_wall_speed")
+    assert not builtin.custom
+
+
+def test_custom_rule_missing_key_silent():
+    rs = _with(_rule("custom:not_a_setting", "not_a_setting", "range", {"max": 1}, custom=True))
+    assert run(snap(), rs=rs) == []

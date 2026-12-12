@@ -49,3 +49,10 @@ def test_strings_unescape_orca_cstyle():
 def test_escape_strings_roundtrip():
     for lst in [["Bambu Lab"], ["PLA", "PETG"], ['x "y"', "a;b"], [""]]:
         assert values.strings(values.escape_strings(lst)) == lst
+
+
+def test_to_percent():
+    from orca_preflight.values import to_percent
+    assert to_percent("15%") == 15.0
+    assert to_percent("20%,nil") == 20.0
+    assert to_percent("15") is None and to_percent("nil") is None and to_percent("") is None

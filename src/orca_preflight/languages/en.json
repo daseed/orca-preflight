@@ -60,7 +60,10 @@
     "inherited_from": "inherited from {profile}",
     "modified": "modified",
     "model_profile": "Model rules",
-    "error": "Error: {message}"
+    "error": "Error: {message}",
+    "custom_reason_range": "Custom rule: outside the range you set for this setting.",
+    "custom_reason_enum_expect": "Custom rule: not the value you expect for this setting.",
+    "custom_reason_enum_avoid": "Custom rule: a value you chose to avoid for this setting."
   },
   "validation": {
     "unknown_severity": "unknown severity",

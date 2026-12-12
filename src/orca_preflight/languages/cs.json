@@ -60,7 +60,10 @@
     "inherited_from": "zděděno z {profile}",
     "modified": "změněno",
     "model_profile": "Pravidla modelu",
-    "error": "Chyba: {message}"
+    "error": "Chyba: {message}",
+    "custom_reason_range": "Vlastní pravidlo: mimo rozsah, který jste pro toto nastavení určili.",
+    "custom_reason_enum_expect": "Vlastní pravidlo: není to hodnota, kterou pro toto nastavení očekáváte.",
+    "custom_reason_enum_avoid": "Vlastní pravidlo: hodnota, které jste se u tohoto nastavení rozhodli vyhnout."
   },
   "validation": {
     "unknown_severity": "neznámá závažnost",

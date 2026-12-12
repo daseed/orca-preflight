@@ -60,7 +60,10 @@
     "inherited_from": "ärvd från {profile}",
     "modified": "ändrad",
     "model_profile": "Modellregler",
-    "error": "Fel: {message}"
+    "error": "Fel: {message}",
+    "custom_reason_range": "Egen regel: utanför intervallet du angav för den här inställningen.",
+    "custom_reason_enum_expect": "Egen regel: inte det värde du förväntar dig för den här inställningen.",
+    "custom_reason_enum_avoid": "Egen regel: ett värde du valt att undvika för den här inställningen."
   },
   "validation": {
     "unknown_severity": "okänd allvarlighet",

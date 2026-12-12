@@ -60,7 +60,10 @@
     "inherited_from": "herdado de {profile}",
     "modified": "modificado",
     "model_profile": "Regras do modelo",
-    "error": "Erro: {message}"
+    "error": "Erro: {message}",
+    "custom_reason_range": "Regra pessoal: fora da faixa que você definiu para esta configuração.",
+    "custom_reason_enum_expect": "Regra pessoal: não é o valor que você espera para esta configuração.",
+    "custom_reason_enum_avoid": "Regra pessoal: um valor que você decidiu evitar para esta configuração."
   },
   "validation": {
     "unknown_severity": "gravidade desconhecida",

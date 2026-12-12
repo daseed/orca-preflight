@@ -42,6 +42,8 @@ class Rule:
     params: dict[str, Any] = field(default_factory=dict[str, Any])
     correction: dict[str, str] | None = None
     condition: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
+    percent: bool = False   # valeurs en % (« 15% ») : bornes et proposition en %
+    custom: bool = False    # règle perso (ajoutée par l'utilisateur, non validée par des sources)
 
 
 @dataclass
@@ -87,7 +89,8 @@ def _rule_from_raw(rule_id: str, raw: JSONObject, model: bool = False) -> Rule |
                     baseline_tolerance=raw.get("baseline_tolerance", DEFAULT_BASELINE_TOLERANCE),
                     decimals=raw.get("decimals", 0), label=dict(raw.get("label", {})),
                     text=dict(raw.get("text", {})),
-                    condition={k: list(v) for k, v in raw.get("condition", {}).items()})
+                    condition={k: list(v) for k, v in raw.get("condition", {}).items()},
+                    percent=bool(raw.get("percent", False)), custom=bool(raw.get("custom", False)))
     except (KeyError, ValueError, TypeError) as exc:
         _log(f"règle ignorée {rule_id!r} : {exc!r}")
         return None
@@ -144,16 +147,20 @@ def _is_str_list(v: object) -> TypeGuard[list[str]]:
     return isinstance(v, list) and all(isinstance(x, str) for x in cast(list[object], v))
 
 
-def _clean_bounds(b: object) -> JSONObject | None:
+def _clean_bounds(b: object, allow_negative: bool = False) -> JSONObject | None:
     if not is_object(b):
         return None
     out: JSONObject = {}
     for k in ("min", "max"):
         if k in b:
             v = b[k]
-            if not _is_num(v) or v < 0:
+            if not _is_num(v) or (v < 0 and not allow_negative):
                 return None
             out[k] = v
+    if "expect" in b:
+        if not isinstance(b["expect"], str):
+            return None
+        out["expect"] = b["expect"]
     if "avoid" in b:
         avoid = b["avoid"]
         if not _is_str_list(avoid):

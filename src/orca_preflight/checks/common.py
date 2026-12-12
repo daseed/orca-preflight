@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from .. import values
+from .. import catalog, i18n, values
 from ..rules.loader import Rule
 from ..types import Change, Correction, Finding, Level, Severity, Target
 
@@ -16,6 +16,8 @@ def setting_key(rule: Rule) -> str:
 
 
 def rule_text(rule: Rule, lang: str) -> dict[str, str]:
+    if rule.custom and rule.key:
+        return {"title": catalog.display_label(rule.key, lang), "reason": i18n.t(lang, "custom_reason_" + rule.kind)}
     return rule.text.get(lang) or rule.text.get("en") or {"title": rule.id, "reason": ""}
 
 
@@ -96,4 +98,4 @@ def make_finding(rule: Rule, lang: str, target: Target, raw_current: str, propos
                    corrections=corrections, note=note,
                    object_name=obj, checked=sev != Severity.INFO,
                    slot=slot if target == Target.FILAMENT else None,
-                   changes=[Change(key, values.first(raw_current), proposed)] if key else [])
+                   changes=[Change(key, values.first(raw_current), proposed)] if key else [], custom=rule.custom)

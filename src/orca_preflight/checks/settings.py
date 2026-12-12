@@ -35,6 +35,28 @@ def _propose(rule: Rule, lo: float | None, hi: float | None, cur: float,
     return p
 
 
+ENUM_KINDS = frozenset({"enum_avoid", "enum_expect"})
+
+
+def _number(rule: Rule, raw: str) -> float | None:
+    """Valeur numérique comparée aux bornes : en % pour une règle `percent`, sinon nombre simple."""
+    return values.to_percent(raw) if rule.percent else values.to_float(raw)
+
+
+def _text(rule: Rule, x: float) -> str:
+    return values.format_number(x, rule.decimals) + ("%" if rule.percent else "")
+
+
+def _enum_proposal(rule: Rule, level: Level, raw: str) -> str | None:
+    """Valeur proposée par une règle de liste si la valeur actuelle est à éviter ou n'est pas l'attendue."""
+    spec = rule.levels[level.value]
+    cur = values.first(raw)
+    if rule.kind == "enum_expect":
+        expect = spec.get("expect")
+        return expect if isinstance(expect, str) and cur != expect else None
+    return spec.get("propose") if cur in spec.get("avoid", []) else None
+
+
 def check_settings(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> list[Finding]:
     slots = [(f, select_profile(f, ruleset)) for f in snap.filaments]
     out: list[Finding] = []
@@ -57,7 +79,7 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
         raw = snap.process.get(key)
         if raw is None:
             continue
-        if rule0.kind == "enum_avoid":
+        if rule0.kind in ENUM_KINDS:
             out += _enum_avoid(per_slot, level, lang, raw)
             continue
         # plage la plus restrictive et slot qui l'impose
@@ -77,7 +99,7 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
         targets: list[tuple[str | None, str]] = [(None, raw)]
         targets += [(o.name, o.overrides[key]) for o in snap.objects if key in o.overrides]
         for obj_name, value in targets:
-            cur = values.to_float(value)
+            cur = _number(rule0, value)
             if cur is None:
                 continue
             if lo is not None and hi is not None and lo > hi:
@@ -100,7 +122,7 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
                 note = i18n.t(lang, "object_override_note")
             elif len(slots) > 1 and p_src.id != first_profile.id:
                 note = i18n.t(lang, "limited_by", profile=p_src.label.get(lang) or p_src.label.get("en") or p_src.id, slot=f_src.slot)
-            out.append(make_finding(r_src, lang, Target.PROCESS, value, values.format_number(p, r_src.decimals),
+            out.append(make_finding(r_src, lang, Target.PROCESS, value, _text(r_src, p),
                                     obj=obj_name, note=note, fixable=obj_name is None, rule_id=rid))
     return out
 
@@ -108,9 +130,9 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
 def _enum_avoid(per_slot: list[SlotRule], level: Level, lang: str, raw: str) -> list[Finding]:
     out: list[Finding] = []
     for _, _, r in per_slot:
-        spec = r.levels[level.value]
-        if values.first(raw) in spec.get("avoid", []):
-            out.append(make_finding(r, lang, Target.PROCESS, raw, spec["propose"]))
+        proposed = _enum_proposal(r, level, raw)
+        if proposed is not None:
+            out.append(make_finding(r, lang, Target.PROCESS, raw, proposed))
             break
     return out
 
@@ -122,8 +144,15 @@ def _filament_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> li
             if r.target != Target.FILAMENT or not active(r, level) or not condition_met(r, snap.process):
                 continue
             raw = f.config.get(setting_key(r))
-            cur = values.to_float(raw) if raw is not None else None
-            if raw is None or cur is None:
+            if raw is None:
+                continue
+            if r.kind in ENUM_KINDS:
+                proposed = _enum_proposal(r, level, raw)
+                if proposed is not None:
+                    out.append(make_finding(r, lang, Target.FILAMENT, raw, proposed, slot=f.slot))
+                continue
+            cur = _number(r, raw)
+            if cur is None:
                 continue
             lo, hi = bounds(r, level, snap.printer)
 
@@ -132,7 +161,7 @@ def _filament_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> li
                 out.append(make_finding(r, lang, Target.FILAMENT, raw, None, slot=f.slot, fixable=False,
                                         severity=Severity.INFO, note=i18n.t(lang, "machine_limit")))
             elif prop is not None:
-                out.append(make_finding(r, lang, Target.FILAMENT, raw, values.format_number(prop, r.decimals),
+                out.append(make_finding(r, lang, Target.FILAMENT, raw, _text(r, prop),
                                         slot=f.slot))
     return out
 

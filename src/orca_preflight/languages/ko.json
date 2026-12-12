@@ -60,7 +60,10 @@
     "inherited_from": "{profile}에서 상속됨",
     "modified": "수정됨",
     "model_profile": "모델 규칙",
-    "error": "오류: {message}"
+    "error": "오류: {message}",
+    "custom_reason_range": "사용자 규칙: 이 설정에 지정한 범위를 벗어났습니다.",
+    "custom_reason_enum_expect": "사용자 규칙: 이 설정에 기대하는 값이 아닙니다.",
+    "custom_reason_enum_avoid": "사용자 규칙: 이 설정에서 피하기로 한 값입니다."
   },
   "validation": {
     "unknown_severity": "알 수 없는 심각도",

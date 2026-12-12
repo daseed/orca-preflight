@@ -31,3 +31,10 @@ def test_labels_everywhere():
         assert catalog.group_label(e.group, "fr") or not e.group, e.group
     assert catalog.page_label("Cooling", "fr") == "Refroidissement"
     assert catalog.page_label("Cooling", "xx") == "Cooling"
+
+
+def test_display_label_disambiguates():
+    assert catalog.display_label("sparse_infill_speed", "fr") == "Remplissage (Vitesse › Autres couches)"
+    assert catalog.display_label("seam_position", "fr") == labels.label("seam_position", "fr")   # déjà unique
+    assert catalog.display_label("outer_wall_speed", "fr") == labels.label("outer_wall_speed", "fr")   # libellé écrit
+    assert catalog.display_label("not_a_key", "fr") == "not_a_key"

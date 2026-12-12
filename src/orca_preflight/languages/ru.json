@@ -60,7 +60,10 @@
     "inherited_from": "унаследовано от {profile}",
     "modified": "изменено",
     "model_profile": "Правила модели",
-    "error": "Ошибка: {message}"
+    "error": "Ошибка: {message}",
+    "custom_reason_range": "Своё правило: вне диапазона, заданного вами для этого параметра.",
+    "custom_reason_enum_expect": "Своё правило: это не то значение, которое вы ожидаете для этого параметра.",
+    "custom_reason_enum_avoid": "Своё правило: значение, которого вы решили избегать для этого параметра."
   },
   "validation": {
     "unknown_severity": "неизвестная важность",

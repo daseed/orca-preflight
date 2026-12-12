@@ -63,3 +63,30 @@ def page_label(page: str, lang: str) -> str:
 
 def group_label(group: str, lang: str) -> str:
     return _text("groups", group, lang) if group else ""
+
+
+def display_label(key: str, lang: str) -> str:
+    """Libellé d'Orca du réglage, précisé entre parenthèses quand un autre réglage du catalogue porte le même :
+    par l'onglet s'il les distingue, sinon par l'onglet et le groupe (« Remplissage (Vitesse › Autres couches) »). Un libellé déjà précisé
+    (écrit à la main ou avec qualificatif d'Orca) est gardé tel quel."""
+    from . import labels   # labels importe languages seulement : pas de cycle, mais import tardif par prudence
+
+    name = labels.label(key, lang)
+    e = entry(key)
+    if e is None or name != _plain(key, lang):
+        return name
+    twins = [o for o in entries() if o.key != key and _plain(o.key, lang) == name]
+    if not twins:
+        return name
+    if all(o.page != e.page for o in twins):
+        return f"{name} ({page_label(e.page, lang)})"
+    return f"{name} ({page_label(e.page, lang)} › {group_label(e.group, lang) or e.page})"
+
+
+def _plain(key: str, lang: str) -> str:
+    """Libellé brut d'Orca (sans qualificatif ni libellé écrit à la main)."""
+    for code in (lang, languages.FALLBACK):
+        t = as_object(as_object(languages.orca(code).get("settings")).get(key)).get("label")
+        if isinstance(t, str) and t:
+            return t
+    return key

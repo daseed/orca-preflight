@@ -60,7 +60,10 @@
     "inherited_from": "odziedziczone po {profile}",
     "modified": "zmienione",
     "model_profile": "Reguły modelu",
-    "error": "Błąd: {message}"
+    "error": "Błąd: {message}",
+    "custom_reason_range": "Reguła własna: poza zakresem ustalonym dla tego ustawienia.",
+    "custom_reason_enum_expect": "Reguła własna: to nie jest wartość oczekiwana dla tego ustawienia.",
+    "custom_reason_enum_avoid": "Reguła własna: wartość, której postanowiono unikać dla tego ustawienia."
   },
   "validation": {
     "unknown_severity": "nieznana waga",

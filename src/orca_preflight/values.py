@@ -16,6 +16,17 @@ def to_float(v: str) -> float | None:
         return None
 
 
+def to_percent(v: str) -> float | None:
+    """Valeur d'un réglage en pourcentage (« 15% » → 15.0) ; sans « % » ou illisible : None."""
+    s = first(v)
+    if not s.endswith("%"):
+        return None
+    try:
+        return float(s[:-1])
+    except ValueError:
+        return None
+
+
 def replace_first(serialized: str, new_first: str) -> str:
     parts = (serialized or "").split(",")
     parts[0] = new_first

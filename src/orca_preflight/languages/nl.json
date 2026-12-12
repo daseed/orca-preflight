@@ -60,7 +60,10 @@
     "inherited_from": "geërfd van {profile}",
     "modified": "gewijzigd",
     "model_profile": "Modelregels",
-    "error": "Fout: {message}"
+    "error": "Fout: {message}",
+    "custom_reason_range": "Eigen regel: buiten het bereik dat u voor deze instelling hebt ingesteld.",
+    "custom_reason_enum_expect": "Eigen regel: niet de waarde die u voor deze instelling verwacht.",
+    "custom_reason_enum_avoid": "Eigen regel: een waarde die u voor deze instelling wilde vermijden."
   },
   "validation": {
     "unknown_severity": "onbekende ernst",

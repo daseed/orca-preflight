@@ -60,7 +60,10 @@
     "inherited_from": "继承自 {profile}",
     "modified": "已修改",
     "model_profile": "模型规则",
-    "error": "错误:{message}"
+    "error": "错误:{message}",
+    "custom_reason_range": "自定义规则：超出您为此设置指定的范围。",
+    "custom_reason_enum_expect": "自定义规则：不是您期望的此设置值。",
+    "custom_reason_enum_avoid": "自定义规则：您选择避免的此设置值。"
   },
   "validation": {
     "unknown_severity": "未知的严重程度",

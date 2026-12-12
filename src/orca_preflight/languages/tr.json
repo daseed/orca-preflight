@@ -60,7 +60,10 @@
     "inherited_from": "{profile} profilinden devralındı",
     "modified": "değiştirildi",
     "model_profile": "Model kuralları",
-    "error": "Hata: {message}"
+    "error": "Hata: {message}",
+    "custom_reason_range": "Kişisel kural: bu ayar için belirlediğiniz aralığın dışında.",
+    "custom_reason_enum_expect": "Kişisel kural: bu ayar için beklediğiniz değer değil.",
+    "custom_reason_enum_avoid": "Kişisel kural: bu ayar için kaçınmayı seçtiğiniz bir değer."
   },
   "validation": {
     "unknown_severity": "bilinmeyen önem",

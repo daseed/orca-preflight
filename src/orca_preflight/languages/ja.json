@@ -60,7 +60,10 @@
     "inherited_from": "{profile} から継承",
     "modified": "変更済み",
     "model_profile": "モデルのルール",
-    "error": "エラー: {message}"
+    "error": "エラー: {message}",
+    "custom_reason_range": "カスタムルール：この設定に指定した範囲外です。",
+    "custom_reason_enum_expect": "カスタムルール：この設定に期待する値ではありません。",
+    "custom_reason_enum_avoid": "カスタムルール：この設定で避けると決めた値です。"
   },
   "validation": {
     "unknown_severity": "不明な重要度",

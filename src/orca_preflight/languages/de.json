@@ -60,7 +60,10 @@
     "inherited_from": "geerbt von {profile}",
     "modified": "geändert",
     "model_profile": "Modellregeln",
-    "error": "Fehler: {message}"
+    "error": "Fehler: {message}",
+    "custom_reason_range": "Eigene Regel: außerhalb des Bereichs, den Sie für diese Einstellung festgelegt haben.",
+    "custom_reason_enum_expect": "Eigene Regel: nicht der Wert, den Sie für diese Einstellung erwarten.",
+    "custom_reason_enum_avoid": "Eigene Regel: ein Wert, den Sie für diese Einstellung vermeiden wollten."
   },
   "validation": {
     "unknown_severity": "unbekannter Schweregrad",

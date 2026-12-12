@@ -75,6 +75,7 @@ class Finding:
     checked: bool = True
     slot: int | None = None   # slot filament visé par le constat (cible FILAMENT)
     changes: list[Change] = field(default_factory=list[Change])
+    custom: bool = False   # constat d'une règle perso
 
 
 @dataclass
