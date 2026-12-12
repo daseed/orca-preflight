@@ -12,7 +12,8 @@
     "outer_wall_speed": {"kind": "range", "groups": ["pla"], "severity": "advised",
                          "levels": {"standard": {"max": 10}, "hq": {"max": 10}, "uhq": {"max": 10}}}
   }},
-  "ignore": ["inner_wall_speed", "outer_wall_speed", "outer_wall_acceleration"],
+  "ignore": ["inner_wall_speed", "outer_wall_speed", "outer_wall_acceleration",
+             "custom:sparse_infill_speed", "custom:enable_pressure_advance"],
   "cases": [
     {"id": "P1", "level": "standard", "set": {"process": {"sparse_infill_speed": "270"}},
      "expect": {"present": [{"rule_id": "custom:sparse_infill_speed", "changes": {"sparse_infill_speed": ["270", "100"]}}]},
