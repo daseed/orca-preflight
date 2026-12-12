@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "加減速制御を有効にする",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "エアフィルトレーションを有効化",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "温度制御を有効化",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "アダプティブ勾配",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "線形",
+        "quadratic": "二次",
+        "exponential": "指数"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "内部密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "アダプティブ密度 (実験的)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "無効",
+        "distance_warp": "距離ワープ",
+        "smooth_blend": "スムーズブレンド",
+        "stepped_shells": "段階シェル",
+        "lobes": "ローブ",
+        "normal_z": "法線Z",
+        "normal_y": "法線Y",
+        "normal_x": "法線X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "アダプティブPressure Advanceを有効にする (ベータ)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "ブリッジ用の固定Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "フィーチャー内でのアダプティブPressure Advanceを有効にする (ベータ)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "ファン回転速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "方向をモデルに合わせる",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "交互追加壁",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "ベルトパージタワーの幅",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "底面の色塗り浸透層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "底面層の方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "底面層数",
       "qualifier": null,
       "unit": "積層",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "底面厚さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "底面流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "底面密度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "底面の充填順序",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "底面パターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "外部ブリッジインフィル方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "外部ブリッジ密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "ブリッジ流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "ブリッジをサポートしない",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "bridge_speed": {
+      "label": "外部",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "ブリムイヤー検出半径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "ブリムイヤー最大角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "ブリムイヤーは外側の輪郭のみ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "ブリムの流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "ブリムとオブジェクトの間隔",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "前縁のみ"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "ブリムは補正されたアウトラインに従う",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
     "brim_width": {
       "label": "ブリム幅",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "面パターンの中心の基準",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "面ごと",
+        "each_model": "モデルごと",
+        "each_assembly": "アセンブリごと"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "最低",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "庫内温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "冷却しない最初の層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "ブリムを結合",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "ファン回転速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "他の層",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "ブリッジ座繰り穴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "無し",
+        "partiallybridge": "部分的にブリッジ",
+        "sacrificiallayer": "犠牲レイヤー"
+      }
+    },
+    "default_acceleration": {
+      "label": "通常造形",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "デフォルト",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "接合偏差",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "狭い内部ソリッド インフィル検出",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "オーバーハングを検出",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "薄い壁を検出",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "小さな内部ブリッジを除外",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "フィルタリング",
+        "limited": "制限付きフィルタリング",
+        "nofilter": "フィルタリングなし"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "外壁の速度を低下させない",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "draft_shield": {
+      "label": "保護シールド",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "無効",
+        "enabled": "有効"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "ファン回転速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "エレファントフット補正",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "エレファントフット補正レイヤー",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "エレファントフット補正層の密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "円弧フィッティング",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "無効",
+        "enabled": "有効",
+        "sparse_infill": "スパース インフィルのみ"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "追加ブリッジレイヤー（ベータ）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "無効",
+        "external_bridge_only": "外部ブリッジのみ",
+        "internal_bridge_only": "内部ブリッジのみ",
+        "apply_to_all": "すべてに適用"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "混色サブレイヤー",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "オーバーハングとブリッジの強制冷却",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "オーバーハング減速",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Pressure Advanceを有効にする",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "有効化",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
     },
     "enable_support": {
       "label": "有効化",
@@ -37,16 +500,673 @@
         "1": "はい"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "プライムタワー中のインターフェースブーストからの冷却",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "タワーインターフェース機能を有効にする",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "クランピング検出を有効にする",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "他の層",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "壁の厚さを確保",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "無し",
+        "ensure_critical_only": "重要な箇所のみ",
+        "ensure_moderate": "中程度",
+        "ensure_all": "すべて"
+      }
+    },
+    "exclude_object": {
+      "label": "オブジェクトを除外",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "アウトライン許容差",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "追加ブリム幅",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "オーバーハングの追加外周",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "外側のフィーチャーにのみ適用",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "積層時間",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "ファン回転速度",
       "qualifier": "ファン最大回転速度",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "ファン回転速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "アダプティブ体積速度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "接着性カテゴリ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "フィラメントラミング長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "最後の冷却移動の速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "冷却移動の最初の速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "冷却移動回数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "価格",
+      "qualifier": null,
+      "unit": "通貨/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "密度",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "直径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "サポート材料",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "ローディング速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "ローディング開始時の速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "最大体積速度",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "プライムタワー上最小フラッシュ量",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "マルチツールのセットアップでラミングを有効にする",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "マルチツールラミングフロー",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "マルチツールラミング量",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "フィラメント交換",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "ホットエンドの変更",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "収縮率 (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "収縮率 (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "可溶性材料",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "冷却チューブの中心から測定したスタンピング距離",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "スタンピングのローディング速度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "アンロードした後の待ち時間",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "インターフェース層の事前押出し距離",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "インターフェース層の事前押出し長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "インターフェース層の造形温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "インターフェース層のパージ長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "タワーアイロン領域",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "アンロード速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "アンロード開始時の速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "マルチラインフィル",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "微小な隙間を除外",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "1層目の流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "インフィルにフラッシュ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "flush_into_objects": {
+      "label": "このオブジェクトにフラッシュする",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "flush_into_support": {
+      "label": "サポートにフラッシュ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "最大回転速度の積層",
+      "qualifier": null,
+      "unit": "層",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "ファジー壁面",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "塗装のみ",
+        "external": "輪郭",
+        "hole": "穴",
+        "all": "輪郭と穴",
+        "allwalls": "すべての壁",
+        "disabled_fuzzy": "無効"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "1層目にファジー壁面を適用",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "さざ波オフセットの間隔層数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "ファジー壁面の生成モード",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "変位",
+        "extrusion": "押出",
+        "combined": "複合"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "ファジー壁面のノイズタイプ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "クラシック",
+        "perlin": "Perlin",
+        "billow": "Billow",
+        "ridgedmulti": "リッジドマルチフラクタル",
+        "voronoi": "Voronoi",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "ファジー壁面のノイズオクターブ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "ファジー壁面のノイズ減衰率",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "ポイント距離",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "さざ波のオフセット",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "1層あたりのさざ波の数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "ファジー壁面の特徴サイズ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "厚さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "隙間充填流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "隙間充填を適用",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "どこでも",
+        "topbottom": "上面と底面",
+        "nowhere": "なし"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "隙間充填",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "行番号を追加",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "gcode_comments": {
+      "label": "コメント付きG-code",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "オブジェクトにラベルを付ける",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Z座屈バイアス最適化 (実験的)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "高精度G-code (実験的)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "穴をポリホールに変換",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "ポリホールの最大辺数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "ポリホールのねじり",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
     "hot_plate_temp": {
       "label": "他の層",
       "qualifier": "スムースPEIプレート / 高温プレート",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "アイドリング温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "独立サポート層ピッチ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "infill_combination": {
+      "label": "インフィル マージ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "infill_complete_top": {
+      "label": "パターン上部を埋める",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "infill_direction": {
+      "label": "スパース インフィルの方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "インフィル",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "インフィルロック深さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "インフィルオーバーハング角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "インフィルシフトステップ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "インフィル/壁面 オーバーラップ",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "1層目のファン速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "1層目インフィル",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "1層目の最小壁幅",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "1層目の高さ",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "内壁",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "内壁流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "内壁",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "内壁",
       "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "インターフェースシェル",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "interlocking_beam": {
+      "label": "インターロックビームを使用する",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "インターロックビームの層",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "インターロックビームの幅",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "インターロックの境界回避",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "インターロックの深さ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "インターロックの方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "内部ブリッジインフィル方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "内部ブリッジ密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "内部ブリッジのファン速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "内部ブリッジ流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "内部ソリッドインフィル流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "内部ソリッドインフィルパターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "内部ソリッド インフィル",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "アイロン角度オフセット",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "固定アイロン角度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "アイロンファン速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "アイロン時の流量比率",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "アイロンインセット",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "アイロンパターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "直線",
+        "concentric": "同心"
+      }
+    },
+    "ironing_spacing": {
+      "label": "アイロン時の線間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "アイロン時の造形速度",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "全てのソリッド積層"
       }
     },
+    "is_infill_first": {
+      "label": "インフィルを先に印刷",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "ラテラルラティスの角度1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "ラテラルラティスの角度2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "積層ピッチ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "前縁ブリムの長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "ライトニングのオーバーハング角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "剪定角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "直線化角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "押出機切り替え時のロングリトラクション",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "オーバーハングを印刷可能にする",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "オーバーハングを印刷可能にする - 最大角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "オーバーハングを印刷可能にする - 穴の面積",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "最大ブリッジ長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "押出レートスムージング",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "スムージングセグメント長",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "最小壁幅",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "最小サイズ",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "最小壁長さ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "スカートの最小押出長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "スパース インフィルの下閾値",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "分割領域のかみ合わせ深さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "分割領域の最大幅",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "最大",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "最小",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "1層目は壁1本のみ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "上面は壁1本のみ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "ooze_prevention": {
+      "label": "有効化",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "外壁",
       "qualifier": "加速度",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "外壁流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "外壁",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "外壁",
       "qualifier": "速度",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "オーバーハングと外部ブリッジのファン速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "オーバーハング冷却の作動しきい値",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "オーバーハング流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "偶数レイヤーで反転",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "内部外周のみ反転",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "ペレット流量係数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "正確な壁",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "precise_z_height": {
+      "label": "正確なZの高さ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "preheat_steps": {
+      "label": "予熱ステップ数",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "予熱時間",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "ブリム幅",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "自動"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "内部リブ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "インフィル間隔",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "スキップポイント",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "prime_tower_width": {
+      "label": "幅",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "プライム量",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "レイヤー内の順序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "デフォルト",
+        "as_obj_list": "オブジェクトリスト順",
+        "best_of": "すべてを比較（最短経路）",
+        "snake": "蛇行"
+      }
+    },
+    "print_sequence": {
+      "label": "造形シーケンス",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "積層順",
+        "by object": "オブジェクト順"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "ラフト接触面Z間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "ラフト拡張",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "1層目の密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "1層目拡張",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "ラフト",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "壁上の移動を迂回",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "ファン常時ON",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "インフィルのリトラクション低減",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "相対ブリッジ角度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "ノズルHRC",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "分解能",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "押出機切替時のリトラクション距離",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "ロール基準の拭き上げ速度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "条件付き角度しきい値",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "スカーフ継ぎ目の流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "条件付きオーバーハングしきい値",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "ランダム"
       }
     },
+    "seam_slope_conditional": {
+      "label": "条件付きスカーフ継ぎ目",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "壁全体にスカーフを巻く",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "内壁用のスカーフ継ぎ目",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "スカーフの長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "スカーフのステップ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "スカーフ継ぎ目 (ベータ)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "無し",
+        "external": "輪郭",
+        "all": "輪郭と穴"
+      }
+    },
+    "separated_infills": {
+      "label": "インフィルを個別に配置",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "他の流量比を設定",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "全ての押出機でプライムを実施",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "1層目以降は1周のみ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "スケルトンインフィル密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "スキンインフィル密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "スキンインフィル深さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "スカート距離",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "スカートの高さ",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "スカートのループ数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "スカートの速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "スカートの開始点",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "スカートのタイプ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "複合",
+        "perobject": "オブジェクトごと"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "スライス隙間閉じ半径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "スライシングモード",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "レギュラー",
+        "even_odd": "偶奇",
+        "close_holes": "穴を閉じる"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "冷却の為減速",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "積層時間",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "低速で印刷する層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "最小造形速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "カールした外周のスローダウン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "小面積の流量補正 (ベータ)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "小さな外周のしきい値",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "小さなサポート外周のしきい値",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "ソリッドインフィルの方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "スパース インフィル密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "スパースインフィル流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "スパース インフィル パターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "直線",
+        "alignedrectilinear": "整列直線",
+        "zigzag": "ジグザグ",
+        "crosszag": "クロスザグ",
+        "lockedzag": "ロックザグ",
+        "line": "線",
+        "grid": "グリッド",
+        "triangles": "三角形",
+        "tri-hexagon": "三角六角形",
+        "cubic": "キュービック",
+        "adaptivecubic": "アダプティブ キュービック",
+        "quartercubic": "クォーターキュービック",
+        "supportcubic": "キュービックサポート",
+        "lightning": "ライトニング",
+        "honeycomb": "ハニカム",
+        "3dhoneycomb": "3D ハニカム",
+        "lateral-honeycomb": "ラテラルハニカム",
+        "lateral-lattice": "ラテラルラティス",
+        "crosshatch": "クロスハッチ",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "ジャイロイド",
+        "concentric": "同心",
+        "hilbertcurve": "ヒルベルト曲線",
+        "archimedeanchords": "アルキメデス螺旋",
+        "octagramspiral": "オクタグラムスパイラル"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "スパース インフィルの平滑化係数",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "スパース インフィル",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "スパイラルの終了流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "スパイラル",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "スムーススパイラル",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "スパイラルの開始流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "ジグザグ状の内側継ぎ目",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "温度差",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "他の層",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "パターン角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "基本パターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "デフォルト",
+        "rectilinear": "直線",
+        "rectilinear-grid": "直線グリッド",
+        "honeycomb": "ハニカム",
+        "lightning": "ライトニング",
+        "hollow": "中空"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "基本パターン間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "底部接触面間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "底面とのZ間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "必須領域のみ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "support_expansion": {
+      "label": "通常サポート拡大",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "サポート流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "底部接触面層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {
+        "-1": "トップと同じ"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "サポート接触面流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "ベース用の接触面フィラメントを回避",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "接触面パターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "デフォルト",
+        "rectilinear": "直線",
+        "concentric": "同心",
+        "spiralinset": "スパイラルインセット",
+        "rectilinear_interlaced": "直線インターレース",
+        "grid": "グリッド"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "トップ接触面間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "サポート接触面",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "トップ接触面の層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "サポート接触面のアイロン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "サポートアイロンフロー",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "サポートアイロンパターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "直線",
+        "concentric": "同心"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "サポートアイロン線間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "サポート接触面のファン速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "サポート／オブジェクト一層目のギャップ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "水平間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "ベッド上のみ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "小さなオーバーハングを無視",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "support_speed": {
+      "label": "サポート",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "スタイル",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "デフォルト (グリッド/オーガニック)",
+        "grid": "グリッド",
+        "snug": "スナグ",
+        "organic": "オーガニック",
+        "tree_slim": "ツリースリム",
+        "tree_strong": "ツリーストロング",
+        "tree_hybrid": "ツリーハイブリッド"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "閾値角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "トップ面とのZ間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "タイプ",
       "qualifier": "サポート",
@@ -119,10 +2413,106 @@
         "tree(manual)": "ツリー (手動)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Y軸対称インフィル",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "軟化温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "他の層",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "他の層",
       "qualifier": "PEIプレート",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "1層目",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "厚い外部ブリッジ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "厚い内部ブリッジ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "timelapse_type": {
+      "label": "タイムラプス",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "通常",
+        "1": "スムーズ"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "循環順を1層目にも適用",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "ツール交換の順序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "デフォルト",
+        "cyclic": "循環"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "上面/底面ソリッドインフィルと壁面の重なり",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "上面の色塗り浸透層数",
+      "qualifier": null,
+      "unit": "積層",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "上面層の方向",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "積層",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "上面厚さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "上面流量比",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "上面",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "上面密度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "上面の拡張",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "上面拡張の方向",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "内側と外側",
+        "inward": "内側",
+        "outward": "外側"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "上面拡張の壁マージン",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "上面の充填順序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "デフォルト",
+        "outward": "外側",
+        "inward": "内側"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "上面",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "上面パターン",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "単調",
+        "monotonicline": "単調線",
+        "rectilinear": "直線",
+        "alignedrectilinear": "整列直線",
+        "concentric": "同心",
+        "spiralinset": "スパイラルインセット",
+        "hilbertcurve": "ヒルベルト曲線",
+        "archimedeanchords": "アルキメデス螺旋",
+        "octagramspiral": "オクタグラムスパイラル"
+      }
+    },
+    "top_surface_speed": {
+      "label": "上面",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "移動",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "移動",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "移動",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "優先の枝アングル",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "オートブリム幅",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "ツリーサポート枝アングル",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "ツリーサポート枝アングル",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "ツリーサポート枝直径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "枝径アングル",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "ツリーサポート枝直径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "ツリーサポート枝間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "ツリーサポート枝間隔",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "ツリーサポートブリム幅",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "先端径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "枝の密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "サポートの壁面層数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "支えのない壁を最後に造形",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "wall_direction": {
+      "label": "壁ループ方向",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "反時計回り",
+        "cw": "時計回り"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "壁面分布カウント",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "壁面生成器",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "クラシック",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "壁面層数",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "最大壁偏差",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "最大壁解像度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "壁の印刷順序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "内側/外側",
+        "outer wall/inner wall": "外側/内側",
+        "inner-outer-inner wall": "内側/外側/内側"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "角度閾値",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "フィルタマージン",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "壁面遷移長さ",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "外周ループ前の拭き上げ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "wipe_inward": {
+      "label": "内側へ拭き上げ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "ループ上で拭き上げ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "ブリッジ最大距離",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "スタビライザーコーンの頂角",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "パージ用の余分の量",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "追加リブ長さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "ワイプタワーのパージ線の間隔",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "ワイプタワー",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "フィレット壁",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "ワイプタワーの最大印刷速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "スパース層なし (ベータ)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "リブ幅",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "ワイプタワーの回転角",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "スパース層を結合",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "壁タイプ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "長方形",
+        "cone": "コーン",
+        "rib": "リブ"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "輪郭補正 X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "ホール補正 X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "充填方向を交互にしない",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Z輪郭処理を有効化",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "いいえ",
+        "1": "はい"
+      }
+    },
+    "zaa_min_z": {
+      "label": "最小Z高さ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "壁面高さ最小化の角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "冷却",
+    "Filament": "フィラメント",
+    "Multimaterial": "マルチマテリアル",
+    "Others": "その他",
+    "Quality": "品質",
+    "Speed": "速度",
+    "Strength": "強度",
+    "Support": "サポート"
+  },
+  "groups": {
+    "Acceleration": "加速度",
+    "Advanced": "高度な設定",
+    "Auxiliary part cooling fan": "補助パーツ冷却ファン",
+    "Basic information": "基本情報",
+    "Bed temperature": "ベッド温度",
+    "Bridging": "ブリッジング",
+    "Brim": "ブリム",
+    "Cooling for specific layer": "特定層の冷却",
+    "Exhaust fan": "排気ファン",
+    "Filament for Features": "線種ごとのフィラメント",
+    "Filament for Supports": "サポート用フィラメント",
+    "First layer speed": "1層目の速度",
+    "Flow ratio and Pressure Advance": "流量比とPressure Advance",
+    "Flush options": "フラッシュオプション",
+    "Fuzzy skin": "ファジー壁面",
+    "G-code output": "G-code出力",
+    "Infill": "インフィル",
+    "Ironing": "アイロン",
+    "Jerk(XY)": "Jerk(XY)",
+    "Junction Deviation": "接合偏差",
+    "Layer height": "積層ピッチ",
+    "Multi Filament": "マルチフィラメント",
+    "Ooze prevention": "垂れ出し抑止",
+    "Other layers speed": "他の層の速度",
+    "Overhang speed": "オーバーハング速度",
+    "Overhangs": "オーバーハング",
+    "Part cooling fan": "パーツ冷却ファン",
+    "Precision": "精度",
+    "Prime tower": "プライムタワー",
+    "Prime volume": "プライム量",
+    "Print chamber temperature": "印刷時の庫内温度",
+    "Print temperature": "造形温度",
+    "Raft": "ラフト",
+    "Seam": "継ぎ目",
+    "Skirt": "スカート",
+    "Special mode": "特別モード",
+    "Support": "サポート",
+    "Support ironing": "サポートアイロン",
+    "Tool change parameters with multi extruder MM printers": "マルチ押出機MMプリンターのツール交換パラメータ",
+    "Tool change parameters with single extruder MM printers": "単一押出機MMプリンターのツール交換パラメーター",
+    "Top/bottom shells": "上面/底面シェル",
+    "Travel speed": "移動速度",
+    "Tree supports": "ツリーサポート",
+    "Volumetric speed limitation": "体積速度制限",
+    "Wall generator": "壁面生成器",
+    "Walls": "壁面",
+    "Walls and surfaces": "壁と表面",
+    "Wipe tower parameters": "ワイプタワーのパラメータ",
+    "Z contouring": "Z輪郭処理"
   }
 }

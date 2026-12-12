@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "เปิดใช้งาน accel_to_decel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "เปิดใช้งานการกรองอากาศ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "เปิดใช้งานการควบคุมอุณหภูมิ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "การไล่ระดับแบบปรับได้",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "เชิงเส้น",
+        "quadratic": "กำลังสอง",
+        "exponential": "เอกซ์โพเนนเชียล"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "ความหนาแน่นภายใน",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "ความหนาแน่นแบบปรับได้ (ทดลอง)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "ปิดใช้",
+        "distance_warp": "บิดตามระยะ",
+        "smooth_blend": "ผสมแบบนุ่มนวล",
+        "stepped_shells": "เปลือกแบบขั้นบันได",
+        "lobes": "กลีบ",
+        "normal_z": "ตั้งฉาก Z",
+        "normal_y": "ตั้งฉาก Y",
+        "normal_x": "ตั้งฉาก X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "เปิดใช้ Adaptive Pressure Advance (เบต้า)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Pressure Advance แบบคงที่สำหรับสะพาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "เปิดใช้ Adaptive Pressure Advance ภายในฟีเจอร์ (เบต้า)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "ความเร็วพัดลม",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "จัดทิศทางให้ตรงกับโมเดล",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "ผนังเสริมสำรอง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "ความกว้างหอไล่เส้นบนสายพาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "เลเยอร์การซึมของสีด้านล่าง",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "ทิศทางเลเยอร์ล่าง",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "เลเยอร์ผนังด้านล่าง",
       "qualifier": null,
       "unit": "เลเยอร์",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "ความหนาผนังด้านล่าง",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "อัตราส่วนการไหลผิวด้านล่าง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "ความหนาแน่นผิวด้านล่าง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "ลำดับการเติมพื้นผิวด้านล่าง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "รูปแบบผิวด้านล่าง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "ทิศทางไส้ในสะพานภายนอก",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "ความหนาแน่นของสะพานภายนอก",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "อัตราส่วนการไหลสะพาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "ไม่สร้างส่วนรองรับสำหรับสะพาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "bridge_speed": {
+      "label": "ภายนอก",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "รัศมีการตรวจจับขอบหู",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "มุมสูงสุดของหูขอบยึดชิ้นงาน (Brim Ears)",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "หูขอบยึดชิ้นงานเฉพาะด้านนอก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "อัตราส่วนการไหล ขอบยึดชิ้นงาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "ช่องว่าง ขอบยึดชิ้นงาน กับชิ้นงาน",
+      "qualifier": null,
+      "unit": "มม.",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "เฉพาะขอบนำ"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Brim ตามแนวที่ชดเชยแล้ว",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
     "brim_width": {
       "label": "ความกว้าง ขอบยึดชิ้นงาน",
       "qualifier": null,
       "unit": "มม.",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "จัดกึ่งกลางรูปแบบพื้นผิวบน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "แต่ละพื้นผิว",
+        "each_model": "แต่ละโมเดล",
+        "each_assembly": "แต่ละชุดประกอบ"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "ต่ำสุด",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "อุณหภูมิห้องพิมพ์",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "ไม่มีการระบายความร้อนในช่วงแรก",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "รวมขอบยึดชิ้นงาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "ความเร็วพัดลม",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "เลเยอร์อื่นๆ",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "สะพานหลุมเจาะ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "ไม่มี",
+        "partiallybridge": "มีสะพานเชื่อมบางส่วน",
+        "sacrificiallayer": "เลเยอร์บูชายัญ"
+      }
+    },
+    "default_acceleration": {
+      "label": "การพิมพ์ปกติ",
+      "qualifier": null,
+      "unit": "มม./วินาที²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "ค่าเริ่มต้น",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "ส่วนเบี่ยงเบนทางแยก",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "ตรวจจับไส้ในของแข็งภายในที่แคบ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "ตรวจจับผนังส่วนยื่น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "ตรวจจับผนังบาง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "กรองบริดจ์ภายในขนาดเล็กออก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "กรอง",
+        "limited": "การกรองที่จำกัด",
+        "nofilter": "ไม่มีการกรอง"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "อย่าทำให้ผนังด้านนอกช้าลง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "draft_shield": {
+      "label": "แนวป้องกันลม (Draft Shield)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "ปิดใช้",
+        "enabled": "เปิดใช้"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "ความเร็วพัดลม",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "การชดเชยอาการฐานบาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "เลเยอร์ชดเชยอาการฐานบาน",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "ความหนาแน่นของเลเยอร์อาการฐานบาน",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "ข้อต่อส่วนโค้ง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "ปิดใช้",
+        "enabled": "เปิดใช้",
+        "sparse_infill": "เฉพาะไส้ในแบบโปร่ง"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "เลเยอร์บริดจ์พิเศษ (เบต้า)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "ปิดใช้",
+        "external_bridge_only": "สะพานภายนอกเท่านั้น",
+        "internal_bridge_only": "สะพานภายในเท่านั้น",
+        "apply_to_all": "นำไปใช้กับทั้งหมด"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "ซับเลเยอร์สีผสม",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "บังคับการระบายความร้อนสำหรับส่วนยื่นและสะพาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "ลดความเร็วสำหรับส่วนยื่น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "เปิดใช้ Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "เปิดใช้",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
     },
     "enable_support": {
       "label": "เปิดใช้ส่วนรองรับ",
@@ -37,16 +500,673 @@
         "1": "ใช่"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "การระบายความร้อนที่เลเยอร์อินเทอร์เฟซของ Prime Tower",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "เปิดใช้งานคุณสมบัติอินเทอร์เฟซแบบทาวเวอร์",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "เปิดใช้งานการตรวจจับการจับกันเป็นก้อน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "เลเยอร์อื่นๆ",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "ตรวจสอบความหนาของผนังแนวตั้ง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "ไม่มี",
+        "ensure_critical_only": "สำคัญเท่านั้น",
+        "ensure_moderate": "ปานกลาง",
+        "ensure_all": "ทั้งหมด"
+      }
+    },
+    "exclude_object": {
+      "label": "ไม่รวมวัตถุ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "ค่าความเผื่อเส้นขอบ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "ความกว้างขอบยึดชิ้นงานเพิ่มเติม",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "เส้นรอบวงเพิ่มเติมบนส่วนยื่น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "ใช้กับคุณสมบัติภายนอกเท่านั้น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "เวลาเลเยอร์",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "ความเร็วพัดลม",
       "qualifier": "เกณฑ์ความเร็วพัดลมสูงสุด",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "ความเร็วพัดลม",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "ความเร็วตามปริมาตรแบบปรับได้",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "หมวดหมู่การยึดเกาะ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "ความยาวการกระแทกของเส้นพลาสติก",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "ความเร็วของการทำความเย็นครั้งล่าสุด",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "ความเร็วของการทำความเย็นครั้งแรก",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "จำนวนการเคลื่อนย้ายความเย็น",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "ราคา",
+      "qualifier": null,
+      "unit": "เงิน/กก.",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "ความหนาแน่น",
+      "qualifier": null,
+      "unit": "กรัม/ซม.³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "เส้นผ่านศูนย์กลาง",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "อัตราส่วนการไหล",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "วัสดุส่วนรองรับ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "ความเร็วกำลังโหลด",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "ความเร็วในการโหลดเมื่อเริ่มต้น",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "ความเร็วปริมาตรสูงสุด",
+      "qualifier": null,
+      "unit": "มม.³/วินาที",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "การล้างข้อมูลบน Wipe Tower น้อยที่สุด",
+      "qualifier": null,
+      "unit": "มม.³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "เปิดใช้งานการกระแทกสำหรับการตั้งค่าหลายเครื่องมือ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "การไหลกระแทกหลายเครื่องมือ",
+      "qualifier": null,
+      "unit": "มม.³/วินาที",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "ปริมาณการกระแทกหลายเครื่องมือ",
+      "qualifier": null,
+      "unit": "มม.³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "การเปลี่ยนเส้นพลาสติก",
+      "qualifier": null,
+      "unit": "มม.³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "การเปลี่ยนฮอตเอนด์",
+      "qualifier": null,
+      "unit": "มม.³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "การหดตัว (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "การหดตัว (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "วัสดุที่ละลายน้ำได้",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "ระยะการตอกวัดจากศูนย์กลางของท่อทำความเย็น",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "ความเร็วในการโหลดการประทับตรา",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "ความล่าช้าหลังจากการขนถ่าย",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "ระยะการอัดรีดเลเยอร์อินเทอร์เฟซ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "ความยาวเลเยอร์อินเทอร์เฟซก่อนการอัดขึ้นรูป",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "อุณหภูมิการพิมพ์เลเยอร์อินเทอร์เฟซ",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "ความยาวการล้างเลเยอร์อินเทอร์เฟซ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "พื้นที่รีดผิวแบบทาวเวอร์",
+      "qualifier": null,
+      "unit": "มม.²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "ความเร็วในการขนถ่าย",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "ขนถ่ายความเร็วที่จุดเริ่มต้น",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "ไส้ในหลายบรรทัด",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "กรองช่องว่างเล็กๆ ออกไป",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "อัตราส่วนการไหลของเลเยอร์แรก",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "ไล่เส้นเข้าไปในไส้ในของวัตถุ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "flush_into_objects": {
+      "label": "ไล่เส้นเข้าไปในวัตถุนี้",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "flush_into_support": {
+      "label": "ไล่เส้นเข้าไปในส่วนรองรับของวัตถุ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "ความเร็วพัดลมเต็มที่เลเยอร์",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "ผิวฟัซซี",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "ทาสีเท่านั้น",
+        "external": "คอนทัวร์",
+        "hole": "รู",
+        "all": "รูปร่างและรู",
+        "allwalls": "ผนังทั้งหมด",
+        "disabled_fuzzy": "ปิดใช้"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "ใช้ผิวฟัซซีกับเลเยอร์แรก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "เลเยอร์ระหว่างการชดเชยระลอกคลื่น",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "โหมดสร้างผิวฟัซซี",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "การกระจัด",
+        "extrusion": "การอัดขึ้นรูป",
+        "combined": "รวม"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "ประเภท Noise ของผิวฟัซซี",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "คลาสสิค",
+        "perlin": "เพอร์ลิน",
+        "billow": "บิลโลว์",
+        "ridgedmulti": "Multifractal แบบสัน",
+        "voronoi": "Voronoi",
+        "ripple": "ระลอกคลื่น"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "จำนวน Octave ของ Noise ในผิวฟัซซี",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "ค่า Persistence ของ Noise ในผิวฟัซซี",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "ระยะจุดผิวฟัซซี",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "ระลอกชดเชย",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "จำนวนระลอกคลื่นต่อเลเยอร์",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "ขนาดลักษณะผิวฟัซซี",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "ความหนาผิวฟัซซี",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "อัตราส่วนการไหลเติมช่องว่าง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "ใช้การเติมช่องว่าง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "ทุกที่",
+        "topbottom": "พื้นผิวด้านบนและด้านล่าง",
+        "nowhere": "ไม่มีที่ไหนเลย"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "ไส้ในช่องว่าง",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "เพิ่มหมายเลขบรรทัด",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "gcode_comments": {
+      "label": "G-code แบบละเอียด",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "ติดป้ายกำกับวัตถุ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "การปรับชดเชยการโก่งตัวตามแกน Z ให้เหมาะสม (ทดลอง)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "G-code ความแม่นยำสูง (ทดลอง)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "แปลงรูเป็นโพลีโฮล",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "จำนวนขอบโพลีโฮลสูงสุด",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "บิดรูหลายรู",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
     "hot_plate_temp": {
       "label": "เลเยอร์อื่นๆ",
       "qualifier": "แผ่น PEI เรียบ / แผ่นอุณหภูมิสูง",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "อุณหภูมิว่าง",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "ความสูงของเลเยอร์รองรับอิสระ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "infill_combination": {
+      "label": "ไส้ในชุดค่าผสม",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "infill_complete_top": {
+      "label": "เติมด้านบนของรูปแบบ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "infill_direction": {
+      "label": "ทิศทางไส้ในแบบโปร่ง",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "ไส้ใน",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "ไส้ในความลึกในการล็อค",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "ไส้ในมุมยื่น",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "ขั้นตอนไส้ในกะ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "ไส้ในซ้อนทับผนัง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "มม./วินาที²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "ความเร็วพัดลมเลเยอร์แรก",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "ไส้ในเลเยอร์แรก",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "ความกว้างขั้นต่ำของผนังเลเยอร์แรก",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "ความสูงเลเยอร์แรก",
+      "qualifier": null,
+      "unit": "มม.",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "มม./วินาที",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "ผนังด้านใน",
+      "qualifier": null,
+      "unit": "มม./วินาที²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "อัตราส่วนการไหลของผนังด้านใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "ผนังด้านใน",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "ผนังด้านใน",
       "qualifier": "ความเร็ว",
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "ผนังอินเตอร์เฟส",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "interlocking_beam": {
+      "label": "ใช้การประสานลำแสง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "เลเยอร์ลำแสงที่เชื่อมต่อกัน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "ความกว้างของลำแสงที่เชื่อมต่อกัน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "การหลีกเลี่ยงขอบเขตที่ประสานกัน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "ความลึกที่ประสานกัน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "ทิศทางที่เชื่อมต่อกัน",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "ทิศทางไส้ในสะพานภายใน",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "ความหนาแน่นสะพานภายใน",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "ความเร็วพัดลมภายในสะพาน",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "อัตราส่วนการไหลสะพานภายใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "อัตราส่วนการไหลไส้ในแบบทึบ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "รูปแบบไส้ในของแข็งภายใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "ไส้ในแบบทึบ",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "ชดเชยมุมรีดผิว",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "มุมรีดผิวคงที่",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "ความเร็วพัดลมรีดผิว",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "รีดผิวไหล",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "ระยะเว้นขอบการรีดผิว",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "รูปแบบการรีดผิว",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "เป็นเส้นตรง",
+        "concentric": "ศูนย์กลาง"
+      }
+    },
+    "ironing_spacing": {
+      "label": "ระยะห่างระหว่างเส้นรีดผิว",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "ความเร็วรีดผิว",
+      "qualifier": null,
       "unit": "มม./วินาที",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "เลเยอร์ทึบทั้งหมด"
       }
     },
+    "is_infill_first": {
+      "label": "พิมพ์ไส้ในก่อน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "มุมขัดแตะด้านข้าง 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "มุมขัดแตะด้านข้าง 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "ความสูงเลเยอร์",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "ความยาวขอบยึดชิ้นงานด้านนำ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "มุมส่วนยื่น Lightning",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "มุมตัดแต่ง",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "มุมจัดให้ตรง",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "การถอยกลับนานเมื่อเปลี่ยนชุดดันเส้น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "ทำให้ส่วนยื่นสามารถพิมพ์ได้",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "ทำให้ส่วนยื่นสามารถพิมพ์ได้ - มุมสูงสุด",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "ทำให้ส่วนยื่นสามารถพิมพ์ได้ - พื้นที่รู",
+      "qualifier": null,
+      "unit": "มม.²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "ความยาวสะพานสูงสุด",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "อัตราการอัดรีดให้เรียบ",
+      "qualifier": null,
+      "unit": "มิลลิเมตร³/วินาที²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "ความยาวส่วนที่เรียบ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "ความกว้างของผนังขั้นต่ำ",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "ขนาดคุณสมบัติขั้นต่ำ",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "ความยาวผนังขั้นต่ำ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "ความยาวการอัดรีดขั้นต่ำของเส้นล้อมชิ้นงาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "เกณฑ์ไส้ในแบบกระจัดกระจายขั้นต่ำ",
+      "qualifier": null,
+      "unit": "มม.²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "ความลึกที่ประสานกันของภูมิภาคที่แบ่งส่วน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "ความกว้างสูงสุดของขอบเขตที่แบ่งส่วน",
       "qualifier": null,
       "unit": "มม.",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "สูงสุด",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "นาที",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "มีเพียงผนังเดียวในเลเยอร์แรก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "มีเพียงผนังเดียวบนพื้นผิวด้านบน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "ooze_prevention": {
+      "label": "เปิดใช้",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "ผนังด้านนอก",
       "qualifier": "ความเร่ง",
       "unit": "มม./วินาที²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "อัตราส่วนการไหลของผนังด้านนอก",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "ผนังด้านนอก",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "ผนังด้านนอก",
       "qualifier": "ความเร็ว",
       "unit": "มม./วินาที",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "ส่วนยื่นและความเร็วพัดลมของสะพานภายนอก",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "เกณฑ์การเปิดใช้งานการทำความเย็นเกิน",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "อัตราส่วนการไหลของส่วนยื่น",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "กลับด้านหน้าเลขคู่",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "กลับด้านเฉพาะขอบเขตภายในเท่านั้น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "ค่าสัมประสิทธิ์การไหลของเม็ด",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "ผนังที่แม่นยำ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "precise_z_height": {
+      "label": "ความสูง Z ที่แม่นยำ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "preheat_steps": {
+      "label": "อุ่นเครื่องตามขั้นตอน",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "เวลาอุ่นเครื่อง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "ความกว้าง ขอบยึดชิ้นงาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {
+        "-1": "อัตโนมัติ"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "ครีบเสริมภายใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "การเติมช่องว่าง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "ข้ามจุด",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "prime_tower_width": {
+      "label": "ความกว้าง",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "ปริมาตร Prime",
+      "qualifier": null,
+      "unit": "มม.³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "อัตราส่วนการไหล",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "คำสั่งภายในเลเยอร์",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "ค่าเริ่มต้น",
+        "as_obj_list": "เป็นรายการวัตถุ",
+        "best_of": "ดีที่สุดจากทั้งหมด (เส้นทางสั้นที่สุด)",
+        "snake": "แบบงูเลื้อย"
+      }
+    },
+    "print_sequence": {
+      "label": "ลำดับการพิมพ์",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "ตามเลเยอร์",
+        "by object": "ตามวัตถุ"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "ระยะสัมผัสฐานรองชิ้นงาน Z",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "การขยาย ฐานรองชิ้นงาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "ความหนาแน่นของเลเยอร์แรก",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "การขยายเลเยอร์แรก",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "จำนวนเลเยอร์ ฐานรองชิ้นงาน",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "หลีกเลี่ยงการข้ามผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "เปิดพัดลมไว้ตลอดเวลา",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "ลดการดึงกลับในไส้ใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "มุมสะพานแบบสัมพันธ์",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "หัวฉีด HRC ที่จำเป็น",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "ความละเอียด",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "ระยะการดึงกลับเมื่อชุดดันเส้นเปลี่ยน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "ความเร็วเช็ดหัวฉีดตามประเภทการพิมพ์",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "เกณฑ์มุมแบบมีเงื่อนไข",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "อัตราส่วนการไหลของรอยต่อ Scarf",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "เกณฑ์ระยะยื่นแบบมีเงื่อนไข",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "สุ่ม"
       }
     },
+    "seam_slope_conditional": {
+      "label": "รอยต่อ Scarf แบบมีเงื่อนไข",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "ใช้รอยต่อ Scarf ตลอดทั้งผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "รอยต่อ Scarf สำหรับผนังด้านใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "ความยาวรอยต่อ Scarf",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "จำนวนขั้นของรอยต่อ Scarf",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "รอยต่อ Scarf (เบต้า)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "ไม่มี",
+        "external": "คอนทัวร์",
+        "all": "รูปร่างและรู"
+      }
+    },
+    "separated_infills": {
+      "label": "ไส้ในแบบแยก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "ตั้งค่าอัตราส่วนการไหลอื่นๆ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "ใช้ชุดดันเส้นการพิมพ์ทั้งหมด",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "วนรอบเดียวหลังจากเลเยอร์แรก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "ความหนาแน่นของโครงกระดูก",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "ไส้ในความหนาแน่นของผิวหนัง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "ไส้ในความลึกให้กับผิว",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "ระยะห่างของเส้นล้อมชิ้นงาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "ความสูงของเส้นล้อมชิ้นงาน",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "ห่วงเส้นล้อมชิ้นงาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "ความเร็ว เส้นล้อมชิ้นงาน",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "จุดเริ่มต้นเส้นล้อมชิ้นงาน",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "ประเภทเส้นล้อมชิ้นงาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "รวม",
+        "perobject": "ต่อวัตถุ"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "รัศมีการปิดช่องว่างของ Slice",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "โหมดการแบ่งส่วน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "ปกติ",
+        "even_odd": "คู่-คี่",
+        "close_holes": "ปิดรู"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "ชะลอการพิมพ์ลงเพื่อการระบายความร้อนที่ดีขึ้น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "เวลาเลเยอร์",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "จำนวนเลเยอร์ที่พิมพ์ช้าลง",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "ความเร็วในการพิมพ์ขั้นต่ำ",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "ชะลอความเร็วลงสำหรับขอบเขตที่โค้งงอ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "การชดเชยการไหลของพื้นที่ขนาดเล็ก (เบต้า)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "เกณฑ์ขอบเขตขนาดเล็ก",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "เกณฑ์เส้นรอบรูปส่วนรองรับขนาดเล็ก",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "ทิศทางไส้ในแบบทึบ",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "ความหนาแน่นไส้ในแบบโปร่ง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "อัตราส่วนการไหลไส้ในแบบโปร่ง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "รูปแบบไส้ในแบบโปร่ง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "เป็นเส้นตรง",
+        "alignedrectilinear": "จัดแนวเป็นเส้นตรง",
+        "zigzag": "ซิกแซก",
+        "crosszag": "ข้ามแซก",
+        "lockedzag": "ล็อคแซก",
+        "line": "เส้น",
+        "grid": "กริด",
+        "triangles": "สามเหลี่ยม",
+        "tri-hexagon": "ไตรหกเหลี่ยม",
+        "cubic": "คิวบิก",
+        "adaptivecubic": "ลูกบาศก์แบบปรับได้",
+        "quartercubic": "ควอเตอร์ลูกบาศก์",
+        "supportcubic": "รองรับคิวบิก",
+        "lightning": "ฟ้าผ่า",
+        "honeycomb": "รังผึ้ง",
+        "3dhoneycomb": "รังผึ้ง 3 มิติ",
+        "lateral-honeycomb": "รังผึ้งด้านข้าง",
+        "lateral-lattice": "ตาข่ายด้านข้าง",
+        "crosshatch": "ครอสแฮทช์",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "ไจรอยด์",
+        "concentric": "ศูนย์กลาง",
+        "hilbertcurve": "ฮิลเบิร์ต เคิร์ฟ",
+        "archimedeanchords": "คอร์ดอาร์คิมีดีน",
+        "octagramspiral": "เกลียวแปดเหลี่ยม"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "ค่าความเรียบของไส้ในแบบโปร่ง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "ไส้ในแบบโปร่ง",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "อัตราส่วนการไหลการตกแต่งเกลียว",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "แจกันเกลียว",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "เกลียวเรียบ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "อัตราส่วนการไหลเริ่มต้นของเกลียว",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "รอยตะเข็บด้านในเซ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "การเปลี่ยนแปลงของอุณหภูมิ",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "เลเยอร์อื่นๆ",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "มุมรูปแบบ",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "รูปแบบฐาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "ค่าเริ่มต้น",
+        "rectilinear": "เป็นเส้นตรง",
+        "rectilinear-grid": "ตารางเป็นเส้นตรง",
+        "honeycomb": "รังผึ้ง",
+        "lightning": "ฟ้าผ่า",
+        "hollow": "กลวง"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "ระยะห่างของรูปแบบฐาน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "ระยะห่างของอินเทอร์เฟซด้านล่าง",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "ระยะ Z ล่าง",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "รองรับภูมิภาคที่สำคัญเท่านั้น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "support_expansion": {
+      "label": "การขยายส่วนรองรับปกติ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "อัตราส่วนการไหลส่วนรองรับ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "เลเยอร์อินเทอร์เฟซด้านล่าง",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {
+        "-1": "เช่นเดียวกับด้านบน"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "อัตราส่วนการไหลผิวสัมผัสส่วนรองรับ",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "หลีกเลี่ยงเส้นพลาสติกอินเทอร์เฟซสำหรับฐาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "รูปแบบอินเทอร์เฟซ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "ค่าเริ่มต้น",
+        "rectilinear": "เป็นเส้นตรง",
+        "concentric": "ศูนย์กลาง",
+        "spiralinset": "เกลียวร่นเข้า (Spiral Inset)",
+        "rectilinear_interlaced": "เป็นเส้นตรงอินเทอร์เลซ",
+        "grid": "กริด"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "ระยะห่างของอินเทอร์เฟซด้านบน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "ผิวสัมผัสส่วนรองรับ",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "เลเยอร์อินเทอร์เฟซบนสุด",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "อินเทอร์เฟซรองรับการรีดผิว",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "รองรับกระแสการรีด",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "รองรับรูปแบบการรีดผิว",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "เป็นเส้นตรง",
+        "concentric": "ศูนย์กลาง"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "รองรับระยะห่างระหว่างสายรีดผิว",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "ความเร็วพัดลมผิวสัมผัสส่วนรองรับ",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "ส่วนรองรับ/วัตถุช่องว่างเลเยอร์แรก",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "ส่วนรองรับ/วัตถุ ระยะ XY",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "บนฐานพิมพ์เท่านั้น",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "ละเว้นส่วนยื่นเล็กๆ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "support_speed": {
+      "label": "ส่วนรองรับ",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "support_style": {
+      "label": "สไตล์",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "ค่าเริ่มต้น (กริด/ออร์แกนิก)",
+        "grid": "กริด",
+        "snug": "สบาย",
+        "organic": "ออร์แกนิก",
+        "tree_slim": "ทรี สลิม",
+        "tree_strong": "ต้นไม้แข็งแกร่ง",
+        "tree_hybrid": "ต้นไม้ไฮบริด"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "มุมเกณฑ์",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "ระยะทาง Z สูงสุด",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "ชนิด",
       "qualifier": "ส่วนรองรับ",
@@ -119,10 +2413,106 @@
         "tree(manual)": "ต้นไม้ (คู่มือ)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "แกน Y ไส้ในแบบสมมาตร",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "อุณหภูมิอ่อนลง",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "เลเยอร์อื่นๆ",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "เลเยอร์อื่นๆ",
       "qualifier": "แผ่น PEI ที่มีพื้นผิว",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "เลเยอร์แรก",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "สะพานภายนอกหนา",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "สะพานภายในหนา",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "timelapse_type": {
+      "label": "ไทม์แลปส์",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "แบบดั้งเดิม",
+        "1": "เรียบ"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "ใช้ลำดับแบบวนรอบกับเลเยอร์แรก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "ลำดับการเปลี่ยนเครื่องมือ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "ค่าเริ่มต้น",
+        "cyclic": "Cyclic"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "ด้านบน/ด้านล่างของช่องทึบ/ผนังทับซ้อนกัน",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "เลเยอร์การซึมของสีด้านบน",
+      "qualifier": null,
+      "unit": "เลเยอร์",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "ทิศทางเลเยอร์บน",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "เลเยอร์",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "ความหนาผนังด้านบน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "อัตราส่วนการไหลผิวด้านบน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "ผิวด้านบน",
+      "qualifier": null,
+      "unit": "มม./วินาที²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "ความหนาแน่นผิวด้านบน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "การขยายพื้นผิวด้านบน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "ทิศทางการขยายด้านบน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "เข้าและออก",
+        "inward": "เข้าด้านใน",
+        "outward": "ออกด้านนอก"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "ระยะขอบผนังของการขยายด้านบน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "ลำดับการเติมพื้นผิวด้านบน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "ค่าเริ่มต้น",
+        "outward": "ออกด้านนอก",
+        "inward": "เข้าด้านใน"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "ผิวด้านบน",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "รูปแบบผิวด้านบน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "โมโนโทนิค",
+        "monotonicline": "เส้นโมโนโทนิค",
+        "rectilinear": "เป็นเส้นตรง",
+        "alignedrectilinear": "จัดแนวเป็นเส้นตรง",
+        "concentric": "ศูนย์กลาง",
+        "spiralinset": "เกลียวร่นเข้า (Spiral Inset)",
+        "hilbertcurve": "ฮิลเบิร์ต เคิร์ฟ",
+        "archimedeanchords": "คอร์ดอาร์คิมีดีน",
+        "octagramspiral": "เกลียวแปดเหลี่ยม"
+      }
+    },
+    "top_surface_speed": {
+      "label": "ผิวด้านบน",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "เดินหัวเปล่า",
+      "qualifier": null,
+      "unit": "มม./วินาที²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "เดินหัวเปล่า",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "เดินหัวเปล่า",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "มุมสาขาที่ต้องการ",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "ความกว้างขอบยึดชิ้นงานอัตโนมัติ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "มุมกิ่งกิ่งรองรับต้นไม้",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "มุมกิ่งกิ่งรองรับต้นไม้",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "เส้นผ่านศูนย์กลางกิ่งรองรับต้นไม้",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "มุมเส้นผ่านศูนย์กลางสาขา",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "เส้นผ่านศูนย์กลางกิ่งรองรับต้นไม้",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "ต้นไม้รองรับระยะห่างกิ่งก้าน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "ต้นไม้รองรับระยะห่างกิ่งก้าน",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "ต้นไม้รองรับความกว้างของขอบยึดชิ้นงาน",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "เส้นผ่านศูนย์กลางปลาย",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "ความหนาแน่นของสาขา",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "รองรับห่วงติดผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "พิมพ์ผนังที่ไม่มีส่วนรองรับเป็นลำดับสุดท้าย",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "wall_direction": {
+      "label": "ทิศทางของวงผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "ทวนเข็มนาฬิกา",
+        "cw": "ตามเข็มนาฬิกา"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "จำนวนการกระจายผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "ตัวสร้างผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "คลาสสิค",
+        "arachne": "อารัคเน่"
+      }
+    },
     "wall_loops": {
       "label": "จำนวนรอบผนัง",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "ส่วนเบี่ยงเบนของผนังสูงสุด",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "ความละเอียดผนังสูงสุด",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "สั่งพิมพ์ผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "ภายใน/ภายนอก",
+        "outer wall/inner wall": "ด้านนอก/ด้านใน",
+        "inner-outer-inner wall": "ภายใน/ภายนอก/ภายใน"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "มุมการเปลี่ยนผ่านของผนัง",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "ขอบตัวกรองการเปลี่ยนผนัง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "ความยาวการเปลี่ยนผนัง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "เช็ดก่อนวนรอบภายนอก",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "wipe_inward": {
+      "label": "เช็ดเข้าด้านใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "เช็ดบนลูป",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "ระยะเชื่อมต่อสูงสุด",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "มุมเอเพ็กซ์ของกรวยป้องกันการสั่นไหว",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "กระแสพิเศษสำหรับการล้าง",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "ความยาวซี่โครงพิเศษ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "ระยะห่างเส้นไล่พลาสติกของ Wipe Tower",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Wipe Tower",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "ผนังลบมุมมน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "ความเร็วการพิมพ์ Wipe Tower สูงสุด",
+      "qualifier": null,
+      "unit": "มม./วินาที",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "ไม่มีเลเยอร์กระจัดกระจาย (เบต้า)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "ความกว้างของซี่โครง",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "มุมหมุนของ Wipe Tower",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "รวมเลเยอร์กระจัดกระจาย",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "ชนิดติดผนัง",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "สี่เหลี่ยมผืนผ้า",
+        "cone": "ทรงกรวย",
+        "rib": "ซี่โครง"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "การชดเชยรูปร่าง X-Y",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "การชดเชยรู X-Y",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "อย่าสลับทิศทางไส้ใน",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "zaa_enabled": {
+      "label": "เปิดใช้งานเส้นขอบ Z",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "ไม่",
+        "1": "ใช่"
+      }
+    },
+    "zaa_min_z": {
+      "label": "ความสูง Z ขั้นต่ำ",
+      "qualifier": null,
+      "unit": "มม.",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "ลดมุมความสูงของผนังให้เล็กที่สุด",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "การระบายความร้อน",
+    "Filament": "เส้นพลาสติก",
+    "Multimaterial": "หลากหลายวัสดุ",
+    "Others": "อื่นๆ",
+    "Quality": "คุณภาพ",
+    "Speed": "ความเร็ว",
+    "Strength": "ความแข็งแรง",
+    "Support": "ส่วนรองรับ"
+  },
+  "groups": {
+    "Acceleration": "ความเร่ง",
+    "Advanced": "ขั้นสูง",
+    "Auxiliary part cooling fan": "พัดลมระบายความร้อนชิ้นส่วนเสริม",
+    "Basic information": "ข้อมูลพื้นฐาน",
+    "Bed temperature": "อุณหภูมิฐานพิมพ์",
+    "Bridging": "การพิมพ์สะพาน",
+    "Brim": "ขอบยึดชิ้นงาน (Brim)",
+    "Cooling for specific layer": "ระบายความร้อนเฉพาะเลเยอร์",
+    "Exhaust fan": "พัดลมดูดอากาศ",
+    "Filament for Features": "เส้นพลาสติกสำหรับคุณสมบัติ",
+    "Filament for Supports": "เส้นพลาสติกสำหรับส่วนรองรับ",
+    "First layer speed": "ความเร็วเลเยอร์แรก",
+    "Flow ratio and Pressure Advance": "อัตราส่วนการไหลและ Pressure Advance",
+    "Flush options": "ตัวเลือกการไล่เส้น",
+    "Fuzzy skin": "ผิวฟัซซี",
+    "G-code output": "เอาต์พุต G-code",
+    "Infill": "ไส้ใน",
+    "Ironing": "รีดผิว",
+    "Jerk(XY)": "กระตุก(XY)",
+    "Junction Deviation": "ส่วนเบี่ยงเบนทางแยก",
+    "Layer height": "ความสูงเลเยอร์",
+    "Multi Filament": "เส้นพลาสติกแบบหลากหลาย",
+    "Ooze prevention": "การป้องกันน้ำซึม",
+    "Other layers speed": "ความเร็วเลเยอร์อื่นๆ",
+    "Overhang speed": "ความเร็วส่วนยื่น",
+    "Overhangs": "ส่วนยื่น",
+    "Part cooling fan": "พัดลมระบายความร้อนบางส่วน",
+    "Precision": "ความแม่นยำ",
+    "Prime tower": "Prime Tower",
+    "Prime volume": "ปริมาตร Prime",
+    "Print chamber temperature": "อุณหภูมิห้องพิมพ์",
+    "Print temperature": "อุณหภูมิพิมพ์",
+    "Raft": "ฐานรองชิ้นงาน",
+    "Seam": "รอยตะเข็บ",
+    "Skirt": "เส้นล้อมชิ้นงาน",
+    "Special mode": "โหมดพิเศษ",
+    "Support": "ส่วนรองรับ",
+    "Support ironing": "รีดผิวส่วนรองรับ",
+    "Tool change parameters with multi extruder MM printers": "พารามิเตอร์การเปลี่ยนเครื่องมือด้วยเครื่องพิมพ์ MM ของชุดดันเส้นหลายตัว",
+    "Tool change parameters with single extruder MM printers": "พารามิเตอร์การเปลี่ยนเครื่องมือด้วยเครื่องพิมพ์ MM ชุดดันเส้นเดี่ยว",
+    "Top/bottom shells": "ผนังบน/ล่าง",
+    "Travel speed": "ความเร็วเดินหัวเปล่า",
+    "Tree supports": "ส่วนรองรับแบบต้นไม้",
+    "Volumetric speed limitation": "การจำกัดความเร็วตามปริมาตร",
+    "Wall generator": "ตัวสร้างผนัง",
+    "Walls": "ผนัง",
+    "Walls and surfaces": "ผนังและพื้นผิว",
+    "Wipe tower parameters": "พารามิเตอร์ Wipe Tower",
+    "Z contouring": "รูปร่าง Z"
   }
 }

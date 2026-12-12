@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Aktivera accel_to_decel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Aktivera luftfiltrering",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Aktivera temperaturstyrning",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Adaptiv gradient",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Linjär",
+        "quadratic": "Kvadratisk",
+        "exponential": "Exponentiell"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Inre densitet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Adaptiv densitet (experimentell)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Avstängd",
+        "distance_warp": "Avståndsförvrängning",
+        "smooth_blend": "Mjuk övergång",
+        "stepped_shells": "Stegvisa skal",
+        "lobes": "Lober",
+        "normal_z": "Normal Z",
+        "normal_y": "Normal Y",
+        "normal_x": "Normal X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Aktivera adaptiv Pressure Advance (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Statisk Pressure Advance för bridges",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Aktivera adaptiv Pressure Advance inom detaljer (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Fläkt hastighet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Rikta in riktningar efter modellen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Alternerande extra vägg",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Bandrensningstornets bredd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Inträngningslager för färgläggning, botten",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Riktning för bottenlagret",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Botten skal lager",
       "qualifier": null,
       "unit": "lager",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Bottenskals tjocklek",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Flödesförhållande för undersidan",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Densitet på undersidan",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Fyllordning för undersidan",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Botten ytans mönster",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Ifyllnadsriktning för yttre bridge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Densitet för yttre bridge",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Flödesförhållande för bridge",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Ingen support vid bridges/bryggor",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "bridge_speed": {
+      "label": "Extern",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Detekteringsradie för brim-öra",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Max vinkel för brim-öra",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Brim-öron endast utvändigt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Flödesförhållande för brim",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Avstånd mellan brim och modell",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Endast framkant"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Brim följer kompenserad disposition",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
     "brim_width": {
       "label": "Brim bredd",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Centrera ytmönster på",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Varje yta",
+        "each_model": "Varje modell",
+        "each_assembly": "Varje sammansättning"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Minimum",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Kammarens temperatur",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Ingen kylning vid första",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Kombinera brim",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Fläkt hastighet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Andra lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Bridge över försänkta hål",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Ingen",
+        "partiallybridge": "Delvis överbryggad",
+        "sacrificiallayer": "Offerlager"
+      }
+    },
+    "default_acceleration": {
+      "label": "Normal utskrift",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Standard",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Junction Deviation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Upptäck tight inre solid ifyllnad",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Upptäck överhängs vägg",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Upptäck tunna väggar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Filtrera bort små inre bridges",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Filter",
+        "limited": "Begränsad filtrering",
+        "nofilter": "Ingen filtrering"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Sakta inte ner ytterväggar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "draft_shield": {
+      "label": "Dragskydd",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Avstängd",
+        "enabled": "Aktiverat"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Fläkt hastighet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Elefant fots kompensation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Lager med elefantfotskompensation",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Densitet för elefantfotslager",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Arc passning",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Avstängd",
+        "enabled": "Aktiverat",
+        "sparse_infill": "Endast sparsam ifyllnad"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Extra bridge-lager (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Avstängd",
+        "external_bridge_only": "Endast yttre bridge",
+        "internal_bridge_only": "Endast inre bridge",
+        "apply_to_all": "Tillämpa på alla"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Underlager med blandad färg",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Tvinga kylning för överhäng och bridges",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Sakta ner vid överhäng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Aktivera Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Aktivera",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
     },
     "enable_support": {
       "label": "Aktivera support",
@@ -37,16 +500,673 @@
         "1": "Ja"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Kyl ner från gränssnittsboost under prime tornet",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Aktivera funktioner för tornets gränssnittslager",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Aktivera klumpdetektering",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Andra lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Säkerställ vertikal skaltjocklek",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Ingen",
+        "ensure_critical_only": "Endast kritiska",
+        "ensure_moderate": "Måttlig",
+        "ensure_all": "Allt"
+      }
+    },
+    "exclude_object": {
+      "label": "Exkludera objekt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Konturtolerans",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Extra brim bredd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Extra perimetrar på överhäng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Tillämpa endast på yttre detaljer",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Lager tid",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Fläkt hastighet",
       "qualifier": "Max fläkt hastighets gräns",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Fläkt hastighet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Adaptiv volymetrisk hastighet",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Vidhäftningskategori",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Ramming-längd för filament",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Hastighet för den sista kylrörelsen",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Hastighet för den första kylrörelsen",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Antal kylrörelser",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Pris",
+      "qualifier": null,
+      "unit": "pris/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Densitet",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Diameter",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Flödesförhållande",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Supportmaterial",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Inmatningshastighet",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Inmatningshastighet i början",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Max volymetrisk hastighet",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Minimal purge på wipe torn",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Aktivera ramming för uppsättningar med flera verktyg",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Ramming-flöde för flera verktyg",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Ramming-volym för flera verktyg",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Filamentbyte",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Byte av hotend",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Krympning (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Krympning (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Lösligt material",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Stampningsavstånd mätt från kylrörets mitt",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Inmatningshastighet vid stampning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Fördröjning efter utmatning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Föreextruderingsavstånd för gränssnittslager",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Föreextruderingslängd för gränssnittslager",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Utskriftstemperatur för gränssnittslager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Rensningslängd för gränssnittslager",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Strykningsområde för tornet",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Utmatningshastighet",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Utmatningshastighet i början",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Flerlinjig fyllning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Filtrera bort små luckor",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Flödesförhållande för första lagret",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Rensa in i föremålens ifyllnad",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Rensa in i det här objektet",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "flush_into_support": {
+      "label": "Rensa in i objektets support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Full fläkthastighet vid lager",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Ojämn Yta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Endast målad",
+        "external": "Kontur",
+        "hole": "Hål",
+        "all": "Kontur och hål",
+        "allwalls": "Alla väggar",
+        "disabled_fuzzy": "Avstängd"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Tillämpa ojämn yta på första lagret",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Lager mellan krusningsförskjutning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Genereringsläge för ojämn yta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Förskjutning",
+        "extrusion": "Extrudering",
+        "combined": "Kombinerad"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Brustyp för ojämn yta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klassisk",
+        "perlin": "Perlin",
+        "billow": "Billow",
+        "ridgedmulti": "Ridged Multifractal",
+        "voronoi": "Voronoi",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Brusoktaver för ojämn yta",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Bruspersistens för ojämn yta",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Fuzzy skin punktavstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Krusningsförskjutning",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Antal krusningar per lager",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Detaljstorlek för ojämn yta",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Fuzzy skin tjocklek",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Flödesförhållande för gap fyllning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Tillämpa gap fyllning",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Överallt",
+        "topbottom": "Övre och undre ytor",
+        "nowhere": "Ingenstans"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Mellanrums ifyllnad",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Lägg till rad nummer",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "gcode_comments": {
+      "label": "Utförlig G-code",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Märk objekt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Optimering av Z-knäckningsbias (experimentell)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "G-code med hög precision (experimentell)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Konvertera hål till polyholes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Maximalt antal kanter för polyhole",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Polyhole-vridning",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
     "hot_plate_temp": {
       "label": "Andra lager",
       "qualifier": "Slät PEI platta / Högtemperaturs platta",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Vilotemperatur",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Oberoende support lagerhöjd",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "infill_combination": {
+      "label": "Ifyllnads kombination",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Fyll mönstrets ovansidor",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "infill_direction": {
+      "label": "Riktning för sparsam ifyllnad",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Ifyllnad",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Låsdjup för ifyllnad",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Överhängsvinkel för ifyllnad",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Förskjutningssteg för ifyllnad",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Ifyllnad/Vägg överlapp",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Fläkthastighet för första lagret",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Första lager ifyllnad",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Minsta väggbredd på första lagret",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Första lagerhöjd",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Inre vägg",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Flödesförhållande för inre vägg",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Inre vägg",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Inre vägg",
       "qualifier": "Hastighet",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Gränssnittsskal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Använd sammanflätande balkar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Lager för sammanflätande balkar",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Bredd på sammanflätande balkar",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Gränsmarginal för sammanflätning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Sammanflätningsdjup",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Riktning för sammanflätning",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Ifyllnadsriktning för inre bridge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Densitet för inre bridge",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Fläkthastighet för inre bridges",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Flödesförhållande för inre bridge",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Flödesförhållande för inre solid ifyllnad",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Invändigt mönster för fyllning av solida ytor",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Invändig solid fyllnad",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Vinkelförskjutning för strykning",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Fast strykningsvinkel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Fläkthastighet vid strykning",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Strykningsflöde",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Indrag vid strykning",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Mönster för strykning",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Räta linjer",
+        "concentric": "Koncentrisk"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Strykning linjens mellanrum",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Stryknings hastighet",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Alla solida lager"
       }
     },
+    "is_infill_first": {
+      "label": "Printa fyllningen först",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Lateral gallervinkel 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Lateral gallervinkel 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Lagerhöjd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Längd på framkantsbrim",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Överhängsvinkel för Lightning",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Beskärningsvinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Uträtningsvinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Lång retraktion vid extruderbyte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Gör överhäng utskrivbara",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Gör överhäng utskrivbara – maxvinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Gör överhäng utskrivbara – hålarea",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Max bridge/brygg längd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Utjämning av extruderingshastighet",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Segmentlängd för utjämning",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Minsta vägg bredd",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Minsta funktions storlek",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Minsta vägglängd",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Minsta extruderingslängd för skirt",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Min sparsam ifyllnads gräns",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Sammanhängande djup i en segmenterad region",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Maximal bredd för en segmenterad region",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Max",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Min",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Endast en vägg på första lagret",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Endast en vägg på topp ytan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Aktivera",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Yttre vägg",
       "qualifier": "Acceleration",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Flödesförhållande för yttre vägg",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Yttre vägg",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Yttre vägg",
       "qualifier": "Hastighet",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Fläkthastighet för överhäng och yttre bridges",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Aktiveringströskel för kylning av överhäng",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Flödesförhållande för överhäng",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Vänd på jämna lager",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Vänd endast inre perimetrar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Flödeskoefficient för pellets",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Exakt vägg",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "precise_z_height": {
+      "label": "Exakt Z-höjd",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "preheat_steps": {
+      "label": "Förvärmningssteg",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Förvärmningstid",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Brim bredd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Auto"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Inre ribbor",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Ifyllnadsgap",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Hoppa över punkter",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Bredd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Prime volym (volymen av ut pressat material)",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Flödesförhållande",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Ordning inom lager",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standard",
+        "as_obj_list": "Som objektlistan",
+        "best_of": "Bäst av alla (kortaste vägen)",
+        "snake": "Slingrande"
+      }
+    },
+    "print_sequence": {
+      "label": "Utskrifts sekvens",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Per lager",
+        "by object": "Per objekt"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Raft kontakt Z avstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Raft-expansion",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Första lager densitet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Första lager expansion",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Raft lager",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Undvik att korsa väggar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Behåll alltid fläkten på",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Minska ifyllnads retraktionen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Relativ bridge-vinkel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "HRC nozzle krävs",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Upplösning",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Retraktionssträcka vid extruderbyte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Avtorkningshastighet efter extruderingstyp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Villkorlig vinkeltröskel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Flödesförhållande för snedskarv",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Villkorlig överhängströskel",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Slumpmässig"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Villkorlig snedskarv",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Snedskarv runt hela väggen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Snedskarv för innerväggar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Snedskarvens längd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Snedskarvssteg",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Söm med snedskarv (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Ingen",
+        "external": "Kontur",
+        "all": "Kontur och hål"
+      }
+    },
+    "separated_infills": {
+      "label": "Separerade ifyllnader",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Ange övriga flödesförhållanden",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Prima alla utskrivande extrudrar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Ett varv efter första lagret",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Ifyllnadsdensitet för skelett",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Ifyllnadsdensitet för ytskikt",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Ifyllnadsdjup för ytskikt",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Skirt avstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Skirt höjd",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Skirt varv",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Skirt-hastighet",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Startpunkt för skirt",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Skirt-typ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Kombinerad",
+        "perobject": "Per objekt"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Bered spaltens stängningsradie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Berednings läge",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Vanlig",
+        "even_odd": "Jämnt-udda",
+        "close_holes": "Stäng hål"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Sakta ner utskrift för bättre kylning av lager",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Lager tid",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Antal långsamma lager",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Min utskrifts hastighet",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Sakta ner för uppböjda perimetrar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Flödeskompensation för små områden (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Tröskel för små perimetrar",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Tröskel för små supportperimetrar",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Riktning för solid ifyllnad",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Sparsam ifyllnads densitet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Flödesförhållande för sparsam ifyllnad",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Sparsam ifyllnads mönster",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Räta linjer",
+        "alignedrectilinear": "Justerade räta linjer",
+        "zigzag": "Zig Zag",
+        "crosszag": "Cross Zag",
+        "lockedzag": "Locked Zag",
+        "line": "Linje",
+        "grid": "Rutnät",
+        "triangles": "Trianglar",
+        "tri-hexagon": "Tri-hexagon",
+        "cubic": "Kubisk",
+        "adaptivecubic": "Adaptiv Cubic",
+        "quartercubic": "Kvartskubisk",
+        "supportcubic": "Kubik Support",
+        "lightning": "Blixt",
+        "honeycomb": "Bikaka",
+        "3dhoneycomb": "3D-bikaka",
+        "lateral-honeycomb": "Lateral bikaka",
+        "lateral-lattice": "Lateralt galler",
+        "crosshatch": "Korsskraffering",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Gyroid",
+        "concentric": "Koncentrisk",
+        "hilbertcurve": "Hilbert kurvan",
+        "archimedeanchords": "Arkimediska kordor",
+        "octagramspiral": "Oktagramspiral"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Utjämningsfaktor för sparsam ifyllnad",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Sparsam ifyllnad",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Slutflödesförhållande för spiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Spiral vas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Jämn spiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Startflödesförhållande för spiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Förskjutna inre sömmar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Temperatur variation",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Andra lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Mönster vinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Botten mönster",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standard",
+        "rectilinear": "Räta linjer",
+        "rectilinear-grid": "Rät linjärt nät",
+        "honeycomb": "Bikaka",
+        "lightning": "Blixt",
+        "hollow": "Ihålig"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Basens mönster mellanrum",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Botten gränssnitts mellanrum",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Nedre Z-avstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Endast support på kritiska områden",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "support_expansion": {
+      "label": "Expansion av normal support",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Flödesförhållande för support",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Botten gränssnitts lager",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {
+        "-1": "Samma som toppen"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Flödesförhållande för supportens kontaktyta",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Undvik gränssnitts filament för basen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Gränssnitts mönster",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Standard",
+        "rectilinear": "Räta linjer",
+        "concentric": "Koncentrisk",
+        "spiralinset": "Spiralinsättning",
+        "rectilinear_interlaced": "Rätlinjig sammanflätning",
+        "grid": "Rutnät"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Topp gränssnitts avstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Support kontaktyta",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Översta gränssnitts lager",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Strykning av supportens kontaktyta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Strykningsflöde för support",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Strykningsmönster för support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Räta linjer",
+        "concentric": "Koncentrisk"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Linjeavstånd vid strykning av support",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Fläkthastighet för supportens kontaktyta",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Gap mellan support och objekt på första lagret",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Support/objekt XY distans",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Endast på byggplattan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Ignorera små överhäng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "support_speed": {
+      "label": "Support",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Stil",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standard (Rutnät/Organisk)",
+        "grid": "Rutnät",
+        "snug": "Tight",
+        "organic": "Organisk",
+        "tree_slim": "Tree Slim",
+        "tree_strong": "Tree Stark",
+        "tree_hybrid": "Tree Hybrid"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Gräns vinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Topp Z-distans",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Typ",
       "qualifier": "Support",
@@ -119,10 +2413,106 @@
         "tree(manual)": "tree (manuell)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Symmetrisk ifyllnad kring Y-axeln",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Mjuknings temperatur",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Andra lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Andra lager",
       "qualifier": "Texturerad PEI-platta",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Första lager",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Tjocka yttre bridges",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Tjocka inre bridges",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Traditionell",
+        "1": "Jämn"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Tillämpa cyklisk ordning på första lagret",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Ordning för verktygsbyten",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standard",
+        "cyclic": "Cyklisk"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Överlappning mellan övre/undre solid ifyllnad och vägg",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Inträngningslager för färgläggning, topp",
+      "qualifier": null,
+      "unit": "lager",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Riktning för topplagret",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "lager",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Övre skalets tjocklek",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Flödesförhållande för övre ytan",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Topp yta",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Densitet på ovansidan",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Expansion av ovansidan",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Riktning för toppexpansion",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Inåt och utåt",
+        "inward": "Inåt",
+        "outward": "Utåt"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Väggmarginal för toppexpansion",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Fyllordning för ovansidan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standard",
+        "outward": "Utåt",
+        "inward": "Inåt"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Topp yta",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Topp ytans mönster",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monoton",
+        "monotonicline": "Monoton linje",
+        "rectilinear": "Räta linjer",
+        "alignedrectilinear": "Justerade räta linjer",
+        "concentric": "Koncentrisk",
+        "spiralinset": "Spiralinsättning",
+        "hilbertcurve": "Hilbert kurvan",
+        "archimedeanchords": "Arkimediska kordor",
+        "octagramspiral": "Oktagramspiral"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Topp yta",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Flytta",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Flytta",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Flytta",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Föredragen grenvinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Automatisk brim-bredd",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Tree support grenarnas vinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Tree support grenarnas vinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Tree support grenarnas diameter",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Vinkel för grendiameter",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Tree support grenarnas diameter",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Tree support grenarnas avstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Tree support grenarnas avstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Tree supportens brim bredd",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Spetsdiameter",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Grendensitet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Vägg support",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Skriv ut väggar utan stöd sist",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "wall_direction": {
+      "label": "Riktning för väggvarv",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Moturs",
+        "cw": "Medurs"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Antal vägg fördelningar",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Vägg generator",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klassisk",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Antal väggar",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Maximal väggavvikelse",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Maximal väggupplösning",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Utskriftsordning för väggar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Inre/Yttre",
+        "outer wall/inner wall": "Yttre/Inre",
+        "inner-outer-inner wall": "Inre/Yttre/Inre"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Tröskel vinkel för vägg övergång",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Vägg övergångs filter marginal",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Längd för vägg övergång",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Torka före yttre varv",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "wipe_inward": {
+      "label": "Torka inåt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Torka på varv",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Maximalt bridging-avstånd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Spetsvinkel för stabiliseringskon",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Extra flöde för rensning",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Extra ribblängd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Linjeavstånd för rensningslinjer på prime tornet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Prime torn",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Avrundad vägg",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Maximal utskriftshastighet för prime tornet",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Inga glesa lager (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Ribbredd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Prime tornets rotationsvinkel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Kombinera glesa lager",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Väggtyp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Rektangel",
+        "cone": "Kon",
+        "rib": "Ribba"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "X-Y kontur kompenstation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "X-Y håls kompensation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Alternera inte fyllriktning",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Z-konturering aktiverad",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nej",
+        "1": "Ja"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Minsta Z-höjd",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Vinkel för minskad vägghöjd",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Kylning",
+    "Filament": "Filament",
+    "Multimaterial": "Multimaterial",
+    "Others": "Andra",
+    "Quality": "Kvalitet",
+    "Speed": "Hastighet",
+    "Strength": "Styrka",
+    "Support": "Support"
+  },
+  "groups": {
+    "Acceleration": "Acceleration",
+    "Advanced": "Avancerat",
+    "Auxiliary part cooling fan": "Extra delkylningsfläkt",
+    "Basic information": "Allmän information",
+    "Bed temperature": "Byggplattans temperatur",
+    "Bridging": "Bridging",
+    "Brim": "Brim",
+    "Cooling for specific layer": "Kylning för valda lager",
+    "Exhaust fan": "Utsugsfläkt",
+    "Filament for Features": "Filament för funktioner",
+    "Filament for Supports": "Support filament",
+    "First layer speed": "Hastighet på första lager",
+    "Flow ratio and Pressure Advance": "Flödesförhållande och Pressure Advance",
+    "Flush options": "Rensnings alternativ",
+    "Fuzzy skin": "Ojämn Yta",
+    "G-code output": "G-code-utdata",
+    "Infill": "Ifyllnad",
+    "Ironing": "Strykning",
+    "Jerk(XY)": "Jerk(XY)",
+    "Junction Deviation": "Junction Deviation",
+    "Layer height": "Lagerhöjd",
+    "Multi Filament": "Flera filament",
+    "Ooze prevention": "Droppförebyggande",
+    "Other layers speed": "Hastighet på övriga lager",
+    "Overhang speed": "Hastighet vid överhäng",
+    "Overhangs": "Överhäng",
+    "Part cooling fan": "Delkylningsfläkten",
+    "Precision": "Precision",
+    "Prime tower": "Prime torn",
+    "Prime volume": "Prime volym (volymen av ut pressat material)",
+    "Print chamber temperature": "Temperatur i utskriftskammaren",
+    "Print temperature": "Utskrifts temperatur",
+    "Raft": "Raft",
+    "Seam": "Söm",
+    "Skirt": "Skirt",
+    "Special mode": "Special läge",
+    "Support": "Support",
+    "Support ironing": "Strykning av support",
+    "Tool change parameters with multi extruder MM printers": "Parametrar för verktygsbyte på MM-skrivare med flera extrudrar",
+    "Tool change parameters with single extruder MM printers": "Parametrar för verktygsbyte på MM-skrivare med en extruder",
+    "Top/bottom shells": "Topp/botten skal",
+    "Travel speed": "Förflyttnings hastighet",
+    "Tree supports": "Tree support",
+    "Volumetric speed limitation": "Volumetrisk hastighets begränsning",
+    "Wall generator": "Vägg generator",
+    "Walls": "Väggar",
+    "Walls and surfaces": "Väggar och ytor",
+    "Wipe tower parameters": "Parametrar för prime tornet",
+    "Z contouring": "Z-konturering"
   }
 }

@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Заменять \"max_accel_to_decel\"",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "Значение",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Вкл. вытяжной вентилятор",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Вкл. контроль температуры",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Адаптивный градиент",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Линейный",
+        "quadratic": "Квадратичный",
+        "exponential": "Экспоненциальный"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Внутренняя плотность",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Адаптивная плотность (экспериментально)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Отключено",
+        "distance_warp": "Деформация по расстоянию",
+        "smooth_blend": "Плавное смешивание",
+        "stepped_shells": "Ступенчатые оболочки",
+        "lobes": "Доли",
+        "normal_z": "Нормаль Z",
+        "normal_y": "Нормаль Y",
+        "normal_x": "Нормаль X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Адаптивный PA (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Фиксированный PA на мостах",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Адаптироваться к изменениям линии",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Обдув",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Относительные углы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Чередующийся доп. периметр",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Ширина черновой башни на ленте",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Слои проникновения покраски снизу",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Угол шаблона нижней поверхности",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Сплошных слоёв снизу",
       "qualifier": null,
       "unit": "слой(-я)",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Толщина оболочки снизу",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Поток нижней поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Плотность нижней поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Направление печати",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Шаблон заполнения нижней поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Угол внешних мостов",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Плотность внешних мостов",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Поток внешних мостов",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Не печатать поддержки под мостами",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "bridge_speed": {
+      "label": "Внешние",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Радиус обнаружения ушек",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Максимальный угол ушек",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Ушки каймы только снаружи",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Поток каймы",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Смещение каймы",
+      "qualifier": null,
+      "unit": "мм",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Только передний край"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Учитывать сдвиг контура",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
     "brim_width": {
       "label": "Ширина каймы",
       "qualifier": null,
       "unit": "мм",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Центровать шаблон по",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Поверхности",
+        "each_model": "Модели",
+        "each_assembly": "Сборке"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Стартовая",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Температура термокамеры",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Не обдувать первые слои",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Общая кайма",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Обдув",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Основная",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Опора отверстий в мостах",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Нет",
+        "partiallybridge": "Частичный мост",
+        "sacrificiallayer": "Жертвенный слой"
+      }
+    },
+    "default_acceleration": {
+      "label": "По умолчанию",
+      "qualifier": null,
+      "unit": "мм/с²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "По умолчанию",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Junction Deviation",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Оптимизация заполнения узких мест",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Обнаруживать нависающие периметры",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Обнаруживать тонкие стенки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Чувствительность внутренних мостов",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Низкая",
+        "limited": "Средняя",
+        "nofilter": "Высокая"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Не замедляться на внешних периметрах",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "draft_shield": {
+      "label": "Защитный кожух",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Отключено",
+        "enabled": "Включено"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Обдув",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Компенсация «слоновьей ноги»",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Слои компенсации",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Плотность слоя компенсации",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Аппроксимация дугами",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Отключено",
+        "enabled": "Включено",
+        "sparse_infill": "Заполнение"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Двухслойные мосты (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Отключено",
+        "external_bridge_only": "Внешние мосты",
+        "internal_bridge_only": "Внутренние мосты",
+        "apply_to_all": "Везде"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Смешивание внутри слоя",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Принудительный обдув нависаний и мостов",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Замедляться на нависаниях",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Включить Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Включить",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
     },
     "enable_support": {
       "label": "Включить поддержку",
@@ -37,16 +500,673 @@
         "1": "Да"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Ранний сброс температуры",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Улучшенная адгезия",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Обнаружение налипания пластика на сопло",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Основная",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Сохранение толщины вертикальной оболочки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Нет",
+        "ensure_critical_only": "Только критические",
+        "ensure_moderate": "Умеренное",
+        "ensure_all": "Все"
+      }
+    },
+    "exclude_object": {
+      "label": "Исключение объектов",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Допуск обводки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Дополнительная ширина каймы",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Дополнительные периметры на нависаниях",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Применять только к видимым элементам",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Время слоя",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Обдув",
       "qualifier": "Максимальный обдув слоя",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Обдув",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Адаптивный расход",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Группа адгезивности",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Длина рэмминга",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Скорость последнего охлаждающего движения",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Скорость первого охлаждающего движения",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Количество охлаждающих движений",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Стоимость",
+      "qualifier": null,
+      "unit": "цена за кг",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Плотность",
+      "qualifier": null,
+      "unit": "г/см³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Диаметр",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Коэффициент потока",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Материал поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Скорость загрузки",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Начальная скорость загрузки",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Предел объёмного расхода",
+      "qualifier": null,
+      "unit": "мм³/с",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Мин. объём прочистки на черновой башне",
+      "qualifier": null,
+      "unit": "мм³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Рэмминг для сменных насадок",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Объёмный расход при рэмминге",
+      "qualifier": null,
+      "unit": "мм³/с",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Объём рэмминга",
+      "qualifier": null,
+      "unit": "мм³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Смена материала",
+      "qualifier": null,
+      "unit": "мм³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Смена хотэнда",
+      "qualifier": null,
+      "unit": "мм³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Компенсация усадки (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Компенсация усадки (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Растворимый материал",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Расстояние утрамбовки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Скорость загрузки при утрамбовке",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Задержка после выгрузки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Дистанция избыточной подачи при смене",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Длина прутка для избыточной подачи",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Температура при прочистке",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Прочистка на слое интерфейса",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Разглаживание кончиков",
+      "qualifier": null,
+      "unit": "мм²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Скорость выгрузки",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Начальная скорость выгрузки",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Линий заполнения",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Допустимая длина щели",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Первый слой модели",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Прочистка в заполнение",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Прочищать в эту модель",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "flush_into_support": {
+      "label": "Прочистка в поддержку",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Восстанавливать обдув на",
+      "qualifier": null,
+      "unit": "слое",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Нечёткая оболочка",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Вручную",
+        "external": "Контур",
+        "hole": "Отверстия",
+        "all": "Контур и отверстия",
+        "allwalls": "Все периметры",
+        "disabled_fuzzy": "Отключено"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Применять на первом слое",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Группировка слоёв",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Метод создания оболочки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Смещение",
+        "extrusion": "Экструзия",
+        "combined": "Совместный"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Алгоритм",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Классический",
+        "perlin": "Шум Перлина",
+        "billow": "Волновой",
+        "ridgedmulti": "Ребристый",
+        "voronoi": "Вороного",
+        "ripple": "Синусоида"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Количество слоёв шума",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Затухание шума нечёткой оболочки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Длина сегментов",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Смещение волн",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Количество волн на слое",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Масштаб генерации",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Максимальное отклонение",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Заполнение щелей",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Заполнение щелей",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Везде",
+        "topbottom": "Поверхности",
+        "nowhere": "Нигде"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Заполнение щелей",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Нумеровать строки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "gcode_comments": {
+      "label": "Подробный G-код",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Помечать модели",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Оптимизация CRAMP (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "Повышенная точность координат (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Многогранные отверстия",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Число граней",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Скручивание многогранника",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
     "hot_plate_temp": {
       "label": "Основная",
       "qualifier": "Гладкое (высокотемп.)",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Температура в простое",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Независимая высота слоя поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "infill_combination": {
+      "label": "Объединение слоёв заполнения",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Заполнять верх шаблона",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "infill_direction": {
+      "label": "Угол шаблона заполнения",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Заполнение",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Перекрытие зигзага",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Угол нависания заполнения",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Шаг смещения шаблона",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Перекрытие заполнения с периметром",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "мм/с²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Обдув первого слоя",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Заполнение",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Минимальная ширина периметра первого слоя",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Высота первого слоя",
+      "qualifier": null,
+      "unit": "мм",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "мм/с",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Внутренние периметры",
+      "qualifier": null,
+      "unit": "мм/с²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Внутренние периметры",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Внутренние периметры",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Внутренние периметры",
       "qualifier": "Скорость",
+      "unit": "мм/с",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Связующие оболочки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Перекрёстная сетка",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Высота полос сетки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Ширина полос сетки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Отступ от поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Расширение сетки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Поворот сетки",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Угол внутренних мостов",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Плотность внутренних мостов",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Обдув внутренних мостов",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Поток внутренних мостов",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Сплошное заполнение",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Шаблон сплошного заполнения",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Сплошное заполнение",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Относительный угол",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Фиксированный угол",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Обдув разглаживания",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Поток",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Сужение границ",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Шаблон разглаживания",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Зигзаг",
+        "concentric": "Эквидистанты"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Интервал линий",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Ограничение скорости",
+      "qualifier": null,
       "unit": "мм/с",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Сплошные слои"
       }
     },
+    "is_infill_first": {
+      "label": "Сначала печатать заполнение",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Наклон боковой сетки 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Наклон боковой сетки 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Высота слоя",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Длина передней каймы",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Наклон поверхности для поддержки молнией",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Наклон опор",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Наклон локальных искажений",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Длинный откат перед сменой экструдера",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Деформировать модель для печати без поддержек",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Допустимый наклон",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Площадь допустимых отверстий",
+      "qualifier": null,
+      "unit": "мм²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Максимальный интервал опор",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Сглаживание расхода",
+      "qualifier": null,
+      "unit": "мм³/с²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Протяжённость сглаживания",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Минимальная ширина периметра",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Допустимая ширина элемента",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Допустимая длина щели",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Мин. расход для юбки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Заполнять области менее",
+      "qualifier": null,
+      "unit": "мм²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Глубина шипа на стыке",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Толщина слоя покраски",
       "qualifier": null,
       "unit": "мм",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Макс.",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Мин.",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Только один периметр на первом слое",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Только один периметр на верхней поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Включить",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Внешние периметры",
       "qualifier": "Ускорение",
       "unit": "мм/с²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Внешние периметры",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Внешние периметры",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Внешние периметры",
       "qualifier": "Скорость",
       "unit": "мм/с",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Обдув нависаний и внешних мостов",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Мин. вынос нависающей линии для обдува",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Нависания",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Реверс на чётных слоях",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Реверс только для внутренних периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Поток гранул",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Точные периметры",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "precise_z_height": {
+      "label": "Точная высота по Z",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "preheat_steps": {
+      "label": "Шагов преднагрева",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Время преднагрева",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Коэффициент PA",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Ширина каймы",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {
+        "-1": "Авто"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Внутренние рёбра",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Интервал между линиями",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Защитные окна",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Ширина",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Объём сброса материала на черновой башне",
+      "qualifier": null,
+      "unit": "мм³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Коэффициент потока",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Очерёдность моделей",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "По умолчанию",
+        "as_obj_list": "По списку",
+        "best_of": "Кратчайший путь",
+        "snake": "Змейкой"
+      }
+    },
+    "print_sequence": {
+      "label": "Печать моделей",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Послойно",
+        "by object": "По очереди"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Зазор под моделью",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Расширение подложки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Плотность первого слоя",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Расширение первого слоя",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Слоёв в подложке",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Избегать пересечения периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Постоянный обдув",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Откат только при пересечении периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Относительный угол",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "Необходимая твёрдость сопла",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Разрешение",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Длина отката перед сменой экструдера",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Местная скорость очистки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Порог угла для косого шва",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Поток косого шва",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Порог нависания",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Случайная"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Ограничения косого шва",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Косой шов вдоль всего периметра",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Косой шов для внутренних периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Длина косого шва",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Шагов косого шва",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Косой шов (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Нет",
+        "external": "Контур",
+        "all": "Контур и отверстия"
+      }
+    },
+    "separated_infills": {
+      "label": "Независимые шаблоны",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Другие настройки потока",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Подготовка всех печатающих экструдеров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Один контур после первого слоя",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Плотность зигзага",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Плотность оболочки",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Область оболочки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Смещение юбки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Слоёв юбки",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Контуров юбки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Скорость юбки",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Начальная точка юбки",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Тип юбки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Совместный",
+        "perobject": "Независимый"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Радиус закрытия зазоров полигональной сетки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Режим нарезки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Обычный",
+        "even_odd": "Чётный-нечётный",
+        "close_holes": "Закрытие отверстий"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Замедлять печать для охлаждения слоёв",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Время слоя",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Количество медленных слоёв",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Предел замедления",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Замедляться на изогнутых периметрах",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Компенсация потока небольших областей (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Порог коротких периметров",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Порог коротких периметров поддержек",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Угол шаблона сплошного заполнения",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Плотность заполнения",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Заполнение",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Шаблон заполнения",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Зигзаг",
+        "alignedrectilinear": "Ровный зигзаг",
+        "zigzag": "Аккуратный зигзаг",
+        "crosszag": "Смещённый зигзаг",
+        "lockedzag": "Двойной зигзаг",
+        "line": "Нити",
+        "grid": "Сетка",
+        "triangles": "Треугольники",
+        "tri-hexagon": "Звёзды",
+        "cubic": "Куб",
+        "adaptivecubic": "Динамический куб",
+        "quartercubic": "Четверной куб",
+        "supportcubic": "Кубическая поддержка",
+        "lightning": "Молния",
+        "honeycomb": "Соты",
+        "3dhoneycomb": "3D-соты",
+        "lateral-honeycomb": "Боковые соты",
+        "lateral-lattice": "Боковая сетка",
+        "crosshatch": "Переходный зигзаг",
+        "tpmsd": "ТПМП Шварца D",
+        "tpmsfk": "ТПМП Фишера-Коха S",
+        "gyroid": "Гироид",
+        "concentric": "Эквидистанты",
+        "hilbertcurve": "Кривая Гильберта",
+        "archimedeanchords": "Спираль Архимеда",
+        "octagramspiral": "Спиральная октаграмма"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Сглаживание заполнения",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Заполнение",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Поток конца контура",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Режим вазы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Сглаживание слоёв вазы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Поток начала контура",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Смещать внутренние швы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Разница температур",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Основная",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Угол шаблона поддержки",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Шаблон поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "По умолчанию",
+        "rectilinear": "Зигзаг",
+        "rectilinear-grid": "Чередующийся зигзаг",
+        "honeycomb": "Соты",
+        "lightning": "Молния",
+        "hollow": "Полость"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Отступ между линиями поддержки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Отступ между линиями связующего слоя снизу",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Зазор поддержки снизу",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Поддержка только критических областей",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "support_expansion": {
+      "label": "Горизонтальное расширение поддержки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Связующие слои снизу",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {
+        "-1": "Как и сверху"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Связующие слои",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Избегать исп. материала связующего слоя для поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Шаблон связующего слоя",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "По умолчанию",
+        "rectilinear": "Зигзаг",
+        "concentric": "Эквидистанты",
+        "spiralinset": "Отступ по спирали",
+        "rectilinear_interlaced": "Чередующийся зигзаг",
+        "grid": "Сетка"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Отступ между линиями связующего слоя сверху",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Связующий слой",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Связующие слои сверху",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Разглаживать связующий слой поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Поток разглаживания поддержки",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Шаблон разглаживания поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Зигзаг",
+        "concentric": "Эквидистанты"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Расстояние между линиями разглаживания поддержки",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Обдув связующего слоя",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Отступ на первом слое",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Отступ от модели",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Поддержка только от стола",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Игнорировать небольшие нависания",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "support_speed": {
+      "label": "Поддержки",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Стиль",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "По умолчанию",
+        "grid": "Сетка",
+        "snug": "Аккуратные",
+        "organic": "Органические",
+        "tree_slim": "Тонкие",
+        "tree_strong": "Крепкие",
+        "tree_hybrid": "Гибридные"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Максимальный угол",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Зазор поддержки сверху",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Тип",
       "qualifier": "Поддержки",
@@ -119,10 +2413,106 @@
         "tree(manual)": "[Р] древовидная"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Отразить шаблон",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Температура размягчения",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Основная",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Основная",
       "qualifier": "Текстурный лист с PEI",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Первый слой",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Круглые внешние мосты",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Круглые внутренние мосты",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "timelapse_type": {
+      "label": "Таймлапсы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Обычный",
+        "1": "Плавный"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Применять циклический порядок к первому слою",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Порядок смены материала",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "По умолчанию",
+        "cyclic": "Цикличный"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Перекрытие заполнения поверхности с периметром",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Глубина слоя покраски",
+      "qualifier": null,
+      "unit": "слой(-я)",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Угол шаблона верхней поверхности",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "слой(-я)",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Толщина оболочки сверху",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Поток верхней поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Верхняя поверхность",
+      "qualifier": null,
+      "unit": "мм/с²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Плотность верхней поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Расширение поверхностей",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Направление расширения",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Оба",
+        "inward": "Внутрь",
+        "outward": "Наружу"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Отступ от края",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Направление печати",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "По умолчанию",
+        "outward": "Наружу",
+        "inward": "Внутрь"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Верхняя поверхность",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Шаблон заполнения верхней поверхности",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Аккуратный зигзаг",
+        "monotonicline": "Аккуратная штриховка",
+        "rectilinear": "Зигзаг",
+        "alignedrectilinear": "Ровный зигзаг",
+        "concentric": "Эквидистанты",
+        "spiralinset": "Отступ по спирали",
+        "hilbertcurve": "Кривая Гильберта",
+        "archimedeanchords": "Спираль Архимеда",
+        "octagramspiral": "Спиральная октаграмма"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Верхняя поверхность",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Перемещения",
+      "qualifier": null,
+      "unit": "мм/с²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Перемещения",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Перемещения",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Основной наклон ветвей",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Автоширина каймы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Макс. наклон ветвей",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Макс. наклон ветвей",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Диаметр ветвей",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Конусность поддержки",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Диаметр ветвей",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Расстояние между ветвями",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Расстояние между ветвями",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Ширина каймы древовидной поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Диаметр кончиков ветвей",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Плотность ветвей",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Периметры поддержки",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Парящие периметры в конце",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "wall_direction": {
+      "label": "Направление печати периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Против часовой стрелки",
+        "cw": "По часовой стрелке"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Количество изменяемых периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Генератор периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Классический",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Периметры",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Предельное отклонение",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Минимальная длина сегмента",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Порядок печати периметров",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Изнутри наружу",
+        "outer wall/inner wall": "Снаружи внутрь",
+        "inner-outer-inner wall": "Навстречу"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Порог угла для уплотнения",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Допустимое отклонение ширины",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Длина уплотнения",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Смещённая подача перед внешним периметром",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "wipe_inward": {
+      "label": "Очистка внутрь",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Сброс давления на шве",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Максимальная длина моста",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Угол вершины стабилизирующего конуса",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Дополнительный поток для прочистки",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Вынос основания ребра",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Расстояние между линиями очистки черновой башни",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Черновая башня",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Скруглять углы",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Макс. скорость печати черновой башни",
+      "qualifier": null,
+      "unit": "мм/с",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Без разреженных слоёв (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Ширина ребра",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Поворот черновой башни",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Объединять разреженные слои",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Форма черновой башни",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Прямоугольная",
+        "cone": "Конус",
+        "rib": "Усиленная"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "Расширение контура слоя",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "Расширение пустот в слое",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Отключить поворот шаблона заполнения",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Сглаживание слоёв",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Нет",
+        "1": "Да"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Сдвиг допустимой высоты",
+      "qualifier": null,
+      "unit": "мм",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Угол прижима периметров",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Охлаждение",
+    "Filament": "Материал",
+    "Multimaterial": "Многоцвет",
+    "Others": "Прочее",
+    "Quality": "Вид",
+    "Speed": "Скорость",
+    "Strength": "Прочность",
+    "Support": "Поддержки"
+  },
+  "groups": {
+    "Acceleration": "Ускорение",
+    "Advanced": "Расширенные",
+    "Auxiliary part cooling fan": "Вспомогательный вентилятор",
+    "Basic information": "Основные",
+    "Bed temperature": "Подогрев покрытия стола",
+    "Bridging": "Мосты",
+    "Brim": "Кайма",
+    "Cooling for specific layer": "Охлаждение начала печати",
+    "Exhaust fan": "Вытяжной вентилятор",
+    "Filament for Features": "Материал для линий",
+    "Filament for Supports": "Материал поддержки",
+    "First layer speed": "Ограничения скоростей на первом слое",
+    "Flow ratio and Pressure Advance": "Поток и Pressure Advance",
+    "Flush options": "Параметры прочистки",
+    "Fuzzy skin": "Нечёткая оболочка",
+    "G-code output": "Выходной G-код",
+    "Infill": "Заполнение",
+    "Ironing": "Разглаживание",
+    "Jerk(XY)": "Рывок (XY)",
+    "Junction Deviation": "Junction Deviation",
+    "Layer height": "Высота слоя",
+    "Multi Filament": "Печать несколькими материалами",
+    "Ooze prevention": "Предотвращение течи материала",
+    "Other layers speed": "Ограничения скоростей на других слоях",
+    "Overhang speed": "Ограничения скоростей на нависаниях",
+    "Overhangs": "Нависания",
+    "Part cooling fan": "Вентилятор обдува модели",
+    "Precision": "Точность",
+    "Prime tower": "Черновая башня",
+    "Prime volume": "Объём сброса материала на черновой башне",
+    "Print chamber temperature": "Температура в термокамере при печати",
+    "Print temperature": "Температура печати",
+    "Raft": "Подложка",
+    "Seam": "Шов",
+    "Skirt": "Юбка",
+    "Special mode": "Специальные режимы",
+    "Support": "Поддержки",
+    "Support ironing": "Разглаживание поддержки",
+    "Tool change parameters with multi extruder MM printers": "Смена инструмента в многоголовых принтерах",
+    "Tool change parameters with single extruder MM printers": "Смена материала при печати одним экструдером",
+    "Top/bottom shells": "Горизонтальные оболочки сверху/снизу",
+    "Travel speed": "Ограничение скорости холостых перемещений",
+    "Tree supports": "Древовидная поддержка",
+    "Volumetric speed limitation": "Ограничение объёмного расхода",
+    "Wall generator": "Генератор периметров",
+    "Walls": "Периметры",
+    "Walls and surfaces": "Периметры и поверхности",
+    "Wipe tower parameters": "Черновая башня",
+    "Z contouring": "Сглаживание"
   }
 }

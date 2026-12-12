@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Activar acel_a_decel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Activar filtración de aire",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Activar control de temperatura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Gradiente adaptativo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Lineal",
+        "quadratic": "Cuadrático",
+        "exponential": "Exponencial"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Densidad interior",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Densidad adaptativa (experimental)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desactivado",
+        "distance_warp": "Deformación por distancia",
+        "smooth_blend": "Fusión suave",
+        "stepped_shells": "Cubiertas escalonadas",
+        "lobes": "Lóbulos",
+        "normal_z": "Normal Z",
+        "normal_y": "Normal Y",
+        "normal_x": "Normal X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Activar Pressure Advance adaptativo (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Pressure Advance estático para puentes",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Activar Pressure Advance adaptativo dentro de las características (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Velocidad del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Alinear direcciones al modelo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Perímetro adicional alternado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Ancho de la torre de purga de cinta",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Capas de penetración de la pintura inferior",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Dirección de la capa inferior",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Capas inferiores de cubierta",
       "qualifier": null,
       "unit": "capas",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Espesor mínimo de la cubierta inferior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Factor de flujo en superficie inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Densidad de la superficie inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Orden de relleno de la superficie inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Patrón de relleno de cubierta inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Dirección de relleno de puentes externos",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Densidad de puente externo",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Factor de flujo en puentes",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "No soportar puentes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "bridge_speed": {
+      "label": "Externo",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Radio de detección de Orejas de adherencia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Ángulo máximo de las Orejas de adherencia",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Orejas de adherencia solo en el exterior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Factor de flujo del borde de adherencia",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Espaciado borde de adherencia-objeto",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Solo borde de ataque"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Borde de adherencia sigue el esquema compensado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
     "brim_width": {
       "label": "Ancho del borde de adherencia",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Centrar el patrón de superficie en",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Cada superficie",
+        "each_model": "Cada modelo",
+        "each_assembly": "Cada conjunto"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Mínima",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Temperatura de recámara",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "No refrigerar las primeras",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Combinar bordes de adherencia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Velocidad del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Otras capas",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Crear puentes en agujeros con avellanado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Ninguno",
+        "partiallybridge": "Parcialmente puenteado",
+        "sacrificiallayer": "Capa de sacrificio"
+      }
+    },
+    "default_acceleration": {
+      "label": "Impresión normal",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Por defecto",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Junction Deviation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Detectar relleno sólido interno estrecho",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Detectar perímetros en voladizo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Detección de perímetros delgados",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Filtrar puentes internos pequeños",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Filtro",
+        "limited": "Filtrado limitado",
+        "nofilter": "Sin filtro"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "No reducir la velocidad en los perímetros externos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "draft_shield": {
+      "label": "Protector contra corrientes de aire",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desactivado",
+        "enabled": "Activado"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Velocidad del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Compensación de Pata de elefante",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Capas de compensación de Pata de elefante",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Densidad de capas del pie de elefante",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Activar movimientos en arco",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desactivado",
+        "enabled": "Activado",
+        "sparse_infill": "Solo relleno de baja densidad"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Capas extra de puente (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desactivado",
+        "external_bridge_only": "Solo puente externo",
+        "internal_bridge_only": "Solo puente interno",
+        "apply_to_all": "Aplicar a todos"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Subcapa de color mezclado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Forzar refrigeración para salientes y puentes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Disminuir velocidad en voladizos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Activar Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Habilitar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
     },
     "enable_support": {
       "label": "Habilitar los soportes",
@@ -37,16 +500,673 @@
         "1": "Sí"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Enfriamiento tras el aumento de temperatura de la interfaz durante la torre de purga",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Habilitar las funciones de la torre de interfaz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Activar detección de aglomeraciones",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Otras capas",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Garantizar el grosor vertical de las cubiertas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Ninguno",
+        "ensure_critical_only": "Sólo críticos",
+        "ensure_moderate": "Moderado",
+        "ensure_all": "Todas"
+      }
+    },
+    "exclude_object": {
+      "label": "Excluir objetos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Tolerancia del contorno",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Ancho adicional del borde de adherencia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Perímetros extra en voladizos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Aplicar solo en características externas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Tiempo de capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Velocidad del ventilador",
       "qualifier": "Umbral de velocidad máxima del ventilador",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Velocidad del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Velocidad volumétrica adaptativa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Categoría de adhesividad",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Longitud de empuje del filamento",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "La velocidad del último movimiento de refrigeración",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Velocidad del primer movimiento de refrigeración",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Cantidad de movimientos de refrigeración",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Precio",
+      "qualifier": null,
+      "unit": "moneda/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Densidad",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Diámetro",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Factor de flujo",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Material de soporte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Velocidad de carga",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Velocidad inicial de carga",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Velocidad volumétrica máxima",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Purga mínima en la torre de purga",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Activar moldeado de extremo para configuraciones multicabezal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Flujo de Moldeado de Extremo multicabezal",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Volumen de Moldeado de Extremo Multicabezal",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Cambio de filamento",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Cambio del Hotend",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Contracción (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Contracción (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Material soluble",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Distancia de \"Stamping\", medida desde del punto central del tubo de refrigeración a la punta del extrusor",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Velocidad de carga de \"Stamping\"",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Retraso tras descarga",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Distancia de pre-extrusión de la capa de interfaz",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Longitud de pre-extrusión de la capa de interfaz",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Temperatura de impresión de la capa de interfaz",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Longitud de purga de la capa de interfaz",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Área de alisado de la torre",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Velocidad de descarga",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Velocidad inicial de descarga",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Relleno multilínea",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Filtrar pequeños huecos",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Factor de flujo en primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Purgar en el relleno de objetos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Purgar en este objeto",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "flush_into_support": {
+      "label": "Purgar en los soportes de objetos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Velocidad máxima del ventilador en la capa",
+      "qualifier": null,
+      "unit": "capa",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Piel rugosa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Solo pintado",
+        "external": "Contorno",
+        "hole": "Orificio",
+        "all": "Contorno y orificio",
+        "allwalls": "Todas los perímetros",
+        "disabled_fuzzy": "Desactivado"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Aplicar piel rugosa en la primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Capas con diferencia de ondulación",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Modo generador de piel rugosa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Desplazamiento",
+        "extrusion": "Extrusión",
+        "combined": "Combinado"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Tipo de ruido de la piel rugosa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Clásico",
+        "perlin": "Perlin",
+        "billow": "Ondulado",
+        "ridgedmulti": "Multifractal Rugoso",
+        "voronoi": "Voronoi",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Octavas de ruido de la piel rugosa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Persistencia del ruido de piel rugosa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Distancia entre puntos de piel rugosa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Desplazamiento del ripple",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Número de ondulaciones por capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Tamaño de característica de la piel rugosa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Espesor de piel rugosa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Factor de flujo para relleno de huecos",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Aplicar relleno de huecos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "En todas partes",
+        "topbottom": "Superficies superior e inferior",
+        "nowhere": "En ninguna parte"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Relleno de huecos",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Añadir número de línea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "gcode_comments": {
+      "label": "G-Code detallado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Etiquetar objetos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Optimización del desplazamiento por deformación en Z (experimental)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "G-Code de alta precisión (experimental)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Convertir orificios en poliorificios",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Número máximo de aristas de poliorificio",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Giro de poliorificio",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
     "hot_plate_temp": {
       "label": "Otras capas",
       "qualifier": "Cama PEI suave / Cama de Alta Temperatura",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Temperatura de Espera",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Altura independiente de la capa de soporte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "infill_combination": {
+      "label": "Combinación de relleno",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Rellenar las partes superiores del patrón",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "infill_direction": {
+      "label": "Dirección de relleno de baja densidad",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Relleno",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Profundidad de agarre del relleno",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Ángulo de voladizo del relleno",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Paso de desplazamiento de relleno",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Solape de relleno/perímetro",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Velocidad del ventilador en la primera capa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Relleno de la primera capa",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Ancho mínimo del perímetro de la primera capa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Altura de la primera capa",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Perímetro interno",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Factor de flujo en perímetro interior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Perímetro interno",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Perímetro interno",
       "qualifier": "Velocidad",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Perímetros de interfaz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Usar entrelazado de vigas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Capas de vigas de entrelazado",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Ancho de viga de entrelazado",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Evitar los limites de entrelazado",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Profundidad de entrelazado",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Dirección de entrelazado",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Dirección de relleno de puentes internos",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Densidad de puente interno",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Velocidad del ventilador para puentes internos",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Factor de flujo de puentes internos",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Factor de flujo en relleno sólido interno",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Patrón de relleno sólido interno",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Relleno sólido interno",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Desplazamiento del ángulo de alisado",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Ángulo de alisado fijo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Velocidad del ventilador para alisado",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Flujo de alisado",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Margen de alisado",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Patrón de alisado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rectilíneo",
+        "concentric": "Concéntrico"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Espaciado entre líneas de alisado",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Velocidad de alisado",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Todas las capas sólidas"
       }
     },
+    "is_infill_first": {
+      "label": "Imprimir relleno primero",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Ángulo de Enrejado Lateral 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Ángulo de Enrejado Lateral 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Altura de la capa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Longitud del borde de adherencia delantero",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Ángulo de saliente del rayo",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Ángulo de recorte",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Ángulo de enderezado",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Retracción larga al cambiar de extrusor",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Imprimir voladizos sin soportes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Imprimir voladizos sin soportes - Ángulo máximo",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Imprimir voladizos sin soportes - Área de orificios",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Distancia máxima de puentes sin soporte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Suavizado de la tasa de extrusión",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Longitud del segmento de suavizado",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Ancho mínimo del perímetro",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Tamaño mínimo de la característica",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Longitud mínima de perímetro",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Longitud mínima de extrusión de la falda",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Umbral de área mínima de relleno de baja densidad",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Profundidad de entrelazado de una región segmentada",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Máximo ancho de una región segmentada",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Max",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Min",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Solo un perímetro en la primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Sólo un perímetro en las capas superiores",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Habilitar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Perímetro externo",
       "qualifier": "Aceleración",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Factor de flujo en perímetro exterior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Perímetro externo",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Perímetro externo",
       "qualifier": "Velocidad",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Velocidad del ventilador para salientes y puentes externos",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Umbral de activación de enfriamiento para voladizos",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Factor de flujo en voladizos",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Invertir en los pares",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Invertir solo los perímetros internos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Coeficiente de Flujo de Pellets",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Perímetro preciso",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "precise_z_height": {
+      "label": "Altura Z Precisa (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "preheat_steps": {
+      "label": "Pasos de precalentamiento",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Tiempo de Precalentamiento",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Ancho del borde de adherencia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Automático"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Refuerzos internos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Rellenar hueco",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Omitir puntos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Ancho",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Volumen de purga",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Factor de flujo",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Orden dentro de la capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Por defecto",
+        "as_obj_list": "Como lista de objetos",
+        "best_of": "La mejor de todas (trayectoria más corta)",
+        "snake": "Serpentina"
+      }
+    },
+    "print_sequence": {
+      "label": "Secuencia de impresión",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Por capa",
+        "by object": "Por objeto"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Distancia Z de contacto de la balsa (base de impresión)",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Expansión de la balsa (base de impresión)",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Densidad de la primera capa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Expansión de la primera capa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Capas de balsa (base de impresión)",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Evitar cruzar perímetro",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Mantener el ventilador siempre encendido",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Reducir la retracción del relleno",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Ángulo de puente relativo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "HRC de boquilla requerido",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Resolución",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Distancia de retracción al cambiar de extrusor",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Velocidad de purga según tipo de línea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Umbral angular para costura en bisel condicional",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Factor de flujo de la costura en bisel",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Umbral de voladizo para costura en bisel condicional",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Aleatorio"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Costura en bisel condicional",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Bisel en todo el perímetro",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Costura en bisel para perímetros interiores",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Largo del bisel",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Pasos del bisel",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Costura en bisel en costuras (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Ninguno",
+        "external": "Contorno",
+        "all": "Contorno y orificio"
+      }
+    },
+    "separated_infills": {
+      "label": "Rellenos separados",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Establecer otros ratios de flujo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Purgar todos los extrusores",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Un solo bucle después de la primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Densidad del esqueleto del relleno",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Densidad de la piel del relleno",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Profundidad de la capa superficial",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Distancia de falda",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Altura de falda",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Bucles de la falda",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Velocidad de falda",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Punto de inicio de la falda",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Tipo de falda",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Combinado",
+        "perobject": "Por objeto"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Radio de cierre de laminado",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Modo de laminado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Normal",
+        "even_odd": "Par-impar",
+        "close_holes": "Cerrar orificios"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Reducir la velocidad de impresión para mejorar la refrigeración de las capas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Tiempo de capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Número de capas lentas",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Velocidad de impresión mínima",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Reducir velocidad en perímetros curvados",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Compensación de flujo en áreas pequeñas (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Umbral de Perímetros pequeños",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Umbral de perímetros pequeños de soporte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Dirección del relleno sólido",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Densidad de relleno de baja densidad",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Factor de flujo en relleno",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Patrón de relleno de baja densidad",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rectilíneo",
+        "alignedrectilinear": "Rectilíneo Alineado",
+        "zigzag": "Zig Zag",
+        "crosszag": "Zag Cruzado",
+        "lockedzag": "Zag Encerrado",
+        "line": "Línea",
+        "grid": "Cuadrícula",
+        "triangles": "Triángulos",
+        "tri-hexagon": "Tri-hexágono",
+        "cubic": "Cúbico",
+        "adaptivecubic": "Cúbico Adaptativo",
+        "quartercubic": "Cuarto Cúbico",
+        "supportcubic": "Soporte Cúbico",
+        "lightning": "Rayo",
+        "honeycomb": "Panal",
+        "3dhoneycomb": "Panal 3D",
+        "lateral-honeycomb": "Panal Lateral",
+        "lateral-lattice": "Enrejado Lateral",
+        "crosshatch": "Rayado Cruzado",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Giroide",
+        "concentric": "Concéntrico",
+        "hilbertcurve": "Curva de Hilbert",
+        "archimedeanchords": "Espiral de Arquímedes",
+        "octagramspiral": "Espiral Octagonal"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Factor de suavizado del relleno de baja densidad",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Relleno de baja densidad",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Factor de flujo final en espiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Vaso en espiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Espiral suave",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Factor de flujo inicial en espiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Costuras interiores escalonadas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Variación de temperatura",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Otras capas",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Ángulo del patrón",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Patrón de base",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Por defecto",
+        "rectilinear": "Rectilíneo",
+        "rectilinear-grid": "Cuadrícula Rectilínea",
+        "honeycomb": "Panal",
+        "lightning": "Rayo",
+        "hollow": "Hueco"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Espaciado del patrón base",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Espaciado de la interfaz inferior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Distancia Z inferior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Añadir soportes en regiones críticas solo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_expansion": {
+      "label": "Expansión de Soporte Normal",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Factor de flujo para soportes",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Capas de la interfaz inferior",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {
+        "-1": "Lo mismo que la superior"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Factor de flujo de la interfaz de soporte",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Evitar usar filamento de interfaz para la base",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Patrón de interfaz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Por defecto",
+        "rectilinear": "Rectilíneo",
+        "concentric": "Concéntrico",
+        "spiralinset": "Espiral interior",
+        "rectilinear_interlaced": "Entrelazado rectilíneo",
+        "grid": "Cuadrícula"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Espaciado de la interfaz superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Interfaz de soporte",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Capas de la interfaz superior",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Alisado de la interfaz de soporte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Flujo de alisado de soporte",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Patrón de alisado de soporte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rectilíneo",
+        "concentric": "Concéntrico"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Espaciado de las líneas de alisado de soporte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Velocidad de ventilador en la interfaz de los soportes",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Separación soporte/objeto en la primera capa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Distancia soporte/objeto X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Sólo en la cama de impresión",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Ignorar pequeños voladizos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_speed": {
+      "label": "Soportes",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Estilo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Por defecto (Cuadrícula/Orgánico)",
+        "grid": "Cuadrícula",
+        "snug": "Ajustado",
+        "organic": "Orgánico",
+        "tree_slim": "Árbol Delgado",
+        "tree_strong": "Árbol Fuerte",
+        "tree_hybrid": "Árbol Híbrido"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Pendiente máxima",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Distancia Z superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Tipo",
       "qualifier": "Soportes",
@@ -119,10 +2413,106 @@
         "tree(manual)": "Árbol (manual)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Relleno simétrico respecto al eje Y",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Temperatura de ablandado",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Otras capas",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Otras capas",
       "qualifier": "Cama PEI Texturizada",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Puentes externos gruesos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Puentes gruesos internos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Tradicional",
+        "1": "Suave"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Aplicar el orden cíclico a la capa inicial",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Orden de cambios de herramienta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Por defecto",
+        "cyclic": "Cíclico"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Solape de relleno sólido superior/inferior y perímetro",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Capas de penetración de la pintura superior",
+      "qualifier": null,
+      "unit": "capas",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Dirección de la capa superior",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "capas",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Espesor mínimo de la cubierta superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Factor de flujo en superficie superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Relleno sólido superior",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Densidad de la superficie superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Expansión de la superficie superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Dirección de la expansión superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Hacia dentro y hacia fuera",
+        "inward": "Hacia dentro",
+        "outward": "Hacia fuera"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Margen de perímetro de la expansión superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Orden de relleno de la superficie superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Por defecto",
+        "outward": "Hacia fuera",
+        "inward": "Hacia dentro"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Relleno sólido superior",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Patrón de relleno cubierta superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monotónico",
+        "monotonicline": "Línea Monotónica",
+        "rectilinear": "Rectilíneo",
+        "alignedrectilinear": "Rectilíneo Alineado",
+        "concentric": "Concéntrico",
+        "spiralinset": "Espiral interior",
+        "hilbertcurve": "Curva de Hilbert",
+        "archimedeanchords": "Espiral de Arquímedes",
+        "octagramspiral": "Espiral Octagonal"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Relleno sólido superior",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Desplazamientos",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Desplazamientos",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Desplazamientos",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Pendiente preferida de la rama",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Ancho de borde de adherencia automático",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Ángulo de las rama de soporte Árbol",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Ángulo de las rama de soporte Árbol",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Diámetro de la rama de soporte del árbol",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Ángulo del Diámetro de ramas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Diámetro de la rama de soporte del árbol",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Distancia de la rama de soporte del árbol",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Distancia de la rama de soporte del árbol",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Anchura del borde de adherencia",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Tamaño de la punta",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Densidad de ramas",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Bucles de perímetro de apoyo",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Imprimir al final los perímetros sin soporte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wall_direction": {
+      "label": "Dirección del bucle de perímetro",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "En sentido contrario a las agujas del reloj",
+        "cw": "En el sentido de las agujas del reloj"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Recuento de la distribución del perímetro",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Generador de perímetros",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Clásico",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Bucles de perímetro",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Desviación máxima de la pared",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Resolución máxima de la pared",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Orden de impresión de perímetros",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Interior/Exterior",
+        "outer wall/inner wall": "Exterior/Interior",
+        "inner-outer-inner wall": "Interior/Exterior/Interior"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Ángulo del umbral de transición del perímetro",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Margen del filtro de transición al perímetro",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Anchura de transición de perímetro",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Purgado antes del bucle externo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_inward": {
+      "label": "Purgado hacia dentro",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Purgado en contornos curvos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Distancia máxima de puenteado",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Ángulo de vértice del cono de estabilización",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Caudal adicional para purgar",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Longitud extra del refuerzo",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Espaciado de las líneas de la torre de purga",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Torre de purga",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Pared redondeada",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Velocidad máxima de impresión de la torre de purga",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Sin capas de baja densidad (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Ancho del refuerzo",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Ángulo de rotación de torre de purga",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Combinar capas de baja densidad",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Tipo de pared",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Rectángulo",
+        "cone": "Cono",
+        "rib": "Costilla"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "Compensación de contornos en X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "Compensación en X-Y de huecos",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "No alternar la dirección de relleno",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Perfilado Z activado",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Altura Z mínima",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Minimizar el ángulo de la altura de capa",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Refrigeración",
+    "Filament": "Filamento",
+    "Multimaterial": "Multimaterial",
+    "Others": "Otros",
+    "Quality": "Calidad",
+    "Speed": "Velocidad",
+    "Strength": "Fuerza",
+    "Support": "Soportes"
+  },
+  "groups": {
+    "Acceleration": "Aceleración",
+    "Advanced": "Avanzado",
+    "Auxiliary part cooling fan": "Ventilador auxiliar de refrigeración de piezas",
+    "Basic information": "Información básica",
+    "Bed temperature": "Temperatura de cama",
+    "Bridging": "Puentes",
+    "Brim": "Borde de adherencia",
+    "Cooling for specific layer": "Ventilación para la capa específica",
+    "Exhaust fan": "Ventilador de extracción",
+    "Filament for Features": "Filamento para Características",
+    "Filament for Supports": "Filamento de soporte",
+    "First layer speed": "Velocidad de la primera capa",
+    "Flow ratio and Pressure Advance": "Factor de flujo y Pressure Advance",
+    "Flush options": "Opciones de purgado de filamento",
+    "Fuzzy skin": "Piel rugosa",
+    "G-code output": "G-Code de salida",
+    "Infill": "Relleno",
+    "Ironing": "Alisado",
+    "Jerk(XY)": "Jerk(XY)",
+    "Junction Deviation": "Junction Deviation",
+    "Layer height": "Altura de la capa",
+    "Multi Filament": "Múltiples filamentos",
+    "Ooze prevention": "Prevención de rezumado",
+    "Other layers speed": "Velocidad de otras capas",
+    "Overhang speed": "Velocidad del voladizo",
+    "Overhangs": "Voladizos",
+    "Part cooling fan": "Ventilador de refrigeración de piezas",
+    "Precision": "Precisión",
+    "Prime tower": "Torre de purga",
+    "Prime volume": "Volumen de purga",
+    "Print chamber temperature": "Temperatura de la recámara",
+    "Print temperature": "Temperatura de impresión",
+    "Raft": "Balsa/capa base de impresión",
+    "Seam": "Costura",
+    "Skirt": "Falda",
+    "Special mode": "Ajustes especiales",
+    "Support": "Soportes",
+    "Support ironing": "Alisado de soportes",
+    "Tool change parameters with multi extruder MM printers": "Parámetros de cambio de cabezal para impresoras de varios extrusores MM",
+    "Tool change parameters with single extruder MM printers": "Parámetros de cambio de cabezal para impresoras de 1 extrusor MM",
+    "Top/bottom shells": "Cubiertas Superiores/Inferiores",
+    "Travel speed": "Velocidad de desplazamiento",
+    "Tree supports": "Soportes de árbol",
+    "Volumetric speed limitation": "Limitación de la velocidad volumétrica",
+    "Wall generator": "Generador de perímetros",
+    "Walls": "Perímetros",
+    "Walls and surfaces": "Perímetros y superficies",
+    "Wipe tower parameters": "Parámetros de torre de purga",
+    "Z contouring": "Perfilado Z"
   }
 }

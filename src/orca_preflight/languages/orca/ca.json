@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Habilita accel_to_decel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Activar la filtració d'aire",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Activar el control de temperatura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Gradient adaptatiu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Lineal",
+        "quadratic": "Quadràtic",
+        "exponential": "Exponencial"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Densitat interior",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Densitat adaptativa (experimental)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Deshabilitat",
+        "distance_warp": "Deformació per distància",
+        "smooth_blend": "Fusió suau",
+        "stepped_shells": "Carcasses esglaonades",
+        "lobes": "Lòbuls",
+        "normal_z": "Normal a Z",
+        "normal_y": "Normal a Y",
+        "normal_x": "Normal a X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Activa el Pressure Advance adaptatiu (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Pressure Advance estàtic per als ponts",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Activar el Pressure Advance adaptatiu dins dels elements (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Velocitat del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Alinear direccions amb el model",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Perímetre addicional alternant",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Amplada de la torre de purga de la cinta",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Capes de penetració de la pintura inferior",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Direcció de la capa inferior",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Capes de la carcassa inferior",
       "qualifier": null,
       "unit": "capes",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Gruix mínim de la carcassa inferior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Relació de flux superficial inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Densitat de la superfície inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Ordre d'emplenament de la superfície inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Patró de superfície inferior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Direcció d'ompliment del pont exterior",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Densitat del pont exterior",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Relació de flux del pont",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "No suportar ponts",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "bridge_speed": {
+      "label": "Extern",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Radi de detecció de l'orella",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Angle màxim de l'orella",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Orelles de la Vora d'Adherència només a l'exterior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Relació de flux de la vora d'adherència",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Espai entre la Vora d'Adherència i l'objecte",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Només a la vora d'atac"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Vora d'Adherència segueix un esquema compensat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
     "brim_width": {
       "label": "Ample de la Vora d'Adherència",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Centrar el patró de superfície en",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Cada superfície",
+        "each_model": "Cada model",
+        "each_assembly": "Cada conjunt"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Mínima",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Temperatura de la cambra",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Sense refrigeració per a les primeres",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Combinar les vores d'adherència",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Velocitat del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Altres capes",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Pont pels forats esbocats( contraforats )",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Cap",
+        "partiallybridge": "Pont parcial",
+        "sacrificiallayer": "Capa de sacrifici"
+      }
+    },
+    "default_acceleration": {
+      "label": "Impressió normal",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Per defecte",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Desviació de cruïlla",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Detectar de farciment sòlid intern estret",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Detectar voladís de perímetre",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Detectar perímetres prims",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Filtreu petits ponts interns",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Filtre",
+        "limited": "Filtratge limitat",
+        "nofilter": "Sense filtres"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "No freneu a les parets exteriors",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "draft_shield": {
+      "label": "Escut contra corrents d'aire",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Deshabilitat",
+        "enabled": "Habilitat"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Velocitat del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Compensació de Peu d'Elefant",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Capes de compensació de Peu d'Elefant",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Densitat de les capes de peu d'elefant",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Ajustament en Arc( Arc fitting )",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Deshabilitat",
+        "enabled": "Habilitat",
+        "sparse_infill": "Només farciment poc dens"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Capes de pont addicionals (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Deshabilitat",
+        "external_bridge_only": "Només pont exterior",
+        "internal_bridge_only": "Només pont interior",
+        "apply_to_all": "Aplicar a tots"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Subcapa de color mixt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Refrigeració forçada per a voladissos i ponts",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Alentir la velocitat als voladissos",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Activar el Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Activar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
     },
     "enable_support": {
       "label": "Habilitar suports",
@@ -37,16 +500,673 @@
         "1": "Sí"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Refredament des de l'augment d'interfície durant la torre de purga",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Activa les funcions d'interfície de la torre",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Activa la detecció d'acumulació",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Altres capes",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Assegurar el gruix de la carcassa vertical",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Cap",
+        "ensure_critical_only": "Només Crític",
+        "ensure_moderate": "Moderat",
+        "ensure_all": "Tots"
+      }
+    },
+    "exclude_object": {
+      "label": "Excloure objectes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Tolerància del contorn",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Ample addicional de la Vora d'Adherència",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Perímetres addicionals en voladissos ( Experimental )",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Aplicar només a funcions externes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Temps de capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Velocitat del ventilador",
       "qualifier": "Llindar de velocitat màxima del ventilador",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Velocitat del ventilador",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Velocitat volumètrica adaptativa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Categoria d'adhesivitat",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Longitud d'empenta del filament",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Velocitat de l'últim moviment de refredament",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Velocitat del primer moviment de refredament",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Nombre de moviments de refredament",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Preu",
+      "qualifier": null,
+      "unit": "diners/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Densitat",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Diàmetre",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Relació de flux",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Material de suport",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Velocitat de càrrega",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Velocitat de càrrega a l'inici",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Velocitat volumètrica màxima",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Purga mínima a la Torre de Purga",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Habiliteu l'embat per a configuracions multieina",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Flux d'embolcall multieina",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Volum d'impacte multieina",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Canvi de filament",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Canvi de hotend",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Encongiment (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Encongiment (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Material soluble",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Distància d'estampació mesurada des del centre del tub de refrigeració",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Velocitat de càrrega d'estampació",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Retard després de la descàrrega",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Distància de pre-extrusió de la capa d'interfície",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Longitud de pre-extrusió de la capa d'interfície",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Temperatura d'impressió de la capa d'interfície",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Longitud de purga de la capa d'interfície",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Àrea de planxat de la torre",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Velocitat de descàrrega",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Velocitat de descàrrega a l'inici",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Farciment multilínia",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Filtrar els buits minúsculs",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Relació de flux de la primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Purgar al farciment dels objectes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Purgar a l'objecte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "flush_into_support": {
+      "label": "Purgar al suport dels objectes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Velocitat màxima del ventilador a la capa",
+      "qualifier": null,
+      "unit": "capa",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Pell difusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Només pintat",
+        "external": "Contorn",
+        "hole": "Forat",
+        "all": "Contorn i forat",
+        "allwalls": "Tots els perímetres",
+        "disabled_fuzzy": "Deshabilitat"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Aplicar Pell Difusa a la primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Capes entre desplaçaments d'onada",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Mode del generador de pell difusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Desplaçament",
+        "extrusion": "Extrusió",
+        "combined": "Combinat"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Tipus de soroll de pell difusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Clàssic",
+        "perlin": "Perlin",
+        "billow": "Billow",
+        "ridgedmulti": "Multifractal estriat",
+        "voronoi": "Voronoi",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Octaves de soroll de pell difusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Persistència del soroll de la pell difusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Distància del punt de la Pell Difusa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Desplaçament de l'onada",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Nombre d'onades per capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Mida de la característica de la pell difusa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Gruix de la Pell Difusa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Relació de flux del farciment d'espais",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Aplicar farciment de buits",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "A tot arreu",
+        "topbottom": "Superfícies superior i inferior",
+        "nowhere": "Enlloc"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Ompliment de buits",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Afegir número de línia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "gcode_comments": {
+      "label": "G-code detallat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Etiquetar objectes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Optimització del biaix de vinclament en Z (experimental)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "G-code d'alta precisió (experimental)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Converteix forats en poliforats",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Nombre màxim d'arestes del poliforat",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Gir del poliforat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
     "hot_plate_temp": {
       "label": "Altres capes",
       "qualifier": "Base PEI Llisa / Base d'Alta Temperatura",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Temperatura d'espera",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Alçada de la capa de suport independent",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "infill_combination": {
+      "label": "Combinació de farciment",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Omplir les parts superiors del patró",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "infill_direction": {
+      "label": "Direcció de farciment poc dens",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Farciment",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Profunditat de bloqueig del farciment",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Angle de voladís del farciment",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Pas de desplaçament del farciment",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Superposició de farciment/perímetre",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Velocitat del ventilador a la capa inicial",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Farciment de la capa inicial",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Amplada mínima del perímetre de la primera capa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Alçada de la capa inicial",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Perímetre interior",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Relació de flux de la paret interior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Perímetre interior",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Perímetre interior",
       "qualifier": "Velocitat",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Carcasses d'interfície",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Utilitzar feixos d'entrellaçament",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Capes de feixos d'entrellaçament",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Amplada dels feixos d'entrellaçament",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Evitació de límits entrellaçats",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Profunditat d'entrellaçament",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Direcció d'entrellaçament",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Direcció d'ompliment del pont intern",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Densitat del pont intern",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Velocitat del ventilador dels ponts interns",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Relació de flux del pont intern",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Relació de flux del farciment sòlid intern",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Patró de farciment sòlid intern",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Farciment sòlid intern",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Desplaçament d'angle del planxat",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Angle de planxat fix",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Velocitat del ventilador durant el planxat",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Flux de planxa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Reculat per al planxat",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Patró de planxat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rectilini",
+        "concentric": "Concèntric"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Interlineat entre línies de planxa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Velocitat de planxat",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Tota la capa sòlida"
       }
     },
+    "is_infill_first": {
+      "label": "Imprimir primer el farciment",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Angle de gelosia 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Angle de gelosia 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Alçada de capa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Longitud de la Vora d'Adherència frontal",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Angle de voladís del Llampec",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Angle de poda",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Angle d'adreçament",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Retracció llarga al canviar d'extrusor",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Fer voladissos imprimibles( sense suports )",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Fer voladissos imprimibles - Angle màxim( Sense suports )",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Fer voladissos imprimibles - Zona de forats( Sense suports )",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Longitud màxima del pont",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Suavitzat de la velocitat d'extrusió",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Longitud del segment de suavitzat",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Amplada mínima del perímetre",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Mida mínima de l'element",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Longitud mínima del perímetre",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Longitud mínima d'extrusió de la faldilla",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Llindar mínim de farciment poc dens",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Profunditat d'entrellaçament d'una regió segmentada",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Amplada màxima d'una regió segmentada",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Màx",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Mín",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Només un perímetre a la primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Només un perímetre a les superfícies superiors",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Activar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Perímetre exterior",
       "qualifier": "Acceleració",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Relació de flux de la paret exterior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Perímetre exterior",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Perímetre exterior",
       "qualifier": "Velocitat",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Velocitat del ventilador de voladissos i ponts externs",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Llindar d'activació de refrigeració en volada",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Relació de flux per a voladissos",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Invertir en capes senars",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Invertir només els perímetres interns",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Coeficient de flux de pellets",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Perímetre precís",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "precise_z_height": {
+      "label": "Alçada Z precisa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "preheat_steps": {
+      "label": "Passos de preescalfament",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Temps de preescalfament",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Ample de la Vora d'Adherència",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Automàtic"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Nervis interns",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Espai del farciment",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Omet punts",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Amplada",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Volum de purga",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Relació de flux",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Ordre intracapa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Per defecte",
+        "as_obj_list": "Com a llista d'objectes",
+        "best_of": "La millor de totes (camí més curt)",
+        "snake": "Serpentí"
+      }
+    },
+    "print_sequence": {
+      "label": "Seqüència d'impressió",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Capa",
+        "by object": "Objecte"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Distància Z de contacte del rai",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Expansió del rai",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Densitat de la primera capa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Expansió de la primera capa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Capes del rai",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Evitar creuar perímetre",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Mantenir el ventilador sempre encès",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Reduir la retracció de farciment",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Angle de pont relatiu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "HRC( duresa ) de Broquet obligatori",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Resolució",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Distància de retracció al canviar d'extrusor",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Velocitat de neteja basada en l'acció",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Llindar d'angle condicional",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Relació de flux de l'Unió en Bisell",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Llindar d'angle condicional",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Aleatori"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Unió en Bisell condicional",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Unió en Bisell al voltant de tota la paret",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Unió en Bisell per a parets interiors",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Longitud de l'Unió en Bisell",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Passos de l'Unió en Bisell",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Unió en Bisell de costura( beta )",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Cap",
+        "external": "Contorn",
+        "all": "Contorn i forat"
+      }
+    },
+    "separated_infills": {
+      "label": "Farciments separats",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Estableix altres relacions de flux",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Purgar tots els extrusors d'impressió",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Un sol bucle després de la primera capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Densitat del farciment esquelet",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Densitat del farciment de pell",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Profunditat del farciment de pell",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Distància de la faldilla",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Alçada de la faldilla",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Voltes de la faldilla",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Velocitat de la faldilla",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Punt d'inici de la faldilla",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Tipus de faldilla",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Combinat",
+        "perobject": "Escalat per objecte"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Radi de tancament dels buits en laminar",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Mode de laminat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Normal",
+        "even_odd": "Parell-imparell",
+        "close_holes": "Tancar els forats"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Reduir la velocitat d'impressió per millorar la refrigeració de les capes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Temps de capa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Nombre de capes lentes",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Velocitat d'impressió mínima",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Alentir la velocitat per a perímetres corbats",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Compensació de flux d'àrea petita( beta )",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Llindar de perímetres petits",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Llindar de petits perímetres de suport",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Direcció de farciment sòlid",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Densitat de farciment poc dens",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Relació de flux del farciment dispers",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Patró farciment poc dens",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rectilini",
+        "alignedrectilinear": "Alineat Rectilini",
+        "zigzag": "Zig Zag",
+        "crosszag": "Cross Zag",
+        "lockedzag": "Locked Zag",
+        "line": "Línia",
+        "grid": "Graella",
+        "triangles": "Triangles",
+        "tri-hexagon": "Tri-hexàgon",
+        "cubic": "Cúbic",
+        "adaptivecubic": "Cúbic adaptatiu",
+        "quartercubic": "Quart cúbic",
+        "supportcubic": "Suport Cúbic",
+        "lightning": "Llampec",
+        "honeycomb": "Panal d'abella",
+        "3dhoneycomb": "Panal d'abella 3D",
+        "lateral-honeycomb": "Panal d'abella lateral",
+        "lateral-lattice": "Gelosia 2D",
+        "crosshatch": "Quadrícula",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Giroide",
+        "concentric": "Concèntric",
+        "hilbertcurve": "Corba de Hilbert",
+        "archimedeanchords": "Acords d'Arquimedes",
+        "octagramspiral": "Octograma en Espiral"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Factor de suavitzat del farciment poc dens",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Farciment poc dens",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Relació de flux de finalització en Espiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Gerro en Espiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Suavitzar l'Espiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Relació de flux d'inici en Espiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Costures interiors esglaonades",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Variació de temperatura",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Altres capes",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Angle del patró",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Patró de la base",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Per defecte",
+        "rectilinear": "Rectilini",
+        "rectilinear-grid": "Quadrícula rectilínia",
+        "honeycomb": "Panal d'abella",
+        "lightning": "Llampec",
+        "hollow": "Buit"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Espaiat del patró base",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Espai entre línies de la interfície inferior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Distància Z inferior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Suports només a regions crítiques",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_expansion": {
+      "label": "Expansió de Suport Normal",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Relació de flux del suport",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Capes de la interfície inferior",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {
+        "-1": "Igual que la part superior"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Relació de flux de la interfície de suport",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Evitar el filament de la interfície per a la base",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Patró de la interfície",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Per defecte",
+        "rectilinear": "Rectilini",
+        "concentric": "Concèntric",
+        "spiralinset": "Espiral interior",
+        "rectilinear_interlaced": "Entrellaçat Rectilini",
+        "grid": "Graella"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Espai entre línies de la interfície superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Interfície de suport",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Capes de la interfície superior",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Planxat d'interfície de suport",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Flux de planxat del suport",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Patró de planxat del suport",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rectilini",
+        "concentric": "Concèntric"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Espaiat de les línies de planxat del suport",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Velocitat del ventilador a la interfície de suport",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Espai de la primera capa entre suport i objecte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Distància suport/objecte a XY",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Només a la placa d'impressió",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Ignora voladissos petits",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "support_speed": {
+      "label": "Suport",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Estil",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Per defecte (Quadrícula/Orgànic)",
+        "grid": "Graella",
+        "snug": "Ajustat",
+        "organic": "Orgànic",
+        "tree_slim": "Arbre Prim",
+        "tree_strong": "Arbre Fort",
+        "tree_hybrid": "Arbre Híbrid"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Pendent màxim",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Distància Z superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Tipus",
       "qualifier": "Suport",
@@ -119,10 +2413,106 @@
         "tree(manual)": "Arbre (manual)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Farciment simètric eix Y",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Temperatura d'estovament",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Altres capes",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Altres capes",
       "qualifier": "Base PEI amb Textura",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Capa inicial",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Ponts exteriors gruixuts",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Ponts interiors gruixuts",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Tradicional",
+        "1": "Suau"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Aplicar l'ordre cíclic a la capa inicial",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Ordre dels canvis d'eina",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Per defecte",
+        "cyclic": "Cíclic"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Farciment superposat a paret superior/inferior\"",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Capes de penetració de la pintura superior",
+      "qualifier": null,
+      "unit": "capes",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Direcció de la capa superior",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "capes",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Gruix mínim de la carcassa superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Relació de flux superficial superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Farciment sòlid superior",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Densitat de la superfície superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Expansió de la superfície superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Direcció de l'expansió superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Cap a dins i cap a fora",
+        "inward": "Cap a dins",
+        "outward": "Cap a fora"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Marge de perímetre de l'expansió superior",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Ordre d'emplenament de la superfície superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Per defecte",
+        "outward": "Cap a fora",
+        "inward": "Cap a dins"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Farciment sòlid superior",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Patró de superfície superior",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monotònic",
+        "monotonicline": "Línia monotònica",
+        "rectilinear": "Rectilini",
+        "alignedrectilinear": "Alineat Rectilini",
+        "concentric": "Concèntric",
+        "spiralinset": "Espiral interior",
+        "hilbertcurve": "Corba de Hilbert",
+        "archimedeanchords": "Acords d'Arquimedes",
+        "octagramspiral": "Octograma en Espiral"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Farciment sòlid superior",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Recorregut",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Recorregut",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Recorregut",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Angle de branca preferit",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Amplada de la Vora d'Adherència automàtica",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Angle de branca de suport en arbre",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Angle de branca de suport en arbre",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Diàmetre de la branca del suport en arbre",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Angle de diàmetre de la branca",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Diàmetre de la branca del suport en arbre",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Distància de la branca de suport en arbre",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Distància de la branca de suport en arbre",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Amplada de la Vora d'Adherència del suport en arbre",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Diàmetre de la punta",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Densitat de branques",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Parets al voltant del suport",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Imprimir al final els perímetres sense suport",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wall_direction": {
+      "label": "Direcció del bucle de perímetre",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "En sentit contrari a les agulles del rellotge",
+        "cw": "En el sentit de les agulles del rellotge"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Recompte de distribució de perímetres",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Generador de perímetre",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Clàssic",
+        "arachne": "Aràcne"
+      }
+    },
     "wall_loops": {
       "label": "Bucles de perímetre",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Desviació màxima del perímetre",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Resolució màxima del perímetre",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Ordre d'impressió de perímetres",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Interior/Exterior",
+        "outer wall/inner wall": "Exterior/Interior",
+        "inner-outer-inner wall": "Interior/Exterior/Interior"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Angle llindar de transició de perímetre",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Marge de filtre de transició de perímetre",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Longitud de transició de perímetre",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Netejar abans del bucle extern",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_inward": {
+      "label": "Netejar cap a dins",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Neteja en bucles",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Distància màxima dels ponts",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Angle de vèrtex del con d'estabilització",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Flux addicional per a la purga",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Longitud del nervi addicional",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Espaiat de les línies de la Torre de Purga",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Torre de Purga",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Paret amb arrodoniment",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Velocitat màxima d'impressió de la torre de purga",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Sense capes poc denses( beta )",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Amplada del nervi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Angle de rotació de la Torre de Purga",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Combinar capes poc denses",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Tipus de paret",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Rectangle",
+        "cone": "Con",
+        "rib": "Nervi"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "Compensació del contorn X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "Compensació de forat( contorn intern ) X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "No alternar la direcció d'emplenament",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Contornejat en Z activat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "No",
+        "1": "Sí"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Alçada mínima en Z",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Angle per minimitzar l'alçada del perímetre",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Refrigeració",
+    "Filament": "Filament",
+    "Multimaterial": "Multimaterial",
+    "Others": "Altres",
+    "Quality": "Qualitat",
+    "Speed": "Velocitat",
+    "Strength": "Força",
+    "Support": "Suport"
+  },
+  "groups": {
+    "Acceleration": "Acceleració",
+    "Advanced": "Avançat",
+    "Auxiliary part cooling fan": "Ventilador auxiliar de refrigeració de peces",
+    "Basic information": "Informació bàsica",
+    "Bed temperature": "Temperatura del llit",
+    "Bridging": "Ponts",
+    "Brim": "Vora d'Adherència",
+    "Cooling for specific layer": "Refrigeració per a capes específiques",
+    "Exhaust fan": "Ventilador d'extracció",
+    "Filament for Features": "Filament per a característiques",
+    "Filament for Supports": "Filament de suport",
+    "First layer speed": "Velocitat de la capa inicial",
+    "Flow ratio and Pressure Advance": "Relació de Flux i Pressure Advance",
+    "Flush options": "Opcions de purga",
+    "Fuzzy skin": "Pell difusa",
+    "G-code output": "G-code de Sortida",
+    "Infill": "Farciment",
+    "Ironing": "Planxat",
+    "Jerk(XY)": "Sacsejada( XY )-Jerk( XY )",
+    "Junction Deviation": "Desviació de cruïlla",
+    "Layer height": "Alçada de capa",
+    "Multi Filament": "Multifilament",
+    "Ooze prevention": "Prevenció de degoteig",
+    "Other layers speed": "Velocitat d'altres capes",
+    "Overhang speed": "Velocitat de voladís",
+    "Overhangs": "Voladissos",
+    "Part cooling fan": "Ventilador de refrigeració de peces",
+    "Precision": "Precisió",
+    "Prime tower": "Torre de Purga",
+    "Prime volume": "Volum de purga",
+    "Print chamber temperature": "Temperatura de la cambra d'impressió",
+    "Print temperature": "Temperatura d'impressió",
+    "Raft": "Rai",
+    "Seam": "Costura",
+    "Skirt": "Faldilla",
+    "Special mode": "Ajustos especials",
+    "Support": "Suport",
+    "Support ironing": "Planxat de suport",
+    "Tool change parameters with multi extruder MM printers": "Paràmetres del canvi d'eina per a impressores multi-extrusor MM",
+    "Tool change parameters with single extruder MM printers": "Paràmetres del canvi d'eina per a impressores d'un únic extrusor MM",
+    "Top/bottom shells": "Carcasses superior/inferior",
+    "Travel speed": "Velocitat de desplaçament",
+    "Tree supports": "Suports d'arbre",
+    "Volumetric speed limitation": "Limitació de la velocitat volumètrica",
+    "Wall generator": "Generador de perímetre",
+    "Walls": "Parets",
+    "Walls and surfaces": "Parets i superfícies",
+    "Wipe tower parameters": "Paràmetres de la Torre de Purga",
+    "Z contouring": "Contornejat en Z"
   }
 }

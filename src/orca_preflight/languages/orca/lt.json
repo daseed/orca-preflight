@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Įjungti greitėjimą iki lėtėjimo (accel_to_decel)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Įjungti oro filtravimą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Suaktyvinti temperatūros reguliavimą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Prisitaikantis gradientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Linijinis",
+        "quadratic": "Kvadratinis",
+        "exponential": "Eksponentinis"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Vidaus tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Prisitaikantis tankis (eksperimentinis)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Išjungta",
+        "distance_warp": "Atstumo deformacija",
+        "smooth_blend": "Sklandus suliejimas",
+        "stepped_shells": "Pakopiniai apvalkalai",
+        "lobes": "Skiltys",
+        "normal_z": "Statmenai Z ašiai",
+        "normal_y": "Statmenai Y ašiai",
+        "normal_x": "Statmenai X ašiai"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Įjungti adaptyvųjį Pressure Advance (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Statinis Pressure Advance tiltams",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Įjungti adaptyvųjį Pressure Advance elementų viduje (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Lygiuoti kryptis pagal modelį",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Alternatyvi papildoma sienelė",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Juostos valymo bokšto plotis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Apatiniai piešimo įsiskverbimo sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Apatinio sluoksnio kryptis",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Apatinio apvalkalo sluoksniai",
       "qualifier": null,
       "unit": "sluoksniai",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Apatinio apvalkalo storis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Apatinio paviršiaus srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Apatinio paviršiaus tankis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Apatinio paviršiaus užpildymo tvarka",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Apatinio paviršiaus raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Išorinio tilto užpildo kryptis",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Išorinio tilto užpildo tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Išorinio tilto srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Nekurti atramų tilteliams",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "bridge_speed": {
+      "label": "Išorinis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Krašto „ausų“ aptikimo spindulys",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Maksimalus krašto „ausies“ kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Krašto „ausys“ tik išorėje",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Krašto srauto santykis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Tarpas tarp krašto ir objekto",
+      "qualifier": null,
+      "unit": "mm.",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Tik priekinė briauna"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Kraštas atitinka kompensuotą kontūrą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
     "brim_width": {
       "label": "Krašto plotis",
       "qualifier": null,
       "unit": "mm.",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Centruoti paviršiaus raštą pagal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Kiekvienas paviršius",
+        "each_model": "Kiekvienas modelis",
+        "each_assembly": "Kiekvienas surinkinys"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Minimali",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Kameros temperatūra",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Neaušinti pirmųjų",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Apjungti kraštus",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Kiti sluoksniai",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Tiltelių formavimas gilinamoms (counterbore) skylėms",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Nieko",
+        "partiallybridge": "Iš dalies sujungtas tiltu",
+        "sacrificiallayer": "Paaukojamas sluoksnis"
+      }
+    },
+    "default_acceleration": {
+      "label": "Įprastas spausdinimas",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Numatytasis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Sujungimo nuokrypis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Aptikti siaurus vidinius vientisus užpildus",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Aptikti iškyšų sieneles",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Aptikti plonas sieneles",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Atfiltruoti mažus vidinius tilteliu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Filtras",
+        "limited": "Ribotas filtravimas",
+        "nofilter": "Be filtravimo"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Nelėtinti išorinių sienelių",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "draft_shield": {
+      "label": "Apsauginis skydas (Draft shield)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Išjungta",
+        "enabled": "Įjungta"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Dramblio pėdos kompensacija",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Dramblio pėdos kompensavimo sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Dramblio pėdos sluoksnių tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Lankų pritaikymas (Arc fitting)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Išjungta",
+        "enabled": "Įjungta",
+        "sparse_infill": "Tik retas užpildas"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Papildomi tiltelių sluoksniai (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Išjungta",
+        "external_bridge_only": "Tik išorinis tiltelis",
+        "internal_bridge_only": "Tik vidinis tiltelis",
+        "apply_to_all": "Taikyti visiems"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Mišrios spalvos posluoksnis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Priverstinis iškyšų ir tiltelių aušinimas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Sulėtinti greitį dėl iškyšų",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Įjungti Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Įjungti",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
     },
     "enable_support": {
       "label": "Įgalinti atramas",
@@ -37,16 +500,673 @@
         "1": "Taip"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Purkštuko aušinimas valymo bokštelyje po sąsajos temperatūros padidinimo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Įjungti bokštelio sąsajos (interface) funkcijas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Įjungti sankaupų (clumping) aptikimą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Kiti sluoksniai",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Užtikrinti vertikalaus apvalkalo storį",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Nieko",
+        "ensure_critical_only": "Tik kritinėse vietose",
+        "ensure_moderate": "Vidutiniškai",
+        "ensure_all": "Visi"
+      }
+    },
+    "exclude_object": {
+      "label": "Išskirti objektus",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Kontūro tolerancija",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Papildomas krašto plotis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Papildomi iškyšų perimetrai",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Taikyti tik išoriniams elementams",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Sluoksnio laikas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Ventiliatoriaus greitis",
       "qualifier": "Maks ventiliatoriaus greičio riba",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Prisitaikantis tūrinis greitis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Sukibimo kategorija",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Gijos suformavimo (ramming) ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Paskutinio aušinimo judesio greitis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Pirmojo aušinimo judesio greitis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Aušinimo judesių skaičius",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Kaina",
+      "qualifier": null,
+      "unit": "pinigų/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Tankis",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Skersmuo",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Srauto santykis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Atramų gija",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Įkrovimo greitis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Įkrovimo greitis pradžioje",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Maksimalus tūrinis greitis",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Minimalus valymas ant šluostymo bokštelio",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Įjungti gijos suformavimą (ramming) kelių įrankių konfigūracijoms",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Kelių įrankių gijos suformavimo (ramming) srautas",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Kelių įrankių gijos suformavimo (ramming) tūris",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Gijos keitimas",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Kaitinimo bloko keitimas",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Susitraukimas (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Susitraukimas (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Tirpi gija",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Štampavimo atstumas, matuojamas nuo aušinimo vamzdelio centro",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Štampavimo (stamping) įkrovimo greitis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Delsa po iškrovimo",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Skiriamojo sluoksnio pradinio išspaudimo atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Skiriamojo sluoksnio pradinio išspaudimo ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Skiriamojo sluoksnio spausdinimo temperatūra",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Skiriamojo sluoksnio pravalymo ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Bokštelio lyginimo plotas",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Iškrovimo greitis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Iškrovimo greitis pradžioje",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Užpildyti kelias eilutes",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Filtruoti mažus tarpus",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Pirmojo sluoksnio srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Išvalyti į objektų užpildą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Išvalyti į šį objektą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "flush_into_support": {
+      "label": "Išvalyti į objektų atramas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Visas ventiliatoriaus greitis sluoksnyje",
+      "qualifier": null,
+      "unit": "sluoksnis",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Grublėtas paviršius",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Tik dažytas",
+        "external": "Kontūras",
+        "hole": "Skylė",
+        "all": "Kontūras ir skylė",
+        "allwalls": "Visos sienelės",
+        "disabled_fuzzy": "Išjungta"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Taikyti grublėtą paviršių (fuzzy skin) pirmajam sluoksniui",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Sluoksnių skaičius tarp vilnelių poslinkio",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Grublėto paviršiaus (fuzzy skin) generatoriaus režimas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Poslinkis (Displacement)",
+        "extrusion": "Išspaudimas (Extrusion)",
+        "combined": "Kombinuotas"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Grublėto paviršiaus (fuzzy skin) triukšmo tipas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasikinis",
+        "perlin": "Perlino (Perlin)",
+        "billow": "Gubruotas (Billow)",
+        "ridgedmulti": "Keterinis multifraktalas (Ridged Multifractal)",
+        "voronoi": "Voronojaus (Voronoi)",
+        "ripple": "Vilnelės (Ripple)"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Grublėto paviršiaus (fuzzy skin) triukšmo oktavos",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Grublėto paviršiaus (fuzzy skin) triukšmo išlaikymas (persistence)",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Grublėto paviršiaus taško atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Vilnelių poslinkis (offset)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Vilnelių skaičius sluoksnyje",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Grublėto paviršiaus (fuzzy skin) elementų dydis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Grublėto paviršiaus storis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Tarpų užpildymo srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Taikyti tarpų užpildymą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Visur",
+        "topbottom": "Viršutiniai ir apatiniai paviršiai",
+        "nowhere": "Niekur"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Tarpų užpildas",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Pridėti eilutės numerį",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "gcode_comments": {
+      "label": "Išsamus G-code (Verbose)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Objektų žymėjimas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Z ašies išklumpavimo (buckling) optimizavimas (eksperimentinis)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "Didelio tikslumo G-code (eksperimentinis)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Konvertuoti skyles į daugiakampes (polyholes)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Maksimalus poliskylės briaunų skaičius.",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Daugiakampių skylių persukimas (Polyhole twist)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
     "hot_plate_temp": {
       "label": "Kiti sluoksniai",
       "qualifier": "Lygus PEI pagrindas / aukštos temperatūros pagrindas",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Budėjimo (idle) temperatūra",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Nepriklausomas atraminio sluoksnio aukštis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "infill_combination": {
+      "label": "Užpildo derinimas (apjungimas)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Užpildyti rašto viršutines dalis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "infill_direction": {
+      "label": "Reto užpildo kryptis",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Užpildas",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Užpildo fiksavimo gylis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Užpildo iškyšos kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Užpildo poslinkio žingsnis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Užpildo ir sienelės persidengimas",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Pirmojo sluoksnio ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Pirmojo sluoksnio užpildas",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Pirmojo sluoksnio mažiausias sienelės plotis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Pirmojo sluoksnio aukštis",
+      "qualifier": null,
+      "unit": "mm.",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Vidinė sienelė",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Vidinės sienelės srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Vidinė sienelė",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Vidinė sienelė",
       "qualifier": "Greitis",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Skiriamieji apvalkalai (Interface shells)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Naudoti sijų sujungimą (interlocking)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Sujungimo sijų sluoksniai",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Sujungimo sijų plotis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Sujungimo ribų vengimas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Sujungimo gylis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Susiejimo kryptis",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Vidinio tilto užpildo kryptis",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Vidinio tilto užpildo tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Vidinių tiltelių ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Vidinio tilto srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Vidinio vientiso užpildo srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Vidinio tvirto užpildo raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Vidinis vientisas užpildas",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Lyginimo kampo nuokrypis (offset)",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Fiksuotas lyginimo kampas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Lyginimo ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Lyginimo srautas",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Lyginimo atitraukimas (inset)",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Lyginimo raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Tiesiaeigis (Rectilinear)",
+        "concentric": "Koncentrinis"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Lyginimo linijų tankumas (žingsnis)",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Lyginimo greitis",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Visi vientisi sluoksniai"
       }
     },
+    "is_infill_first": {
+      "label": "Pirmiausia spausdinti užpildą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Rašto kampas 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Rašto kampas 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Sluoksnio aukštis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Priekinio krašto ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Žaibo (Lightning) užpildo iškyšos kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Genėjimo kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Tiesinimo kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Ilgas įtraukimas keičiant ekstruderį",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Padaryti iškyšas spausdinamas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Padaryti iškyšas spausdinamas – didžiausias kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Padaryti iškyšas spausdinamas – kiaurymės plotas",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Maksimalus tiltelio ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Išstūmimo greičio išlyginimas",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Išlyginamojo segmento ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Mažiausias sienelės plotis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Minimalus elemento dydis (Minimum feature size)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Mažiausias sienelės ilgis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Minimalus apvado išspaudimo ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Minimali reto užpildo ribinė reikšmė",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Segmentuotos srities susikirtimo gylis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Didžiausias segmentuotos srities plotis",
       "qualifier": null,
       "unit": "mm.",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Maks",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Min",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Tik viena sienelė pirmajame sluoksnyje",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Tik viena sienelė viršutiniuose paviršiuose",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Įjungti",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Išorinė sienelė",
       "qualifier": "Pagreitis",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Išorinės sienelės srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Išorinė sienelė",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Išorinė sienelė",
       "qualifier": "Greitis",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Ventiliatoriaus greitis iškyšose ir išoriniuose tilteliuose",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Iškyšų aušinimo aktyvavimo slenkstis",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Iškyšų srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Keisti kryptį lyginiuose sluoksniuose",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Keisti kryptį tik vidiniuose perimetruose",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Granulių srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Tiksli sienelė",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "precise_z_height": {
+      "label": "Tikslus Z aukštis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "preheat_steps": {
+      "label": "Įkaitinimo etapai",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Įkaitinimo laikas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Krašto plotis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {
+        "-1": "Automatiškai"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Vidinės briaunos (ribs)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Užpildo tarpas (Infill gap)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Praleidžiami taškai (Skip points)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Plotis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Ekstruderio paruošimo (prime) tūris",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Srauto santykis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Eiliškumas sluoksnio viduje",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Numatytasis",
+        "as_obj_list": "Kaip objektų sąrašas",
+        "best_of": "Geriausias iš visų (trumpiausias kelias)",
+        "snake": "Gyvatėle"
+      }
+    },
+    "print_sequence": {
+      "label": "Spausdinimo eiga",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Sluoksnis po sluoksnio",
+        "by object": "Objektas po objekto"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Pagrindo (Raft) kontakto Z atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Pagrindo (Raft) išplėtimas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Pradinio sluoksnio tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Pradinio sluoksnio išplėtimas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Pagrindo (Raft) sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Vengti sienelių kirtimo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Visada laikyti ventiliatorių įjungtą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Sumažinti užpildo įtraukimą (Retraction)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Santykinis tiltelio kampas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "Reikalaujamas purkštuko HRC",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Skiriamoji geba",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Įtraukimo atstumas keičiant ekstruderį",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Valymo greitis pagal elemento tipą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Sąlyginė kampo ribinė reikšmė",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Įstrižosios jungties (Scarf joint) srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Sąlyginė iškyšos (overhang) ribinė reikšmė",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Atsitiktinė"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Sąlyginė įstrižoji jungtis (Scarf joint)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Įstrižoji jungtis aplink visą sienelę",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Įstrižoji jungtis (Scarf joint) vidinėms sienelėms",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Įstrižosios jungties ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Įstrižosios jungties žingsniai",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Įstrižoji jungiamoji siūlė (Scarf joint) (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Nieko",
+        "external": "Kontūras",
+        "all": "Kontūras ir skylė"
+      }
+    },
+    "separated_infills": {
+      "label": "Atskirti užpildai",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Nustatyti kitus srauto koeficientus",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Paruošti (prime) visus spausdinimo ekstruderius",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Vienas kontūro sluoksnis po pirmojo sluoksnio",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Karkaso užpildo tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Paviršinio sluoksnio (skin) užpildo tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Paviršinio sluoksnio (skin) užpildo gylis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Apvado atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Apvado aukštis",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Apvado kontūrai",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Apvado greitis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Apvado pradžios taškas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Apvado tipas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Kombinuotas",
+        "perobject": "Objektui"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Sluoksniavimo tarpo uždarymo spindulys",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Sluoksniavimo režimas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Įprastas",
+        "even_odd": "Lyginis-nelyginis",
+        "close_holes": "Uždaryti kiaurymes"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Sulėtinti spausdinimą geresniam sluoksnių aušinimui",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Sluoksnio laikas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Lėtųjų sluoksnių skaičius",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Minimalus spausdinimo greitis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Sulėtinti greitį riečiantis perimetrams",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Mažo ploto srauto kompensavimas (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Mažų perimetrų riba",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Mažo atramų perimetro ribos",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Vientiso užpildo kryptis",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Reto užpildo tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Retojo užpildo srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Reto užpildo raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Tiesiaeigis (Rectilinear)",
+        "alignedrectilinear": "Sulygiuotas tiesiaeigis",
+        "zigzag": "Zigzagas",
+        "crosszag": "Sukryžiuotas zigzagas",
+        "lockedzag": "Surakintas zigzagas",
+        "line": "Linija",
+        "grid": "Tinklelis",
+        "triangles": "Trikampiai",
+        "tri-hexagon": "Trijų šešiakampių sistema",
+        "cubic": "Kubinis",
+        "adaptivecubic": "Prisitaikantis kubinis",
+        "quartercubic": "Ketvirtis kubo",
+        "supportcubic": "Atraminis kubinis (Support Cubic)",
+        "lightning": "Žaibas (Lightning)",
+        "honeycomb": "Korys",
+        "3dhoneycomb": "3D korys",
+        "lateral-honeycomb": "Šoninis korys",
+        "lateral-lattice": "2D grotelės",
+        "crosshatch": "Kryžminis skliautas",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Giroidas",
+        "concentric": "Koncentrinis",
+        "hilbertcurve": "Hilberto kreivė",
+        "archimedeanchords": "Archimedo akordai",
+        "octagramspiral": "Oktagramos spiralė"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Reto užpildo glotninimo koeficientas",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Retas užpildas",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Spiralės pabaigos srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Spiralinė vaza",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Sklandi spiralė",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Spiralės pradinis srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Išmėtytos vidinės siūlės",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Temperatūros kitimas",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Kiti sluoksniai",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Rašto kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Atramų pagrindo raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Numatytasis",
+        "rectilinear": "Tiesiaeigis (Rectilinear)",
+        "rectilinear-grid": "Tiesus tinklelis",
+        "honeycomb": "Korys",
+        "lightning": "Žaibas (Lightning)",
+        "hollow": "Tuščiaviduris"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Pagrindinio rašto tarpai",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Apatinės sąsajos tarpas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Apatinis Z atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Paremti tik kritines sritis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "support_expansion": {
+      "label": "Įprastas atramų išplėtimas.",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Atramų srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Apatiniai sąsajos sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {
+        "-1": "Tas pats kaip ir viršuje"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Atramų sąsajos srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Nenaudoti sąsajos gijos pagrindui",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Sąsajos raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Numatytasis",
+        "rectilinear": "Tiesiaeigis (Rectilinear)",
+        "concentric": "Koncentrinis",
+        "spiralinset": "Spiralinis poslinkis",
+        "rectilinear_interlaced": "Tiesiaeigis persipynęs (Rectilinear Interlaced)",
+        "grid": "Tinklelis"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Viršutinės sąsajos tarpas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Atramų sąsaja",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Viršutiniai sąsajos sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Atramų lyginimo sąsaja",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Atramų lyginimo srautas",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Atramų lyginimo raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Tiesiaeigis (Rectilinear)",
+        "concentric": "Koncentrinis"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Atramų lyginimo linijų tarpai",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Atramų skiriamųjų sluoksnių ventiliatoriaus greitis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Atramos ir objekto pirmojo sluoksnio tarpas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Atramos/objekto XY atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Tik ant pagrindo plokštės",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Ignoruoti mažas iškyšas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "support_speed": {
+      "label": "Atramos",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Stilius",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Numatytasis (Tinklelis / Organinis)",
+        "grid": "Tinklelis",
+        "snug": "Prigludęs (Snug)",
+        "organic": "Organinis (Organic)",
+        "tree_slim": "Grakštus medis (Tree Slim)",
+        "tree_strong": "Tvirtas medis (Tree Strong)",
+        "tree_hybrid": "Hibridinis medis (Tree Hybrid)"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Ribinis kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Viršutinis Z atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Tipas",
       "qualifier": "Atramos",
@@ -119,10 +2413,106 @@
         "tree(manual)": "Medis (rankinis)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Simetriškas užpildas pagal Y ašį",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Minkštėjimo temperatūra",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Kiti sluoksniai",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Kiti sluoksniai",
       "qualifier": "Tekstūrinis PEI pagrindas",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Pirmasis sluoksnis",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Stori išoriniai tilteliai",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Stori vidiniai tilteliai",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "timelapse_type": {
+      "label": "Intervalinis fotografavimas („Timelapse“)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Tradicinis",
+        "1": "Glotnus"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Taikyti ciklinį eiliškumą pirmajam sluoksniui",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Įrankių keitimo tvarka",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Numatytasis",
+        "cyclic": "Ciklinė"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Viršutinio / apatinio vientiso užpildo ir sienelės persidengimas",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Viršutiniai piešimo įsiskverbimo sluoksniai",
+      "qualifier": null,
+      "unit": "sluoksniai",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Viršutinio sluoksnio kryptis",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "sluoksniai",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Viršutinio apvalkalo storis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Viršutinio paviršiaus srauto koeficientas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Viršutinis paviršius",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Viršutinio paviršiaus tankis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Viršutinio paviršiaus išplėtimas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Viršutinio išplėtimo kryptis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Į vidų ir į išorę",
+        "inward": "Į vidų",
+        "outward": "Į išorę"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Viršutinio išplėtimo sienelės paraštė",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Viršutinio paviršiaus užpildymo tvarka",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Numatytasis",
+        "outward": "Į išorę",
+        "inward": "Į vidų"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Viršutinis paviršius",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Viršutinio paviršiaus užpildo linijų raštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monotoniškas (Monotonic)",
+        "monotonicline": "Monotoniškos linijos",
+        "rectilinear": "Tiesiaeigis (Rectilinear)",
+        "alignedrectilinear": "Sulygiuotas tiesiaeigis",
+        "concentric": "Koncentrinis",
+        "spiralinset": "Spiralinis poslinkis",
+        "hilbertcurve": "Hilberto kreivė",
+        "archimedeanchords": "Archimedo akordai",
+        "octagramspiral": "Oktagramos spiralė"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Viršutinis paviršius",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Tuščioji eiga (Travel)",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Tuščioji eiga (Travel)",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Tuščioji eiga (Travel)",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Pageidaujamas šakos kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Automatinis krašto plotis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Atraminio medžio šakos kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Atraminio medžio šakos kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Atraminio medžio šakų skersmuo",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Šakų skersmens kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Atraminio medžio šakų skersmuo",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Atstumas tarp atraminio medžio šakų",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Atstumas tarp atraminio medžio šakų",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Atraminio medžio krašto plotis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Galo skersmuo",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Šakų tankis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Atramų sienelių kontūrai (loops)",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Neatremtas sieneles spausdinti paskutines",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "wall_direction": {
+      "label": "Sienelių kontūro kryptis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Prieš laikrodžio rodyklę",
+        "cw": "Pagal laikrodžio rodyklę"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Sienelių pasiskirstymo skaičius",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Sienų generatorius",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasikinis",
+        "arachne": "Arachnė"
+      }
+    },
     "wall_loops": {
       "label": "Sienelės kontūrai",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Didžiausias sienelės nuokrypis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Didžiausia sienelių skiriamoji geba (resolution)",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Sienelių spausdinimo eiliškumas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Vidinis / išorinis",
+        "outer wall/inner wall": "Išorinis / vidinis",
+        "inner-outer-inner wall": "Vidinis / išorinis / vidinis"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Sienelių perėjimo slenksčio kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Sienelių perėjimo filtro paklaida (margin)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Sienelių perėjimo ilgis",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Valymas prieš išorinį kontūrą",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "wipe_inward": {
+      "label": "Valymas į vidų",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Nuvalyti kilpas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Maksimalus tiltelio atstumas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Stabilizavimo kūgio viršūnės kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Papildomas pravalymo srautas",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Papildomas briaunos ilgis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Atstumai tarp valymo bokšto valymo linijų",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Valymo bokštas",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Sienelės suapvalinimas (Fillet)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Didžiausias valymo bokštelio spausdinimo greitis",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Nėra retų sluoksnių (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Briaunų plotis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Valymo bokšto sukimosi kampas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Sujungti retus sluoksnius",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Sienelės tipas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Stačiakampis",
+        "cone": "Kūgis",
+        "rib": "Briauna (Rib)"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "XY kontūro kompensavimas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "XY angų kompensavimas",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Nekeisti užpildymo krypties pakaitomis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Įjungtas Z-ašies kontūravimas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ne",
+        "1": "Taip"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Minimalus Z-ašies aukštis",
+      "qualifier": null,
+      "unit": "mm.",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Sienelės aukščio kampo minimizavimas",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Aušinimas",
+    "Filament": "Gija",
+    "Multimaterial": "Kelios medžiagos",
+    "Others": "Kita",
+    "Quality": "Kokybė",
+    "Speed": "Greitis",
+    "Strength": "Stiprumas",
+    "Support": "Atramos"
+  },
+  "groups": {
+    "Acceleration": "Pagreitis",
+    "Advanced": "Išplėstiniai",
+    "Auxiliary part cooling fan": "Pagalbinis dalies aušinimo ventiliatorius",
+    "Basic information": "Pagrindinė informacija",
+    "Bed temperature": "Pagrindo temperatūra",
+    "Bridging": "Tiltai",
+    "Brim": "Kraštas",
+    "Cooling for specific layer": "Konkretaus sluoksnio aušinimas",
+    "Exhaust fan": "Ištraukimo ventiliatorius",
+    "Filament for Features": "Gija spausdinimo elementams",
+    "Filament for Supports": "Gija atramoms",
+    "First layer speed": "Pradinio sluoksnio greitis",
+    "Flow ratio and Pressure Advance": "Srauto santykis ir Pressure Advance",
+    "Flush options": "Gijos išvalymo nustatymai",
+    "Fuzzy skin": "Grublėtas paviršius",
+    "G-code output": "G-code išvestis",
+    "Infill": "Užpildas",
+    "Ironing": "Lyginimas",
+    "Jerk(XY)": "Pagreitis (XY)",
+    "Junction Deviation": "Sujungimo nuokrypis",
+    "Layer height": "Sluoksnio aukštis",
+    "Multi Filament": "Kelių gijų sistema",
+    "Ooze prevention": "Ištekėjimo prevencija",
+    "Other layers speed": "Kitų sluoksnių greitis",
+    "Overhang speed": "Iškyšų greitis",
+    "Overhangs": "Iškyšos",
+    "Part cooling fan": "Dalies aušinimo ventiliatorius",
+    "Precision": "Tikslumas",
+    "Prime tower": "Valymo bokštas",
+    "Prime volume": "Ekstruderio paruošimo (prime) tūris",
+    "Print chamber temperature": "Spausdinimo kameros temperatūra",
+    "Print temperature": "Spausdinimo temperatūra",
+    "Raft": "Platforma",
+    "Seam": "Siūlė",
+    "Skirt": "Apvadas",
+    "Special mode": "Specialus režimas",
+    "Support": "Atramos",
+    "Support ironing": "Atramų lyginimas",
+    "Tool change parameters with multi extruder MM printers": "Įrankių keitimo parametrai su kelių ekstruderių MM spausdintuvais",
+    "Tool change parameters with single extruder MM printers": "Įrankių keitimo parametrai naudojant vieno ekstruderio MM spausdintuvus",
+    "Top/bottom shells": "Viršutiniai/apatiniai paviršiai",
+    "Travel speed": "Judėjimo greitis",
+    "Tree supports": "Medžio tipo atramos",
+    "Volumetric speed limitation": "Tūrinio greičio ribojimas",
+    "Wall generator": "Sienų generatorius",
+    "Walls": "Sienos",
+    "Walls and surfaces": "Sienos ir paviršiai",
+    "Wipe tower parameters": "Valymo bokšto parametrai",
+    "Z contouring": "Z ašies kontūravimas"
   }
 }

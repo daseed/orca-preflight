@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "启用 accel_to_decel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "启用空气过滤/排气",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "激活温度控制",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "自适应渐变",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "线性",
+        "quadratic": "二次",
+        "exponential": "指数"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "内部密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "自适应密度（实验性）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "禁用",
+        "distance_warp": "距离扭曲",
+        "smooth_blend": "平滑混合",
+        "stepped_shells": "阶梯壳层",
+        "lobes": "分瓣",
+        "normal_z": "垂直于 Z",
+        "normal_y": "垂直于 Y",
+        "normal_x": "垂直于 X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "启用自适应 Pressure Advance（试验）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "桥接的静态 Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "在特征内启用自适应 Pressure Advance（试验）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "将方向对齐到模型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "交替添加额外内墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "传送带冲刷塔宽度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "底部涂色渗透层数",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "底层方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "底部外壳层数",
       "qualifier": null,
       "unit": "层",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "底部外壳厚度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "底面流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "底面密度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "底面填充顺序",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "底面图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "外部桥接填充方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "外部桥接密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "桥接流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "不支撑桥接",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "bridge_speed": {
+      "label": "外部",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "耳状 Brim检测半径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "耳状 Brim最大角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "仅外轮廓生成耳状 Brim",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Brim流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Brim与模型的间隙",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "仅前缘"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Brim遵循补偿轮廓",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
     "brim_width": {
       "label": "Brim宽度",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "表面图案居中于",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "每个表面",
+        "each_model": "每个模型",
+        "each_assembly": "每个装配体"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "最低",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "腔体温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "关闭冷却的前",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "合并Brim",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "其它层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "沉孔搭桥",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "无",
+        "partiallybridge": "部分搭桥",
+        "sacrificiallayer": "牺牲层"
+      }
+    },
+    "default_acceleration": {
+      "label": "普通打印",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "默认",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "结点偏差",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "识别狭窄的内部实心填充",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "识别悬垂墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "检查薄壁",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "过滤掉小的内部桥接",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "过滤",
+        "limited": "有限过滤",
+        "nofilter": "不过滤"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "不减速外墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "draft_shield": {
+      "label": "风挡",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "禁用",
+        "enabled": "启用"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "象脚补偿",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "象脚补偿层数",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "象脚补偿层密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "圆弧拟合",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "禁用",
+        "enabled": "启用",
+        "sparse_infill": "仅稀疏填充"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "额外桥接层（试验）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "禁用",
+        "external_bridge_only": "仅外部桥接",
+        "internal_bridge_only": "仅内部桥接",
+        "apply_to_all": "全部应用"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "混色子层",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "悬垂/桥接强制冷却",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "悬垂降速",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "启用 Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "开启",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
     },
     "enable_support": {
       "label": "开启支撑",
@@ -37,16 +500,673 @@
         "1": "是"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "打印擦拭塔时从接触层升温状态降温",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "启用擦拭塔接触层功能",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "启用结块检测",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "其它层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "确保垂直外壳厚度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "无",
+        "ensure_critical_only": "仅关键区域",
+        "ensure_moderate": "适量",
+        "ensure_all": "所有"
+      }
+    },
+    "exclude_object": {
+      "label": "对象排除",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "轮廓线公差",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "额外 Brim 宽度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "悬垂处额外墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "仅应用于外部特征",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "层时间",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "风扇速度",
       "qualifier": "最大风扇速度阈值",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "自适应体积流量",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "粘性分类",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "耗材丝尖端成型长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "最后一次冷却移动的速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "第一次冷却移动的速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "冷却移动次数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "价格",
+      "qualifier": null,
+      "unit": "金额/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "密度",
+      "qualifier": null,
+      "unit": "克/立方厘米",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "直径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "支撑材料",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "装载速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "装载初始速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "最大体积流量",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "擦拭塔上的最小冲刷量",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "为多工具头设备启用尖端成型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "多工具头尖端成型流量",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "多工具头尖端成型体积",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "更换耗材丝",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "热端更换",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "收缩率（XY）",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "收缩率（Z）",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "可溶性材料",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "从冷却管中心测量的压印距离",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "压印装载速度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "卸载后延迟",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "接触层预挤出距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "接触层预挤出长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "接触层打印温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "接触层冲刷长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "擦拭塔熨烫区域",
+      "qualifier": null,
+      "unit": "平方毫米",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "卸载速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "卸载初始速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "填充多线",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "忽略微小间隙",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "首层流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "冲刷到对象的填充",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "flush_into_objects": {
+      "label": "冲刷到这个对象",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "flush_into_support": {
+      "label": "冲刷到对象的支撑",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "满速风扇在",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "绒毛表面",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "仅手绘区域",
+        "external": "轮廓",
+        "hole": "孔",
+        "all": "轮廓和孔",
+        "allwalls": "所有墙",
+        "disabled_fuzzy": "禁用"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "绒毛表面应用至首层",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "波纹偏移之间的层数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "绒毛表面生成器模式",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "位移",
+        "extrusion": "挤出",
+        "combined": "合并"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "绒毛表面噪波类型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "经典",
+        "perlin": "柏林噪波",
+        "billow": "云状噪波",
+        "ridgedmulti": "脊状多重分形",
+        "voronoi": "维诺图",
+        "ripple": "波纹"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "绒毛表面噪波倍频",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "绒毛表面噪波持续性",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "绒毛表面点间距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "波纹偏移",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "每层的波纹数量",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "绒毛表面特征尺寸",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "绒毛表面厚度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "缝隙填充流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "启用缝隙填充",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "所有地方",
+        "topbottom": "顶面和底面",
+        "nowhere": "不填充"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "缝隙填充",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "标注行号",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "gcode_comments": {
+      "label": "注释G-code",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "标注模型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Z 轴屈曲偏置优化（实验性）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "高精度 G-code（实验性）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "将圆孔转换为多边形孔",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "多边形孔最大边数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "多边形孔扭转",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
     "hot_plate_temp": {
       "label": "其它层",
       "qualifier": "光滑PEI热床/高温打印热床",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "待机温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "支撑独立层高",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "infill_combination": {
+      "label": "合并填充",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "infill_complete_top": {
+      "label": "填满图案顶部",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "infill_direction": {
+      "label": "稀疏填充方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "填充",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "填充锁定深度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "填充悬垂角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "填充偏移步长",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "填充/墙重叠",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "首层风扇转速",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "首层填充",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "首层最小墙宽度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "首层层高",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "内墙",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "内墙流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "内墙",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "内墙",
       "qualifier": "速度",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "接触面外壳",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "interlocking_beam": {
+      "label": "启用互锁梁",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "互锁梁层数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "互锁梁宽度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "互锁与边界的留白量",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "互锁深度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "互锁方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "内部桥接填充方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "内部桥接密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "内部桥接风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "内部桥接流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "内部实心填充流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "内部实心填充图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "内部实心填充",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "熨烫角度偏移",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "固定角度熨烫",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "熨烫时风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "熨烫流量",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "熨烫内缩",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "熨烫图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "直线",
+        "concentric": "同心"
+      }
+    },
+    "ironing_spacing": {
+      "label": "熨烫间距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "熨烫速度",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "所有实心层"
       }
     },
+    "is_infill_first": {
+      "label": "首先打印填充",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "侧向晶格角度1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "侧向晶格角度2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "层高",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "前缘 Brim 长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "闪电悬垂角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "修剪角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "拉直角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "更换挤出机时长回抽",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "悬垂可打印化",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "悬垂可打印化的最大角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "悬垂可打印化的孔洞面积",
+      "qualifier": null,
+      "unit": "平方毫米",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "最大桥接长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "平滑挤出率",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "平滑段长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "最小墙宽度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "最小特征尺寸",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "最短墙长度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "裙边最小挤出长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "稀疏填充最小阈值",
+      "qualifier": null,
+      "unit": "平方毫米",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "分段区域的互锁深度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "分段区域的最大宽度",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "最大",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "最小",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "首层仅单层墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "顶面单层墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "ooze_prevention": {
+      "label": "开启",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "外墙",
       "qualifier": "加速度",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "外墙流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "外墙",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "外墙",
       "qualifier": "速度",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "悬垂和外部桥接风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "悬垂冷却激活阈值",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "悬垂流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "反转偶数层悬垂方向",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "仅反转内墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "颗粒流动系数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "精准外墙尺寸",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "precise_z_height": {
+      "label": "精准 Z 高度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "preheat_steps": {
+      "label": "预热步数",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "预热时间",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Brim宽度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "自动"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "内部加强筋",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "填充间隙",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "跳过点",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "prime_tower_width": {
+      "label": "宽度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "预挤出体积",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "层内打印顺序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "默认",
+        "as_obj_list": "按对象列表中的顺序",
+        "best_of": "全部比较（最短路径）",
+        "snake": "蛇形"
+      }
+    },
+    "print_sequence": {
+      "label": "打印顺序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "逐层",
+        "by object": "逐件"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "筏层Z间距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "筏层扩展",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "首层密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "首层扩展",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "筏层",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "避免跨越外墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "保持风扇常开",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "减小填充回抽",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "相对桥接角度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "喷嘴硬度要求",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "分辨率",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "更换挤出机时的回抽距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "基于挤出类型的擦拭速度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "角度阈值",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "斜拼接缝流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "悬垂阈值",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "随机"
       }
     },
+    "seam_slope_conditional": {
+      "label": "选择性应用斜拼接缝",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "斜拼接缝覆盖整圈墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "内墙斜拼接缝",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "斜拼接缝长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "斜拼段数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "斜拼接缝（试验）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "无",
+        "external": "轮廓",
+        "all": "轮廓和孔"
+      }
+    },
+    "separated_infills": {
+      "label": "分离式填充",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "设置其他流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "所有挤出机画线",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "首层后单圈",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "骨架填充密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "表皮填充密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "表皮填充深度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "裙边距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "裙边高度",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "裙边圈数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "裙边速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "裙边起始点",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "裙边类型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "合并",
+        "perobject": "按对象"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "切片间隙闭合半径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "切片模式",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "常规",
+        "even_odd": "奇偶",
+        "close_holes": "闭孔"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "降低打印速度以获得更好的层冷却",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "层时间",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "慢速层数量",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "最小打印速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "翘边降速",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "小区域填充流量补偿（试验）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "微小部位周长阈值",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "支撑微小部位阈值",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "实心填充方向",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "稀疏填充密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "稀疏填充流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "稀疏填充图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "直线",
+        "alignedrectilinear": "直线排列",
+        "zigzag": "之字形",
+        "crosszag": "交叉之字",
+        "lockedzag": "限定之字",
+        "line": "线",
+        "grid": "网格",
+        "triangles": "三角形",
+        "tri-hexagon": "内六边形",
+        "cubic": "立方体",
+        "adaptivecubic": "自适应立方体",
+        "quartercubic": "四分之一立方体",
+        "supportcubic": "支撑立方体",
+        "lightning": "闪电",
+        "honeycomb": "蜂窝",
+        "3dhoneycomb": "3D 蜂窝",
+        "lateral-honeycomb": "侧向蜂窝",
+        "lateral-lattice": "侧向晶格",
+        "crosshatch": "交叉层叠",
+        "tpmsd": "TPMS-D结构",
+        "tpmsfk": "TPMS-FK结构",
+        "gyroid": "螺旋体",
+        "concentric": "同心",
+        "hilbertcurve": "希尔伯特曲线",
+        "archimedeanchords": "阿基米德和弦",
+        "octagramspiral": "八角螺旋"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "稀疏填充平滑系数",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "稀疏填充",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "螺旋结束流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "旋转花瓶",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "光滑螺旋模式",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "螺旋开始流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "交错的内墙接缝",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "温度变化",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "其它层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "图案角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "支撑主体图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "默认",
+        "rectilinear": "直线",
+        "rectilinear-grid": "直线网格",
+        "honeycomb": "蜂窝",
+        "lightning": "闪电",
+        "hollow": "空心"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "主体图案线距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "底部支撑面线距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "底部Z距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "仅支撑关键区域",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "support_expansion": {
+      "label": "普通支撑拓展",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "支撑流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "底部支撑面层数",
+      "qualifier": null,
+      "unit": "层",
+      "values": {
+        "-1": "和顶部相同"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "支撑面流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "主体避免使用支撑面耗材丝",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "支撑面图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "默认",
+        "rectilinear": "直线",
+        "concentric": "同心",
+        "spiralinset": "螺旋内缩",
+        "rectilinear_interlaced": "交叠的直线",
+        "grid": "网格"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "顶部支撑面线距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "支撑面",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "顶部支撑面层数",
+      "qualifier": null,
+      "unit": "层",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "支撑面熨烫",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "支撑熨烫流量",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "支撑熨烫图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "直线",
+        "concentric": "同心"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "支撑熨烫线间距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "支撑面风扇速度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "支撑/模型首层间距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "支撑/模型XY间距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "仅在热床上生成",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "忽略微小悬垂",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "support_speed": {
+      "label": "支撑",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "样式",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "默认（网格/有机树）",
+        "grid": "网格",
+        "snug": "紧贴",
+        "organic": "有机树",
+        "tree_slim": "苗条树",
+        "tree_strong": "粗壮树",
+        "tree_hybrid": "混合树"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "阈值角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "顶部Z距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "类型",
       "qualifier": "支撑",
@@ -119,10 +2413,106 @@
         "tree(manual)": "树状(手动)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "对称填充Y轴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "软化温度",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "其它层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "其它层",
       "qualifier": "纹理PEI热床",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "首层",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "外部桥接加厚",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "内部桥接加厚",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "timelapse_type": {
+      "label": "延时摄影",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "传统模式",
+        "1": "平滑模式"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "对首层应用循环顺序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "换料顺序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "默认",
+        "cyclic": "循环"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "顶/底部实心填充/墙重叠率",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "顶部涂色渗透层数",
+      "qualifier": null,
+      "unit": "层",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "顶层方向",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "层",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "顶部外壳厚度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "顶面流量比例",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "顶面",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "顶面密度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "顶面扩展",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "顶面扩展方向",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "向内和向外",
+        "inward": "向内",
+        "outward": "向外"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "顶面扩展墙边距",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "顶面填充顺序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "默认",
+        "outward": "向外",
+        "inward": "向内"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "顶面",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "顶面图案",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "单调",
+        "monotonicline": "单调线",
+        "rectilinear": "直线",
+        "alignedrectilinear": "直线排列",
+        "concentric": "同心",
+        "spiralinset": "螺旋内缩",
+        "hilbertcurve": "希尔伯特曲线",
+        "archimedeanchords": "阿基米德和弦",
+        "octagramspiral": "八角螺旋"
+      }
+    },
+    "top_surface_speed": {
+      "label": "顶面",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "空驶",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "空驶",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "空驶",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "首选分支角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "自动Brim宽度",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "树状支撑分支角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "树状支撑分支角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "树状支撑分支直径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "分支直径的角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "树状支撑分支直径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "树状支撑分支距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "树状支撑分支距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "树状支撑Brim宽度",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "尖端直径",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "分支密度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "支撑墙层数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "最后打印无支撑的墙",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "wall_direction": {
+      "label": "墙打印方向",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "逆时针",
+        "cw": "顺时针"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "墙分布计数",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "墙生成器",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "经典",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "墙层数",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "最大墙体偏差",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "最大墙体分辨率",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "墙顺序",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "内墙/外墙",
+        "outer wall/inner wall": "外墙/内墙",
+        "inner-outer-inner wall": "内墙/外墙/内墙"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "墙过渡阈值角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "墙过渡过滤间距",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "墙过渡长度",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "外墙前擦拭",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "wipe_inward": {
+      "label": "向内擦拭",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "闭环擦拭",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "最大搭桥距离",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "稳定锥体顶角",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "额外冲刷量",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "额外加强筋长度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "擦拭塔冲刷线间距",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "擦拭塔",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "墙加圆角",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "擦拭塔最大打印速度",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "无稀疏层（试验）",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "加强筋宽度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "擦拭塔旋转角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "合并稀疏层",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "墙类型",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "矩形",
+        "cone": "圆锥体",
+        "rib": "加强筋"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "X-Y 外轮廓尺寸补偿",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "X-Y 孔洞尺寸补偿",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "不交替填充方向",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "zaa_enabled": {
+      "label": "启用 Z 层抗锯齿",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "否",
+        "1": "是"
+      }
+    },
+    "zaa_min_z": {
+      "label": "最小 Z 高度",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "最小化墙高角度",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "冷却",
+    "Filament": "耗材丝",
+    "Multimaterial": "多材料",
+    "Others": "其他",
+    "Quality": "质量",
+    "Speed": "速度",
+    "Strength": "强度",
+    "Support": "支撑"
+  },
+  "groups": {
+    "Acceleration": "加速度",
+    "Advanced": "高级",
+    "Auxiliary part cooling fan": "辅助部件冷却风扇",
+    "Basic information": "基础信息",
+    "Bed temperature": "热床温度",
+    "Bridging": "搭桥",
+    "Brim": "Brim",
+    "Cooling for specific layer": "特定层冷却",
+    "Exhaust fan": "排气风扇",
+    "Filament for Features": "按走线类型指定耗材丝",
+    "Filament for Supports": "支撑耗材丝",
+    "First layer speed": "首层速度",
+    "Flow ratio and Pressure Advance": "流量比例和 Pressure Advance",
+    "Flush options": "换料冲刷选项",
+    "Fuzzy skin": "绒毛表面",
+    "G-code output": "G-code 输出",
+    "Infill": "填充",
+    "Ironing": "熨烫",
+    "Jerk(XY)": "抖动（XY轴）",
+    "Junction Deviation": "结点偏差",
+    "Layer height": "层高",
+    "Multi Filament": "多耗材丝",
+    "Ooze prevention": "防渗料",
+    "Other layers speed": "其他层速度",
+    "Overhang speed": "悬垂速度",
+    "Overhangs": "悬垂",
+    "Part cooling fan": "部件冷却风扇",
+    "Precision": "精度",
+    "Prime tower": "擦拭塔",
+    "Prime volume": "预挤出体积",
+    "Print chamber temperature": "打印腔体温度",
+    "Print temperature": "打印温度",
+    "Raft": "筏层",
+    "Seam": "接缝",
+    "Skirt": "裙边",
+    "Special mode": "特殊模式",
+    "Support": "支撑",
+    "Support ironing": "支撑熨烫",
+    "Tool change parameters with multi extruder MM printers": "多挤出机多材料打印机的换工具头参数",
+    "Tool change parameters with single extruder MM printers": "单挤出机多材料打印机的换色参数",
+    "Top/bottom shells": "顶部/底部外壳",
+    "Travel speed": "空驶速度",
+    "Tree supports": "树状支撑",
+    "Volumetric speed limitation": "体积流量限制",
+    "Wall generator": "墙生成器",
+    "Walls": "墙",
+    "Walls and surfaces": "墙和表面",
+    "Wipe tower parameters": "擦拭塔参数",
+    "Z contouring": "Z 层抗锯齿"
   }
 }

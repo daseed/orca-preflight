@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Gaitu accel_to_decel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Aktibatu aire-iragazketa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Aktibatu tenperatura-kontrola",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Gradiente egokigarria",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Lineala",
+        "quadratic": "Koadratikoa",
+        "exponential": "Esponentziala"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Barruko dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Dentsitate egokigarria (esperimentala)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desgaituta",
+        "distance_warp": "Distantzia-deformazioa",
+        "smooth_blend": "Nahasketa leuna",
+        "stepped_shells": "Oskol mailakatuak",
+        "lobes": "Lobuluak",
+        "normal_z": "Z normala",
+        "normal_y": "Y normala",
+        "normal_x": "X normala"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Gaitu Pressure Advance egokigarria (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Zubietarako Pressure Advance estatikoa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Gaitu ezaugarri barruko Pressure Advance egokigarria (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Haizagailuaren abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Lerrokatu norabideak modeloarekin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Horma gehigarriak txandakatu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Zintaren purgatze-dorrearen zabalera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Beheko margotzearen barneratze-geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Beheko geruzaren norabidea",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Beheko oskol-geruzak",
       "qualifier": null,
       "unit": "geruzak",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Beheko oskolaren lodiera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Beheko gainazalaren fluxu-ratioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Beheko gainazalaren dentsitatea",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Beheko gainazala betetzeko ordena",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Beheko gainazaleko patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Kanpoko zubien betegarri-norabidea",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Kanpoko zubien dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Zubien fluxu-ratioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Ez jarri euskarririk zubiei",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "bridge_speed": {
+      "label": "Kanpokoa",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Itsaspen-belarriak detektatzeko erradioa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Itsaspen-belarriaren geh. angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Itsaspen-belarriak kanpoaldean soilik",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Itsaspen ertzaren fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Itsaspen ertza-objektu tartea",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Aurreko ertza soilik"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Itsaspen ertzak konpentsatutako ingeradari jarraitzen dio",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
     "brim_width": {
       "label": "Itsaspen ertzaren zabalera",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Zentratu gainazal-patroia honetan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Gainazal bakoitza",
+        "each_model": "Modelo bakoitza",
+        "each_assembly": "Muntaketa bakoitza"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Gutxienekoa",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Ganberako tenperatura",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Hozterik ez lehenengoetan",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Konbinatu itsaspen ertzak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Haizagailuaren abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Beste geruzak",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Zubitu ahozabaldura-zuloak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Bat ere ez",
+        "partiallybridge": "Partzialki zubitua",
+        "sacrificiallayer": "Sakrifizio-geruza"
+      }
+    },
+    "default_acceleration": {
+      "label": "Inprimatze arrunta",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Lehenetsia",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Lotura-desbideratzea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Detektatu barruko betegarri solido estua",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Detektatu irtengune-hormak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Detektatu horma meheak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Iragazi barruko zubi txikiak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Iragazi",
+        "limited": "Iragazketa mugatua",
+        "nofilter": "Iragazketarik ez"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Ez moteldu kanpoko hormak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "draft_shield": {
+      "label": "Aire-korronteen babeslea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desgaituta",
+        "enabled": "Gaituta"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Haizagailuaren abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Elefante-oinaren konpentsazioa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Elefante-oinaren konpentsazio-geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Elefante-oinaren geruzen dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Arku-egokitzea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desgaituta",
+        "enabled": "Gaituta",
+        "sparse_infill": "Dentsitate baxuko betegarria soilik"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Zubi geruza gehigarriak (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Desgaituta",
+        "external_bridge_only": "Kanpoko zubia soilik",
+        "internal_bridge_only": "Barruko zubia soilik",
+        "apply_to_all": "Aplikatu guztiei"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Kolore nahasiaren azpigeruza",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Behartu irtengune eta zubien hoztea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Moteldu irtenguneetan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Gaitu Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Gaitu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
     },
     "enable_support": {
       "label": "Gaitu euskarria",
@@ -37,16 +500,673 @@
         "1": "Bai"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Hoztu interfazearen indartzearen ondoren purgatze-dorrean",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Gaitu dorre-interfazearen ezaugarriak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Gaitu material-metaketa detektatzea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Beste geruzak",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Ensure vertical shell thickness",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Bat ere ez",
+        "ensure_critical_only": "Critical Only",
+        "ensure_moderate": "Moderatua",
+        "ensure_all": "Guztiak"
+      }
+    },
+    "exclude_object": {
+      "label": "Baztertu objektuak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Ingeradaren tolerantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Itsaspen ertzaren zabalera gehigarria",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Perimetro gehigarriak irtenguneetan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Aplikatu kanpoko ezaugarriei soilik",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Geruza-denbora",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Haizagailuaren abiadura",
       "qualifier": "Haizagailuaren geh. abiadura-atalasea",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Haizagailuaren abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Abiadura bolumetriko egokigarria",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Itsasgarritasun-kategoria",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Filamentuaren muturraren moldaketaren luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Azken hozte-mugimenduaren abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Lehen hozte-mugimenduaren abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Hozte-mugimenduen kopurua",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Prezioa",
+      "qualifier": null,
+      "unit": "dirua/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Dentsitatea",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Diametroa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Fluxu-ratioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Euskarri-materiala",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Kargatze-abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Hasierako kargatze-abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Abiadura bolumetriko maximoa",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Gutxieneko purga purgatze-dorrean",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Gaitu muturraren moldaketa tresna anitzeko konfigurazioetan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Tresna anitzeko muturraren moldaketaren fluxua",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Tresna anitzeko muturraren moldaketaren bolumena",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Filamentu-aldaketa",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Hotend aldaketa",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Uzkurdura (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Uzkurdura (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Material disolbagarria",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Stamping distantzia, hozte-hodiaren erdigunetik neurtuta",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Stamping kargatze-abiadura",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Atzerapena deskargatu ondoren",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Interfaze-geruzaren aurre-estrusio distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Interfaze-geruzaren aurre-estrusio luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Interfaze-geruzaren inprimatze-tenperatura",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Interfaze-geruzaren purgatze-luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Dorrea lisatzeko eremua",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Deskargatze-abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Hasierako deskargatze-abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Lerro anitzeko betegarria",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Iragazi hutsune txikiak",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Lehen geruzaren fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Objektuen betegarrian purgatu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Purgatu objektu honen barruan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "flush_into_support": {
+      "label": "Purgatu objektuen euskarrietan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Haizagailuaren abiadura osoa geruzan",
+      "qualifier": null,
+      "unit": "geruza",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Gainazal zimurra",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Margotutakoan soilik",
+        "external": "Ingerada",
+        "hole": "Zuloa",
+        "all": "Ingerada eta zuloa",
+        "allwalls": "Horma guztiak",
+        "disabled_fuzzy": "Desgaituta"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Aplikatu gainazal zimurra lehen geruzari",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Uhin-desplazamenduaren arteko geruzak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Gainazal zimurraren sorgailu-modua",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Desplazamendua",
+        "extrusion": "Estrusioa",
+        "combined": "Konbinatua"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Gainazal zimurraren zarata mota",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasikoa",
+        "perlin": "Perlin",
+        "billow": "Ondulatua",
+        "ridgedmulti": "Multifraktal Zimurra",
+        "voronoi": "Voronoi",
+        "ripple": "Uhina"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Gainazal zimurraren zarata-oktaba kopurua",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Gainazal zimurraren zarata-persistentzia",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Gainazal zimurreko puntuen distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Uhinaren desplazamendua",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Geruza bakoitzeko uhin kopurua",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Gainazal zimurraren ezaugarri-tamaina",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Gainazal zimurraren lodiera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Hutsuneak betetzeko fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Aplikatu hutsuneak betetzea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Edonon",
+        "topbottom": "Goiko eta beheko gainazalak",
+        "nowhere": "Inon ez"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Tarte-betegarria",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Gehitu lerro-zenbakia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "gcode_comments": {
+      "label": "G-code xehea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Etiketatu objektuak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Z ardatzeko okerdura-biasaren optimizazioa (esperimentala)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "Doitasun handiko G-codea (esperimentala)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Bihurtu zuloak polizulo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Polyholearen gehieneko ertz kopurua",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Polizuloaren bihurdura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
     "hot_plate_temp": {
       "label": "Beste geruzak",
       "qualifier": "PEI plaka leuna / Tenperatura alturako plaka",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Inaktibo dagoeneko tenperatura",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Euskarrien geruza-altuera independentea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "infill_combination": {
+      "label": "Betegarri-konbinazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Bete patroiaren goialdeak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "infill_direction": {
+      "label": "Dentsitate baxuko betegarriaren norabidea",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Betegarria",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Betegarriaren blokeo-sakonera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Betegarriaren irtengune-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Betegarriaren desplazamendu-urratsa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Betegarriaren eta hormaren gainjartzea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Lehen geruzako haizagailuaren abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Lehen geruzaren betegarria",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Lehen geruzaren gutxieneko horma-zabalera",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Lehen geruzaren altuera",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Barruko horma",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Barruko hormaren fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Barruko horma",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Barruko horma",
       "qualifier": "Abiadura",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Interfaze-oskolak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Erabili habeen elkarblokeatzea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Elkarblokeatzeko habe-geruzak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Elkarblokeatzeko habearen zabalera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Elkarblokeatze-mugaren saihestea",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Elkarblokeatze-sakonera",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Elkarblokeatzearen norabidea",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Barruko zubien betegarri-norabidea",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Barruko zubien dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Barruko zubien haizagailu-abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Barruko zubien fluxu-ratioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Barruko betegarri solidoaren fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Barruko betegarri solidoaren patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Barruko betegarri solidoa",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Lisatze-angeluaren desplazamendua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Lisatze-angelu finkoa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Haizagailuaren abiadura lisatzeko",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Lisatze-fluxua",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Lisatzearen barne-marjina",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Lisatze-patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Lerrozuzena",
+        "concentric": "Kontzentrikoa"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Lisatze-lerroen tartea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Lisatze-abiadura",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Geruza solido guztiak"
       }
     },
+    "is_infill_first": {
+      "label": "Inprimatu betegarria lehenik",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Alboko sareta-angelua 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Alboko sareta-angelua 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Geruza-altuera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Aurreko itsaspen ertzaren luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Tximista-betegarriaren irtengune-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Inausketa-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Zuzenketa-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Atzera-egite luzea estrusorea aldatzean",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Egin irtenguneen inprimaketa posible",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Egin irtenguneen inprimaketa posible - Gehieneko angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Egin irtenguneen inprimaketa posible - Zulo-eremua",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Zubien geh. luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Estrusio-tasaren leuntzea",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Leuntze-segmentuaren luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Gutxieneko horma-zabalera",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Ezaugarriaren gutxieneko tamaina",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Hormaren gutxieneko luzera",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Gonaren gutxieneko estrusio-luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Dentsitate baxuko betegarriaren gutxieneko atalasea",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Eskualde segmentatu baten elkarblokeatze-sakonera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Eskualde segmentatu baten gehieneko zabalera",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Max",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Min",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Horma bakarra lehen geruzan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Horma bakarra goiko gainazaletan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Gaitu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Kanpoko horma",
       "qualifier": "Azelerazioa",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Kanpoko hormaren fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Kanpoko horma",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Kanpoko horma",
       "qualifier": "Abiadura",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Irtengune eta kanpoko zubien haizagailu-abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Irtenguneen hoztea aktibatzeko atalasea",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Irtenguneen fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Alderantzikatu bikoitietan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Alderantzikatu barruko perimetroak soilik",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Pellet-fluxuaren koefizientea",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Horma zehatza",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "precise_z_height": {
+      "label": "Z altuera zehatza",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "preheat_steps": {
+      "label": "Aurrez berotzeko urratsak",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Aurrez berotzeko denbora",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Itsaspen ertzaren zabalera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Automatikoki"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Barruko saihetsak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Betegarriaren tartea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Saltatu puntuak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Zabalera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Primatze-bolumena",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Fluxu-ratioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Geruza barruko ordena",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Lehenetsia",
+        "as_obj_list": "Objektu-zerrenda bezala",
+        "best_of": "Guztien onena (ibilbide laburrena)",
+        "snake": "Sigi-saga"
+      }
+    },
+    "print_sequence": {
+      "label": "Inprimatze-sekuentzia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Geruzaka",
+        "by object": "Objektuka"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Baltsaren kontaktuaren Z distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Baltsaren hedapena",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Lehen geruzaren dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Lehen geruzaren hedapena",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Baltsa-geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Saihestu hormak gurutzatzea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Mantendu haizagailua beti piztuta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Murriztu betegarriaren atzera-egitea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Zubi-angelu erlatiboa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "Pitaren beharrezko HRCa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Bereizmena",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Atzera-egite distantzia estrusorea aldatzean",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Rolaren araberako garbiketa-abiadura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Baldintzapeko angeluaren atalasea",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Alaka junturako fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Baldintzapeko irtenguneen atalasea",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Ausazkoa"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Baldintzapeko alaka-juntura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Alaka horma osoan zehar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Barruko hormetarako alaka juntura",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Junturaren luzera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Junturaren urratsak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Alaka junturako jostura (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Bat ere ez",
+        "external": "Ingerada",
+        "all": "Ingerada eta zuloa"
+      }
+    },
+    "separated_infills": {
+      "label": "Betegarri bereiziak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Ezarri beste fluxu-erlazioak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Primatu inprimatzeko estrusore guztiak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Begizta bakarra lehen geruzaren ondoren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Eskeleto-betegarriaren dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Gainazal-betegarriaren dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Gainazal-betegarriaren sakonera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Gonaren distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Gonaren altuera",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Gonaren begiztak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Gonaren abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Gonaren hasiera-puntua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Gona mota",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Konbinatua",
+        "perobject": "Objektuko"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Xerraketan tartea ixteko erradioa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Xerratze-modua",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Arrunta",
+        "even_odd": "Bikoiti-bakoiti",
+        "close_holes": "Itxi zuloak"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Moteldu inprimaketa geruza hobeto hozteko",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Geruza-denbora",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Geruza motelen kopurua",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Gutxieneko inprimatze-abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Moteldu kiribildutako perimetroetan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Eremu txikien fluxu-konpentsazioa (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Perimetro txikien atalasea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Euskarri-perimetro txikien atalasea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Betegarri solidoaren norabidea",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Dentsitate baxuko betegarriaren dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Dentsitate baxuko betegarriaren fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Dentsitate baxuko betegarriaren patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Lerrozuzena",
+        "alignedrectilinear": "Lerrozuzen lerrokatua",
+        "zigzag": "Zig Zag",
+        "crosszag": "Zeharkako sigi-saga",
+        "lockedzag": "Zag blokeatua",
+        "line": "Lerro",
+        "grid": "Sareta",
+        "triangles": "Triangeluak",
+        "tri-hexagon": "Tri-hexagonoa",
+        "cubic": "Kubikoa",
+        "adaptivecubic": "Kubiko egokigarria",
+        "quartercubic": "Kubiko laurdena",
+        "supportcubic": "Euskarri kubikoa",
+        "lightning": "Tximista",
+        "honeycomb": "Abaraska",
+        "3dhoneycomb": "3D abaraska",
+        "lateral-honeycomb": "Alboko abaraska",
+        "lateral-lattice": "Alboko sareta",
+        "crosshatch": "Gurutzatutako itzaleztadura",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Giroidea",
+        "concentric": "Kontzentrikoa",
+        "hilbertcurve": "Hilbert kurba",
+        "archimedeanchords": "Arkimedesen kordak",
+        "octagramspiral": "Oktagrama-kiribila"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Dentsitate baxuko betegarriaren leuntze-faktorea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Dentsitate baxuko betegarria",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Espiralaren amaierako fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Espiral formako loreontzia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Espiral leuna",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Espiralaren hasierako fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Barne-jostura mailakatuak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Tenperatura-aldaketa",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Beste geruzak",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Patroiaren angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Oinarri-patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Lehenetsia",
+        "rectilinear": "Lerrozuzena",
+        "rectilinear-grid": "Sare lerrozuzena",
+        "honeycomb": "Abaraska",
+        "lightning": "Tximista",
+        "hollow": "Hutsa"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Oinarri-patroiaren tartea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Beheko interfazearen tartea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Beheko Z distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Eutsi eskualde kritikoei bakarrik",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "support_expansion": {
+      "label": "Euskarri arruntaren hedapena",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Euskarriaren fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Beheko interfaze-geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {
+        "-1": "Goikoaren berdina"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Euskarri-interfazearen fluxu-erlazioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Saihestu interfazearen filamentua oinarrian",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Interfaze-patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Lehenetsia",
+        "rectilinear": "Lerrozuzena",
+        "concentric": "Kontzentrikoa",
+        "spiralinset": "Kiribil-barneratzea",
+        "rectilinear_interlaced": "Lerrozuzena tartekatua",
+        "grid": "Sareta"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Goiko interfazearen tartea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Euskarri interfazea",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Goiko interfaze-geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Lisatu euskarri-interfazea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Euskarriaren lisatze-fluxua",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Euskarriaren lisatze-patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Lerrozuzena",
+        "concentric": "Kontzentrikoa"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Euskarriaren lisatze-lerroen tartea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Euskarri-interfazearen haizagailu-abiadura",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Euskarriaren/objektuaren lehen geruzako tartea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Euskarriaren eta objektuaren arteko XY distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Inprimatze-plakan bakarrik",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Ezikusi irtengune txikiak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "support_speed": {
+      "label": "Euskarria",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Estiloa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Lehenetsia (Sarea/Organikoa)",
+        "grid": "Sareta",
+        "snug": "Doitua",
+        "organic": "Organikoa",
+        "tree_slim": "Zuhaitz mehea",
+        "tree_strong": "Zuhaitz sendoa",
+        "tree_hybrid": "Zuhaitz hibridoa"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Atalase-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Goiko Z distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Mota",
       "qualifier": "Euskarria",
@@ -119,10 +2413,106 @@
         "tree(manual)": "Zuhaitza (eskuz)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Betegarri simetrikoaren Y ardatza",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Biguntze-tenperatura",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Beste geruzak",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Beste geruzak",
       "qualifier": "Testuradun PEI plaka",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Lehen geruza",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Kanpoko zubi lodiak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Barruko zubi lodiak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse-a",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Tradizionala",
+        "1": "Leuna"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Aplikatu ordena ziklikoa lehen geruzari",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Tresna-aldaketen ordena",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Lehenetsia",
+        "cyclic": "Ziklikoa"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Goiko/Beheko betegarri solidoaren eta hormaren gainjartzea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Goiko margotzearen barneratze-geruzak",
+      "qualifier": null,
+      "unit": "geruzak",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Goiko geruzaren norabidea",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "geruzak",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Goiko oskolaren lodiera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Goiko gainazalaren fluxu-ratioa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Goiko gainazala",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Goiko gainazalaren dentsitatea",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Goiko gainazalaren hedapena",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Goiko hedapenaren norabidea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Barrurantz eta kanporantz",
+        "inward": "Barrurantz",
+        "outward": "Kanporantz"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Goiko hedapenaren horma-marjina",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Goiko gainazala betetzeko ordena",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Lehenetsia",
+        "outward": "Kanporantz",
+        "inward": "Barrurantz"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Goiko gainazala",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Goiko gainazaleko patroia",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monotonikoa",
+        "monotonicline": "Lerro monotonikoa",
+        "rectilinear": "Lerrozuzena",
+        "alignedrectilinear": "Lerrozuzen lerrokatua",
+        "concentric": "Kontzentrikoa",
+        "spiralinset": "Kiribil-barneratzea",
+        "hilbertcurve": "Hilbert kurba",
+        "archimedeanchords": "Arkimedesen kordak",
+        "octagramspiral": "Oktagrama-kiribila"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Goiko gainazala",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Desplazamenduak",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Desplazamenduak",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Desplazamenduak",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Adar-angelu hobetsia",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Itsaspen ertz automatikoaren zabalera",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Zuhaitz-euskarriaren adar-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Zuhaitz-euskarriaren adar-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Zuhaitz-euskarriaren adar-diametroa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Adar-diametroaren angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Zuhaitz-euskarriaren adar-diametroa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Zuhaitz-euskarriaren adarren distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Zuhaitz-euskarriaren adarren distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Zuhaitz-euskarriaren itsaspen ertzaren zabalera",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Puntaren diametroa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Adar-dentsitatea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Euskarri-hormaren begiztak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Inprimatu azkenik euskarririk gabeko hormak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "wall_direction": {
+      "label": "Horma-begizten norabidea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Erlojuaren kontrako noranzkoa",
+        "cw": "Erlojuaren noranzkoa"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Horma-banaketaren kopurua",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Horma-sorgailua",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasikoa",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Hormako begiztak",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Hormen gehieneko desbideratzea",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Hormen gehieneko bereizmena",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Hormen inprimatze-ordena",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Barrukoa/Kanpokoa",
+        "outer wall/inner wall": "Kanpokoa/Barrukoa",
+        "inner-outer-inner wall": "Barrukoa/Kanpokoa/Barrukoa"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Horma-trantsizioaren atalase-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Horma-trantsizioaren iragazki-marjina",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Horma-trantsizioaren luzera",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Garbitu kanpoko begizta baino lehen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "wipe_inward": {
+      "label": "Garbitu barrurantz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Garbitu begiztetan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Zubiaren gehieneko distantzia",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Egonkortze-konoaren erpin-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Purgatzeko fluxu gehigarria",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Saihetsaren luzera gehigarria",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Purgatze-dorreko purga-lerroen tartea",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Purgatze-dorrea",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Horma biribildua",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Purgatze-dorrearen gehieneko inprimatze-abiadura",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Geruza bakandurik ez (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Saihetsaren zabalera",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Purgatze-dorrearen biraketa-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Konbinatu geruza bakanduak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Horma mota",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Laukizuzena",
+        "cone": "Konoa",
+        "rib": "Nerbioa"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "X-Y ingerada-konpentsazioa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "X-Y zulo-konpentsazioa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Ez txandakatu betetze-norabidea",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Z sestratzea gaituta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Ez",
+        "1": "Bai"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Z altuera minimoa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Murriztu hormaren altuera-angelua",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Hoztea",
+    "Filament": "Filamentua",
+    "Multimaterial": "Material anitzekoa",
+    "Others": "Besteak",
+    "Quality": "Kalitatea",
+    "Speed": "Abiadura",
+    "Strength": "Indarra",
+    "Support": "Euskarria"
+  },
+  "groups": {
+    "Acceleration": "Azelerazioa",
+    "Advanced": "Aurreratua",
+    "Auxiliary part cooling fan": "Pieza hozteko haizagailu osagarria",
+    "Basic information": "Oinarrizko informazioa",
+    "Bed temperature": "Ohearen tenperatura",
+    "Bridging": "Zubigintza",
+    "Brim": "Itsaspen ertza",
+    "Cooling for specific layer": "Geruza jakinerako hoztea",
+    "Exhaust fan": "Erauzketa-haizagailua",
+    "Filament for Features": "Ezaugarrietarako filamentua",
+    "Filament for Supports": "Euskarrietarako filamentua",
+    "First layer speed": "Lehen geruzaren abiadura",
+    "Flow ratio and Pressure Advance": "Fluxu-ratioa eta Pressure Advance",
+    "Flush options": "Filamentua purgatzeko aukerak",
+    "Fuzzy skin": "Gainazal zimurra",
+    "G-code output": "G-code irteera",
+    "Infill": "Betegarria",
+    "Ironing": "Lisaketa",
+    "Jerk(XY)": "Astindua (XY)",
+    "Junction Deviation": "Lotura-desbideratzea",
+    "Layer height": "Geruza-altuera",
+    "Multi Filament": "Filamentu anitz",
+    "Ooze prevention": "Jarioa saihestea",
+    "Other layers speed": "Beste geruzen abiadura",
+    "Overhang speed": "Irtenguneetako abiadura",
+    "Overhangs": "Irtenguneak",
+    "Part cooling fan": "Pieza hozteko haizagailua",
+    "Precision": "Zehaztasuna",
+    "Prime tower": "Purgatze-dorrea",
+    "Prime volume": "Primatze-bolumena",
+    "Print chamber temperature": "Inprimatzeko ganberako tenperatura",
+    "Print temperature": "Inprimatze-tenperatura",
+    "Raft": "Baltsa",
+    "Seam": "Jostura",
+    "Skirt": "Gona",
+    "Special mode": "Modu berezia",
+    "Support": "Euskarria",
+    "Support ironing": "Euskarrien lisatzea",
+    "Tool change parameters with multi extruder MM printers": "Estrusore anitzeko MM inprimagailuetarako tresna-aldaketaren parametroak",
+    "Tool change parameters with single extruder MM printers": "Estrusore bakarreko MM inprimagailuetarako tresna-aldaketaren parametroak",
+    "Top/bottom shells": "Goiko/beheko geruzak",
+    "Travel speed": "Lekualdatze-abiadura",
+    "Tree supports": "Zuhaitz-euskarriak",
+    "Volumetric speed limitation": "Abiadura bolumetrikoaren muga",
+    "Wall generator": "Horma-sorgailua",
+    "Walls": "Hormak",
+    "Walls and surfaces": "Hormak eta gainazalak",
+    "Wipe tower parameters": "Purgatze-dorrearen parametroak",
+    "Z contouring": "Z sestra-doikuntza"
   }
 }

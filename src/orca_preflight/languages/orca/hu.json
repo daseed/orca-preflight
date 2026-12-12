@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "accel_to_decel engedélyezése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Légszűrés aktiválása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Hőmérséklet-szabályozás aktiválása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Adaptív gradiens",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Lineáris",
+        "quadratic": "Négyzetes",
+        "exponential": "Exponenciális"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Belső sűrűség",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Adaptív sűrűség (kísérleti)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Letiltva",
+        "distance_warp": "Távolságalapú torzítás",
+        "smooth_blend": "Sima átmenet",
+        "stepped_shells": "Lépcsős héjak",
+        "lobes": "Lebenyek",
+        "normal_z": "Normál Z",
+        "normal_y": "Normál Y",
+        "normal_x": "Normál X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Adaptív Pressure Advance engedélyezése (béta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Statikus Pressure Advance áthidalásokhoz",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Adaptív Pressure Advance engedélyezése a jellemzőkön belül (béta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Ventilátor fordulatszám",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Irányok igazítása a modellhez",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Váltakozó extra fal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Szalagos törlőtorony szélessége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Alsó színfestés-behatolási rétegek",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Alsó réteg iránya",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Alsó héj rétegek",
       "qualifier": null,
       "unit": "réteg",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Alsó héj vastagság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Alsó felület anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Alsó felületi sűrűség",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Alsó felület kitöltési sorrendje",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Alsó felület mintázata",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Külső híd kitöltési iránya",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Külső híd sűrűsége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Áthidalás anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Ne támassza alá az áthidalásokat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "bridge_speed": {
+      "label": "Külső",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Peremfül-észlelési sugár",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Peremfül maximális szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Peremfülek csak kívül",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Perem anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Perem-tárgy közötti rés",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Csak belépőél"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "A Perem a kompenzált körvonalat követi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
     "brim_width": {
       "label": "Perem szélessége",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Felületi mintázat középpontja",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Minden felület",
+        "each_model": "Minden modell",
+        "each_assembly": "Minden összeállítás"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Minimális",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Kamra hőmérséklete",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Nincs hűtés az első",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Peremek egyesítése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Ventilátor fordulatszám",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Többi réteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Hidak süllyesztett furatokhoz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Egyik sem",
+        "partiallybridge": "Részben áthidalt",
+        "sacrificiallayer": "Áldozati réteg"
+      }
+    },
+    "default_acceleration": {
+      "label": "Normál nyomtatás",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Alapértelmezett",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Csomóponti eltérés",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Keskeny belső szilárd kitöltések felismerése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Túlnyúló falak felismerése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Vékony falak felismerése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Kis belső hidak kiszűrése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Szűrő",
+        "limited": "Korlátozott szűrés",
+        "nofilter": "Nincs szűrés"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Lassítás nélküli külső falak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "draft_shield": {
+      "label": "Huzatvédő",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Letiltva",
+        "enabled": "Engedélyezve"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Ventilátor fordulatszám",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Elefántláb kompenzáció",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Elefántláb-kompenzáció rétegei",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Az elefántláb rétegek sűrűsége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Íves illesztés",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Letiltva",
+        "enabled": "Engedélyezve",
+        "sparse_infill": "Csak kitöltés"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Extra hídrétegek (béta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Letiltva",
+        "external_bridge_only": "Csak külső híd",
+        "internal_bridge_only": "Csak belső híd",
+        "apply_to_all": "Alkalmazás mindenre"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Kevert színű alréteg",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Hűtés kényszerítése túlnyúlásokhoz és hidakhoz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Lassítás túlnyúlásoknál",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Pressure Advance engedélyezése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Engedélyezve",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
     },
     "enable_support": {
       "label": "Támasz engedélyezése",
@@ -37,16 +500,673 @@
         "1": "Igen"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Lehűtés érintkezőfelület-erősítés után a törlőtorony során",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Toronyérintkező felületi funkciók engedélyezése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Csomósodásészlelés engedélyezése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Többi réteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Függőleges héjvastagság biztosítása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Egyik sem",
+        "ensure_critical_only": "Csak kritikus",
+        "ensure_moderate": "Mérsékelt",
+        "ensure_all": "Összes"
+      }
+    },
+    "exclude_object": {
+      "label": "Tárgyak kizárása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Körvonal tűrése",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Extra perem szélessége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Extra kerületek túlnyúlásoknál",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Csak külső elemekre alkalmazza",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Rétegidő",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Ventilátor fordulatszám",
       "qualifier": "Max. ventilátor fordulatszám",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Ventilátor fordulatszám",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Adaptív volumetrikus sebesség",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Tapadási kategória",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Filament tömörítési hossza",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Az utolsó hűtési lépés sebessége",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Az első hűtési lépés sebessége",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Hűtési lépések száma",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Költség",
+      "qualifier": null,
+      "unit": "pénz/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Sűrűség",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Átmérő",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Anyagáramlás",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Támaszanyag",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Betöltési sebesség",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Betöltési sebesség kezdéskor",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Max. volumetrikus sebesség",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Minimális öblítés a törlőtoronyban",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Tömörítés engedélyezése több szerszámos beállításokhoz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Többszerszámos tömörítési áramlás",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Többszerszámos tömörítési térfogat",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Filamentcsere",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Fejegységváltás",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Zsugorodás (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Zsugorodás (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Oldható anyag",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "A bélyegzési távolság a hűtőcső közepétől mérve",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Bélyegző betöltési sebesség",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Várakozás a filament kihúzása után",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Érintkezőréteg előextrudálási távolsága",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Érintkezőréteg előextrudálási hossza",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Érintkezőréteg nyomtatási hőmérséklete",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Érintkezőréteg öblítési hossza",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Torony vasalási területe",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Kiürítési sebesség",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Kiürítési sebesség kezdéskor",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Többvonalas kitöltés",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Apró rések szűrése",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Első réteg anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Öblítés a tárgyak kitöltésébe",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Öblítés ebbe a tárgyba",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "flush_into_support": {
+      "label": "Öblítés a tárgyak támaszába",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Teljes ventilátor fordulatszám ennél a rétegnél",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Barázdált felület",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Csak festett",
+        "external": "Kontúr",
+        "hole": "Lyuk",
+        "all": "Kontúr és lyuk",
+        "allwalls": "Összes fal",
+        "disabled_fuzzy": "Letiltva"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Barázdált felület alkalmazása az első rétegre",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "A hullámosság eltolása közötti rétegek",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "A barázdált felület generálási módja",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Eltolás",
+        "extrusion": "Extrudálás",
+        "combined": "Kombinált"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "A barázdált felület zajtípusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasszikus",
+        "perlin": "Perlin",
+        "billow": "Billow",
+        "ridgedmulti": "Bordás multifraktális",
+        "voronoi": "Voronoi",
+        "ripple": "Fodrozódás"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "A barázdált felület zajának oktávjai",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "A barázdált felület zajának perzisztenciája",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "A barázdált felület ponttávolsága",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Fodrozódás eltolás",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "A fodrozódások száma rétegenként",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "A barázdált felület mintázatmérete",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "A barázdált felület vastagsága",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Hézagkitöltés anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Hézagkitöltés alkalmazása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Mindenhol",
+        "topbottom": "Felső és alsó felületek",
+        "nowhere": "Sehol"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Hézagok kitöltése",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Vonalszám hozzáadása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "gcode_comments": {
+      "label": "Bővebb G-code",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Objektumok címkézése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Z-kihajlási torzítás optimalizálása (kísérleti)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "Nagy pontosságú G-code (kísérleti)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Lyukak sokszögesítése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Sokszögelt lyuk maximális élszáma",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Sokszögelt lyuk elforgatása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
     "hot_plate_temp": {
       "label": "Többi réteg",
       "qualifier": "Sima PEI tálca / magas hőmérsékletű tálca",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Üresjárati hőmérséklet",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Független támasz rétegmagassága",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "infill_combination": {
+      "label": "Kitöltés összevonása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Mintázat tetejének kitöltése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "infill_direction": {
+      "label": "Kitöltés iránya",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Kitöltés",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Kitöltés rögzítési mélysége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Kitöltés túlnyúlási szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Kitöltés eltolási lépése",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Kitöltés/fal átfedés",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Első réteg ventilátorsebessége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Kezdőréteg kitöltése",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Első réteg minimális falszélessége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Kezdő rétegmagasság",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Belső fal",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Belső fal anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Belső fal",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Belső fal",
       "qualifier": "Sebesség",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Érintkezőréteg-héjak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Gerendaszerű kapcsolódás használata",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Kapcsolódó gerendarétegek",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Kapcsolódó gerendák szélessége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Kapcsolódás peremkerülése",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Kapcsolódási mélység",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Kapcsolódás iránya",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Belső híd kitöltési iránya",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Belső híd sűrűsége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Belső hidak ventilátorsebessége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Belső híd anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Belső tömör kitöltés anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Belső tömör kitöltés mintázata",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Belső szilárd kitöltés",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Vasalási szögeltolás",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Rögzített vasalási szög",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Vasalási ventilátorsebesség",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Vasalás áramlási sebesség",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Vasalási beljebb húzás",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Vasalási mintázat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Vonalak",
+        "concentric": "Koncentrikus"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Vasalási vonalak közötti távolság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Vasalás sebessége",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Összes szilárd réteg"
       }
     },
+    "is_infill_first": {
+      "label": "Kitöltés a falak előtt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Oldalsó rács 1. szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Oldalsó rács 2. szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Rétegmagasság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Belépőoldali perem hossza",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Villám kitöltés túlnyúlási szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Metszési szög",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Kiegyenesítési szög",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Hosszú visszahúzás extruderváltáskor",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Túlnyúlások nyomtathatóvá tétele",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Túlnyúlások nyomtathatóvá tétele - maximális szög",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Túlnyúlások nyomtathatóvá tétele - lyuk területe",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Maximum áthidalás hossza",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Extrudálási sebesség simítása",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Simítási szegmenshossz",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Minimális falszélesség",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Minimális méret",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Minimális falhossz",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Szoknya minimális extrudálási hossza",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Kitöltés küszöbértéke",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Szegmentált régió összekapcsolódási mélysége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Szegmentált régió maximális szélessége",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Max",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Min",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Csak egy fal az első rétegen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Csak egy fal a felső felületeken",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Engedélyezve",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Külső fal",
       "qualifier": "Gyorsulás",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Külső fal anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Külső fal",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Külső fal",
       "qualifier": "Sebesség",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Túlnyúlások és külső hidak ventilátorsebessége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Túlnyúlás-hűtés aktiválási küszöbértéke",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Túlnyúlás anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Megfordítás páros rétegeken",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Csak a belső kerületek megfordítása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Granulátum áramlási együttható",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Pontos fal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "precise_z_height": {
+      "label": "Pontos Z-magasság",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "preheat_steps": {
+      "label": "Előmelegítési lépések",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Előmelegítési idő",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance (PA)",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Perem szélessége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Automatikus"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Belső bordák",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Kitöltési hézag",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Pontok kihagyása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Szélesség",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Előkészítési mennyiség",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Anyagáramlás",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Rétegen belüli sorrend",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Alapértelmezett",
+        "as_obj_list": "Objektumlista szerint",
+        "best_of": "Legjobb az összes közül (legrövidebb útvonal)",
+        "snake": "Kígyóvonal"
+      }
+    },
+    "print_sequence": {
+      "label": "Nyomtatás sorrendje",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Rétegenként",
+        "by object": "Tárgyanként"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Tutaj érintkezési Z-távolság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Tutaj kibővítése",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Első réteg sűrűsége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Első réteg kiterjesztése",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Tutajrétegek",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Kerülje a falak keresztezését",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Ventilátor mindig bekapcsolva",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Csökkentett visszahúzás kitöltésnél",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Relatív áthidalási szög",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "Szükséges fúvóka HRC-érték",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Felbontás",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Visszahúzási távolság extruderváltáskor",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Szerepalapú törlési sebesség",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Feltételes szögküszöb",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Átlapolt varrat anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Feltételes túlnyúlási küszöb",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Véletlenszerű"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Feltételes átlapolt illesztés",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Átlapolás a teljes fal mentén",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Átlapolt illesztés a belső falaknál",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Átlapolás hossza",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Az átlapolás lépései",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Átlapolt varrat (béta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Egyik sem",
+        "external": "Kontúr",
+        "all": "Kontúr és lyuk"
+      }
+    },
+    "separated_infills": {
+      "label": "Különálló kitöltések",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Egyéb anyagáramlások beállítása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Az összes nyomtató extruder előkészítése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Egyetlen hurok az első réteg után",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Vázkitöltés sűrűsége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Felületi kitöltés sűrűsége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Felületi kitöltés mélysége",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Szoknya távolsága",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Szoknya magassága",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Szoknya hurkok száma",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Szoknya sebessége",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Szoknya kezdőpontja",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Szoknya típusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Kombinált",
+        "perobject": "Objektumonként"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Szeletelési hézag lezárási sugara",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Szeletelési mód",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Normál",
+        "even_odd": "Páros-páratlan",
+        "close_holes": "Hézagok lezárása"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Nyomtatás lelassítása a jobb hűtés érdekében",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Rétegidő",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Lassú rétegek száma",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Min. nyomtatási sebesség",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Lassítás felkunkorodó kerületeknél",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Kis területű áramláskompenzáció (béta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Kis kerületek küszöbértéke",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Kis támaszfalak küszöbértéke",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Tömör kitöltés iránya",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Kitöltés sűrűsége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Kitöltés anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Kitöltési mintázat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Vonalak",
+        "alignedrectilinear": "Igazított vonal",
+        "zigzag": "Cikkcakk",
+        "crosszag": "Kereszt cikkcakk",
+        "lockedzag": "Rögzített cikkcakk",
+        "line": "Vonal",
+        "grid": "Rács",
+        "triangles": "Háromszögek",
+        "tri-hexagon": "Háromszögletű",
+        "cubic": "Kockás",
+        "adaptivecubic": "Adaptív kocka",
+        "quartercubic": "Negyed kocka",
+        "supportcubic": "Támasz kocka",
+        "lightning": "Villám",
+        "honeycomb": "Méhsejt",
+        "3dhoneycomb": "3D-méhsejt",
+        "lateral-honeycomb": "Oldalsó méhsejt",
+        "lateral-lattice": "Oldalsó rács",
+        "crosshatch": "Keresztsraffozás",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Gyroid",
+        "concentric": "Koncentrikus",
+        "hilbertcurve": "Hilbert-görbe",
+        "archimedeanchords": "Archimédeszi vonalak",
+        "octagramspiral": "Nyolcágú spirál"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Kitöltés simítási tényezője",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Kitöltés",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Spirál befejező anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Spirál (váza)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Sima spirál",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Spirál kezdő anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Eltolt belső varratok",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Hőmérséklet változás",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Többi réteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Mintázat szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Alap mintázata",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Alapértelmezett",
+        "rectilinear": "Vonalak",
+        "rectilinear-grid": "Vonalrács",
+        "honeycomb": "Méhsejt",
+        "lightning": "Villám",
+        "hollow": "Üreges"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Alap mintázatának térköze",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Alső érintkező réteg térköz",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Alsó Z távolság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Csak a kritikus területek alátámasztása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "support_expansion": {
+      "label": "Normál támasz kibővítése",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Támasz anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Alsó érintkező rétegek",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {
+        "-1": "Ugyanaz, mint a felső"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Támasz érintkező felületének anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Kerülje a támaszanyag használatát az alaphoz",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Érintkező felület mintázata",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Alapértelmezett",
+        "rectilinear": "Vonalak",
+        "concentric": "Koncentrikus",
+        "spiralinset": "Spirális behúzás",
+        "rectilinear_interlaced": "Váltott vonalrács",
+        "grid": "Rács"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Felső érintkező felület térköze",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Támasz érintkező felület",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Felső érintkező rétegek",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Támaszérintkező felület vasalása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Támaszvasalás áramlása",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Támaszvasalás mintázata",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Vonalak",
+        "concentric": "Koncentrikus"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Támaszvasalás vonaltávolsága",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Támasz érintkező felület ventilátorsebessége",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Támasz/tárgy rés az első rétegen",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Támasz/tárgy XY távolság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Csak az asztalról",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Kis túlnyúlások mellőzése",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "support_speed": {
+      "label": "Támasz",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Stílus",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Alapértelmezett (rács/organikus)",
+        "grid": "Rács",
+        "snug": "Szoros",
+        "organic": "Organikus",
+        "tree_slim": "Karcsú fa",
+        "tree_strong": "Erős fa",
+        "tree_hybrid": "Hibrid fa"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Dőlésszög küszöbértéke",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Z távolság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Típus",
       "qualifier": "Támasz",
@@ -119,10 +2413,106 @@
         "tree(manual)": "Fa (kézi)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Szimmetrikus kitöltés Y tengely",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Lágyulási hőmérséklet",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Többi réteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Többi réteg",
       "qualifier": "Texturált PEI tálca",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Kezdőréteg",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Vastag külső hidak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Vastag belső hidak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hagyományos",
+        "1": "Sima"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Ciklikus sorrend alkalmazása a kezdőrétegre",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Szerszámcserék sorrendje",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Alapértelmezett",
+        "cyclic": "Ciklikus"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Felső/alsó tömör kitöltés és fal átfedése",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Felső színfestés-behatolási rétegek",
+      "qualifier": null,
+      "unit": "réteg",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Felső réteg iránya",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "réteg",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Felső héj vastagság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Felső felület anyagáramlása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Felső felület",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Felső felületi sűrűség",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Felső felület kiterjesztése",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Felső kiterjesztés iránya",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Befelé és kifelé",
+        "inward": "Befelé",
+        "outward": "Kifelé"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Falmargó a felső kiterjesztésnél",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Felső felület kitöltési sorrendje",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Alapértelmezett",
+        "outward": "Kifelé",
+        "inward": "Befelé"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Felső felület",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Felső felület mintázata",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monotonikus",
+        "monotonicline": "Monotonikus vonal",
+        "rectilinear": "Vonalak",
+        "alignedrectilinear": "Igazított vonal",
+        "concentric": "Koncentrikus",
+        "spiralinset": "Spirális behúzás",
+        "hilbertcurve": "Hilbert-görbe",
+        "archimedeanchords": "Archimédeszi vonalak",
+        "octagramspiral": "Nyolcágú spirál"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Felső felület",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Mozgás",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Mozgás",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Mozgás",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Előnyben részesített ágszög",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Automatikus peremszélesség",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Fa típusú támasz ágainak szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Fa típusú támasz ágainak szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Fa támasz ágának átmérője",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Ágátmérő szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Fa támasz ágának átmérője",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Fa támasz ágainak távolsága",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Fa támasz ágainak távolsága",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Fatámasz peremszélessége",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Csúcsátmérő",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Ágsűrűség",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Támaszfalak száma",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Alátámasztatlan falak nyomtatása utoljára",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "wall_direction": {
+      "label": "Falhurkok iránya",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Óramutató járásával ellentétes",
+        "cw": "Óramutató járásával megegyező"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Falak elosztása",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Falgenerátor",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasszikus",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Falak száma",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Maximális fal eltérés",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Maximális falfelbontás",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Falak nyomtatási sorrendje",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Belső/Külső",
+        "outer wall/inner wall": "Külső/Belső",
+        "inner-outer-inner wall": "Belső/Külső/Belső"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Falátmenet szögének küszöbértéke",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Falátmenet szűrésének értéke",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Falátmenet hossza",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Törlés a külső hurok előtt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "wipe_inward": {
+      "label": "Törlés befelé",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Törlés hurkokon",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Maximális áthidalási távolság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Stabilizáló kúp csúcsszöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Többletáramlás az öblítéshez",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Extra bordahossz",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "A törlőtorony öblítési vonalainak távolsága",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Törlőtorony",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Lekerekített fal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "A törlőtorony maximális nyomtatási sebessége",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Nincsenek ritka rétegek (béta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Bordaszélesség",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Törlőtorony forgatási szöge",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Ritka rétegek összevonása",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Fal típusa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Téglalap",
+        "cone": "Kúp",
+        "rib": "Borda"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "X-Y kontúrkompenzáció",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "X-Y furatkompenzáció",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Ne váltakozzon a töltési irány",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Z kontúrozás engedélyezve",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nem",
+        "1": "Igen"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Minimális Z magasság",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Falmagasság szög minimalizálása",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Hűtés",
+    "Filament": "Filament",
+    "Multimaterial": "Többanyagú nyomtatás",
+    "Others": "Egyéb",
+    "Quality": "Minőség",
+    "Speed": "Sebesség",
+    "Strength": "Szilárdság",
+    "Support": "Támasz"
+  },
+  "groups": {
+    "Acceleration": "Gyorsulás",
+    "Advanced": "Haladó",
+    "Auxiliary part cooling fan": "Kiegészítő tárgyhűtő ventilátor",
+    "Basic information": "Alapinformációk",
+    "Bed temperature": "Asztalhőmérséklet",
+    "Bridging": "Hídnyomtatás",
+    "Brim": "Perem",
+    "Cooling for specific layer": "Hűtés a megadott rétegtől",
+    "Exhaust fan": "Elszívóventilátor",
+    "Filament for Features": "Filament funkciókhoz",
+    "Filament for Supports": "Filament a támaszhoz",
+    "First layer speed": "Kezdőréteg sebessége",
+    "Flow ratio and Pressure Advance": "Anyagáramlás és Pressure Advance",
+    "Flush options": "Öblítési lehetőségek",
+    "Fuzzy skin": "Barázdált felület",
+    "G-code output": "G-code kimenet",
+    "Infill": "Kitöltés",
+    "Ironing": "Vasalás",
+    "Jerk(XY)": "Jerk(XY)",
+    "Junction Deviation": "Csomóponti eltérés",
+    "Layer height": "Rétegmagasság",
+    "Multi Filament": "Több filament",
+    "Ooze prevention": "Szivárgás megelőzés",
+    "Other layers speed": "Többi réteg sebessége",
+    "Overhang speed": "Sebesség túlnyúlásnál",
+    "Overhangs": "Túlnyúlások",
+    "Part cooling fan": "Tárgyhűtő ventilátor",
+    "Precision": "Pontosság",
+    "Prime tower": "Törlőtorony",
+    "Prime volume": "Előkészítési mennyiség",
+    "Print chamber temperature": "Nyomtatókamra hőmérséklete",
+    "Print temperature": "Nyomtatási hőmérséklet",
+    "Raft": "Tutaj",
+    "Seam": "Varrat",
+    "Skirt": "Szoknya",
+    "Special mode": "Speciális mód",
+    "Support": "Támasz",
+    "Support ironing": "Támasz vasalása",
+    "Tool change parameters with multi extruder MM printers": "Szerszámváltási paraméterek többextruderes MM nyomtatókhoz",
+    "Tool change parameters with single extruder MM printers": "Szerszámváltási paraméterek egy extruderes Több Anyagos (MM) nyomtatónál",
+    "Top/bottom shells": "Felső/alsó héjak",
+    "Travel speed": "Mozgás sebessége",
+    "Tree supports": "Fatámaszok",
+    "Volumetric speed limitation": "Volumetrikus sebességhatár",
+    "Wall generator": "Falgenerátor",
+    "Walls": "Falak",
+    "Walls and surfaces": "Falak és felületek",
+    "Wipe tower parameters": "Törlőtorony paraméterek",
+    "Z contouring": "Z kontúrozás"
   }
 }

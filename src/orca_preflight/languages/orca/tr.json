@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Accel_to_decel'i etkinleştir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "Accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Hava filtrelemesini etkinleştirin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Sıcaklık kontrolünü etkinleştirin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Uyarlanabilir gradyan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Doğrusal",
+        "quadratic": "Karesel",
+        "exponential": "Üstel"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "İç yoğunluk",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Uyarlanabilir yoğunluk (deneysel)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Devredışı",
+        "distance_warp": "Mesafe bükümü",
+        "smooth_blend": "Yumuşak geçiş",
+        "stepped_shells": "Kademeli kabuklar",
+        "lobes": "Loblar",
+        "normal_z": "Normal Z",
+        "normal_y": "Normal Y",
+        "normal_x": "Normal X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Uyarlanabilir Pressure Advance'ı etkinleştir (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Köprüler için sabit Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Öğeler içinde uyarlanabilir Pressure Advance'ı etkinleştir (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Yönleri modele hizala",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Alternatif ekstra duvar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Bant yıkama kulesi genişliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Alt boya nüfuz katmanları",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Alt katman yönü",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Alt katmanlar",
       "qualifier": null,
       "unit": "katman",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Alt katman kalınlığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Alt katı dolgu akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Alt yüzey yoğunluğu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Alt yüzey doldurma sırası",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Alt yüzey deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Dış köprü dolgu yönü",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Dış köprü yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Köprülerde akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Köprülerde destek olmasın",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "bridge_speed": {
+      "label": "Harici",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Kenar kulak algılama yarıçapı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Kenar kulak maksimum açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Kenar kulakları yalnızca dışta",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Kenar akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Kenar-nesne boşluğu",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Yalnızca ön kenar"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Kenar toleranslı dış sınırı takip etsin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
     "brim_width": {
       "label": "Kenar genişliği",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Yüzey desenini şuna göre ortala",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Her Yüzey",
+        "each_model": "Her Model",
+        "each_assembly": "Her Montaj"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Minimum",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Bölme sıcaklığı",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Soğutmayı devre dışı bırak",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Kenarları birleştir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Diğer katmanlar",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Köprü havşa delikleri",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Hiçbiri",
+        "partiallybridge": "Kısmen köprülü",
+        "sacrificiallayer": "Feda katmanı"
+      }
+    },
+    "default_acceleration": {
+      "label": "Normal baskı",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Varsayılan",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Köşe sapması",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Dar iç dolguları tespit et",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Çıkıntılı duvarı algıla",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "İnce duvarı algıla",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Küçük iç köprüleri filtreleyin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Filtreli",
+        "limited": "Sınırlı filtreli",
+        "nofilter": "Filtresiz"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Dış duvarları yavaşlatma",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "draft_shield": {
+      "label": "Rüzgarlık",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Devredışı",
+        "enabled": "Etkin"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Fil ayağı telafi oranı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Fil ayağı telafisi",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Fil ayağı katmanları yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Ark",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Devredışı",
+        "enabled": "Etkin",
+        "sparse_infill": "Yalnızca dolgu"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Ekstra köprü katmanları (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Devredışı",
+        "external_bridge_only": "Yalnızca dış köprü",
+        "internal_bridge_only": "Yalnızca iç köprü",
+        "apply_to_all": "Hepsine uygula"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Karışık renk alt katmanı",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Çıkıntılar ve köprüler için soğutma gücü",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Çıkıntılarda yavaşla",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Pressure Advance'ı etkinleştir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Aktif et",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
     },
     "enable_support": {
       "label": "Desteği etkinleştir",
@@ -37,16 +500,673 @@
         "1": "Evet"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Prime tower sırasında arayüz takviyesinden soğuma",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Kule arayüzü özelliklerini etkinleştirin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Topaklanma tespitini etkinleştir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Diğer katmanlar",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Dikey kabuk kalınlığını koru",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Hiçbiri",
+        "ensure_critical_only": "Kritik",
+        "ensure_moderate": "Orta",
+        "ensure_all": "Tümü"
+      }
+    },
+    "exclude_object": {
+      "label": "Nesneleri hariç tut",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Dış hat toleransı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Ekstra kenar genişliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Çıkıntılarda ekstra çevre (perimeter)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Yalnızca harici özelliklere uygula",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Katman süresi",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Fan hızı",
       "qualifier": "Maksimum fan hızı",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Uyarlanabilir hacimsel hız",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Yapışkanlık kategorisi",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Filament sıkıştırma uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Son soğutma hareketi hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "İlk soğutma hareketi hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Soğutma hareketi sayısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Fiyat",
+      "qualifier": null,
+      "unit": "ücret/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Yoğunluk",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Çap",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Destek malzemesi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Yükleme hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Başlangıçtaki yükleme hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Maksimum hacimsel hız",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Silme kulesi üzerinde minimum boşaltım",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Çoklu araç kurulumları için sıkıştırmayı etkinleştirin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Çoklu araç sıkıştırma akışı",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Çoklu araç sıkıştırma hacmi",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Filament değişimi",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Hotend değişimi",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Büzülme (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Büzülme (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Çözünür malzeme",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Soğutma tüpünün merkezinden ölçülen damgalama mesafesi",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Damgalama yükleme hızı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Boşaltma işleminden sonra gecikme",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Arayüz katmanı ön ekstrüzyon mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Arayüz katmanı ön ekstrüzyon uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Arayüz katmanı yazdırma sıcaklığı",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Arayüz katmanı temizleme uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Kule ütü alanı",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Boşaltma hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Başlangıçtaki boşaltma hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Çok çizgili dolgu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Küçük boşlukları filtrele",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "İlk katman akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Nesnelerin dolgusuna akıt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Bu nesneye akıt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "flush_into_support": {
+      "label": "Nesnelerin desteğine akıt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Maksimum fan hızı",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Pütürlü Yüzey",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Sadece boyalı",
+        "external": "Kontur",
+        "hole": "Delik",
+        "all": "Kontur ve delik",
+        "allwalls": "Tüm duvarlar",
+        "disabled_fuzzy": "Devredışı"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Pütürlü yüzeyi ilk katmana uygula",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Ripple kaymaları arasındaki katmanlar",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Pütürlü yüzey oluşturma modu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Yer değiştirme",
+        "extrusion": "Ekstrüzyon",
+        "combined": "Birleşik"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Pütürlü yüzey gürültü türü",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasik",
+        "perlin": "Perlin",
+        "billow": "Billow",
+        "ridgedmulti": "Ridged Multifractal",
+        "voronoi": "Voronoi",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Pütürlü yüzey gürültü oktavları",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Pütürlü yüzey gürültü kalıcılığı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Pütürlü yüzey nokta mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Ripple kayması",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Katman başına Ripple sayısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Pütürlü yüzey özellik boyutu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Pütürlü yüzey kalınlığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Boşluk doldurma akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Boşluk doldurmayı uygula",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Her yerde",
+        "topbottom": "Üst ve alt yüzeyler",
+        "nowhere": "Hiçbir yerde"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Boşluk doldurma",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Satır numarası ekle",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "gcode_comments": {
+      "label": "Ayrıntılı G-code",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Nesneleri etiketle",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Z burkulma eğilimi optimizasyonu (deneysel)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "Yüksek hassasiyetli G-code (deneysel)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Delikleri çokgen deliklere dönüştür",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Maksimum Çokgen delik kenar sayısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Çokgen delik eğrisi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
     "hot_plate_temp": {
       "label": "Diğer katmanlar",
       "qualifier": "Smooth PEI Plate / High Temp Plate",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Boşta sıcaklık",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Bağımsız destek katmanı yüksekliği",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "infill_combination": {
+      "label": "Dolgu kombinasyonu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Desenin üst kısımlarını doldur",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "infill_direction": {
+      "label": "Seyrek dolgu yönü",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Dolgu",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Dolgu kilit derinliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Dolgu çıkıntı açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Doldu kaydırma adımı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Dolgu/Duvar örtüşmesi",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "İlk katman fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "İlk katman dolgusu",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "İlk katman minimum duvar genişliği",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "İlk katman yüksekliği",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "İç duvar",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "İç duvar akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "İç duvar",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "İç duvar",
       "qualifier": "Hız",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Arayüz kabukları",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Kiriş kilitlemeyi kullan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Birbirine kenetlenen kiriş katmanları",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Kilitlemeli kiriş genişliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Kenetleme sınır mesafesi koruması",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Kilitleme derinliği",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Kilitleme yönü",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "İç köprü dolgu yönü",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "İç köprü yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "İç köprü fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "İç köprü akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Dahili katı dolgu akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "İç katı dolgu deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "İç katı dolgu",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Ütüleme açısı ofseti",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Sabit ütüleme açısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Ütüleme fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Ütüleme akışı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Ütüleme boşluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Ütüleme Deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Doğrusal",
+        "concentric": "Konsantrik"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Ütüleme çizgi aralığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Ütüleme hızı",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Tamamı katı katman"
       }
     },
+    "is_infill_first": {
+      "label": "Önce dolguyu yazdır",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Kafes açısı 1",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Kafes açısı 2",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
     "layer_height": {
       "label": "Katman Yüksekliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "İleri kenar uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Yıldırım çıkıntı açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Budama açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Düzleştirme açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Ekstruder değiştiğinde uzun geri çekilme",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Çıkıntılar yazdırılabilir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Maksimum yazdırılabilir açı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Yazdırılabilir çıkıntı delik alanı oluşturun",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Maksimum köprü uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Ekstrüzyon hızını yumuşatma",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Segment uzunluğunu yumuşatma",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Minimum duvar genişliği",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Minimum özellik boyutu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Minimum duvar uzunluğu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Etek minimum ekstrüzyon uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Minimum seyrek dolgu",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Bölümlere ayrılmış bir bölgenin birbirine kenetlenen derinliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Bölümlere ayrılmış bir bölgenin maksimum genişliği",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Maksimum",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Minimum",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "İlk katmanda yalnızca bir duvar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Üst yüzeylerde yalnızca bir dış duvar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Aktif et",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Dış duvar",
       "qualifier": "Hızlanma",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Dış duvar akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Dış duvar",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Dış duvar",
       "qualifier": "Hız",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Çıkıntılar ve dış köprüler fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Çıkıntı soğutma etkinleştirme eşiği",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Çıkıntı akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Çift katmanlarda ters yön",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Yalnızca iç çevreleri ters çevir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Pelet akış katsayısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Hassas duvar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "precise_z_height": {
+      "label": "Hassas z yüksekliği",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "preheat_steps": {
+      "label": "Ön ısıtma adımları",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Ön ısıtma süresi",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Kenar genişliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Otomatik"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "İç kaburgalar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Dolgu boşluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Noktaları atla",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Genişlik",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Ana hacim",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Katman içi sıra",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Varsayılan",
+        "as_obj_list": "Nesne listesi olarak",
+        "best_of": "Hepsinin en iyisi (en kısa yol)",
+        "snake": "Yılankavi"
+      }
+    },
+    "print_sequence": {
+      "label": "Yazdırma sırası",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Katmana göre",
+        "by object": "Nesneye göre"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Raft kontak Z mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Raft genişletme",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "İlk katman yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "İlk katman genişletme",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Raft katmanları",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Duvar geçişinden kaçın",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Fanı her zaman açık tut",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Dolguda geri çekmeyi azalt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Göreceli köprü açısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "Gerekli nozul HRC",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Çözünürlük",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Ekstruder değiştiğinde geri çekilme mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Ekstrüzyon rolüne göre temizleme hızı",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Koşullu açı eşiği",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Atkı dikişi akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Koşullu çıkıntı eşiği",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Rastgele"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Koşullu atkı dikişi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Tüm duvara atkı uygula",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "İç duvarlar için atkı dikişi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Atkı dikişi uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Atkı adımları",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Atkı dikişi birleşimi (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Hiçbiri",
+        "external": "Kontur",
+        "all": "Kontur ve delik"
+      }
+    },
+    "separated_infills": {
+      "label": "Ayrık dolgular",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Diğer akış oranlarını ayarlayın",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Tüm ekstruderleri temizle",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "İlk katmandan sonra tek duvar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "İskelet dolgu yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Yüzey dolgu yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Yüzey dolgu derinliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Etek mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Etek yüksekliği",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Etek sayısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Etek hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Etek başlangıç noktası",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Etek tipi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Birleşik",
+        "perobject": "Nesneye göre"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Dilim aralığı kapanma yarıçapı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Dilimleme modu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Düzenli",
+        "even_odd": "Tek çift",
+        "close_holes": "Delikleri kapat"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Daha iyi katman soğutması için baskıyı yavaşlat",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Katman süresi",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Yavaş katman sayısı",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Minimum baskı hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Kıvrılmış dış duvarlarda hızı düşür",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Küçük alan akış telafisi (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Küçük çevre (perimeter) eşiği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Küçük destek çevreleri eşiği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Katı dolgu yönü",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Dolgu yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Seyrek dolgu akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Dolgu deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Doğrusal",
+        "alignedrectilinear": "Hizalanmış doğrusal",
+        "zigzag": "Zig zag",
+        "crosszag": "Çapraz Zikzak",
+        "lockedzag": "Kilitli Zikzak",
+        "line": "Çizgi",
+        "grid": "Kafes",
+        "triangles": "Üçgenler",
+        "tri-hexagon": "Üç altıgen",
+        "cubic": "Kübik",
+        "adaptivecubic": "Uyarlanabilir kübik",
+        "quartercubic": "Çeyrek küp",
+        "supportcubic": "Destek kübik",
+        "lightning": "Yıldırım",
+        "honeycomb": "Petek",
+        "3dhoneycomb": "3D petek",
+        "lateral-honeycomb": "Yanal petek",
+        "lateral-lattice": "Yanal kafes",
+        "crosshatch": "Çapraz çizgi",
+        "tpmsd": "Tpms-d",
+        "tpmsfk": "Tpms-fk",
+        "gyroid": "Jiroid",
+        "concentric": "Konsantrik",
+        "hilbertcurve": "Hilbert eğrisi",
+        "archimedeanchords": "Arşimet akorları",
+        "octagramspiral": "Sekizgen spiral"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Dolgu yumuşatma faktörü",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Dolgu",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Spiral bitirme akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Spiral vazo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Pürüzsüz spiral",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Spiral başlangıç akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Kademeli iç dikişler",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Sıcaklık değişimi",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Diğer katmanlar",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Desen açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Destek deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Varsayılan",
+        "rectilinear": "Doğrusal",
+        "rectilinear-grid": "Doğrusal ızgara",
+        "honeycomb": "Petek",
+        "lightning": "Yıldırım",
+        "hollow": "Oyuk"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Destek desen aralığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Alt arayüz aralığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Alt z mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Kritik bölgeleri destekleyin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "support_expansion": {
+      "label": "Normal destek genişletmesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Destek akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Alt arayüz katmanları",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {
+        "-1": "Üsttekiyle aynı"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Destek arayüzü akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Taban için arayüz filamentini azaltın",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Arayüz deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Varsayılan",
+        "rectilinear": "Doğrusal",
+        "concentric": "Konsantrik",
+        "spiralinset": "Spiral içe",
+        "rectilinear_interlaced": "Doğrusal Taramalı",
+        "grid": "Kafes"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Üst arayüz aralığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Destek arayüzü",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Üst arayüz katmanları",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Destek arayüzünü ütüle",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Destek ütüleme akış oranı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Destek ütüleme deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Doğrusal",
+        "concentric": "Konsantrik"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Destek ütüleme çizgi aralığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Destekler için fan hızı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Destek/nesne ilk katman boşluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Destek/nesne XY mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Yalnızca baskı plakasında",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Küçük çıkıntıları göz ardı edin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "support_speed": {
+      "label": "Destek",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Stil",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Varsayılan (Izgara/Organik)",
+        "grid": "Kafes",
+        "snug": "Sıkı",
+        "organic": "Organik",
+        "tree_slim": "İnce Ağaç",
+        "tree_strong": "Güçlü Ağaç",
+        "tree_hybrid": "Hibrit Ağaç"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Destek açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Üst z mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Tür",
       "qualifier": "Destek",
@@ -119,10 +2413,106 @@
         "tree(manual)": "Ağaç (Manuel)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Simetrik dolgu Y ekseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Yumuşama sıcaklığı",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Diğer katmanlar",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Diğer katmanlar",
       "qualifier": "Textured PEI Plate",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "İlk katman",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Kalın dış köprüler",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Kalın iç köprüler",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Geleneksel",
+        "1": "Pürüzsüz"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Döngüsel sırayı ilk katmana uygula",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Takım değişimi sıralaması",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Varsayılan",
+        "cyclic": "Döngüsel"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Üst/Alt katı dolgu/Duvar örtüşmesi",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Üst boya nüfuz katmanları",
+      "qualifier": null,
+      "unit": "katman",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Üst katman yönü",
+      "qualifier": null,
+      "unit": "°/s",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "katman",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Üst katman kalınlığı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Üst katı dolgu akış oranı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Üst yüzey",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Üst yüzey yoğunluğu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Üst yüzey genişletme",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Üst genişletme yönü",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "İçeri ve Dışarı",
+        "inward": "İçeri",
+        "outward": "Dışarı"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Üst genişletme duvar payı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Üst yüzey doldurma sırası",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Varsayılan",
+        "outward": "Dışarı",
+        "inward": "İçeri"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Üst yüzey",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Üst yüzey deseni",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monotonik",
+        "monotonicline": "Monotonik çizgi",
+        "rectilinear": "Doğrusal",
+        "alignedrectilinear": "Hizalanmış doğrusal",
+        "concentric": "Konsantrik",
+        "spiralinset": "Spiral içe",
+        "hilbertcurve": "Hilbert eğrisi",
+        "archimedeanchords": "Arşimet akorları",
+        "octagramspiral": "Sekizgen spiral"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Üst yüzey",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Seyahat",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Seyahat",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Seyahat",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Tercih edilen dal açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Otomatik kenar genişliği",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Ağaç desteği dal açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Ağaç desteği dal açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Ağaç destek dalı çapı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Dal çapı açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Ağaç destek dalı çapı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Ağaç destek dal mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Ağaç destek dal mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Ağaç desteği kenar genişliği",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Uç çapı",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Dal yoğunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Destek duvarı döngüleri",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Desteklenmeyen duvarları en son yazdır",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "wall_direction": {
+      "label": "Duvar döngüsü yönü",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Saat yönünün tersine",
+        "cw": "Saat yönünde"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Duvar dağılım sayısı",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Duvar Türü",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klasik",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Duvar döngüleri",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Maksimum duvar sapması",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Maksimum duvar çözünürlüğü",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Duvar baskı sırası",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "İç/Dış",
+        "outer wall/inner wall": "Dış/İç",
+        "inner-outer-inner wall": "İç/Dış/İç"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Duvar geçiş açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Duvar geçiş filtresi oranı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Duvar geçiş uzunluğu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Harici döngüden önce silin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "wipe_inward": {
+      "label": "İçeri temizleme",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Döngülerde temizleme",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Maksimum köprüleme mesafesi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Stabilizasyon konisi tepe açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Temizleme için ekstra akış",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Ek kaburga uzunluğu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Silme kulesi temizleme hatları aralığı",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Silme kulesi",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Yuvarlatılmış duvar",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Maksimum silme kulesi yazdırma hızı",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Seyrek katman yok (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Kaburga genişliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Silme kulesi dönüş açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Seyrek katmanları birleştir",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Duvar tipi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Dikdörtgen",
+        "cone": "Koni",
+        "rib": "Kaburga"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "X-Y kontur telafisi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "X-Y delik telafisi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Dolgu yönünü değiştirme",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Z konturlama etkin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Hayır",
+        "1": "Evet"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Minimum Z yüksekliği",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Duvar yüksekliğini en aza indirme açısı",
+      "qualifier": null,
+      "unit": "°/s",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Soğutma",
+    "Filament": "Filament",
+    "Multimaterial": "Çoklu Malzeme",
+    "Others": "Diğer",
+    "Quality": "Kalite",
+    "Speed": "Hız",
+    "Strength": "Dayanıklılık",
+    "Support": "Destek"
+  },
+  "groups": {
+    "Acceleration": "Hızlanma",
+    "Advanced": "Gelişmiş",
+    "Auxiliary part cooling fan": "Yardımcı parça soğutma fanı",
+    "Basic information": "Temel Bilgiler",
+    "Bed temperature": "Yatak Sıcaklığı",
+    "Bridging": "Köprüleme",
+    "Brim": "Kenar",
+    "Cooling for specific layer": "Belirli Katman İçin Soğutma",
+    "Exhaust fan": "Egzos Fanı",
+    "Filament for Features": "Filament Kullanım Alanları",
+    "Filament for Supports": "Destek Filamenti",
+    "First layer speed": "İlk Katman Hızı",
+    "Flow ratio and Pressure Advance": "Akış Oranı ve Pressure Advance",
+    "Flush options": "Filament Temizleme",
+    "Fuzzy skin": "Pütürlü Yüzey",
+    "G-code output": "G-code Çıktısı",
+    "Infill": "Dolgu",
+    "Ironing": "Ütüleme",
+    "Jerk(XY)": "Sarsıntı(XY)",
+    "Junction Deviation": "Köşe sapması",
+    "Layer height": "Katman Yüksekliği",
+    "Multi Filament": "Çoklu Filament",
+    "Ooze prevention": "Sızıntı Önleme",
+    "Other layers speed": "Diğer Katmanlar",
+    "Overhang speed": "Çıkıntı Hızı",
+    "Overhangs": "Çıkıntılar",
+    "Part cooling fan": "Parça Soğutma Fanı",
+    "Precision": "Hassasiyet",
+    "Prime tower": "Prime Kulesi",
+    "Prime volume": "Ana hacim",
+    "Print chamber temperature": "Baskı Odası Sıcaklığı",
+    "Print temperature": "Yazdırma Sıcaklığı",
+    "Raft": "Raft",
+    "Seam": "Dikiş",
+    "Skirt": "Etek",
+    "Special mode": "Özel Mod",
+    "Support": "Destek",
+    "Support ironing": "Destek Ütüleme",
+    "Tool change parameters with multi extruder MM printers": "Çoklu Ekstruder MM Yazıcılarda Araç Değiştirme Parametreleri",
+    "Tool change parameters with single extruder MM printers": "Tek Ekstruderli MM Yazıcılarda Araç Değiştirme Parametreleri",
+    "Top/bottom shells": "Alt / Üst Katmanlar",
+    "Travel speed": "Seyahat Hızı",
+    "Tree supports": "Ağaç Destekler",
+    "Volumetric speed limitation": "Hacimsel Hız Sınırlaması",
+    "Wall generator": "Duvar Türü",
+    "Walls": "Duvarlar",
+    "Walls and surfaces": "Duvarlar ve Yüzeyler",
+    "Wipe tower parameters": "Silme Kulesi Parametreleri",
+    "Z contouring": "Z Konturlama"
   }
 }

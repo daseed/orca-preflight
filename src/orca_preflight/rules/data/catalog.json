@@ -1,0 +1,3858 @@
+{
+ "source": "OrcaSlicer v2.5.3",
+ "settings": {
+  "layer_height": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Layer height",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "initial_layer_print_height": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Layer height",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "enable_mixed_color_sublayer": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Layer height",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "seam_position": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "enum",
+   "values": [
+    "nearest",
+    "aligned",
+    "aligned_back",
+    "back",
+    "random"
+   ],
+   "min": null,
+   "max": null
+  },
+  "staggered_inner_seams": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "seam_slope_type": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "enum",
+   "values": [
+    "none",
+    "external",
+    "all"
+   ],
+   "min": null,
+   "max": null
+  },
+  "seam_slope_conditional": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "scarf_angle_threshold": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 180.0
+  },
+  "scarf_overhang_threshold": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "seam_slope_entire_loop": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "seam_slope_min_length": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "seam_slope_steps": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "scarf_joint_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "seam_slope_inner_walls": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "role_based_wipe_speed": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_on_loops": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_inward": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_before_external_loop": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Seam",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "slice_closing_radius": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "resolution": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "enable_arc_fitting": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "enum",
+   "values": [
+    "disabled",
+    "enabled",
+    "sparse_infill"
+   ],
+   "min": null,
+   "max": null
+  },
+  "xy_hole_compensation": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "xy_contour_compensation": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "elefant_foot_compensation": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "elefant_foot_layers_density": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "percent",
+   "values": [],
+   "min": 50.0,
+   "max": 100.0
+  },
+  "elefant_foot_compensation_layers": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "precise_outer_wall": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "precise_z_height": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "hole_to_polyhole": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "hole_to_polyhole_twisted": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "hole_to_polyhole_max_edges": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Precision",
+   "type": "int",
+   "values": [],
+   "min": 3.0,
+   "max": null
+  },
+  "ironing_type": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Ironing",
+   "type": "enum",
+   "values": [
+    "no ironing",
+    "top",
+    "topmost",
+    "solid"
+   ],
+   "min": null,
+   "max": null
+  },
+  "ironing_pattern": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Ironing",
+   "type": "enum",
+   "values": [
+    "rectilinear",
+    "concentric"
+   ],
+   "min": null,
+   "max": null
+  },
+  "ironing_flow": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Ironing",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "ironing_spacing": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Ironing",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 1.0
+  },
+  "ironing_inset": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Ironing",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "ironing_angle": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Ironing",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 359.0
+  },
+  "ironing_angle_fixed": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Ironing",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "zaa_enabled": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Z contouring",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "zaa_minimize_perimeter_height": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Z contouring",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 90.0
+  },
+  "zaa_min_z": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Z contouring",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "zaa_dont_alternate_fill_direction": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Z contouring",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wall_generator": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "enum",
+   "values": [
+    "classic",
+    "arachne"
+   ],
+   "min": null,
+   "max": null
+  },
+  "wall_transition_angle": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": 59.0
+  },
+  "wall_transition_filter_deviation": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "wall_transition_length": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "wall_distribution_count": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "initial_layer_min_bead_width": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "min_bead_width": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "min_feature_size": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "min_length_factor": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 25.0
+  },
+  "wall_maximum_resolution": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "float",
+   "values": [],
+   "min": 0.005,
+   "max": 0.5
+  },
+  "wall_maximum_deviation": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Wall generator",
+   "type": "float",
+   "values": [],
+   "min": 0.005,
+   "max": 0.05
+  },
+  "wall_sequence": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "enum",
+   "values": [
+    "inner wall/outer wall",
+    "outer wall/inner wall",
+    "inner-outer-inner wall"
+   ],
+   "min": null,
+   "max": null
+  },
+  "is_infill_first": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wall_direction": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "enum",
+   "values": [
+    "ccw",
+    "cw"
+   ],
+   "min": null,
+   "max": null
+  },
+  "print_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.01,
+   "max": 2.0
+  },
+  "top_solid_infill_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "bottom_solid_infill_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "set_other_flow_ratios": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "first_layer_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "outer_wall_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "inner_wall_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "overhang_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "sparse_infill_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "internal_solid_infill_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "gap_fill_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "support_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "support_interface_flow_ratio": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "only_one_wall_first_layer": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "only_one_wall_top": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "reduce_crossing_wall": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "small_area_infill_flow_compensation": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Walls and surfaces",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "bridge_flow": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "internal_bridge_flow": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "bridge_density": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "percent",
+   "values": [],
+   "min": 10.0,
+   "max": 125.0
+  },
+  "internal_bridge_density": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "percent",
+   "values": [],
+   "min": 10.0,
+   "max": 125.0
+  },
+  "thick_bridges": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "thick_internal_bridges": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "enable_extra_bridge_layer": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "enum",
+   "values": [
+    "disabled",
+    "external_bridge_only",
+    "internal_bridge_only",
+    "apply_to_all"
+   ],
+   "min": null,
+   "max": null
+  },
+  "dont_filter_internal_bridges": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "enum",
+   "values": [
+    "disabled",
+    "limited",
+    "nofilter"
+   ],
+   "min": null,
+   "max": null
+  },
+  "counterbore_hole_bridging": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Bridging",
+   "type": "enum",
+   "values": [
+    "none",
+    "partiallybridge",
+    "sacrificiallayer"
+   ],
+   "min": null,
+   "max": null
+  },
+  "detect_overhang_wall": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "unsupported_wall_last": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "make_overhang_printable": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "make_overhang_printable_angle": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 90.0
+  },
+  "make_overhang_printable_hole_size": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "extra_perimeters_on_overhangs": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "overhang_reverse": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "overhang_reverse_internal_only": {
+   "target": "process",
+   "page": "Quality",
+   "group": "Overhangs",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wall_loops": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Walls",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 1000.0
+  },
+  "alternate_extra_wall": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Walls",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "detect_thin_wall": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Walls",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "top_shell_layers": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "top_shell_thickness": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "top_color_penetration_layers": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "top_surface_density": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "top_surface_pattern": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "enum",
+   "values": [
+    "monotonic",
+    "monotonicline",
+    "rectilinear",
+    "alignedrectilinear",
+    "concentric",
+    "spiralinset",
+    "hilbertcurve",
+    "archimedeanchords",
+    "octagramspiral"
+   ],
+   "min": null,
+   "max": null
+  },
+  "top_surface_fill_order": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "enum",
+   "values": [
+    "default",
+    "outward",
+    "inward"
+   ],
+   "min": null,
+   "max": null
+  },
+  "top_layer_direction": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "float",
+   "values": [],
+   "min": -1.0,
+   "max": 360.0
+  },
+  "top_surface_expansion": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "top_surface_expansion_margin": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 10.0
+  },
+  "top_surface_expansion_direction": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "enum",
+   "values": [
+    "inward_and_outward",
+    "inward",
+    "outward"
+   ],
+   "min": null,
+   "max": null
+  },
+  "bottom_shell_layers": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "bottom_shell_thickness": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "bottom_color_penetration_layers": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "bottom_surface_density": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "percent",
+   "values": [],
+   "min": 10.0,
+   "max": 100.0
+  },
+  "bottom_surface_pattern": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "enum",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "bottom_surface_fill_order": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "enum",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "bottom_layer_direction": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "float",
+   "values": [],
+   "min": -1.0,
+   "max": 360.0
+  },
+  "center_of_surface_pattern": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "enum",
+   "values": [
+    "each_surface",
+    "each_model",
+    "each_assembly"
+   ],
+   "min": null,
+   "max": null
+  },
+  "top_bottom_infill_wall_overlap": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Top/bottom shells",
+   "type": "percent",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "sparse_infill_density": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "fill_multiline": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": 10.0
+  },
+  "sparse_infill_pattern": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "enum",
+   "values": [
+    "rectilinear",
+    "alignedrectilinear",
+    "zigzag",
+    "crosszag",
+    "lockedzag",
+    "line",
+    "grid",
+    "triangles",
+    "tri-hexagon",
+    "cubic",
+    "adaptivecubic",
+    "quartercubic",
+    "supportcubic",
+    "lightning",
+    "honeycomb",
+    "3dhoneycomb",
+    "lateral-honeycomb",
+    "lateral-lattice",
+    "crosshatch",
+    "tpmsd",
+    "tpmsfk",
+    "gyroid",
+    "concentric",
+    "hilbertcurve",
+    "archimedeanchords",
+    "octagramspiral"
+   ],
+   "min": null,
+   "max": null
+  },
+  "adaptive_infill_mode": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "enum",
+   "values": [
+    "disabled",
+    "distance_warp",
+    "smooth_blend",
+    "stepped_shells",
+    "lobes",
+    "normal_z",
+    "normal_y",
+    "normal_x"
+   ],
+   "min": null,
+   "max": null
+  },
+  "adaptive_infill_interior_density": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "percent",
+   "values": [],
+   "min": 1.0,
+   "max": 100.0
+  },
+  "adaptive_infill_gradient": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "enum",
+   "values": [
+    "linear",
+    "quadratic",
+    "exponential"
+   ],
+   "min": null,
+   "max": null
+  },
+  "gyroid_optimized": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "sparse_infill_smooth_factor": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "infill_direction": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 360.0
+  },
+  "skin_infill_density": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "skeleton_infill_density": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "infill_lock_depth": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "skin_infill_depth": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "symmetric_infill_y_axis": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "infill_complete_top": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "infill_shift_step": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 10.0
+  },
+  "lateral_lattice_angle_1": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": -75.0,
+   "max": 75.0
+  },
+  "lateral_lattice_angle_2": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": -75.0,
+   "max": 75.0
+  },
+  "infill_overhang_angle": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 15.0,
+   "max": 75.0
+  },
+  "lightning_overhang_angle": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 5.0,
+   "max": 85.0
+  },
+  "lightning_prune_angle": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 5.0,
+   "max": 85.0
+  },
+  "lightning_straightening_angle": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 5.0,
+   "max": 85.0
+  },
+  "internal_solid_infill_pattern": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "enum",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "solid_infill_direction": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 360.0
+  },
+  "gap_fill_target": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "enum",
+   "values": [
+    "everywhere",
+    "topbottom",
+    "nowhere"
+   ],
+   "min": null,
+   "max": null
+  },
+  "filter_out_gap_fill": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "separated_infills": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "infill_wall_overlap": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Infill",
+   "type": "percent",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "align_infill_direction_to_model": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "bridge_angle": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 180.0
+  },
+  "internal_bridge_angle": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 180.0
+  },
+  "relative_bridge_angle": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "minimum_sparse_infill_area": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "infill_combination": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "detect_narrow_internal_solid_infill": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "ensure_vertical_shell_thickness": {
+   "target": "process",
+   "page": "Strength",
+   "group": "Advanced",
+   "type": "enum",
+   "values": [
+    "none",
+    "ensure_critical_only",
+    "ensure_moderate",
+    "ensure_all"
+   ],
+   "min": null,
+   "max": null
+  },
+  "initial_layer_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "First layer speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "initial_layer_infill_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "First layer speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "slow_down_layers": {
+   "target": "process",
+   "page": "Speed",
+   "group": "First layer speed",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "outer_wall_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "inner_wall_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "small_perimeter_threshold": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "sparse_infill_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "internal_solid_infill_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "top_surface_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "gap_infill_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "ironing_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "support_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "support_interface_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "small_support_perimeter_threshold": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Other layers speed",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "enable_overhang_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Overhang speed",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "slowdown_for_curled_perimeters": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Overhang speed",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "bridge_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Overhang speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "travel_speed": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Travel speed",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "default_acceleration": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "outer_wall_acceleration": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "inner_wall_acceleration": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "initial_layer_acceleration": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "top_surface_acceleration": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "travel_acceleration": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "accel_to_decel_enable": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "accel_to_decel_factor": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Acceleration",
+   "type": "percent",
+   "values": [],
+   "min": 1.0,
+   "max": 100.0
+  },
+  "default_junction_deviation": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Junction Deviation",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 0.3
+  },
+  "default_jerk": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Jerk(XY)",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "outer_wall_jerk": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Jerk(XY)",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "inner_wall_jerk": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Jerk(XY)",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "infill_jerk": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Jerk(XY)",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "top_surface_jerk": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Jerk(XY)",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "initial_layer_jerk": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Jerk(XY)",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "travel_jerk": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Jerk(XY)",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "max_volumetric_extrusion_rate_slope": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "max_volumetric_extrusion_rate_slope_segment_length": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.5,
+   "max": 5.0
+  },
+  "extrusion_rate_smoothing_external_perimeter_only": {
+   "target": "process",
+   "page": "Speed",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "enable_support": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "support_type": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "enum",
+   "values": [
+    "normal(auto)",
+    "tree(auto)",
+    "normal(manual)",
+    "tree(manual)"
+   ],
+   "min": null,
+   "max": null
+  },
+  "support_style": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "enum",
+   "values": [
+    "default",
+    "grid",
+    "snug",
+    "organic",
+    "tree_slim",
+    "tree_strong",
+    "tree_hybrid"
+   ],
+   "min": null,
+   "max": null
+  },
+  "support_threshold_angle": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 90.0
+  },
+  "raft_first_layer_density": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "percent",
+   "values": [],
+   "min": 10.0,
+   "max": 100.0
+  },
+  "raft_first_layer_expansion": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "support_on_build_plate_only": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "support_critical_regions_only": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "support_remove_small_overhang": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "raft_layers": {
+   "target": "process",
+   "page": "Support",
+   "group": "Raft",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "raft_contact_distance": {
+   "target": "process",
+   "page": "Support",
+   "group": "Raft",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "raft_expansion": {
+   "target": "process",
+   "page": "Support",
+   "group": "Raft",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "support_interface_not_for_body": {
+   "target": "process",
+   "page": "Support",
+   "group": "Filament for Supports",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "support_ironing": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support ironing",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "support_ironing_pattern": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support ironing",
+   "type": "enum",
+   "values": [
+    "rectilinear",
+    "concentric"
+   ],
+   "min": null,
+   "max": null
+  },
+  "support_ironing_flow": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support ironing",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "support_ironing_spacing": {
+   "target": "process",
+   "page": "Support",
+   "group": "Support ironing",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 1.0
+  },
+  "support_top_z_distance": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "support_bottom_z_distance": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "tree_support_wall_count": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "support_base_pattern": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "enum",
+   "values": [
+    "default",
+    "rectilinear",
+    "rectilinear-grid",
+    "honeycomb",
+    "lightning",
+    "hollow"
+   ],
+   "min": null,
+   "max": null
+  },
+  "support_base_pattern_spacing": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "support_angle": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 359.0
+  },
+  "support_interface_top_layers": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "support_interface_bottom_layers": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "int",
+   "values": [],
+   "min": -1.0,
+   "max": null
+  },
+  "support_interface_pattern": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "enum",
+   "values": [
+    "auto",
+    "rectilinear",
+    "concentric",
+    "spiralinset",
+    "rectilinear_interlaced",
+    "grid"
+   ],
+   "min": null,
+   "max": null
+  },
+  "support_interface_spacing": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "support_bottom_interface_spacing": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "support_expansion": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "support_object_xy_distance": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 10.0
+  },
+  "support_object_first_layer_gap": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 10.0
+  },
+  "bridge_no_support": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "max_bridge_length": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "independent_support_layer_height": {
+   "target": "process",
+   "page": "Support",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "tree_support_tip_diameter": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 0.1,
+   "max": 100.0
+  },
+  "tree_support_branch_distance": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": 10.0
+  },
+  "tree_support_branch_distance_organic": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": 10.0
+  },
+  "tree_support_top_rate": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "percent",
+   "values": [],
+   "min": 5.0,
+   "max": null
+  },
+  "tree_support_branch_diameter": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": 10.0
+  },
+  "tree_support_branch_diameter_organic": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": 10.0
+  },
+  "tree_support_branch_diameter_angle": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 15.0
+  },
+  "tree_support_branch_angle": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 60.0
+  },
+  "tree_support_branch_angle_organic": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 60.0
+  },
+  "tree_support_angle_slow": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 10.0,
+   "max": 85.0
+  },
+  "tree_support_auto_brim": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "tree_support_brim_width": {
+   "target": "process",
+   "page": "Support",
+   "group": "Tree supports",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "enable_prime_tower": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "prime_tower_skip_points": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "enable_tower_interface_features": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "enable_tower_interface_cooldown_during_tower": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "prime_tower_enable_framework": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "prime_tower_width": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": 2.0,
+   "max": null
+  },
+  "belt_purge_tower_width": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "prime_volume": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "prime_tower_brim_width": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": -1.0,
+   "max": null
+  },
+  "prime_tower_infill_gap": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "percent",
+   "values": [],
+   "min": 100.0,
+   "max": null
+  },
+  "wipe_tower_rotation_angle": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_tower_bridging": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_tower_extra_spacing": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "percent",
+   "values": [],
+   "min": 100.0,
+   "max": 300.0
+  },
+  "wipe_tower_extra_flow": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "percent",
+   "values": [],
+   "min": 100.0,
+   "max": 300.0
+  },
+  "wipe_tower_max_purge_speed": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": 10.0,
+   "max": null
+  },
+  "wipe_tower_wall_type": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "enum",
+   "values": [
+    "rectangle",
+    "cone",
+    "rib"
+   ],
+   "min": null,
+   "max": null
+  },
+  "wipe_tower_cone_angle": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 90.0
+  },
+  "wipe_tower_extra_rib_length": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": 300.0
+  },
+  "wipe_tower_rib_width": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "wipe_tower_fillet_wall": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_tower_no_sparse_layers": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_tower_sparse_layers_combination": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "single_extruder_multi_material_priming": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Prime tower",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "wipe_tower_filament": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Filament for Features",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "ooze_prevention": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Ooze prevention",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "standby_temperature_delta": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Ooze prevention",
+   "type": "int",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "preheat_time": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Ooze prevention",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 120.0
+  },
+  "preheat_steps": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Ooze prevention",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": 10.0
+  },
+  "flush_into_infill": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Flush options",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "flush_into_objects": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Flush options",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "flush_into_support": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Flush options",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "interlocking_beam": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "toolchange_ordering": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "enum",
+   "values": [
+    "default",
+    "cyclic"
+   ],
+   "min": null,
+   "max": null
+  },
+  "toolchange_cyclic_first_layer": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "interface_shells": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "mmu_segmented_region_max_width": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "mmu_segmented_region_interlocking_depth": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "interlocking_beam_width": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.01,
+   "max": null
+  },
+  "interlocking_orientation": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 360.0
+  },
+  "interlocking_beam_layer_count": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "interlocking_depth": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "interlocking_boundary_avoidance": {
+   "target": "process",
+   "page": "Multimaterial",
+   "group": "Advanced",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "skirt_loops": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 10.0
+  },
+  "skirt_type": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "enum",
+   "values": [
+    "combined",
+    "perobject"
+   ],
+   "min": null,
+   "max": null
+  },
+  "min_skirt_length": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "skirt_distance": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 60.0
+  },
+  "skirt_start_angle": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "float",
+   "values": [],
+   "min": -180.0,
+   "max": 180.0
+  },
+  "skirt_speed": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "skirt_height": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "int",
+   "values": [],
+   "min": null,
+   "max": 10000.0
+  },
+  "draft_shield": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "enum",
+   "values": [
+    "disabled",
+    "enabled"
+   ],
+   "min": null,
+   "max": null
+  },
+  "single_loop_draft_shield": {
+   "target": "process",
+   "page": "Others",
+   "group": "Skirt",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "brim_type": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "enum",
+   "values": [
+    "auto_brim",
+    "brim_ears",
+    "painted",
+    "outer_only",
+    "inner_only",
+    "outer_and_inner",
+    "no_brim",
+    "leading_edge_only"
+   ],
+   "min": null,
+   "max": null
+  },
+  "brim_width": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "leading_brim_length": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "extra_brim_width": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "brim_object_gap": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "brim_flow_ratio": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "brim_use_efc_outline": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "combine_brims": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "brim_ears_max_angle": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 180.0
+  },
+  "brim_ears_detection_length": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "brim_ears_outer_only": {
+   "target": "process",
+   "page": "Others",
+   "group": "Brim",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "slicing_mode": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "enum",
+   "values": [
+    "regular",
+    "even_odd",
+    "close_holes"
+   ],
+   "min": null,
+   "max": null
+  },
+  "print_sequence": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "enum",
+   "values": [
+    "by layer",
+    "by object"
+   ],
+   "min": null,
+   "max": null
+  },
+  "print_order": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "enum",
+   "values": [
+    "default",
+    "as_obj_list",
+    "best_of",
+    "snake"
+   ],
+   "min": null,
+   "max": null
+  },
+  "spiral_mode": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "spiral_mode_smooth": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "spiral_starting_flow_ratio": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 1.0
+  },
+  "spiral_finishing_flow_ratio": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 1.0
+  },
+  "timelapse_type": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "enum",
+   "values": [
+    "0",
+    "1"
+   ],
+   "min": null,
+   "max": null
+  },
+  "enable_wrapping_detection": {
+   "target": "process",
+   "page": "Others",
+   "group": "Special mode",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "fuzzy_skin": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "enum",
+   "values": [
+    "none",
+    "external",
+    "hole",
+    "all",
+    "allwalls",
+    "disabled_fuzzy"
+   ],
+   "min": null,
+   "max": null
+  },
+  "fuzzy_skin_mode": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "enum",
+   "values": [
+    "displacement",
+    "extrusion",
+    "combined"
+   ],
+   "min": null,
+   "max": null
+  },
+  "fuzzy_skin_noise_type": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "enum",
+   "values": [
+    "classic",
+    "perlin",
+    "billow",
+    "ridgedmulti",
+    "voronoi",
+    "ripple"
+   ],
+   "min": null,
+   "max": null
+  },
+  "fuzzy_skin_point_distance": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "float",
+   "values": [],
+   "min": 0.01,
+   "max": 5.0
+  },
+  "fuzzy_skin_thickness": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "fuzzy_skin_scale": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "float",
+   "values": [],
+   "min": 0.1,
+   "max": 500.0
+  },
+  "fuzzy_skin_octaves": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": 10.0
+  },
+  "fuzzy_skin_persistence": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "float",
+   "values": [],
+   "min": 0.01,
+   "max": 1.0
+  },
+  "fuzzy_skin_ripples_per_layer": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "fuzzy_skin_ripple_offset": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "percent",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "fuzzy_skin_layers_between_ripple_offset": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "int",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "fuzzy_skin_first_layer": {
+   "target": "process",
+   "page": "Others",
+   "group": "Fuzzy skin",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "reduce_infill_retraction": {
+   "target": "process",
+   "page": "Others",
+   "group": "G-code output",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "gcode_add_line_number": {
+   "target": "process",
+   "page": "Others",
+   "group": "G-code output",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "gcode_comments": {
+   "target": "process",
+   "page": "Others",
+   "group": "G-code output",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "high_precision_gcode": {
+   "target": "process",
+   "page": "Others",
+   "group": "G-code output",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "gcode_label_objects": {
+   "target": "process",
+   "page": "Others",
+   "group": "G-code output",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "exclude_object": {
+   "target": "process",
+   "page": "Others",
+   "group": "G-code output",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "exclude_object_tolerance": {
+   "target": "process",
+   "page": "Others",
+   "group": "G-code output",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 5.0
+  },
+  "filament_soluble": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "filament_is_support": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "filament_change_length": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "required_nozzle_HRC": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 500.0
+  },
+  "filament_diameter": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_adhesiveness_category": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_density": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_shrink": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "percent",
+   "values": [],
+   "min": 50.0,
+   "max": 150.0
+  },
+  "filament_shrinkage_compensation_z": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "percent",
+   "values": [],
+   "min": 50.0,
+   "max": 150.0
+  },
+  "filament_cost": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "temperature_vitrification": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "int",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "idle_temperature": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "nozzle_temperature_range_low": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "nozzle_temperature_range_high": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Basic information",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "pellet_flow_coefficient": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Flow ratio and Pressure Advance",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_flow_ratio": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Flow ratio and Pressure Advance",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 2.0
+  },
+  "enable_pressure_advance": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Flow ratio and Pressure Advance",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "pressure_advance": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Flow ratio and Pressure Advance",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": 2.0
+  },
+  "adaptive_pressure_advance": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Flow ratio and Pressure Advance",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "adaptive_pressure_advance_overhangs": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Flow ratio and Pressure Advance",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "adaptive_pressure_advance_bridges": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Flow ratio and Pressure Advance",
+   "type": "float",
+   "values": [],
+   "min": null,
+   "max": 2.0
+  },
+  "activate_chamber_temp_control": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Print chamber temperature",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "chamber_temperature": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Print chamber temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "chamber_minimal_temperature": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Print chamber temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "nozzle_temperature_initial_layer": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Print temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "nozzle_temperature": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Print temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "supertack_plate_temp_initial_layer": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 120.0
+  },
+  "supertack_plate_temp": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 120.0
+  },
+  "cool_plate_temp_initial_layer": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 120.0
+  },
+  "cool_plate_temp": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "textured_cool_plate_temp_initial_layer": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 120.0
+  },
+  "textured_cool_plate_temp": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "eng_plate_temp_initial_layer": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "eng_plate_temp": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "hot_plate_temp_initial_layer": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": null,
+   "max": 300.0
+  },
+  "hot_plate_temp": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "textured_plate_temp_initial_layer": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "textured_plate_temp": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Bed temperature",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 300.0
+  },
+  "filament_adaptive_volumetric_speed": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Volumetric speed limitation",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "filament_max_volumetric_speed": {
+   "target": "filament",
+   "page": "Filament",
+   "group": "Volumetric speed limitation",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "close_fan_the_first_x_layers": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Cooling for specific layer",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 1000.0
+  },
+  "initial_layer_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Cooling for specific layer",
+   "type": "int",
+   "values": [],
+   "min": -1.0,
+   "max": 100.0
+  },
+  "full_fan_speed_layer": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Cooling for specific layer",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 1000.0
+  },
+  "fan_min_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "fan_cooling_layer_time": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 1000.0
+  },
+  "fan_max_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "slow_down_layer_time": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 1000.0
+  },
+  "reduce_fan_stop_start_freq": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "slow_down_for_layer_cooling": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "dont_slow_down_outer_wall": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "slow_down_min_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "enable_overhang_bridge_fan": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "overhang_fan_threshold": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "enum",
+   "values": [
+    "0%",
+    "10%",
+    "25%",
+    "50%",
+    "75%",
+    "95%"
+   ],
+   "min": null,
+   "max": null
+  },
+  "overhang_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "internal_bridge_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "int",
+   "values": [],
+   "min": -1.0,
+   "max": 100.0
+  },
+  "support_material_interface_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "int",
+   "values": [],
+   "min": -1.0,
+   "max": 100.0
+  },
+  "ironing_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Part cooling fan",
+   "type": "int",
+   "values": [],
+   "min": -1.0,
+   "max": 100.0
+  },
+  "additional_cooling_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Auxiliary part cooling fan",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "activate_air_filtration": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Exhaust fan",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "during_print_exhaust_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Exhaust fan",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "complete_print_exhaust_fan_speed": {
+   "target": "filament",
+   "page": "Cooling",
+   "group": "Exhaust fan",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 100.0
+  },
+  "filament_minimal_purge_on_wipe_tower": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Wipe tower parameters",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_tower_interface_pre_extrusion_dist": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Wipe tower parameters",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_tower_interface_pre_extrusion_length": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Wipe tower parameters",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_tower_ironing_area": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Wipe tower parameters",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_tower_interface_purge_volume": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Wipe tower parameters",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_tower_interface_print_temp": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Wipe tower parameters",
+   "type": "int",
+   "values": [],
+   "min": -1.0,
+   "max": null
+  },
+  "filament_prime_volume": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Prime volume",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "filament_prime_volume_nc": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Prime volume",
+   "type": "float",
+   "values": [],
+   "min": 1.0,
+   "max": null
+  },
+  "long_retractions_when_ec": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Multi Filament",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "retraction_distances_when_ec": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Multi Filament",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": 10.0
+  },
+  "filament_loading_speed_start": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_loading_speed": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_unloading_speed_start": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_unloading_speed": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_toolchange_delay": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_cooling_moves": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "int",
+   "values": [],
+   "min": 0.0,
+   "max": 20.0
+  },
+  "filament_cooling_initial_speed": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_cooling_final_speed": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_stamping_loading_speed": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_stamping_distance": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with single extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_multitool_ramming": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with multi extruder MM printers",
+   "type": "bool",
+   "values": [],
+   "min": null,
+   "max": null
+  },
+  "filament_multitool_ramming_volume": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with multi extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  },
+  "filament_multitool_ramming_flow": {
+   "target": "filament",
+   "page": "Multimaterial",
+   "group": "Tool change parameters with multi extruder MM printers",
+   "type": "float",
+   "values": [],
+   "min": 0.0,
+   "max": null
+  }
+ }
+}

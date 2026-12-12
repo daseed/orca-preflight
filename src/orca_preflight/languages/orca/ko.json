@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "가속/감속 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "가속/감속",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "공기 여과 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "온도 제어 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "적응형 그라데이션",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "선형",
+        "quadratic": "2차",
+        "exponential": "지수"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "내부 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "적응형 밀도(실험적)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "비활성",
+        "distance_warp": "거리 왜곡",
+        "smooth_blend": "부드러운 혼합",
+        "stepped_shells": "계단식 쉘",
+        "lobes": "로브",
+        "normal_z": "법선 Z",
+        "normal_y": "법선 Y",
+        "normal_x": "법선 X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "적응형 Pressure Advance 활성화(베타)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "브릿지용 정적 Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "기능 내부에서 적응형 Pressure Advance 활성화(베타)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "방향을 모델에 정렬",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "대체 추가 벽",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "벨트 퍼지 타워 너비",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "하단 색 칠하기 침투 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "하단 레이어 방향",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "하단 쉘 레이어",
       "qualifier": null,
       "unit": "레이어",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "하단 쉘 두께",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "하단 표면 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "하단 표면 밀도",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "하단 표면 채우기 순서",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "하단 표면 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "외부 브릿지 채우기 방향",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "외부 브릿지 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "브릿지 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "브릿지에서 서포트 사용안함",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "bridge_speed": {
+      "label": "외부",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "브림 귀 감지 반경",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "브림 귀 최대 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "브림 귀를 바깥쪽에만",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "브림 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "브림-객체 간격",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "앞쪽 가장자리만"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "브림는 보상된 아웃라인을 따릅니다.",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
     "brim_width": {
       "label": "브림 너비",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "표면 패턴 중심 기준",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "표면별",
+        "each_model": "모델별",
+        "each_assembly": "어셈블리별"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "최소",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "챔버 온도",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "처음에는 냉각이 적용되지 않습니다",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "브림 결합",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "다른 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "브릿지 카운터보어 구멍",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "없음",
+        "partiallybridge": "부분적 브릿지",
+        "sacrificiallayer": "희생층"
+      }
+    },
+    "default_acceleration": {
+      "label": "일반 출력",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "기본값",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Junction Deviation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "좁은 꽉찬 내부 채우기 감지",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "오버행 벽 감지",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "얇은 벽 감지",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "작은 내부 브릿지 필터링",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "필터",
+        "limited": "제한된 필터링",
+        "nofilter": "필터링 없음"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "외벽에서 감속하지 않기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "draft_shield": {
+      "label": "드래프트 실드",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "비활성",
+        "enabled": "활성화"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "코끼리 발 보정",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "코끼리 발 보정 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "코끼리 발 레이어 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "원호 맞춤",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "비활성",
+        "enabled": "활성화",
+        "sparse_infill": "드문 채우기만"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "추가 브릿지 레이어(베타)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "비활성",
+        "external_bridge_only": "외부 브릿지 전용",
+        "internal_bridge_only": "내부 브릿지 전용",
+        "apply_to_all": "모두 적용"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "혼색 서브레이어",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "오버행 및 브릿지에 대한 강제 냉각",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "오버행에서 감속",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Pressure Advance 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
     },
     "enable_support": {
       "label": "서포트 사용",
@@ -37,16 +500,673 @@
         "1": "예"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "프라임 타워 출력 중 접점 온도 상승분 냉각",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "타워 인터페이스 기능 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "뭉침 감지 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "다른 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "수직 쉘 두께 확보",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "없음",
+        "ensure_critical_only": "중요한 것만",
+        "ensure_moderate": "보통",
+        "ensure_all": "모두"
+      }
+    },
+    "exclude_object": {
+      "label": "객체 제외",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "외곽선 공차",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "추가 브림 너비",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "오버행 추가 둘레",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "외부 기능에만 적용",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "레이어 시간",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "팬 속도",
       "qualifier": "팬 최대 속도 임계값",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "적응형 볼륨 속도",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "접착력 카테고리",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "필라멘트 충돌 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "마지막 냉각 이동 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "첫 번째 냉각 이동 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "냉각 이동 횟수",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "가격",
+      "qualifier": null,
+      "unit": "가격/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "밀도",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "직경",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "서포트 재료",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "압출 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "시작 시 압출 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "최대 압출 속도",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "프라임 타워의 최소 플러시",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "다중 압출기 설정을 위한 채워넣기 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "다중 압출기 채워넣기 압출량",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "다중 압출기 채워넣기 부피",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "필라멘트 교체",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "핫엔드 교체",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "수축(XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "수축(Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "가용성 재료",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "냉각 튜브 중심에서 측정한 스탬핑 거리",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "스탬핑 로딩 속도",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "언로드 후 지연",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "인터페이스 레이어 사전 압출 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "인터페이스 레이어 사전 압출 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "인터페이스 레이어 출력 온도",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "인터페이스 레이어 플러시 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "타워 다림질 영역",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "언로드 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "시작시 언로드 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "다중 선 채우기",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "작은 간격 필터링",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "초기 레이어 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "객체의 채우기에서 플러시",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "flush_into_objects": {
+      "label": "객체에서 플러시",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "flush_into_support": {
+      "label": "객체의 서포트에서 플러시",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "팬 최대 속도 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "퍼지 스킨",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "도색만",
+        "external": "윤곽",
+        "hole": "구멍",
+        "all": "윤곽 및 구멍",
+        "allwalls": "모든 벽",
+        "disabled_fuzzy": "비활성"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "첫 번째 레이어에 퍼지 스킨 적용",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Ripple 오프셋 간 레이어 수",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "솜털 스킨 생성기 모드",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "배수량",
+        "extrusion": "압출",
+        "combined": "결합"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "퍼지 스킨 노이즈 유형",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "클래식",
+        "perlin": "펄린",
+        "billow": "빌로우",
+        "ridgedmulti": "리지드 멀티프랙탈",
+        "voronoi": "보로노이",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "퍼지 스킨 노이즈 옥타브",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "퍼지 스킨 노이즈 지속성",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "퍼지 스킨 지점 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Ripple 오프셋",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "레이어당 물결 수",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "퍼지 스킨 피처 크기",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "퍼지 스킨 두께",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "간격 채우기 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "간격 채우기 적용",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "모든곳",
+        "topbottom": "상단 및 하단 표면",
+        "nowhere": "미사용"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "간격 채우기",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "라인 번호 추가",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "gcode_comments": {
+      "label": "상세한 G-code",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "객체 이름표",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Z축 좌굴 편향 최적화(실험적)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "고정밀 G-code(실험적)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "구멍을 폴리홀로 변환",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "최대 폴리홀 모서리 수",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "폴리홀 회전",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
     "hot_plate_temp": {
       "label": "다른 레이어",
       "qualifier": "부드러운 PEI 플레이트 / 고온 플레이트",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "공회전 온도",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "독립적 서포트 레이어 높이",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "infill_combination": {
+      "label": "채우기 결합",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "infill_complete_top": {
+      "label": "패턴 상단 채우기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "infill_direction": {
+      "label": "드문 채우기 방향",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "채우기",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "채우기 잠금 깊이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "채우기 오버행 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "인필 시프트 단계",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "채우기/벽 겹치기",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "초기 레이어 팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "초기 레이어 채우기",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "첫 레이어 최소 벽 너비",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "초기 레이어 높이",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "내벽",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "내벽 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "내벽",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "내벽",
       "qualifier": "속도",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "접점 쉘",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "interlocking_beam": {
+      "label": "인터로킹 빔 사용",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "인터로킹 빔 레이어 수",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "인터로킹 빔 너비",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "맞물림 방지 거리",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "맞물림 깊이",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "맞물림 방향",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "내부 브릿지 채우기 방향",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "내부 브릿지 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "내부 브릿지 팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "내부 브릿지 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "꽉찬 내부 채우기 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "꽉찬 내부 채우기 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "꽉찬 내부 채우기",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "다림질 각도 오프셋",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "고정 다림질 각도",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "다림질 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "다림질 압출량",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "다림질 삽입",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "다림질 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "직선",
+        "concentric": "동심"
+      }
+    },
+    "ironing_spacing": {
+      "label": "다림질 선 간격",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "다림질 속도",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "모든 꽉찬 레이어"
       }
     },
+    "is_infill_first": {
+      "label": "채우기 먼저 출력",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "격자 각도 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "격자 각도 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "레이어 높이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "앞쪽 브림 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "번개 오버행 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "가지치기 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "직선화 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "압출기 교체 시 긴 수축",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "오버행 형상 변경",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "오버행 형상 변경 최대 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "오버행 형상 변경 구멍 영역",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "최대 브릿지 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "유연한 압출량",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "유연 분할 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "최소 벽 너비",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "최소 형상 크기",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "최소 벽 길이",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "스커트 최소 돌출 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "최소 드문 채우기 임계값",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "분할된 영역의 연동 깊이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "분할된 영역의 최대 너비",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "최대",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "최소",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "하단 표면에 단일 벽 생성",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "상단 표면에 단일 벽 생성",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "ooze_prevention": {
+      "label": "활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "외벽",
       "qualifier": "가속도",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "외벽 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "외벽",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "외벽",
       "qualifier": "속도",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "오버행 및 외부 브릿지 팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "오버행 냉각 활성화 임계값",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "오버행 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "짝수에 반전",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "내부 둘레만 반전",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "펠릿 압출량 계수",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "정밀한 벽",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "precise_z_height": {
+      "label": "정확한 Z 높이",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "preheat_steps": {
+      "label": "예열 단계",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "예열시간",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "브림 너비",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "자동"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "내부 갈비",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "인필 갭",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "포인트 건너뛰기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "prime_tower_width": {
+      "label": "너비",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "프라임양",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "레이어 내 순서",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "기본값",
+        "as_obj_list": "객체 목록으로",
+        "best_of": "전체 비교(최단 경로)",
+        "snake": "사행형"
+      }
+    },
+    "print_sequence": {
+      "label": "출력 순서",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "레이어별",
+        "by object": "객체별"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "라프트 접점 Z 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "라프트 확장",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "초기 레이어 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "초기 레이어 확장",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "라프트 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "벽 가로지름 방지",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "팬 상시 가동",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "채우기 후퇴 감소",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "상대 브릿지 각도",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "필수 노즐 HRC",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "해상도",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "압출기 교체 시 수축 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "역할 기반 노즐 청소 속도",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "조건부 각도 임계값",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "스카프 조인트 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "조건부 오버행 임계값",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "무작위"
       }
     },
+    "seam_slope_conditional": {
+      "label": "조건부 스카프 조인트",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "전체 벽 주위에 스카프",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "내벽용 스카프 조인트",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "스카프 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "스카프 단계",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "스카프 조인트 재봉선(베타)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "없음",
+        "external": "윤곽",
+        "all": "윤곽 및 구멍"
+      }
+    },
+    "separated_infills": {
+      "label": "분리된 채우기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "기타 압출량 비율 설정",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "모든 활성화된 압출기 프라이밍",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "초기 레이어 이후 단일 루프",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "골격 채우기 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "표면 채우기 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "표면 채우기 깊이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "스커트 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "스커트 높이",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "스커트 루프",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "스커트 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "스커트 시작점",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "스커트 유형",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "결합",
+        "perobject": "객체당"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "슬라이스 간격 폐쇄 반경",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "슬라이싱 모드",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "일반",
+        "even_odd": "짝수-홀수",
+        "close_holes": "구멍 닫기"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "레이어 냉각 향상을 위한 감속",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "레이어 시간",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "저속 레이어 수",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "최소 출력 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "구부러진 둘레에서 감속",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "작은 영역 압출량 보상 (베타)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "작은 둘레 임계값",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "작은 서포트 둘레 임계값",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "꽉찬 채우기 방향",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "드문 채우기 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "드문 채우기 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "드문 채우기 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "직선",
+        "alignedrectilinear": "정렬된 직선",
+        "zigzag": "지그재그",
+        "crosszag": "크로스 재그",
+        "lockedzag": "잠긴 재그",
+        "line": "선",
+        "grid": "격자",
+        "triangles": "삼각형",
+        "tri-hexagon": "삼각-육각형",
+        "cubic": "정육면체",
+        "adaptivecubic": "적응형 정육면체",
+        "quartercubic": "쿼터 큐빅",
+        "supportcubic": "정육면체 서포트",
+        "lightning": "번개",
+        "honeycomb": "벌집",
+        "3dhoneycomb": "3D 벌집",
+        "lateral-honeycomb": "측면 벌집",
+        "lateral-lattice": "2D 격자",
+        "crosshatch": "크로스 해치",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "자이로이드",
+        "concentric": "동심",
+        "hilbertcurve": "힐베르트 곡선",
+        "archimedeanchords": "아르키메데스 코드",
+        "octagramspiral": "팔각 나선형"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "드문 채우기 부드러움 계수",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "드문 채우기",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "나선형 종료 유량비",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "나선형 꽃병 모드",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "부드러운 나선형",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "나선형 시작 유량비",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "엇갈린 내부 재봉선",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "온도 가변",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "다른 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "패턴 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "기본 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "기본값",
+        "rectilinear": "직선",
+        "rectilinear-grid": "직선 격자",
+        "honeycomb": "벌집",
+        "lightning": "번개",
+        "hollow": "공동"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "기본 패턴 간격",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "하단 접점 선 간격",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "하단 Z 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "위험한 지역에만 생성",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "support_expansion": {
+      "label": "일반 서포트 확장",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "서포트 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "하단 접점 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {
+        "-1": "위와 동일"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "서포트 접점 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "베이스용 인터페이스 필라멘트 줄이기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "접점 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "기본값",
+        "rectilinear": "직선",
+        "concentric": "동심",
+        "spiralinset": "나선형 인셋",
+        "rectilinear_interlaced": "엇갈린 직선",
+        "grid": "격자"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "상단 접점 선 간격",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "서포트 접점",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "상단 접점 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "서포트 접점 다림질",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "서포트 다림질 압출량",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "서포트 다림질 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "직선",
+        "concentric": "동심"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "서포트 다림질 선 간격",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "서포트 접점 팬 속도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "서포트/객체 첫 번째 레이어 간격",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "서포트/객체 XY 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "빌드 플레이트에만 생성",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "작은 오버행 무시",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "support_speed": {
+      "label": "서포트",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "모양",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "기본값(그리드/오가닉)",
+        "grid": "격자",
+        "snug": "맞춤",
+        "organic": "유기체",
+        "tree_slim": "얇은 트리",
+        "tree_strong": "강한 트리",
+        "tree_hybrid": "혼합 트리"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "임계값 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "상단 Z 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "유형",
       "qualifier": "서포트",
@@ -119,10 +2413,106 @@
         "tree(manual)": "트리(수동)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Y축 대칭 채우기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "연화 온도",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "다른 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "다른 레이어",
       "qualifier": "텍스처 PEI 플레이트",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "초기 레이어",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "두꺼운 외부 브릿지",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "두꺼운 내부 브릿지",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "timelapse_type": {
+      "label": "타임랩스",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "기존",
+        "1": "유연"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "초기 레이어에도 순환 순서 적용",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "툴 체인지 순서",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "기본값",
+        "cyclic": "순환"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "상하단 솔리드 채우기/벽 겹침",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "상단 색 칠하기 침투 레이어",
+      "qualifier": null,
+      "unit": "레이어",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "상단 레이어 방향",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "레이어",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "상단 쉘 두께",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "상단 표면 압출량 비율",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "상단 표면",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "상단 표면 밀도",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "상단 표면 확장",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "상단 확장 방향",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "안쪽 및 바깥쪽",
+        "inward": "안쪽",
+        "outward": "바깥쪽"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "상단 확장 벽 여유",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "상단 표면 채우기 순서",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "기본값",
+        "outward": "바깥쪽",
+        "inward": "안쪽"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "상단 표면",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "상단 표면 패턴",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "단조",
+        "monotonicline": "단조선",
+        "rectilinear": "직선",
+        "alignedrectilinear": "정렬된 직선",
+        "concentric": "동심",
+        "spiralinset": "나선형 인셋",
+        "hilbertcurve": "힐베르트 곡선",
+        "archimedeanchords": "아르키메데스 코드",
+        "octagramspiral": "팔각 나선형"
+      }
+    },
+    "top_surface_speed": {
+      "label": "상단 표면",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "이동",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "이동",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "이동",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "선호하는 가지 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "트리 서포트 자동 브림 너비",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "트리 서포트 가지 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "트리 서포트 가지 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "트리 서포트 가지 직경",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "가지 직경 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "트리 서포트 가지 직경",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "트리 서포트 가지 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "트리 서포트 가지 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "트리 서포트 브림 너비",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "노즐 직경",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "가지 밀도",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "서포트 벽 루프",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "지지되지 않는 벽을 마지막에 출력",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "wall_direction": {
+      "label": "벽 루프 방향",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "시계 반대 방향",
+        "cw": "시계방향"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "벽 분포 수",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "벽 생성기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "클래식",
+        "arachne": "아라크네"
+      }
+    },
     "wall_loops": {
       "label": "벽 루프",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "최대 벽 편차",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "최대 벽 해상도",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "벽 출력 순서",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "내벽/외벽",
+        "outer wall/inner wall": "외벽/내벽",
+        "inner-outer-inner wall": "내벽/외벽/내벽"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "벽 변환 임계값",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "벽 변환 필터 마진",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "벽 변환 길이",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "외부 루프 전 닦아내기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "wipe_inward": {
+      "label": "안쪽으로 노즐 청소",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "루프에서 노즐 청소",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "최대 브릿지 거리",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "안정화 원뿔 정점 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "플러시를 위한 추가 흐름",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "추가 리브 길이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "프라임 타워 플러시 선 간격",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "프라임 타워",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "필렛 벽",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "프라임 타워 최대 속도",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "희소 레이어 없음(베타)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "리브 너비",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "프라임 타워 회전 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "희소 레이어 결합",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "벽 유형",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "직사각형",
+        "cone": "원뿔",
+        "rib": "리브"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "X-Y 윤곽 보상",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "X-Y 구멍 보정",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "채우기 방향을 번갈아 바꾸지 않기",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Z 윤곽 처리 활성화",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "아니오",
+        "1": "예"
+      }
+    },
+    "zaa_min_z": {
+      "label": "최소 Z 높이",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "벽 높이 최소화 각도",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "냉각",
+    "Filament": "필라멘트",
+    "Multimaterial": "다중 재료",
+    "Others": "기타",
+    "Quality": "품질",
+    "Speed": "속도",
+    "Strength": "강도",
+    "Support": "서포트"
+  },
+  "groups": {
+    "Acceleration": "가속도",
+    "Advanced": "고급",
+    "Auxiliary part cooling fan": "보조 출력물 냉각 팬",
+    "Basic information": "기본 정보",
+    "Bed temperature": "베드 온도",
+    "Bridging": "브릿지",
+    "Brim": "브림",
+    "Cooling for specific layer": "특정 레이어 냉각",
+    "Exhaust fan": "공기 여과 팬",
+    "Filament for Features": "기능용 필라멘트",
+    "Filament for Supports": "서포트 필라멘트",
+    "First layer speed": "초기 레이어 속도",
+    "Flow ratio and Pressure Advance": "압출량 비율 및 Pressure Advance",
+    "Flush options": "플러시 옵션",
+    "Fuzzy skin": "퍼지 스킨",
+    "G-code output": "G-code 출력",
+    "Infill": "채우기",
+    "Ironing": "다림질",
+    "Jerk(XY)": "저크(XY)",
+    "Junction Deviation": "Junction Deviation",
+    "Layer height": "레이어 높이",
+    "Multi Filament": "멀티 필라멘트",
+    "Ooze prevention": "흘러내림 방지",
+    "Other layers speed": "다른 레이어 속도",
+    "Overhang speed": "오버행 속도",
+    "Overhangs": "오버행",
+    "Part cooling fan": "출력물 냉각 팬",
+    "Precision": "정밀도",
+    "Prime tower": "프라임 타워",
+    "Prime volume": "프라임양",
+    "Print chamber temperature": "출력 챔버 온도",
+    "Print temperature": "출력 온도",
+    "Raft": "라프트",
+    "Seam": "재봉선",
+    "Skirt": "스커트",
+    "Special mode": "특수 모드",
+    "Support": "서포트",
+    "Support ironing": "지지대 다림질",
+    "Tool change parameters with multi extruder MM printers": "다중 재료 프린터의 다중 압출기 툴 체인지 매개변수",
+    "Tool change parameters with single extruder MM printers": "다중 재료 프린터의 단일 압출기 툴 체인지 매개변수",
+    "Top/bottom shells": "상단/하단 쉘",
+    "Travel speed": "이동 속도",
+    "Tree supports": "트리 서포트",
+    "Volumetric speed limitation": "압출 속도 제한",
+    "Wall generator": "벽 생성기",
+    "Walls": "벽",
+    "Walls and surfaces": "벽과 표면",
+    "Wipe tower parameters": "프라임 타워 매개변수",
+    "Z contouring": "Z 윤곽 처리"
   }
 }

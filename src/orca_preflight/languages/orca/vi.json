@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Bật accel_to_decel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Kích hoạt lọc khí",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Kích hoạt điều khiển nhiệt độ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Gradient thích ứng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Tuyến tính",
+        "quadratic": "Bậc hai",
+        "exponential": "Hàm mũ"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Mật độ bên trong",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Mật độ thích ứng (thử nghiệm)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Tắt",
+        "distance_warp": "Biến dạng theo khoảng cách",
+        "smooth_blend": "Hòa trộn mượt",
+        "stepped_shells": "Lớp vỏ bậc thang",
+        "lobes": "Thùy",
+        "normal_z": "Pháp tuyến Z",
+        "normal_y": "Pháp tuyến Y",
+        "normal_x": "Pháp tuyến X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Bật Pressure Advance thích ứng (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Pressure Advance tĩnh cho cầu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Bật Pressure Advance thích ứng trong từng chi tiết (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Tốc độ quạt",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Căn hướng theo mô hình",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Thay thế thành bổ sung",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Độ rộng tháp xả băng chuyền",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Lớp thấm màu vẽ bề mặt dưới",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Hướng lớp dưới",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Lớp vỏ dưới",
       "qualifier": null,
       "unit": "lớp",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Độ dày vỏ dưới",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng bề mặt dưới",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Mật độ bề mặt dưới",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Thứ tự lấp bề mặt dưới",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Mẫu bề mặt dưới",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Hướng infill cầu bên ngoài",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Mật độ cầu bên ngoài",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Tỷ lệ lưu lượng cầu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Không hỗ trợ cầu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "bridge_speed": {
+      "label": "Bên ngoài",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Bán kính phát hiện tai brim",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Góc tối đa tai brim",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Tai brim chỉ ở mặt ngoài",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng brim",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Khoảng cách brim-đối tượng",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Chỉ cạnh trước"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Brim tuân theo phác thảo được bù đắp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
     "brim_width": {
       "label": "Độ rộng brim",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Căn giữa mẫu bề mặt theo",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Mỗi bề mặt",
+        "each_model": "Mỗi mô hình",
+        "each_assembly": "Mỗi cụm lắp ráp"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Tối thiểu",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Nhiệt độ buồng",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Không làm mát cho",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Gộp brim",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Tốc độ quạt",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Lớp khác",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Bắc cầu lỗ khoét phản",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Không",
+        "partiallybridge": "Bắc cầu một phần",
+        "sacrificiallayer": "Lớp hy sinh"
+      }
+    },
+    "default_acceleration": {
+      "label": "In bình thường",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Mặc định",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Junction Deviation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Phát hiện infill đặc bên trong hẹp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Phát hiện thành nhô",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Phát hiện thành mỏng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Lọc bỏ cầu bên trong nhỏ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Lọc",
+        "limited": "Lọc giới hạn",
+        "nofilter": "Không lọc"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Không giảm tốc thành ngoài",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "draft_shield": {
+      "label": "Tấm chắn gió",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Tắt",
+        "enabled": "Đã bật"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Tốc độ quạt",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "Bù chân voi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "Lớp bù chân voi",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Mật độ các lớp chân voi",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Khớp cung",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Tắt",
+        "enabled": "Đã bật",
+        "sparse_infill": "Chỉ infill thưa"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Lớp cầu bổ sung (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Tắt",
+        "external_bridge_only": "Chỉ cầu bên ngoài",
+        "internal_bridge_only": "Chỉ cầu bên trong",
+        "apply_to_all": "Áp dụng cho tất cả"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Lớp con màu pha trộn",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Bắt buộc làm mát cho phần nhô và cầu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Giảm tốc cho phần nhô",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Bật Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Bật",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
     },
     "enable_support": {
       "label": "Bật support",
@@ -37,16 +500,673 @@
         "1": "Có"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Hạ nhiệt sau khi tăng nhiệt lớp tiếp xúc trong lúc in prime tower",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Bật các tính năng lớp tiếp xúc của tháp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Bật phát hiện vón cục",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Lớp khác",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Đảm bảo độ dày vỏ dọc",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Không",
+        "ensure_critical_only": "Chỉ quan trọng",
+        "ensure_moderate": "Vừa phải",
+        "ensure_all": "Tất cả"
+      }
+    },
+    "exclude_object": {
+      "label": "Loại trừ đối tượng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Dung sai đường viền",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Độ rộng brim bổ sung",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Chu vi bổ sung trên phần nhô",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Chỉ áp dụng cho tính năng bên ngoài",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Thời gian lớp",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Tốc độ quạt",
       "qualifier": "Ngưỡng tốc độ quạt tối đa",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Tốc độ quạt",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Tốc độ thể tích thích ứng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Nhóm độ bám dính",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Độ dài ramming filament",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Tốc độ của động tác làm mát cuối cùng",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Tốc độ của động tác làm mát đầu tiên",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Số lượng động tác làm mát",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Giá",
+      "qualifier": null,
+      "unit": "tiền/kg",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Mật độ",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Đường kính",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Vật liệu support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Tốc độ nạp",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Tốc độ nạp lúc bắt đầu",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Tốc độ thể tích tối đa",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Xả tối thiểu trên wipe tower",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Bật ramming cho thiết lập đa công cụ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Lưu lượng ramming đa công cụ",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Thể tích ramming đa công cụ",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Đổi filament",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Đổi hotend",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Co ngót (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Co ngót (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Vật liệu hòa tan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Khoảng cách đóng dấu đo từ tâm ống làm mát",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Tốc độ nạp đóng dấu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Trễ sau khi tháo",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Khoảng cách đùn trước của lớp tiếp xúc",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Độ dài đùn trước của lớp tiếp xúc",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Nhiệt độ in của lớp tiếp xúc",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Độ dài xả của lớp tiếp xúc",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Vùng ủi trên tháp",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Tốc độ tháo",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Tốc độ tháo lúc bắt đầu",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Lấp nhiều đường",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Lọc bỏ khe nhỏ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng lớp đầu tiên",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Flush vào infill của vật thể",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Flush vào vật thể này",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "flush_into_support": {
+      "label": "Flush vào support của vật thể",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Tốc độ quạt đầy tại lớp",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Fuzzy skin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Chỉ được sơn",
+        "external": "Đường viền",
+        "hole": "Lỗ",
+        "all": "Đường viền và lỗ",
+        "allwalls": "Tất cả thành",
+        "disabled_fuzzy": "Tắt"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Áp dụng fuzzy skin cho lớp đầu tiên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Số lớp giữa các lần lệch gợn sóng",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Chế độ tạo fuzzy skin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Dịch chuyển",
+        "extrusion": "Đùn",
+        "combined": "Kết hợp"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Loại nhiễu fuzzy skin",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Cổ điển",
+        "perlin": "Perlin",
+        "billow": "Billow",
+        "ridgedmulti": "Ridged Multifractal",
+        "voronoi": "Voronoi",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Octave nhiễu fuzzy skin",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Độ bền nhiễu fuzzy skin",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Khoảng cách điểm fuzzy skin",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Độ lệch gợn sóng",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Số gợn sóng mỗi lớp",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Kích thước đặc điểm fuzzy skin",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Độ dày fuzzy skin",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng lấp khe",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Áp dụng lấp khe",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Mọi nơi",
+        "topbottom": "Bề mặt trên và dưới",
+        "nowhere": "Không ở đâu"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Infill khe",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Thêm số dòng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "gcode_comments": {
+      "label": "G-code chi tiết",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Gắn nhãn đối tượng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Tối ưu thiên lệch chống oằn theo Z (thử nghiệm)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "G-code độ chính xác cao (thử nghiệm)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Chuyển đổi lỗ thành polyhole",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Số cạnh Polyhole tối đa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Xoắn polyhole",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
     "hot_plate_temp": {
       "label": "Lớp khác",
       "qualifier": "Bản Smooth PEI / Bản nhiệt độ cao",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Nhiệt độ chờ",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Chiều cao lớp support độc lập",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "infill_combination": {
+      "label": "Kết hợp infill",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Lấp đầy mặt trên của mẫu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "infill_direction": {
+      "label": "Hướng infill thưa",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Infill",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Độ sâu khóa infill",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Góc nhô infill",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Bước dịch infill",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Chồng lấp infill/Thành",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Tốc độ quạt lớp đầu tiên",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Infill lớp đầu tiên",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Độ rộng thành tối thiểu lớp đầu tiên",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Chiều cao lớp đầu tiên",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Thành trong",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng thành trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Thành trong",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Thành trong",
       "qualifier": "Tốc độ",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Vỏ giao diện",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Sử dụng lồng ghép dầm",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Lớp dầm lồng ghép",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Độ rộng dầm lồng ghép",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Tránh ranh giới lồng ghép",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Độ sâu lồng ghép",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Hướng lồng ghép",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Hướng infill cầu bên trong",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Mật độ cầu bên trong",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Tốc độ quạt cầu bên trong",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Tỷ lệ lưu lượng cầu bên trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng infill đặc bên trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Mẫu infill đặc bên trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Infill đặc bên trong",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Độ lệch góc ủi",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Góc ủi cố định",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Tốc độ quạt ủi",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Lưu lượng ủi",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Lùi vào ủi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Mẫu ủi",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Thẳng hàng",
+        "concentric": "Đồng tâm"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Khoảng cách đường ủi",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Tốc độ ủi",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Tất cả lớp đặc"
       }
     },
+    "is_infill_first": {
+      "label": "In infill trước",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Góc lattice bên 1",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Góc lattice bên 2",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Chiều cao lớp",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Chiều dài brim phía trước",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Góc nhô của infill Tia chớp",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Góc tỉa",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Góc làm thẳng",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Rút dài khi đổi extruder",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Làm cho phần nhô có thể in",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Làm cho phần nhô có thể in - Góc tối đa",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Làm cho phần nhô có thể in - Vùng lỗ",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Độ dài cầu tối đa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Làm mịn tốc độ đùn",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Độ dài đoạn làm mịn",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Độ rộng thành tối thiểu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Kích thước tính năng tối thiểu",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Độ dài thành tối thiểu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Độ dài đùn tối thiểu viền",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Ngưỡng infill thưa tối thiểu",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Độ sâu lồng ghép của vùng phân đoạn",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Độ rộng tối đa của vùng phân đoạn",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Tối đa",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Tối thiểu",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Chỉ một thành trên lớp đầu tiên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Chỉ một thành trên bề mặt trên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Bật",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Thành ngoài",
       "qualifier": "Gia tốc",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng thành ngoài",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Thành ngoài",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Thành ngoài",
       "qualifier": "Tốc độ",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Tốc độ quạt phần nhô và cầu bên ngoài",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Ngưỡng kích hoạt làm mát phần nhô",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng phần nhô",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Đảo ngược trên lớp chẵn",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Chỉ đảo ngược chu vi bên trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Hệ số lưu lượng viên",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Thành chính xác",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "precise_z_height": {
+      "label": "Chiều cao Z chính xác",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "preheat_steps": {
+      "label": "Bước làm nóng trước",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Thời gian làm nóng trước",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Độ rộng brim",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Tự động"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Gân bên trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Khe infill",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Bỏ qua điểm",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Độ rộng",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Khối lượng nạp",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Thứ tự trong lớp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Mặc định",
+        "as_obj_list": "Như danh sách đối tượng",
+        "best_of": "Tốt nhất trong tất cả (đường đi ngắn nhất)",
+        "snake": "Ngoằn ngoèo"
+      }
+    },
+    "print_sequence": {
+      "label": "Trình tự in",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Theo lớp",
+        "by object": "Theo đối tượng"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Khoảng cách Z tiếp xúc raft",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Mở rộng raft",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Mật độ lớp đầu tiên",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Mở rộng lớp đầu tiên",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Lớp raft",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Tránh đi qua thành",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Giữ quạt luôn bật",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Giảm rút infill",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Góc cầu tương đối",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "HRC đầu phun yêu cầu",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Độ phân giải",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Khoảng cách rút khi đổi extruder",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Tốc độ lau dựa trên vai trò",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Ngưỡng góc có điều kiện",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng khớp vát",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Ngưỡng phần nhô có điều kiện",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Ngẫu nhiên"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Khớp vát có điều kiện",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Vát xung quanh toàn bộ thành",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Khớp vát cho thành trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Độ dài vát",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Bước vát",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Đường nối khớp vát (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Không",
+        "external": "Đường viền",
+        "all": "Đường viền và lỗ"
+      }
+    },
+    "separated_infills": {
+      "label": "Infill tách biệt",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Đặt các tỷ lệ lưu lượng khác",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Nạp tất cả extruder in",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Vòng đơn sau lớp đầu tiên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Mật độ infill khung",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Mật độ infill da",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Độ sâu infill da",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Khoảng cách viền",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Chiều cao viền",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Vòng viền",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Tốc độ viền",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Điểm bắt đầu viền",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Loại viền",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Kết hợp",
+        "perobject": "Theo đối tượng"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Bán kính đóng khe slice",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Chế độ slice",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Thông thường",
+        "even_odd": "Chẵn-lẻ",
+        "close_holes": "Đóng lỗ"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Giảm tốc độ in để làm mát lớp tốt hơn",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Thời gian lớp",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Số lớp in chậm",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Tốc độ in tối thiểu",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Giảm tốc cho chu vi cong",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Bù lưu lượng vùng nhỏ (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Ngưỡng chu vi nhỏ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Ngưỡng chu vi support nhỏ",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Hướng infill đặc",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Mật độ infill thưa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng infill thưa",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Mẫu infill thưa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Thẳng hàng",
+        "alignedrectilinear": "Thẳng hàng căn chỉnh",
+        "zigzag": "Zig Zag",
+        "crosszag": "Cross Zag",
+        "lockedzag": "Locked Zag",
+        "line": "Đường",
+        "grid": "Lưới",
+        "triangles": "Tam giác",
+        "tri-hexagon": "Lục giác ba",
+        "cubic": "Khối lập phương",
+        "adaptivecubic": "Khối lập phương thích ứng",
+        "quartercubic": "Tứ khối",
+        "supportcubic": "Support khối",
+        "lightning": "Tia chớp",
+        "honeycomb": "Tổ ong",
+        "3dhoneycomb": "Tổ ong 3D",
+        "lateral-honeycomb": "Tổ ong bên",
+        "lateral-lattice": "Lattice bên",
+        "crosshatch": "Vạch chéo",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Gyroid",
+        "concentric": "Đồng tâm",
+        "hilbertcurve": "Đường cong Hilbert",
+        "archimedeanchords": "Dây cung Archimedes",
+        "octagramspiral": "Xoắn ốc bát giác"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Hệ số làm mượt infill thưa",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Infill thưa",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng kết thúc xoắn ốc",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Bình xoắn ốc",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Xoắn ốc mịn",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng bắt đầu xoắn ốc",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Đường nối trong lệch tầng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Thay đổi nhiệt độ",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Lớp khác",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Góc mẫu",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Mẫu đế",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Mặc định",
+        "rectilinear": "Thẳng hàng",
+        "rectilinear-grid": "Lưới thẳng",
+        "honeycomb": "Tổ ong",
+        "lightning": "Tia chớp",
+        "hollow": "Rỗng"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Khoảng cách mẫu đế",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Khoảng cách giao diện dưới",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Khoảng cách Z dưới",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Chỉ support vùng quan trọng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "support_expansion": {
+      "label": "Mở rộng support thông thường",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng support",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Lớp giao diện dưới",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {
+        "-1": "Giống như trên"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng giao diện support",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Tránh filament giao diện cho đế",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Mẫu giao diện",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Mặc định",
+        "rectilinear": "Thẳng hàng",
+        "concentric": "Đồng tâm",
+        "spiralinset": "Xoắn ốc thụt vào",
+        "rectilinear_interlaced": "Thẳng xen kẽ",
+        "grid": "Lưới"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Khoảng cách giao diện trên",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Giao diện support",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Lớp giao diện trên",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Ủi giao diện support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Lưu lượng ủi support",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Mẫu ủi support",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Thẳng hàng",
+        "concentric": "Đồng tâm"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Khoảng cách đường ủi support",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Tốc độ quạt giao diện support",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Khe lớp đầu tiên support/đối tượng",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Khoảng cách XY support/đối tượng",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Chỉ trên bàn in",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Bỏ qua phần nhô nhỏ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "support_speed": {
+      "label": "Support",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Kiểu",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Mặc định (Lưới/Hữu cơ)",
+        "grid": "Lưới",
+        "snug": "Khít",
+        "organic": "Hữu cơ",
+        "tree_slim": "Cây mảnh",
+        "tree_strong": "Cây mạnh",
+        "tree_hybrid": "Cây hybrid"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Góc ngưỡng",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Khoảng cách Z trên",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Loại",
       "qualifier": "Support",
@@ -119,10 +2413,106 @@
         "tree(manual)": "Cây (thủ công)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Infill đối xứng trục Y",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Nhiệt độ làm mềm",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Lớp khác",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Lớp khác",
       "qualifier": "Bản Textured PEI",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Lớp đầu tiên",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Cầu bên ngoài dày",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Cầu bên trong dày",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Truyền thống",
+        "1": "Mượt"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Áp dụng thứ tự vòng lặp cho lớp đầu tiên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Thứ tự đổi công cụ",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Mặc định",
+        "cyclic": "Tuần hoàn"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Chồng lấp infill đặc/thành trên/dưới",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Lớp thấm màu vẽ bề mặt trên",
+      "qualifier": null,
+      "unit": "lớp",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Hướng lớp trên",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "lớp",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Độ dày vỏ trên",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Tỷ lệ lưu lượng bề mặt trên",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Bề mặt trên",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Mật độ bề mặt trên",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Mở rộng bề mặt trên",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Hướng mở rộng bề mặt trên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Vào trong và Ra ngoài",
+        "inward": "Vào trong",
+        "outward": "Ra ngoài"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Lề thành khi mở rộng bề mặt trên",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Thứ tự lấp bề mặt trên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Mặc định",
+        "outward": "Ra ngoài",
+        "inward": "Vào trong"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Bề mặt trên",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Mẫu bề mặt trên",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Đơn điệu",
+        "monotonicline": "Đường đơn điệu",
+        "rectilinear": "Thẳng hàng",
+        "alignedrectilinear": "Thẳng hàng căn chỉnh",
+        "concentric": "Đồng tâm",
+        "spiralinset": "Xoắn ốc thụt vào",
+        "hilbertcurve": "Đường cong Hilbert",
+        "archimedeanchords": "Dây cung Archimedes",
+        "octagramspiral": "Xoắn ốc bát giác"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Bề mặt trên",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Di chuyển",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Di chuyển",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Di chuyển",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Góc nhánh ưa thích",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Độ rộng vành tự động",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Góc nhánh support cây",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Góc nhánh support cây",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Đường kính nhánh support cây",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Góc đường kính nhánh",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Đường kính nhánh support cây",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Khoảng cách nhánh support cây",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Khoảng cách nhánh support cây",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Độ rộng vành support cây",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Đường kính đầu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Mật độ nhánh",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Vòng thành support",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "In các thành không được đỡ sau cùng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "wall_direction": {
+      "label": "Hướng vòng thành",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Ngược chiều kim đồng hồ",
+        "cw": "Cùng chiều kim đồng hồ"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Số phân bố thành",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Trình tạo thành",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Cổ điển",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Vòng wall",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Độ lệch thành tối đa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Độ phân giải thành tối đa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Thứ tự in thành",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Trong/Ngoài",
+        "outer wall/inner wall": "Ngoài/Trong",
+        "inner-outer-inner wall": "Trong/Ngoài/Trong"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Góc ngưỡng chuyển đổi thành",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Lề lọc chuyển đổi thành",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Độ dài chuyển đổi thành",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Lau trước vòng ngoài",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "wipe_inward": {
+      "label": "Lau vào trong",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Lau trên vòng",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Khoảng cách nối cầu tối đa",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Góc đỉnh nón ổn định",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Lưu lượng bổ sung để xả",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Độ dài gân bổ sung",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Khoảng cách đường xả wipe tower",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Wipe tower",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Thành bo tròn",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Tốc độ in wipe tower tối đa",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Không có lớp thưa (beta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Độ rộng gân",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Góc xoay wipe tower",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Gộp các lớp thưa",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Loại thành",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Hình chữ nhật",
+        "cone": "Hình nón",
+        "rib": "Gân"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "Bù đường viền X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "Bù lỗ X-Y",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Không đổi luân phiên hướng lấp",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Bật xử lý đường bao Z",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Không",
+        "1": "Có"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Chiều cao Z tối thiểu",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Góc giảm thiểu chiều cao thành",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Làm mát",
+    "Filament": "Filament",
+    "Multimaterial": "Đa vật liệu",
+    "Others": "Khác",
+    "Quality": "Chất lượng",
+    "Speed": "Tốc độ",
+    "Strength": "Độ bền",
+    "Support": "Support"
+  },
+  "groups": {
+    "Acceleration": "Gia tốc",
+    "Advanced": "Nâng cao",
+    "Auxiliary part cooling fan": "Quạt làm mát phần phụ",
+    "Basic information": "Thông tin cơ bản",
+    "Bed temperature": "Nhiệt độ bàn in",
+    "Bridging": "Bắc cầu",
+    "Brim": "Brim",
+    "Cooling for specific layer": "Làm mát cho lớp cụ thể",
+    "Exhaust fan": "Quạt thải",
+    "Filament for Features": "Filament cho tính năng",
+    "Filament for Supports": "Filament support",
+    "First layer speed": "Tốc độ lớp đầu tiên",
+    "Flow ratio and Pressure Advance": "Tỷ lệ lưu lượng và Pressure Advance",
+    "Flush options": "Tùy chọn flush",
+    "Fuzzy skin": "Fuzzy skin",
+    "G-code output": "Đầu ra G-code",
+    "Infill": "Infill",
+    "Ironing": "Ủi",
+    "Jerk(XY)": "Giật(XY)",
+    "Junction Deviation": "Junction Deviation",
+    "Layer height": "Chiều cao lớp",
+    "Multi Filament": "Nhiều filament",
+    "Ooze prevention": "Ngăn chảy nhựa",
+    "Other layers speed": "Tốc độ lớp khác",
+    "Overhang speed": "Tốc độ phần nhô",
+    "Overhangs": "Phần nhô",
+    "Part cooling fan": "Quạt làm mát phần",
+    "Precision": "Độ chính xác",
+    "Prime tower": "Prime tower",
+    "Prime volume": "Khối lượng nạp",
+    "Print chamber temperature": "Nhiệt độ buồng in",
+    "Print temperature": "Nhiệt độ in",
+    "Raft": "Bè",
+    "Seam": "Đường nối",
+    "Skirt": "Viền",
+    "Special mode": "Chế độ đặc biệt",
+    "Support": "Support",
+    "Support ironing": "Ủi support",
+    "Tool change parameters with multi extruder MM printers": "Tham số thay công cụ với máy in MM nhiều extruder",
+    "Tool change parameters with single extruder MM printers": "Tham số thay công cụ với máy in MM extruder đơn",
+    "Top/bottom shells": "Vỏ trên/dưới",
+    "Travel speed": "Tốc độ di chuyển",
+    "Tree supports": "Support dạng cây",
+    "Volumetric speed limitation": "Giới hạn tốc độ thể tích",
+    "Wall generator": "Trình tạo thành",
+    "Walls": "Thành",
+    "Walls and surfaces": "Thành và bề mặt",
+    "Wipe tower parameters": "Tham số wipe tower",
+    "Z contouring": "Xử lý đường bao Z"
   }
 }

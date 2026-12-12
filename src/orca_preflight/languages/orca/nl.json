@@ -1,10 +1,236 @@
 {
   "source": "OrcaSlicer v2.5.3",
   "settings": {
+    "accel_to_decel_enable": {
+      "label": "Accel_to_decel inschakelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "accel_to_decel_factor": {
+      "label": "accel_to_decel",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "activate_air_filtration": {
+      "label": "Luchtfiltering activeren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "activate_chamber_temp_control": {
+      "label": "Temperatuurregeling activeren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "adaptive_infill_gradient": {
+      "label": "Adaptief verloop",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "linear": "Lineair",
+        "quadratic": "Kwadratisch",
+        "exponential": "Exponentieel"
+      }
+    },
+    "adaptive_infill_interior_density": {
+      "label": "Kerndichtheid",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "adaptive_infill_mode": {
+      "label": "Adaptieve dichtheid (experimenteel)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Uit",
+        "distance_warp": "Afstandsvervorming",
+        "smooth_blend": "Vloeiende overgang",
+        "stepped_shells": "Getrapte schillen",
+        "lobes": "Lobben",
+        "normal_z": "Normaal Z",
+        "normal_y": "Normaal Y",
+        "normal_x": "Normaal X"
+      }
+    },
+    "adaptive_pressure_advance": {
+      "label": "Adaptieve Pressure Advance inschakelen (bèta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "adaptive_pressure_advance_bridges": {
+      "label": "Statische Pressure Advance voor bruggen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "adaptive_pressure_advance_overhangs": {
+      "label": "Adaptieve Pressure Advance binnen kenmerken inschakelen (bèta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "additional_cooling_fan_speed": {
+      "label": "Ventilator snelheid",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "align_infill_direction_to_model": {
+      "label": "Richtingen uitlijnen op het model",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "alternate_extra_wall": {
+      "label": "Afwisselende extra wand",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "belt_purge_tower_width": {
+      "label": "Breedte band-spoeltoren",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_color_penetration_layers": {
+      "label": "Onderste kleurdoordringingslagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "bottom_layer_direction": {
+      "label": "Richting van de onderlaag",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "bottom_shell_layers": {
       "label": "Aantal bodemlagen",
       "qualifier": null,
       "unit": "Lagen",
+      "values": {}
+    },
+    "bottom_shell_thickness": {
+      "label": "Bodemdikte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "bottom_solid_infill_flow_ratio": {
+      "label": "Flow verhouding onderoppervlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_density": {
+      "label": "Dichtheid onderoppervlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_fill_order": {
+      "label": "Vulvolgorde onderoppervlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bottom_surface_pattern": {
+      "label": "Bodem oppvlakte patroon",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_angle": {
+      "label": "Vulrichting van externe bruggen",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "bridge_density": {
+      "label": "Dichtheid van externe bruggen",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "bridge_flow": {
+      "label": "Flow verhouding brug",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "bridge_no_support": {
+      "label": "Geen support bij bruggen toepassen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "bridge_speed": {
+      "label": "Extern",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "brim_ears_detection_length": {
+      "label": "Detectiestraal voor randoren",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "brim_ears_max_angle": {
+      "label": "Maximale hoek voor randoren",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "brim_ears_outer_only": {
+      "label": "Randoren alleen aan de buitenzijde",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "brim_flow_ratio": {
+      "label": "Flow verhouding rand",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "brim_object_gap": {
+      "label": "Ruimte tussen rand en object",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "brim_type": {
@@ -22,11 +248,248 @@
         "leading_edge_only": "Alleen voorrand"
       }
     },
+    "brim_use_efc_outline": {
+      "label": "Rand volgt de gecompenseerde omtrek",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
     "brim_width": {
       "label": "Rand breedte",
       "qualifier": null,
       "unit": "mm",
       "values": {}
+    },
+    "center_of_surface_pattern": {
+      "label": "Oppervlaktepatroon centreren op",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "each_surface": "Elk oppervlak",
+        "each_model": "Elk model",
+        "each_assembly": "Elke samenstelling"
+      }
+    },
+    "chamber_minimal_temperature": {
+      "label": "Minimaal",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "chamber_temperature": {
+      "label": "Kamertemperatuur",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "close_fan_the_first_x_layers": {
+      "label": "Geen koeling voor de eerste",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "combine_brims": {
+      "label": "Randen combineren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "complete_print_exhaust_fan_speed": {
+      "label": "Ventilator snelheid",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "cool_plate_temp": {
+      "label": "Andere lagen",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "cool_plate_temp_initial_layer": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "counterbore_hole_bridging": {
+      "label": "Bruggen over verzonken gaten",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Geen",
+        "partiallybridge": "Gedeeltelijk overbrugd",
+        "sacrificiallayer": "Offerlaag"
+      }
+    },
+    "default_acceleration": {
+      "label": "Normaal printen",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "default_jerk": {
+      "label": "Standaard",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "default_junction_deviation": {
+      "label": "Junction Deviation",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "detect_narrow_internal_solid_infill": {
+      "label": "Detecteer dichte interne solide vulling (infill)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "detect_overhang_wall": {
+      "label": "Overhange wand detecteren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "detect_thin_wall": {
+      "label": "Detecteer dunne wanden",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "dont_filter_internal_bridges": {
+      "label": "Kleine interne bruggen uitfilteren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Filter",
+        "limited": "Beperkt filteren",
+        "nofilter": "Niet filteren"
+      }
+    },
+    "dont_slow_down_outer_wall": {
+      "label": "Buitenste wanden niet afremmen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "draft_shield": {
+      "label": "Tochtscherm",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Uit",
+        "enabled": "Aan"
+      }
+    },
+    "during_print_exhaust_fan_speed": {
+      "label": "Ventilator snelheid",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "elefant_foot_compensation": {
+      "label": "\"Elephant foot\" compensatie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "elefant_foot_compensation_layers": {
+      "label": "\"Elephant foot\" compensatielagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "elefant_foot_layers_density": {
+      "label": "Dichtheid van de \"Elephant foot\"-lagen",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "enable_arc_fitting": {
+      "label": "Boog montage",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Uit",
+        "enabled": "Aan",
+        "sparse_infill": "Alleen dunne vulling"
+      }
+    },
+    "enable_extra_bridge_layer": {
+      "label": "Extra bruglagen (bèta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "disabled": "Uit",
+        "external_bridge_only": "Alleen externe bruggen",
+        "internal_bridge_only": "Alleen interne bruggen",
+        "apply_to_all": "Op alles toepassen"
+      }
+    },
+    "enable_mixed_color_sublayer": {
+      "label": "Sublaag met gemengde kleur",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "enable_overhang_bridge_fan": {
+      "label": "Koeling forceren voor overhangen en bruggen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "enable_overhang_speed": {
+      "label": "Afremmen voor overhangende delen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "enable_pressure_advance": {
+      "label": "Pressure Advance inschakelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "enable_prime_tower": {
+      "label": "Inschakelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
     },
     "enable_support": {
       "label": "Support inschakelen",
@@ -37,16 +500,673 @@
         "1": "Ja"
       }
     },
+    "enable_tower_interface_cooldown_during_tower": {
+      "label": "Afkoelen na de temperatuurverhoging van de overgangslaag tijdens de prime toren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "enable_tower_interface_features": {
+      "label": "Overgangsfuncties van de toren inschakelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "enable_wrapping_detection": {
+      "label": "Klontdetectie inschakelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "eng_plate_temp": {
+      "label": "Andere lagen",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "eng_plate_temp_initial_layer": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "ensure_vertical_shell_thickness": {
+      "label": "Zorg voor een verticale schaaldikte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Geen",
+        "ensure_critical_only": "Alleen kritiek",
+        "ensure_moderate": "Gematigd",
+        "ensure_all": "Alles"
+      }
+    },
+    "exclude_object": {
+      "label": "Objecten uitsluiten",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "exclude_object_tolerance": {
+      "label": "Omtrektolerantie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_brim_width": {
+      "label": "Extra randbreedte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "extra_perimeters_on_overhangs": {
+      "label": "Extra perimeters op overhangen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "extrusion_rate_smoothing_external_perimeter_only": {
+      "label": "Alleen op externe kenmerken toepassen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "fan_cooling_layer_time": {
+      "label": "Laag tijd",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
     "fan_max_speed": {
       "label": "Ventilator snelheid",
       "qualifier": "Snelheidsdrempel ventilatorsnelheid",
       "unit": "%",
       "values": {}
     },
+    "fan_min_speed": {
+      "label": "Ventilator snelheid",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_adaptive_volumetric_speed": {
+      "label": "Adaptieve volumetrische snelheid",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "filament_adhesiveness_category": {
+      "label": "Hechtingscategorie",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_change_length": {
+      "label": "Ramminglengte van het filament",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_cooling_final_speed": {
+      "label": "Snelheid voor de laatste koelbeweging",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_initial_speed": {
+      "label": "Snelheid voor de eerste koelbeweging",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_cooling_moves": {
+      "label": "Aantal koelbewegingen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_cost": {
+      "label": "Prijs",
+      "qualifier": null,
+      "unit": "Prijs per KG",
+      "values": {}
+    },
+    "filament_density": {
+      "label": "Dichtheid",
+      "qualifier": null,
+      "unit": "g/cm³",
+      "values": {}
+    },
+    "filament_diameter": {
+      "label": "Diameter",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_flow_ratio": {
+      "label": "Flow verhouding",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_is_support": {
+      "label": "Support materiaal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "filament_loading_speed": {
+      "label": "Laadsnelheid",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_loading_speed_start": {
+      "label": "Laadsnelheid aan het begin",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_max_volumetric_speed": {
+      "label": "Maximale volumetrische snelheid",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_minimal_purge_on_wipe_tower": {
+      "label": "Minimale filament reiniging op de wipe tower",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_multitool_ramming": {
+      "label": "Ramming inschakelen voor opstellingen met meerdere tools",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "filament_multitool_ramming_flow": {
+      "label": "Rammingflow bij meerdere tools",
+      "qualifier": null,
+      "unit": "mm³/s",
+      "values": {}
+    },
+    "filament_multitool_ramming_volume": {
+      "label": "Rammingvolume bij meerdere tools",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume": {
+      "label": "Filamentwissel",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_prime_volume_nc": {
+      "label": "Hot-end vervangen",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "filament_shrink": {
+      "label": "Krimp (XY)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_shrinkage_compensation_z": {
+      "label": "Krimp (Z)",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "filament_soluble": {
+      "label": "Oplosbaar materiaal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "filament_stamping_distance": {
+      "label": "Stampafstand gemeten vanaf het midden van de koelbuis",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_stamping_loading_speed": {
+      "label": "Laadsnelheid bij stampen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_toolchange_delay": {
+      "label": "Vertraging na het ontladen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_dist": {
+      "label": "Voorextrusieafstand overgangslaag",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_pre_extrusion_length": {
+      "label": "Voorextrusielengte overgangslaag",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_interface_print_temp": {
+      "label": "Printtemperatuur overgangslaag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "filament_tower_interface_purge_volume": {
+      "label": "Spoellengte overgangslaag",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "filament_tower_ironing_area": {
+      "label": "Strijkgebied van de toren",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "filament_unloading_speed": {
+      "label": "Ontlaadsnelheid",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "filament_unloading_speed_start": {
+      "label": "Ontlaadsnelheid in het begin",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "fill_multiline": {
+      "label": "Vulling met meerdere lijnen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "filter_out_gap_fill": {
+      "label": "Kleine openingen wegfilteren",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "first_layer_flow_ratio": {
+      "label": "Flow verhouding eerste laag",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "flush_into_infill": {
+      "label": "Uitspoelen in de opvulling van objecten",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "flush_into_objects": {
+      "label": "Uitspoelen in dit object",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "flush_into_support": {
+      "label": "Uitspoelen in de ondersteuning van objecten",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "full_fan_speed_layer": {
+      "label": "Volledige snelheid op laag",
+      "qualifier": null,
+      "unit": "laag",
+      "values": {}
+    },
+    "fuzzy_skin": {
+      "label": "Vage buitenkant",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Alleen geverfd",
+        "external": "Contour",
+        "hole": "Gat",
+        "all": "Contour en gat",
+        "allwalls": "Alle wanden",
+        "disabled_fuzzy": "Uit"
+      }
+    },
+    "fuzzy_skin_first_layer": {
+      "label": "Vage buitenkant toepassen op de eerste laag",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "fuzzy_skin_layers_between_ripple_offset": {
+      "label": "Lagen tussen rimpeloffset",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_mode": {
+      "label": "Generatormodus voor vage buitenkant",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "displacement": "Displacement",
+        "extrusion": "Extrusion",
+        "combined": "Combined"
+      }
+    },
+    "fuzzy_skin_noise_type": {
+      "label": "Ruistype voor vage buitenkant",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klassiek",
+        "perlin": "Perlin",
+        "billow": "Billow",
+        "ridgedmulti": "Ridged Multifractal",
+        "voronoi": "Voronoi",
+        "ripple": "Ripple"
+      }
+    },
+    "fuzzy_skin_octaves": {
+      "label": "Ruisoctaven voor vage buitenkant",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_persistence": {
+      "label": "Ruispersistentie van de vage buitenkant",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_point_distance": {
+      "label": "Fuzzy skin punt afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_ripple_offset": {
+      "label": "Rimpeloffset",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "fuzzy_skin_ripples_per_layer": {
+      "label": "Aantal rimpels per laag",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "fuzzy_skin_scale": {
+      "label": "Kenmerkgrootte van de vage buitenkant",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "fuzzy_skin_thickness": {
+      "label": "Fuzzy skin dikte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "gap_fill_flow_ratio": {
+      "label": "Flow verhouding gatvulling",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "gap_fill_target": {
+      "label": "Gatvulling toepassen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "everywhere": "Overal",
+        "topbottom": "Boven- en onderoppervlakken",
+        "nowhere": "Nergens"
+      }
+    },
+    "gap_infill_speed": {
+      "label": "Gat opvulling",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "gcode_add_line_number": {
+      "label": "Lijn hoogte toevoegen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "gcode_comments": {
+      "label": "Opmerkingen in G-code",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "gcode_label_objects": {
+      "label": "Label objecten",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "gyroid_optimized": {
+      "label": "Optimalisatie van de Z-knikbelasting (experimenteel)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "high_precision_gcode": {
+      "label": "G-code met hoge precisie (experimenteel)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "hole_to_polyhole": {
+      "label": "Gaten omzetten naar polyholes",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "hole_to_polyhole_max_edges": {
+      "label": "Maximaal aantal randen van een polyhole",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "hole_to_polyhole_twisted": {
+      "label": "Polyhole-verdraaiing",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
     "hot_plate_temp": {
       "label": "Andere lagen",
       "qualifier": "Gladde PEI-plaat / Hoge temperatuurplaat",
       "unit": "℃",
+      "values": {}
+    },
+    "hot_plate_temp_initial_layer": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "idle_temperature": {
+      "label": "Temperatuur bij inactiviteit",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "independent_support_layer_height": {
+      "label": "Onafhankelijke support laaghoogte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "infill_combination": {
+      "label": "Vulling (infill) combinatie",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "infill_complete_top": {
+      "label": "Bovenkanten van het patroon vullen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "infill_direction": {
+      "label": "Richting van de dunne vulling (infill)",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_jerk": {
+      "label": "Vulling",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "infill_lock_depth": {
+      "label": "Vergrendeldiepte van de vulling",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_overhang_angle": {
+      "label": "Overhanghoek van de vulling",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "infill_shift_step": {
+      "label": "Verschuivingsstap van de vulling",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "infill_wall_overlap": {
+      "label": "Vulling (infill)/wand overlap",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_acceleration": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "initial_layer_fan_speed": {
+      "label": "Ventilatorsnelheid eerste laag",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_infill_speed": {
+      "label": "Vulling (infill) van de eerste laag",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_jerk": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "initial_layer_min_bead_width": {
+      "label": "Eerste laag minimale wandbreedte",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "initial_layer_print_height": {
+      "label": "Laaghoogte van de eerste laag",
+      "qualifier": null,
+      "unit": "mm",
       "values": {}
     },
     "initial_layer_speed": {
@@ -55,9 +1175,171 @@
       "unit": "mm/s",
       "values": {}
     },
+    "inner_wall_acceleration": {
+      "label": "Binnenste wand",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "inner_wall_flow_ratio": {
+      "label": "Flow verhouding binnenste wand",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "inner_wall_jerk": {
+      "label": "Binnenste wand",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "inner_wall_speed": {
       "label": "Binnenste wand",
       "qualifier": "Snelheid",
+      "unit": "mm/s",
+      "values": {}
+    },
+    "interface_shells": {
+      "label": "Grensvlaklagen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "interlocking_beam": {
+      "label": "Balkvergrendeling gebruiken",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "interlocking_beam_layer_count": {
+      "label": "Lagen van de vergrendelingsbalken",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_beam_width": {
+      "label": "Breedte van de vergrendelingsbalken",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "interlocking_boundary_avoidance": {
+      "label": "Randafstand voor vergrendeling",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_depth": {
+      "label": "Vergrendelingsdiepte",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "interlocking_orientation": {
+      "label": "Vergrendelingsrichting",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_angle": {
+      "label": "Vulrichting van interne bruggen",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "internal_bridge_density": {
+      "label": "Dichtheid van interne bruggen",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_fan_speed": {
+      "label": "Ventilatorsnelheid interne bruggen",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "internal_bridge_flow": {
+      "label": "Flow verhouding interne brug",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_flow_ratio": {
+      "label": "Flow verhouding interne solide vulling",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_pattern": {
+      "label": "Intern massief invulpatroon",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "internal_solid_infill_speed": {
+      "label": "Interne solide vulling",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "ironing_angle": {
+      "label": "Hoekoffset bij strijken",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "ironing_angle_fixed": {
+      "label": "Vaste strijkhoek",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "ironing_fan_speed": {
+      "label": "Ventilatorsnelheid bij strijken",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_flow": {
+      "label": "Flow tijdens strijken",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "ironing_inset": {
+      "label": "Strijkinzet",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_pattern": {
+      "label": "Strijkpatroon",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rechtlijning",
+        "concentric": "Concentrisch"
+      }
+    },
+    "ironing_spacing": {
+      "label": "Afstand tussen de strijklijnen",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "ironing_speed": {
+      "label": "Snelheid tijdens het strijken",
+      "qualifier": null,
       "unit": "mm/s",
       "values": {}
     },
@@ -72,8 +1354,143 @@
         "solid": "Alle vaste lagen"
       }
     },
+    "is_infill_first": {
+      "label": "Eerst infill afdrukken",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "lateral_lattice_angle_1": {
+      "label": "Hoek 1 van Lateral Lattice",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lateral_lattice_angle_2": {
+      "label": "Hoek 2 van Lateral Lattice",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
     "layer_height": {
       "label": "Laaghoogte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "leading_brim_length": {
+      "label": "Lengte voorste rand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "lightning_overhang_angle": {
+      "label": "Overhanghoek van Lightning",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_prune_angle": {
+      "label": "Snoeihoek",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "lightning_straightening_angle": {
+      "label": "Rechtmaakhoek",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "long_retractions_when_ec": {
+      "label": "Lange terugtrekking bij extruderwissel",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "make_overhang_printable": {
+      "label": "Overhangen printbaar maken",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "make_overhang_printable_angle": {
+      "label": "Overhangen printbaar maken - Maximale hoek",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "make_overhang_printable_hole_size": {
+      "label": "Overhangen printbaar maken - Gatoppervlak",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "max_bridge_length": {
+      "label": "Maximale bruglengte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope": {
+      "label": "Afvlakking van de extrusiesnelheid",
+      "qualifier": null,
+      "unit": "mm³/s²",
+      "values": {}
+    },
+    "max_volumetric_extrusion_rate_slope_segment_length": {
+      "label": "Segmentlengte voor afvlakking",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "min_bead_width": {
+      "label": "Minimale wandbreedte",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_feature_size": {
+      "label": "Minimale kenmerkgrootte",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "min_length_factor": {
+      "label": "Minimale wandlengte",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "min_skirt_length": {
+      "label": "Minimale extrusielengte van de skirt",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "minimum_sparse_infill_area": {
+      "label": "Minimale drempel voor dunne opvulling (infill)",
+      "qualifier": null,
+      "unit": "mm²",
+      "values": {}
+    },
+    "mmu_segmented_region_interlocking_depth": {
+      "label": "Insluitdiepte van een gesegmenteerde regio",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "mmu_segmented_region_max_width": {
+      "label": "Maximale breedte van een gesegmenteerd gebied",
       "qualifier": null,
       "unit": "mm",
       "values": {}
@@ -84,16 +1501,339 @@
       "unit": "℃",
       "values": {}
     },
+    "nozzle_temperature_initial_layer": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_high": {
+      "label": "Maximum",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "nozzle_temperature_range_low": {
+      "label": "Minimaal",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "only_one_wall_first_layer": {
+      "label": "Slechts één wand op de eerste laag",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "only_one_wall_top": {
+      "label": "Slechts één wand op de bovenste oppervlakken",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "ooze_prevention": {
+      "label": "Inschakelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
     "outer_wall_acceleration": {
       "label": "Buitenste wand",
       "qualifier": "Versnelling",
       "unit": "mm/s²",
       "values": {}
     },
+    "outer_wall_flow_ratio": {
+      "label": "Flow verhouding buitenste wand",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "outer_wall_jerk": {
+      "label": "Buitenste wand",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
     "outer_wall_speed": {
       "label": "Buitenste wand",
       "qualifier": "Snelheid",
       "unit": "mm/s",
+      "values": {}
+    },
+    "overhang_fan_speed": {
+      "label": "Ventilatorsnelheid voor overhangen en externe bruggen",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "overhang_fan_threshold": {
+      "label": "Activeringsdrempel voor overhangkoeling",
+      "qualifier": null,
+      "unit": "",
+      "values": {
+        "0%": "0%",
+        "10%": "10%",
+        "25%": "25%",
+        "50%": "50%",
+        "75%": "75%",
+        "95%": "95%"
+      }
+    },
+    "overhang_flow_ratio": {
+      "label": "Flow verhouding overhangen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "overhang_reverse": {
+      "label": "Omkeren bij even lagen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "overhang_reverse_internal_only": {
+      "label": "Alleen interne perimeters omkeren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "pellet_flow_coefficient": {
+      "label": "Pelletflowcoëfficiënt",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "precise_outer_wall": {
+      "label": "Precieze wand",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "precise_z_height": {
+      "label": "Precieze Z-hoogte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "preheat_steps": {
+      "label": "Voorverwarmstappen",
+      "qualifier": null,
+      "unit": "",
+      "values": {}
+    },
+    "preheat_time": {
+      "label": "Voorverwarmtijd",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "pressure_advance": {
+      "label": "Pressure Advance",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "prime_tower_brim_width": {
+      "label": "Rand breedte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "-1": "Automatisch"
+      }
+    },
+    "prime_tower_enable_framework": {
+      "label": "Interne ribben",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "prime_tower_infill_gap": {
+      "label": "Vullingsruimte",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "prime_tower_skip_points": {
+      "label": "Punten overslaan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "prime_tower_width": {
+      "label": "Breedte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "prime_volume": {
+      "label": "Prime-volume",
+      "qualifier": null,
+      "unit": "mm³",
+      "values": {}
+    },
+    "print_flow_ratio": {
+      "label": "Flow verhouding",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "print_order": {
+      "label": "Volgorde binnen een laag",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standaard",
+        "as_obj_list": "Zoals de objectlijst",
+        "best_of": "Beste van allemaal (kortste pad)",
+        "snake": "Slingerend"
+      }
+    },
+    "print_sequence": {
+      "label": "Afdrukvolgorde",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "by layer": "Op basis van laag",
+        "by object": "Op basis van object"
+      }
+    },
+    "raft_contact_distance": {
+      "label": "Vlot (raft) contact Z afstand:",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_expansion": {
+      "label": "Vlot (raft) expansie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_first_layer_density": {
+      "label": "Dichtheid van de eerste laag",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "raft_first_layer_expansion": {
+      "label": "Vergroten van de eerste laag",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "raft_layers": {
+      "label": "Vlot (raft) lagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "reduce_crossing_wall": {
+      "label": "Vermijd het oversteken van walls",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "reduce_fan_stop_start_freq": {
+      "label": "Laat de ventilator aan staan",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "reduce_infill_retraction": {
+      "label": "Reduceer terugtrekken (retraction) bij vulling (infill)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "relative_bridge_angle": {
+      "label": "Relatieve brughoek",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "required_nozzle_HRC": {
+      "label": "Vereiste mondstuk HRC",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "resolution": {
+      "label": "Resolutie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "retraction_distances_when_ec": {
+      "label": "Terugtrekafstand bij extruderwissel",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "role_based_wipe_speed": {
+      "label": "Veegsnelheid op basis van het extrusietype",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "scarf_angle_threshold": {
+      "label": "Voorwaardelijke hoekdrempel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "scarf_joint_flow_ratio": {
+      "label": "Flow verhouding schuine naad",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "scarf_overhang_threshold": {
+      "label": "Voorwaardelijke overhangdrempel",
+      "qualifier": null,
+      "unit": "%",
       "values": {}
     },
     "seam_position": {
@@ -108,6 +1848,560 @@
         "random": "Willekeurig"
       }
     },
+    "seam_slope_conditional": {
+      "label": "Voorwaardelijke schuine naad",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "seam_slope_entire_loop": {
+      "label": "Schuine naad rond de hele wand",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "seam_slope_inner_walls": {
+      "label": "Schuine naad voor binnenste wanden",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "seam_slope_min_length": {
+      "label": "Lengte van de schuine naad",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "seam_slope_steps": {
+      "label": "Stappen van de schuine naad",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "seam_slope_type": {
+      "label": "Schuine naad (bèta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "none": "Geen",
+        "external": "Contour",
+        "all": "Contour en gat"
+      }
+    },
+    "separated_infills": {
+      "label": "Gescheiden vullingen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "set_other_flow_ratios": {
+      "label": "Overige flow verhoudingen instellen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "single_extruder_multi_material_priming": {
+      "label": "Veeg alle printextruders af",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "single_loop_draft_shield": {
+      "label": "Eén lus na de eerste laag",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "skeleton_infill_density": {
+      "label": "Dichtheid van de skeletvulling",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_density": {
+      "label": "Dichtheid van de huidvulling",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "skin_infill_depth": {
+      "label": "Diepte van de huidvulling",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_distance": {
+      "label": "Rand (skirt) afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "skirt_height": {
+      "label": "Hoogte van de skirt",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "skirt_loops": {
+      "label": "Rand (skirt) lussen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "skirt_speed": {
+      "label": "Skirt-snelheid",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "skirt_start_angle": {
+      "label": "Startpunt van de skirt",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "skirt_type": {
+      "label": "Skirt-type",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "combined": "Combined",
+        "perobject": "Per object"
+      }
+    },
+    "slice_closing_radius": {
+      "label": "Sluitingsradius van de gap",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "slicing_mode": {
+      "label": "Slicing-modus",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "regular": "Standaard",
+        "even_odd": "Even-oneven",
+        "close_holes": "Gaten sluiten"
+      }
+    },
+    "slow_down_for_layer_cooling": {
+      "label": "Printsnelheid omlaag brengen zodat de laag beter kan koelen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "slow_down_layer_time": {
+      "label": "Laag tijd",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "slow_down_layers": {
+      "label": "Aantal trage lagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "slow_down_min_speed": {
+      "label": "Minimale print snelheid",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "slowdown_for_curled_perimeters": {
+      "label": "Afremmen voor omgekrulde perimeters",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "small_area_infill_flow_compensation": {
+      "label": "Flowcompensatie voor kleine gebieden (bèta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "small_perimeter_threshold": {
+      "label": "Drempel voor kleine perimeters",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "small_support_perimeter_threshold": {
+      "label": "Drempel voor kleine ondersteuningsperimeters",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "solid_infill_direction": {
+      "label": "Richting van de solide vulling",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "sparse_infill_density": {
+      "label": "Vulling percentage",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_flow_ratio": {
+      "label": "Flow verhouding dunne vulling (infill)",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "sparse_infill_pattern": {
+      "label": "Vulpatroon",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rechtlijning",
+        "alignedrectilinear": "Uitgelijnd Rechtlijnig",
+        "zigzag": "Zig Zag",
+        "crosszag": "Cross Zag",
+        "lockedzag": "Locked Zag",
+        "line": "Lijn",
+        "grid": "Rooster",
+        "triangles": "Driehoeken",
+        "tri-hexagon": "Driehoek",
+        "cubic": "Kubusvormig",
+        "adaptivecubic": "Adaptief kubiek",
+        "quartercubic": "Quarter Cubic",
+        "supportcubic": "Ondersteuning Cubic",
+        "lightning": "Lightning",
+        "honeycomb": "Honinggraad",
+        "3dhoneycomb": "3D Honingraat",
+        "lateral-honeycomb": "Lateral Honeycomb",
+        "lateral-lattice": "Lateral Lattice",
+        "crosshatch": "Cross Hatch",
+        "tpmsd": "TPMS-D",
+        "tpmsfk": "TPMS-FK",
+        "gyroid": "Gyroide",
+        "concentric": "Concentrisch",
+        "hilbertcurve": "Hilbertkromme",
+        "archimedeanchords": "Archimedische koorden",
+        "octagramspiral": "Octagram Spiraal"
+      }
+    },
+    "sparse_infill_smooth_factor": {
+      "label": "Afvlakkingsfactor voor dunne vulling",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "sparse_infill_speed": {
+      "label": "Dunne vulling (infill)",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "spiral_finishing_flow_ratio": {
+      "label": "Eindflow verhouding van de spiraal",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "spiral_mode": {
+      "label": "Spiraalvaas",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "spiral_mode_smooth": {
+      "label": "Vloeiende spiraal",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "spiral_starting_flow_ratio": {
+      "label": "Startflow verhouding van de spiraal",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "staggered_inner_seams": {
+      "label": "Verspringende binnennaden",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "standby_temperature_delta": {
+      "label": "Temperatuur variatie",
+      "qualifier": null,
+      "unit": "∆℃",
+      "values": {}
+    },
+    "supertack_plate_temp": {
+      "label": "Andere lagen",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "supertack_plate_temp_initial_layer": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "support_angle": {
+      "label": "Patroon hoek",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_base_pattern": {
+      "label": "Basis patroon",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standaard",
+        "rectilinear": "Rechtlijning",
+        "rectilinear-grid": "Rechtlijnig raster",
+        "honeycomb": "Honinggraad",
+        "lightning": "Lightning",
+        "hollow": "Hol"
+      }
+    },
+    "support_base_pattern_spacing": {
+      "label": "Basis patroon afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_interface_spacing": {
+      "label": "Onderste interface-afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_bottom_z_distance": {
+      "label": "Onderste Z-afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_critical_regions_only": {
+      "label": "Alleen kritische regio's ondersteunen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "support_expansion": {
+      "label": "Normale uitbreiding van de ondersteuning",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_flow_ratio": {
+      "label": "Flow verhouding ondersteuning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_bottom_layers": {
+      "label": "Onderste interfacelagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {
+        "-1": "Hetzelfde als boven"
+      }
+    },
+    "support_interface_flow_ratio": {
+      "label": "Flow verhouding ondersteuningsinterface",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "support_interface_not_for_body": {
+      "label": "Vermijd interfacedraad voor basis",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "support_interface_pattern": {
+      "label": "Interfacepatroon",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "auto": "Standaard",
+        "rectilinear": "Rechtlijning",
+        "concentric": "Concentrisch",
+        "spiralinset": "Spiraalinzet",
+        "rectilinear_interlaced": "Rechtlijnig verspringend",
+        "grid": "Rooster"
+      }
+    },
+    "support_interface_spacing": {
+      "label": "Bovenste interface-afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_interface_speed": {
+      "label": "Ondersteuningsinterface",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_interface_top_layers": {
+      "label": "Bovenste interface lagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
+    "support_ironing": {
+      "label": "Ondersteuningsinterface strijken",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "support_ironing_flow": {
+      "label": "Strijkflow van de ondersteuning",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_ironing_pattern": {
+      "label": "Strijkpatroon van de ondersteuning",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectilinear": "Rechtlijning",
+        "concentric": "Concentrisch"
+      }
+    },
+    "support_ironing_spacing": {
+      "label": "Afstand tussen strijklijnen van de ondersteuning",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_material_interface_fan_speed": {
+      "label": "Ventilatorsnelheid ondersteuningsinterface",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "support_object_first_layer_gap": {
+      "label": "Ruimte tussen ondersteuning en object op de eerste laag",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_object_xy_distance": {
+      "label": "Support/object XY afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "support_on_build_plate_only": {
+      "label": "Alleen op het printbed",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "support_remove_small_overhang": {
+      "label": "Kleine overhangen negeren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "support_speed": {
+      "label": "Ondersteuning",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "support_style": {
+      "label": "Stijl",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standaard (Raster/Organisch)",
+        "grid": "Rooster",
+        "snug": "Nauwsluitend",
+        "organic": "Organisch",
+        "tree_slim": "Tree Slim",
+        "tree_strong": "Tree Strong",
+        "tree_hybrid": "Tree Hybrid"
+      }
+    },
+    "support_threshold_angle": {
+      "label": "Drempel hoek",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "support_top_z_distance": {
+      "label": "Top Z afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {
+        "0": "0 (soluble)",
+        "0.1": "0.1 (semi-detachable)",
+        "0.2": "0.2 (detachable)"
+      }
+    },
     "support_type": {
       "label": "Type",
       "qualifier": "Ondersteuning",
@@ -119,10 +2413,106 @@
         "tree(manual)": "tree (handmatig)"
       }
     },
+    "symmetric_infill_y_axis": {
+      "label": "Symmetrische vulling om de Y-as",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "temperature_vitrification": {
+      "label": "Verzachtingstemperatuur",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp": {
+      "label": "Andere lagen",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "textured_cool_plate_temp_initial_layer": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
     "textured_plate_temp": {
       "label": "Andere lagen",
       "qualifier": "Getextureerde PEI-plaat",
       "unit": "℃",
+      "values": {}
+    },
+    "textured_plate_temp_initial_layer": {
+      "label": "Eerste laag",
+      "qualifier": null,
+      "unit": "℃",
+      "values": {}
+    },
+    "thick_bridges": {
+      "label": "Dikke externe bruggen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "thick_internal_bridges": {
+      "label": "Dikke interne bruggen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "timelapse_type": {
+      "label": "Timelapse",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Traditioneel",
+        "1": "Vloeiend"
+      }
+    },
+    "toolchange_cyclic_first_layer": {
+      "label": "Cyclische volgorde toepassen op de eerste laag",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "toolchange_ordering": {
+      "label": "Volgorde van toolwissels",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standaard",
+        "cyclic": "Cyclisch"
+      }
+    },
+    "top_bottom_infill_wall_overlap": {
+      "label": "Overlap van solide vulling boven/onder met de wand",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "top_color_penetration_layers": {
+      "label": "Bovenste kleurdoordringingslagen",
+      "qualifier": null,
+      "unit": "Lagen",
+      "values": {}
+    },
+    "top_layer_direction": {
+      "label": "Richting van de bovenlaag",
+      "qualifier": null,
+      "unit": "°",
       "values": {}
     },
     "top_shell_layers": {
@@ -131,11 +2521,488 @@
       "unit": "Lagen",
       "values": {}
     },
+    "top_shell_thickness": {
+      "label": "Dikte bovenkant",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_solid_infill_flow_ratio": {
+      "label": "Flowratio bovenoppervlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_acceleration": {
+      "label": "Bovenvlak",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "top_surface_density": {
+      "label": "Dichtheid bovenoppervlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "top_surface_expansion": {
+      "label": "Uitbreiding bovenoppervlak",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_expansion_direction": {
+      "label": "Richting van de uitbreiding van het bovenoppervlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inward_and_outward": "Naar binnen en naar buiten",
+        "inward": "Naar binnen",
+        "outward": "Naar buiten"
+      }
+    },
+    "top_surface_expansion_margin": {
+      "label": "Wandmarge bij uitbreiding bovenoppervlak",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "top_surface_fill_order": {
+      "label": "Vulvolgorde bovenoppervlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "default": "Standaard",
+        "outward": "Naar buiten",
+        "inward": "Naar binnen"
+      }
+    },
+    "top_surface_jerk": {
+      "label": "Bovenvlak",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "top_surface_pattern": {
+      "label": "Patroon bovenvlak",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "monotonic": "Monotoon",
+        "monotonicline": "Monotone lijn",
+        "rectilinear": "Rechtlijning",
+        "alignedrectilinear": "Uitgelijnd Rechtlijnig",
+        "concentric": "Concentrisch",
+        "spiralinset": "Spiraalinzet",
+        "hilbertcurve": "Hilbertkromme",
+        "archimedeanchords": "Archimedische koorden",
+        "octagramspiral": "Octagram Spiraal"
+      }
+    },
+    "top_surface_speed": {
+      "label": "Bovenvlak",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_acceleration": {
+      "label": "Verplaatsen",
+      "qualifier": null,
+      "unit": "mm/s²",
+      "values": {}
+    },
+    "travel_jerk": {
+      "label": "Verplaatsen",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "travel_speed": {
+      "label": "Verplaatsen",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "tree_support_angle_slow": {
+      "label": "Voorkeurshoek van de takken",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_auto_brim": {
+      "label": "Automatische randbreedte",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "tree_support_branch_angle": {
+      "label": "Tree support vertakkingshoek",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_angle_organic": {
+      "label": "Tree support vertakkingshoek",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter": {
+      "label": "Tree support diameter van de takken",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_diameter_angle": {
+      "label": "Hoek van de takdiameter",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "tree_support_branch_diameter_organic": {
+      "label": "Tree support diameter van de takken",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance": {
+      "label": "Tree support tak-afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_branch_distance_organic": {
+      "label": "Tree support tak-afstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_brim_width": {
+      "label": "Randbreedte bij boomondersteuning",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "tree_support_tip_diameter": {
+      "label": "Tipdiameter",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "tree_support_top_rate": {
+      "label": "Takdichtheid",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "tree_support_wall_count": {
+      "label": "Steunmuurlussen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "unsupported_wall_last": {
+      "label": "Niet-ondersteunde wanden als laatste printen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "wall_direction": {
+      "label": "Richting van de wandlussen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "ccw": "Tegen de klok in",
+        "cw": "Met de klok mee"
+      }
+    },
+    "wall_distribution_count": {
+      "label": "Aantal wandverdelingen",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wall_generator": {
+      "label": "Wandgenerator",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "classic": "Klassiek",
+        "arachne": "Arachne"
+      }
+    },
     "wall_loops": {
       "label": "Wanden",
       "qualifier": null,
       "unit": null,
       "values": {}
+    },
+    "wall_maximum_deviation": {
+      "label": "Maximale wandafwijking",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_maximum_resolution": {
+      "label": "Maximale wandresolutie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wall_sequence": {
+      "label": "Printvolgorde van de wanden",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "inner wall/outer wall": "Binnen/Buiten",
+        "outer wall/inner wall": "Buiten/Binnen",
+        "inner-outer-inner wall": "Binnen/Buiten/Binnen"
+      }
+    },
+    "wall_transition_angle": {
+      "label": "Drempelhoek voor wandovergang",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wall_transition_filter_deviation": {
+      "label": "Marge van het filter voor wandovergang",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wall_transition_length": {
+      "label": "Lengte wandovergang",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_before_external_loop": {
+      "label": "Vegen vóór de externe lus",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "wipe_inward": {
+      "label": "Naar binnen vegen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "wipe_on_loops": {
+      "label": "Vegen bij lussen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_bridging": {
+      "label": "Maximale brugafstand",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_cone_angle": {
+      "label": "Tophoek van de stabilisatiekegel",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_extra_flow": {
+      "label": "Extra flow voor het spoelen",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_extra_rib_length": {
+      "label": "Extra riblengte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_extra_spacing": {
+      "label": "Afstand tussen spoellijnen op het afveegblok",
+      "qualifier": null,
+      "unit": "%",
+      "values": {}
+    },
+    "wipe_tower_filament": {
+      "label": "Afveegblok",
+      "qualifier": null,
+      "unit": null,
+      "values": {}
+    },
+    "wipe_tower_fillet_wall": {
+      "label": "Afgeronde wand",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_max_purge_speed": {
+      "label": "Maximale printsnelheid van het afveegblok",
+      "qualifier": null,
+      "unit": "mm/s",
+      "values": {}
+    },
+    "wipe_tower_no_sparse_layers": {
+      "label": "Geen dunne lagen (bèta)",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_rib_width": {
+      "label": "Ribbreedte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "wipe_tower_rotation_angle": {
+      "label": "Rotatie van het afveegblok",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
+    },
+    "wipe_tower_sparse_layers_combination": {
+      "label": "Dunne lagen combineren",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "wipe_tower_wall_type": {
+      "label": "Wandtype",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "rectangle": "Rechthoek",
+        "cone": "Kegel",
+        "rib": "Rib"
+      }
+    },
+    "xy_contour_compensation": {
+      "label": "X-Y contourcompensatie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "xy_hole_compensation": {
+      "label": "X-Y-gaten compensatie",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_dont_alternate_fill_direction": {
+      "label": "Vulrichting niet afwisselen",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "zaa_enabled": {
+      "label": "Z-contourvolging ingeschakeld",
+      "qualifier": null,
+      "unit": null,
+      "values": {
+        "0": "Nee",
+        "1": "Ja"
+      }
+    },
+    "zaa_min_z": {
+      "label": "Minimale Z-hoogte",
+      "qualifier": null,
+      "unit": "mm",
+      "values": {}
+    },
+    "zaa_minimize_perimeter_height": {
+      "label": "Hoek voor het minimaliseren van de wandhoogte",
+      "qualifier": null,
+      "unit": "°",
+      "values": {}
     }
+  },
+  "pages": {
+    "Cooling": "Koeling",
+    "Filament": "Filament",
+    "Multimaterial": "Multimateriaal",
+    "Others": "Andere",
+    "Quality": "Kwaliteit",
+    "Speed": "Snelheid",
+    "Strength": "Sterkte",
+    "Support": "Ondersteuning"
+  },
+  "groups": {
+    "Acceleration": "Versnelling",
+    "Advanced": "Geavanceerd",
+    "Auxiliary part cooling fan": "Extra koel ventilator",
+    "Basic information": "Basisinformatie",
+    "Bed temperature": "Printbed temperatuur",
+    "Bridging": "Overbruggen",
+    "Brim": "Rand",
+    "Cooling for specific layer": "Koeling voor specifieke laag",
+    "Exhaust fan": "Uitlaatventilator",
+    "Filament for Features": "Filament voor functies",
+    "Filament for Supports": "Support filament",
+    "First layer speed": "Printsnelheid van de eerste laag",
+    "Flow ratio and Pressure Advance": "Flow verhouding en Pressure Advance",
+    "Flush options": "Uitspoel-opties",
+    "Fuzzy skin": "Vage buitenkant",
+    "G-code output": "G-code uitvoer",
+    "Infill": "Vulling",
+    "Ironing": "Strijken",
+    "Jerk(XY)": "Jerk(XY)",
+    "Junction Deviation": "Junction Deviation",
+    "Layer height": "Laaghoogte",
+    "Multi Filament": "Multifilament",
+    "Ooze prevention": "Druippreventie",
+    "Other layers speed": "Snelheid voor andere lagen",
+    "Overhang speed": "Snelheid voor overhangende gebieden",
+    "Overhangs": "Overhangen",
+    "Part cooling fan": "Prinkop ventilator",
+    "Precision": "Precisie",
+    "Prime tower": "Prime toren",
+    "Prime volume": "Prime-volume",
+    "Print chamber temperature": "Temperatuur van de printkamer",
+    "Print temperature": "Print temperatuur",
+    "Raft": "Vlot",
+    "Seam": "Naad",
+    "Skirt": "Skirt",
+    "Special mode": "Speciale modus",
+    "Support": "Ondersteuning",
+    "Support ironing": "Ondersteuning strijken",
+    "Tool change parameters with multi extruder MM printers": "Toolwisselparameters voor multi-materialprinters met meerdere extruders",
+    "Tool change parameters with single extruder MM printers": "Toolwisselparameter voor multi-materialprinters met één extruder",
+    "Top/bottom shells": "Boven-/onderlagen",
+    "Travel speed": "Verplaatsing-sneleheid",
+    "Tree supports": "Boomondersteuningen",
+    "Volumetric speed limitation": "Volumetrische snelheidsbeperking",
+    "Wall generator": "Wandgenerator",
+    "Walls": "Wanden",
+    "Walls and surfaces": "Wanden en oppervlakten",
+    "Wipe tower parameters": "Afveegblokparameters",
+    "Z contouring": "Z-contourvolging"
   }
 }
