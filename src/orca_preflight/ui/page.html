@@ -12,6 +12,7 @@
 <div id="status" class="status" hidden></div>
 
 <section id="pane-check" class="pane">
+  <div id="standby-check" class="banner alert" hidden></div>
   <div class="bar">
     <span id="level-label" class="muted"></span>
     <span id="levels" class="levels"></span>
@@ -25,10 +26,13 @@
 </section>
 
 <section id="pane-rules" class="pane" hidden>
+  <div id="standby-rules" class="banner alert" hidden></div>
   <div class="bar">
     <label><span id="profile-label" class="muted"></span> <select id="profile"></select></label>
     <span id="chain" class="muted"></span>
+    <button id="add-setting"></button>
   </div>
+  <div id="custom-form" class="form" hidden></div>
   <div id="rules-msg" class="result" hidden></div>
   <table id="rules"><thead><tr id="rules-head"></tr><tr id="rules-subhead"></tr></thead><tbody id="rules-body"></tbody></table>
   <div id="legend" class="muted legend"></div>

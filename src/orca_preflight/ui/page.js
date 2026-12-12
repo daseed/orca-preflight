@@ -3,7 +3,8 @@
   var LEVELS = ["standard", "hq", "uhq"];
   var SEVERITIES = ["blocking", "advised", "info"];
   var S = { ui: {}, level: "standard", profiles: [], analysis: null, stale: false, busy: false,
-            selected: {}, tab: "check", rules: null, edits: {}, errors: {} };
+            selected: {}, tab: "check", rules: null, edits: {}, errors: {},
+            standby: [], catalog: null, form: null, formErrors: {}, adding: false };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, attrs, children) {
@@ -62,6 +63,7 @@
     $("cancel").textContent = t("btn_cancel");
     $("save").textContent = t("btn_save");
     $("stale").textContent = t("stale");
+    $("add-setting").textContent = "+ " + t("btn_add_setting");
     var lv = $("levels"); lv.innerHTML = "";
     LEVELS.forEach(function (l) {
       var input = el("input", { type: "radio", name: "level", value: l, onchange: function () {
@@ -102,7 +104,9 @@
     }
     var title = (f.object_name ? "[" + f.object_name + "] " : "") + (f.filament ? "[" + f.filament + "] " : "") + f.title;
     var changes = (f.changes || []).map(function (c) { return el("div", { cls: "change", title: c.key, text: c.text }); });
-    return el("div", { cls: "finding" }, [box || el("span"), el("div", { cls: "title", text: title })].concat(changes).concat([
+    var head = el("div", { cls: "title", text: title });
+    if (f.custom) head.appendChild(el("span", { cls: "badge", text: t("badge_custom") }));
+    return el("div", { cls: "finding" }, [box || el("span"), head].concat(changes).concat([
       f.reason ? el("div", { cls: "reason muted", text: f.reason }) : null,
       f.note ? el("div", { cls: "note muted", text: f.note }) : null]));
   }
@@ -204,7 +208,11 @@
   function levelCell(row, lv, part) {
     var td = el("td", { cls: "lv" });
     if (row.kind === "model") { td.textContent = row.levels[lv] ? "✓" : "—"; return td; }
-    if (!EDITABLE[row.kind]) { td.textContent = row.levels[lv] ? (row.levels[lv].propose ? "→ " + row.levels[lv].propose : "✓") : "—"; return td; }
+    if (!EDITABLE[row.kind]) {
+      var b = row.levels[lv];
+      td.textContent = !b ? "—" : row.custom ? enumText(row, b) : (b.propose ? "→ " + b.propose : "✓");
+      return td;
+    }
     // Multiples de buse : la règle stocke le multiple ; la 2e ligne permet de saisir la hauteur en mm, l'autre suit.
     if (part === "mm") td.appendChild(boundInputs(row, lv, S.rules.nozzle, 1000, " mm"));
     else td.appendChild(boundInputs(row, lv, 1, 1000));
@@ -212,6 +220,18 @@
     var err = errorFor(row.rule_id + "/" + lv);
     if (err) td.appendChild(el("span", { cls: "err", text: err }));
     return td;
+  }
+
+  function valueLabel(row, v) {
+    var vals = row.values || [];
+    for (var i = 0; i < vals.length; i++) if (vals[i].value === v) return vals[i].label;
+    return v;
+  }
+  function enumText(row, b) {
+    if (b.expect != null) return "= " + valueLabel(row, b.expect);
+    if (b.propose != null) return (b.avoid || []).map(function (v) { return "≠ " + valueLabel(row, v); }).join(" ") +
+      " → " + valueLabel(row, b.propose);
+    return "✓";
   }
 
   function renderRules() {
@@ -226,6 +246,8 @@
       // Multiples de buse avec buse connue : deux lignes de tableau, chaque commentaire en face de ses champs.
       var split = row.kind === "nozzle_ratio" && !!S.rules.nozzle;
       var label = el("td", split ? { cls: "split-top" } : {}, [row.label]);
+      if (row.custom) label.appendChild(el("span", { cls: "badge", text: t("badge_custom") }));
+      if (row.standby) label.appendChild(el("div", { cls: "standby", text: t("standby_state") }));
       if (row.modified || S.edits[row.rule_id]) label.appendChild(el("span", { cls: "mark", title: t("modified"), text: "✎" }));
       var inherited = row.inherited_from ? el("div", { cls: "muted", text: t("inherited_from", { profile: profileLabel(row.inherited_from) }) }) : null;
       var label2 = null;
@@ -254,6 +276,7 @@
           if (S.edits[row.rule_id]) { delete S.edits[row.rule_id]; renderRules(); }
           else send({ cmd: "rules_reset", profile_id: r.profile_id, rule_id: row.rule_id });
         } }) : null;
+      if (row.custom) reset = customActions(row, reset);
       var span = split ? { rowspan: "2" } : {};   // gravité, activation, ↺ : sur les deux lignes
       var sevTd = el("td", span, [sev]);
       var sevErr = errorFor(row.rule_id + "/severity");
@@ -277,7 +300,134 @@
 
   function onRules(m) {
     S.rules = m; S.edits = {}; S.errors = {};
+    if (S.adding) { S.adding = false; S.form = null; renderForm(); }
+    setStandby(m.standby);
     renderRules();
+  }
+
+  // ------------------------------------------------------------------ règles perso
+  function customActions(row, reset) {
+    var key = row.key, pid = S.rules.profile_id;
+    var box = el("span", { cls: "actions" }, [reset]);
+    if (row.standby) {
+      box.appendChild(el("button", { text: t("btn_reactivate"), onclick: function () {
+        send({ cmd: "custom_reactivate", key: key, profile_id: pid }); } }));
+    }
+    box.appendChild(el("button", { text: t("btn_delete"), onclick: function () {
+      if (window.confirm(t("delete_confirm", { label: row.label }))) send({ cmd: "custom_delete", key: key, profile_id: pid });
+    } }));
+    if (row.standby && S.standby.some(function (s) { return s.key === key; })) {
+      box.appendChild(el("button", { text: t("btn_ack"), onclick: function () {
+        send({ cmd: "custom_ack", key: key, profile_id: pid }); } }));
+    }
+    return box;
+  }
+
+  function setStandby(list) {
+    if (list) S.standby = list;
+    ["standby-check", "standby-rules"].forEach(function (id) {
+      var b = $(id); b.innerHTML = ""; b.hidden = !S.standby.length;
+      if (!S.standby.length) return;
+      b.appendChild(el("span", { text: t("standby_banner", { n: S.standby.length,
+        labels: S.standby.map(function (s) { return s.label; }).join(", ") }) }));
+      if (id === "standby-check") b.appendChild(el("button", { text: t("standby_open"), onclick: function () { switchTab("rules"); } }));
+    });
+  }
+
+  function formSetting() {
+    var f = S.form, page = S.catalog && S.catalog.pages[f.page];
+    if (!page) return null;
+    for (var i = 0; i < page.settings.length; i++) if (page.settings[i].key === f.key) return page.settings[i];
+    return null;
+  }
+  function formLine(label, children, errKey) {
+    var line = el("div", { cls: "line" }, [el("span", { cls: "muted", text: label })].concat(children));
+    var err = errKey && S.formErrors[errKey];
+    return err ? el("div", {}, [line, el("span", { cls: "err", text: err })]) : line;
+  }
+  function numInput(field, placeholder) {
+    var i = el("input", { type: "number", step: "any", placeholder: placeholder, onchange: function (e) {
+      S.form[field] = e.target.value === "" ? null : Number(e.target.value); } });
+    if (S.form[field] != null) i.value = String(S.form[field]);
+    return i;
+  }
+  function valueSelect(setting, field) {
+    var sel = el("select", { onchange: function (e) { S.form[field] = e.target.value; } });
+    setting.values.forEach(function (v) { sel.appendChild(el("option", { value: v.value, text: v.label })); });
+    if (S.form[field] == null) S.form[field] = setting.values.length ? setting.values[0].value : null;
+    sel.value = S.form[field];
+    return sel;
+  }
+
+  function renderForm() {
+    var box = $("custom-form"), f = S.form;
+    box.innerHTML = ""; box.hidden = !f;
+    $("add-setting").disabled = !!f;
+    if (!f) return;
+    if (!S.catalog) { box.appendChild(el("p", { cls: "muted", text: t("analyzing") })); return; }
+    var pages = el("select", { onchange: function (e) { f.page = Number(e.target.value); f.key = null; f.value = null; f.propose = null; renderForm(); } });
+    S.catalog.pages.forEach(function (p, i) {
+      pages.appendChild(el("option", { value: String(i), text: t(p.target === "process" ? "target_process" : "target_filament") + " › " + p.label }));
+    });
+    pages.value = String(f.page);
+    var page = S.catalog.pages[f.page];
+    if (!f.key && page.settings.length) f.key = page.settings[0].key;
+    var settings = el("select", { onchange: function (e) { f.key = e.target.value; f.value = null; f.propose = null; renderForm(); } });
+    var groups = {};
+    page.settings.forEach(function (s) {
+      var g = s.group || "";
+      if (!groups[g]) { groups[g] = el("optgroup", { label: g || page.label }); settings.appendChild(groups[g]); }
+      groups[g].appendChild(el("option", { value: s.key, text: s.label }));
+    });
+    settings.value = f.key;
+    var setting = formSetting();
+    box.appendChild(formLine(t("form_tab"), [pages]));
+    box.appendChild(formLine(t("form_setting"), [settings], "key"));
+    var boxes = S.catalog.groups.map(function (g) {
+      var c = el("input", { type: "checkbox", onchange: function (e) {
+        f.groups[g.id] = e.target.checked;
+        if (e.target.checked) g.children.forEach(function (ch) { f.groups[ch] = true; });   // PLA coche PLA Silk
+        renderForm();
+      } });
+      c.checked = !!f.groups[g.id];
+      return el("label", {}, [c, " " + g.label]);
+    });
+    box.appendChild(formLine(t("form_filaments"), [el("span", { cls: "groups" }, boxes)], "groups"));
+    if (setting && (setting.type === "enum" || setting.type === "bool")) {
+      if (f.kind === "range") f.kind = "enum_expect";
+      var kind = el("select", { onchange: function (e) { f.kind = e.target.value; renderForm(); } });
+      ["enum_expect", "enum_avoid"].forEach(function (k) { kind.appendChild(el("option", { value: k, text: t("kind_" + k) })); });
+      kind.value = f.kind;
+      box.appendChild(formLine(t("form_check"), [kind, valueSelect(setting, "value")], "value"));
+      if (f.kind === "enum_avoid") box.appendChild(formLine(t("propose_instead"), [valueSelect(setting, "propose")]));
+    } else if (setting) {
+      f.kind = "range";
+      var unit = setting.type === "percent" ? "%" : (setting.unit || "");
+      box.appendChild(formLine(t("form_check"), [el("span", { text: t("col_min") }), numInput("min", "≥"),
+        el("span", { text: t("col_max") }), numInput("max", "≤"), el("span", { cls: "muted", text: unit })], "bounds"));
+    }
+    var sev = el("select", { onchange: function (e) { f.severity = e.target.value; } });
+    SEVERITIES.forEach(function (s) { sev.appendChild(el("option", { value: s, text: t("sev_" + s) })); });
+    sev.value = f.severity;
+    box.appendChild(formLine(t("col_severity"), [sev], "severity"));
+    var kindErr = S.formErrors.kind;
+    if (kindErr) box.appendChild(el("span", { cls: "err", text: kindErr }));
+    var add = el("button", { cls: "primary", text: t("btn_add"), onclick: submitForm });
+    add.disabled = !setting;
+    box.appendChild(el("div", { cls: "footer" }, [
+      el("button", { text: t("btn_cancel"), onclick: function () { S.form = null; S.formErrors = {}; renderForm(); } }), add]));
+  }
+
+  function submitForm() {
+    var f = S.form, bounds = {};
+    if (f.kind === "range") {
+      if (f.min != null) bounds.min = f.min;
+      if (f.max != null) bounds.max = f.max;
+    } else if (f.kind === "enum_expect") bounds.expect = f.value;
+    else { bounds.avoid = [f.value]; bounds.propose = f.propose; }
+    var groups = Object.keys(f.groups).filter(function (g) { return f.groups[g]; });
+    S.formErrors = {}; S.adding = true;
+    send({ cmd: "custom_add", key: f.key, kind: f.kind, groups: groups, bounds: bounds, severity: f.severity });
   }
 
   // ------------------------------------------------------------------ messages
@@ -286,8 +436,10 @@
     if (!m || !m.cmd) return;
     switch (m.cmd) {
       case "state":
-        S.ui = m.ui; S.level = m.level; S.profiles = m.profiles; renderStatic(); renderAnalysis(); break;
-      case "analysis": status(""); onAnalysis(m); break;
+        S.ui = m.ui; S.level = m.level; S.profiles = m.profiles; renderStatic(); renderAnalysis(); setStandby(m.standby); break;
+      case "analysis": status(""); setStandby(m.standby); onAnalysis(m); break;
+      case "catalog": S.catalog = m; renderForm(); break;
+      case "custom_error": S.adding = false; S.formErrors = m.errors; renderForm(); break;
       case "apply_result":
         onApplyResult(m); S.busy = true; status(t("analyzing"));
         send({ cmd: "analyze", level: S.level }); break;
@@ -302,7 +454,7 @@
   }
 
   // ------------------------------------------------------------------ fraîcheur
-  // Orca 2.5.3 n'émet aucun événement quand une valeur change dans Traitement ou Filament : on sonde.
+  // Orca 2.5.3 n'émet aucun événement quand une valeur de preset change : on sonde.
   function pollFresh() {
     if (S.analysis && !S.stale && !S.busy && !document.hidden) send({ cmd: "check_fresh" });
   }
@@ -327,6 +479,12 @@
     if (dirty() && !window.confirm(t("unsaved_confirm"))) { e.target.value = S.rules.profile_id; return; }
     $("rules-msg").hidden = true;
     send({ cmd: "rules_get", profile_id: e.target.value });
+  });
+  $("add-setting").addEventListener("click", function () {
+    S.form = { page: 0, key: null, groups: {}, kind: "range", min: null, max: null, value: null, propose: null,
+               severity: "advised" };
+    S.formErrors = {}; S.catalog = null; renderForm();
+    send({ cmd: "catalog_get" });
   });
   $("save").addEventListener("click", function () {
     $("rules-msg").hidden = true;

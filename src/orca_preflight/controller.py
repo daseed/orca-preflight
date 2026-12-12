@@ -211,7 +211,8 @@ class Controller:
             b = base.get(rid)
             modified = b is None or (r.levels, r.severity, r.enabled, r.params) != \
                 (b.levels, b.severity, b.enabled, b.params)
-            rows.append({"rule_id": rid, "label": _label(r.label, self.lang, rid), "kind": r.kind, "key": r.key,
+            label = catalog.display_label(r.key, self.lang) if r.custom and r.key else _label(r.label, self.lang, rid)
+            rows.append({"rule_id": rid, "label": label, "kind": r.kind, "key": r.key,
                          "levels": copy.deepcopy(r.levels), "severity": r.severity.value, "enabled": r.enabled,
                          "params": copy.deepcopy(r.params), "inherited_from": inherited, "modified": modified,
                          "unit": self._unit(r), "custom": r.custom,

@@ -409,6 +409,7 @@ def test_custom_add_then_analysis_flags_custom(ctl: Ctl):
     assert posted[-1]["cmd"] == "rules" and posted[-1]["profile_id"] == "pla"
     row = next(r for r in posted[-1]["rows"] if r["rule_id"] == "custom:sparse_infill_speed")
     assert row["custom"] is True and row["standby"] is False and row["levels"]["hq"] == {"max": 100}
+    assert row["label"] == "Remplissage (Vitesse › Autres couches)" and row["unit"] == "mm/s"
     a = _analysis(c, posted)
     f = next(f for f in a["findings"] if f["rule_id"] == "custom:sparse_infill_speed")
     assert f["custom"] is True and "270" in f["changes"][0]["text"] and "100" in f["changes"][0]["text"]

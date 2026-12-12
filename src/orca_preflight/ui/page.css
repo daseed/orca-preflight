@@ -70,3 +70,14 @@ td.split-bottom { padding-top: 3px; vertical-align: top; }
 .err { color: var(--sev-blocking); font-size: 11px; display: block; }
 .icon { border: none; padding: 0 4px; }
 .legend { margin-top: 6px; font-size: 11px; }
+.banner.alert { border-width: 2px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.banner.alert::before { content: "⚠"; color: var(--sev-advised); font-size: 16px; }
+.badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 600;
+         border: 1px solid var(--orca-accent, Highlight); color: var(--orca-accent, Highlight); }
+.standby { color: var(--sev-advised); font-size: 11px; }
+tr.standby-row td { opacity: .75; }
+.form { border: 1px solid var(--orca-border, GrayText); border-radius: 4px; padding: 8px 10px; margin: 8px 0; }
+.form .line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.form .line > .muted:first-child { min-width: 130px; }
+.form .groups label { margin-right: 10px; cursor: pointer; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
