@@ -73,7 +73,15 @@
     "unknown_level": "okänd nivå",
     "positive_expected": "positivt värde förväntas",
     "nozzle_fraction": "andel av nozzeldiametern förväntas (≤ 1)",
-    "min_gt_max": "min större än max"
+    "min_gt_max": "min större än max",
+    "no_group": "kryssa i minst en filamenttyp",
+    "unknown_group": "okänd filamenttyp",
+    "unknown_setting": "inställningen är inte tillgänglig",
+    "already_checked": "den här inställningen kontrolleras redan",
+    "kind_mismatch": "kontrolltypen passar inte inställningen",
+    "value_unknown": "värdet erbjuds inte av Orca",
+    "bound_required": "ange ett minimum eller maximum",
+    "out_of_orca_range": "utanför värdena som Orca accepterar"
   },
   "profiles": {
     "default": "Standard",

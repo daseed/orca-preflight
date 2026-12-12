@@ -73,7 +73,15 @@
     "unknown_level": "livello sconosciuto",
     "positive_expected": "atteso un valore positivo",
     "nozzle_fraction": "attesa una frazione del diametro dell'ugello (≤ 1)",
-    "min_gt_max": "min maggiore di max"
+    "min_gt_max": "min maggiore di max",
+    "no_group": "seleziona almeno un tipo di filamento",
+    "unknown_group": "tipo di filamento sconosciuto",
+    "unknown_setting": "impostazione non disponibile",
+    "already_checked": "questa impostazione è già verificata",
+    "kind_mismatch": "tipo di verifica non adatto a questa impostazione",
+    "value_unknown": "valore non proposto da Orca",
+    "bound_required": "indica un minimo o un massimo",
+    "out_of_orca_range": "fuori dai valori accettati da Orca"
   },
   "profiles": {
     "default": "Predefinito",

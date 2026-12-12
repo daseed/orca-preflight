@@ -73,7 +73,15 @@
     "unknown_level": "不明なレベル",
     "positive_expected": "正の値が必要です",
     "nozzle_fraction": "ノズル径に対する比率が必要です(≤ 1)",
-    "min_gt_max": "最小が最大より大きい"
+    "min_gt_max": "最小が最大より大きい",
+    "no_group": "フィラメントの種類を1つ以上選択してください",
+    "unknown_group": "不明なフィラメントの種類",
+    "unknown_setting": "利用できない設定",
+    "already_checked": "この設定はすでにチェックされています",
+    "kind_mismatch": "この設定に合わないチェック方法",
+    "value_unknown": "Orcaにない値",
+    "bound_required": "最小値または最大値を入力してください",
+    "out_of_orca_range": "Orcaが受け付ける範囲外"
   },
   "profiles": {
     "default": "デフォルト",

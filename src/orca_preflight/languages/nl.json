@@ -73,7 +73,15 @@
     "unknown_level": "onbekend niveau",
     "positive_expected": "positieve waarde verwacht",
     "nozzle_fraction": "fractie van de mondstukdiameter verwacht (≤ 1)",
-    "min_gt_max": "min groter dan max"
+    "min_gt_max": "min groter dan max",
+    "no_group": "vink minstens één filamenttype aan",
+    "unknown_group": "onbekend filamenttype",
+    "unknown_setting": "instelling niet beschikbaar",
+    "already_checked": "deze instelling wordt al gecontroleerd",
+    "kind_mismatch": "controletype past niet bij deze instelling",
+    "value_unknown": "waarde niet aangeboden door Orca",
+    "bound_required": "geef een minimum of maximum op",
+    "out_of_orca_range": "buiten de waarden die Orca accepteert"
   },
   "profiles": {
     "default": "Standaard",

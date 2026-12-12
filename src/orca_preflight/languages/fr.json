@@ -73,7 +73,15 @@
     "unknown_level": "niveau inconnu",
     "positive_expected": "valeur positive attendue",
     "nozzle_fraction": "fraction du diamètre de buse attendue (≤ 1)",
-    "min_gt_max": "min supérieur à max"
+    "min_gt_max": "min supérieur à max",
+    "no_group": "cochez au moins un type de filament",
+    "unknown_group": "type de filament inconnu",
+    "unknown_setting": "réglage non disponible",
+    "already_checked": "ce réglage est déjà vérifié",
+    "kind_mismatch": "type de vérification inadapté à ce réglage",
+    "value_unknown": "valeur non proposée par Orca",
+    "bound_required": "indiquez un minimum ou un maximum",
+    "out_of_orca_range": "hors des valeurs acceptées par Orca"
   },
   "profiles": {
     "default": "Défaut",

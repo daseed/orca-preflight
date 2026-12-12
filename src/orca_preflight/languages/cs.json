@@ -73,7 +73,15 @@
     "unknown_level": "neznámá úroveň",
     "positive_expected": "očekává se kladná hodnota",
     "nozzle_fraction": "očekává se zlomek průměru trysky (≤ 1)",
-    "min_gt_max": "min větší než max"
+    "min_gt_max": "min větší než max",
+    "no_group": "zaškrtněte alespoň jeden typ filamentu",
+    "unknown_group": "neznámý typ filamentu",
+    "unknown_setting": "nastavení není k dispozici",
+    "already_checked": "toto nastavení se už kontroluje",
+    "kind_mismatch": "typ kontroly se k tomuto nastavení nehodí",
+    "value_unknown": "hodnotu Orca nenabízí",
+    "bound_required": "zadejte minimum nebo maximum",
+    "out_of_orca_range": "mimo hodnoty, které Orca přijímá"
   },
   "profiles": {
     "default": "Výchozí",

@@ -73,7 +73,15 @@
     "unknown_level": "unbekannte Stufe",
     "positive_expected": "positiver Wert erwartet",
     "nozzle_fraction": "Anteil des Düsendurchmessers erwartet (≤ 1)",
-    "min_gt_max": "min größer als max"
+    "min_gt_max": "min größer als max",
+    "no_group": "mindestens einen Filamenttyp ankreuzen",
+    "unknown_group": "unbekannter Filamenttyp",
+    "unknown_setting": "Einstellung nicht verfügbar",
+    "already_checked": "diese Einstellung wird bereits geprüft",
+    "kind_mismatch": "Prüfart passt nicht zu dieser Einstellung",
+    "value_unknown": "Wert wird von Orca nicht angeboten",
+    "bound_required": "Minimum oder Maximum angeben",
+    "out_of_orca_range": "außerhalb der von Orca akzeptierten Werte"
   },
   "profiles": {
     "default": "Standard",

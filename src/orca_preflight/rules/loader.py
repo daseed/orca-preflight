@@ -11,12 +11,16 @@ import sys
 from dataclasses import dataclass, field
 from importlib import resources
 from importlib.resources.abc import Traversable
+from collections.abc import Collection
 from typing import Any, TypeGuard, cast
 
-from .. import languages
+from .. import catalog, languages
 from ..types import JSONObject, Severity, Target, as_object, is_object
 
 LEVEL_IDS = ("standard", "hq", "uhq")
+CUSTOM_PREFIX = "custom:"   # id d'une règle perso : « custom:<réglage> »
+CUSTOM_KINDS = {"range": ("int", "float", "percent"), "enum_expect": ("enum", "bool"), "enum_avoid": ("enum", "bool")}
+BOOL_VALUES = ("0", "1")
 DEFAULT_BASELINE_TOLERANCE = 0.4
 
 
@@ -61,6 +65,8 @@ class Profile:
 class RuleSet:
     profiles: dict[str, Profile]
     model_rules: dict[str, Rule]
+    standby: list[str] = field(default_factory=list[str])          # réglages des règles perso en veille
+    unacknowledged: list[str] = field(default_factory=list[str])   # … dont la mise en veille n'a pas été vue
 
 
 def deep_merge(base: JSONObject, over: JSONObject) -> JSONObject:
@@ -173,7 +179,7 @@ def _clean_bounds(b: object, allow_negative: bool = False) -> JSONObject | None:
     return out
 
 
-def _sanitize_overlay(where: str, ov: object, model: bool = False) -> JSONObject:
+def _sanitize_overlay(where: str, ov: object, model: bool = False, allow_negative: bool = False) -> JSONObject:
     """Ne garde que les champs de calque valides ; journalise et ignore les autres."""
     if not is_object(ov):
         if ov is not None:
@@ -197,7 +203,7 @@ def _sanitize_overlay(where: str, ov: object, model: bool = False) -> JSONObject
         else:
             clean: JSONObject = {}
             for lv, b in ov_levels.items():
-                cb = _clean_bounds(b) if lv in LEVEL_IDS else None
+                cb = _clean_bounds(b, allow_negative) if lv in LEVEL_IDS else None
                 if cb is None:
                     _log(f"calque : niveau ignoré {where}/{lv}")
                 else:
@@ -242,6 +248,86 @@ def _localize(rule: Rule, scopes: list[str]) -> None:
             rule.text[code] = {"title": title, "reason": reason}
 
 
+def _allowed_values(e: catalog.CatalogEntry) -> tuple[str, ...]:
+    return BOOL_VALUES if e.type == "bool" else e.values
+
+
+def validate_custom(key: str, entry: object, profile_ids: Collection[str],
+                    checked_keys: Collection[str] = ()) -> dict[str, str]:
+    """Erreurs d'une règle perso (cellules « custom/<réglage>/<champ> ») ; dict vide si valide.
+    `checked_keys` : réglages déjà vérifiés, refusés à l'ajout seulement (une règle livrée plus tardive sur le même
+    réglage met la règle perso en veille, elle ne la rend pas invalide)."""
+    errors: dict[str, str] = {}
+
+    def err(cell: str, code: str) -> dict[str, str]:
+        errors.setdefault(f"custom/{key}/{cell}", code)
+        return errors
+
+    e = catalog.entry(key)
+    if e is None:
+        return err("key", "unknown_setting")
+    if key in checked_keys:
+        return err("key", "already_checked")
+    if not is_object(entry):
+        return err("key", "unknown_setting")
+    groups = entry.get("groups")
+    if not _is_str_list(groups) or not groups:
+        err("groups", "no_group")
+    elif any(g not in profile_ids for g in groups):
+        err("groups", "unknown_group")
+    kind = entry.get("kind")
+    if kind not in CUSTOM_KINDS or e.type not in CUSTOM_KINDS[str(kind)]:
+        return err("kind", "kind_mismatch")
+    if entry.get("severity") not in {s.value for s in Severity}:
+        err("severity", "unknown_severity")
+    levels = entry.get("levels")
+    if not is_object(levels) or not levels or any(lv not in LEVEL_IDS for lv in levels):
+        return err("bounds", "bound_required")
+    allowed = _allowed_values(e)
+    for b in levels.values():
+        cb = _clean_bounds(b, allow_negative=True)
+        if cb is None:
+            return err("bounds", "bound_required")
+        if kind == "range":
+            lo, hi = cb.get("min"), cb.get("max")
+            if lo is None and hi is None:
+                err("bounds", "bound_required")
+            elif lo is not None and hi is not None and lo > hi:
+                err("bounds", "min_gt_max")
+            elif any(v is not None and ((e.min is not None and v < e.min) or (e.max is not None and v > e.max))
+                     for v in (lo, hi)):
+                err("bounds", "out_of_orca_range")
+        elif kind == "enum_expect":
+            if cb.get("expect") not in allowed:
+                err("value", "value_unknown")
+        else:
+            avoid = cb.get("avoid") or []
+            if not avoid or any(v not in allowed for v in avoid) or cb.get("propose") not in allowed:
+                err("value", "value_unknown")
+    return errors
+
+
+def _custom_raw(key: str, entry: JSONObject, standby: bool) -> JSONObject:
+    """Règle perso valide → règle brute de profil (cible, % et décimales tirés du catalogue)."""
+    e = catalog.entry(key)
+    assert e is not None
+    return {"target": e.target.value, "key": key, "kind": entry["kind"], "levels": copy.deepcopy(entry["levels"]),
+            "severity": entry["severity"], "enabled": not standby, "percent": e.type == "percent",
+            "decimals": 0 if e.type in ("int", "bool", "enum") else 2, "custom": True}
+
+
+def _custom_entries(overlay: JSONObject, profile_ids: Collection[str]) -> dict[str, JSONObject]:
+    """Règles perso valides du calque ; les invalides sont journalisées et ignorées une à une."""
+    out: dict[str, JSONObject] = {}
+    for key, entry in as_object(overlay.get("custom")).items():
+        errors = validate_custom(key, entry, profile_ids)
+        if errors:
+            _log(f"calque : règle perso ignorée {key!r} : {errors}")
+            continue
+        out[key] = as_object(entry)
+    return out
+
+
 _BASE_CACHE: dict[str | None, RuleSet] = {}
 
 
@@ -257,6 +343,9 @@ def load_ruleset(overlay: JSONObject | None = None, data_dir: str | None = None,
         if pid not in raw_profiles:
             _log(f"calque : profil inconnu ignoré {pid!r}")
 
+    custom = _custom_entries(overlay, list(raw_profiles))
+    builtin_keys = {as_object(r).get("key") for d in raw_profiles.values() for r in as_object(d.get("rules")).values()}
+    standby = sorted(k for k, c in custom.items() if k in builtin_keys and c.get("reactivated") is not True)
     profiles: dict[str, Profile] = {}
     for pid, d in raw_profiles.items():
         try:
@@ -267,12 +356,23 @@ def load_ruleset(overlay: JSONObject | None = None, data_dir: str | None = None,
             _log(f"profil ignoré {pid!r} : {exc}")
             continue
         base_raw = _resolved_raw_rules(chain, raw_profiles)
+        own = set(as_object(d.get("rules")))
+        for key, c in custom.items():
+            if pid not in c["groups"]:
+                continue
+            base_raw[CUSTOM_PREFIX + key] = _custom_raw(key, c, key in standby)
+            own.add(CUSTOM_PREFIX + key)
+            if key not in standby:   # règle perso réactivée : elle remplace la règle livrée de même réglage
+                for r in base_raw.values():
+                    if r.get("key") == key and not r.get("custom"):
+                        r["enabled"] = False
         rules_raw = copy.deepcopy(base_raw)
         for rid, ov in as_object(as_object(ov_profiles.get(pid)).get("rules")).items():
             if rid not in rules_raw:
                 _log(f"calque : règle inconnue ignorée {pid}/{rid}")
                 continue
-            rules_raw[rid] = deep_merge(rules_raw[rid], _sanitize_overlay(f"{pid}/{rid}", ov))
+            rules_raw[rid] = deep_merge(rules_raw[rid], _sanitize_overlay(f"{pid}/{rid}", ov,
+                                                                          allow_negative=rid.startswith(CUSTOM_PREFIX)))
         rules: dict[str, Rule] = {}
         for rid, rr in rules_raw.items():
             r = _rule_from_raw(rid, rr) or (_rule_from_raw(rid, base_raw[rid]) if rr != base_raw[rid] else None)
@@ -282,7 +382,7 @@ def load_ruleset(overlay: JSONObject | None = None, data_dir: str | None = None,
             _localize(r, chain)
         profiles[pid] = Profile(id=pid, label=_profile_label(pid, d), extends=d.get("extends"),
                                 match={k: list(v) for k, v in as_object(d.get("match")).items()},
-                                rules=rules, chain=chain, own_rule_ids=set(as_object(d.get("rules"))))
+                                rules=rules, chain=chain, own_rule_ids=own)
 
     model_raw = copy.deepcopy(raw_model)
     for rid, ov in as_object(overlay.get("model")).items():
@@ -297,7 +397,8 @@ def load_ruleset(overlay: JSONObject | None = None, data_dir: str | None = None,
             _localize(r, ["model"])
             model_rules[rid] = r
 
-    rs = RuleSet(profiles=profiles, model_rules=model_rules)
+    rs = RuleSet(profiles=profiles, model_rules=model_rules, standby=standby,
+                 unacknowledged=[k for k in standby if custom[k].get("acknowledged") is not True])
     if not overlay:
         _BASE_CACHE[data_dir] = copy.deepcopy(rs)
     return rs
@@ -329,6 +430,8 @@ def validate_overlay(overlay: JSONObject, ruleset: RuleSet) -> dict[str, str]:
             rule = prof.rules.get(rid)
             if rule:
                 _validate_rule_overlay(f"{pid}/{rid}", rule, as_object(rov), errors)
+    for key, entry in as_object(overlay.get("custom")).items():
+        errors.update(validate_custom(key, entry, list(ruleset.profiles)))
     for rid, rov in as_object(overlay.get("model")).items():
         rule = ruleset.model_rules.get(rid)
         if rule:
@@ -352,7 +455,7 @@ def _validate_rule_overlay(prefix: str, rule: Rule, rov: JSONObject, errors: dic
                 continue
             merged = {**rule.levels.get(lv, {}), **b}
             lo, hi = merged.get("min"), merged.get("max")
-            if not all(v is None or (_is_num(v) and v >= 0) for v in (lo, hi)):
+            if not all(v is None or (_is_num(v) and (v >= 0 or rule.custom)) for v in (lo, hi)):
                 errors[cell] = "positive_expected"
                 continue
             if rule.kind == "nozzle_ratio" and any(v is not None and v > 1 for v in (lo, hi)):

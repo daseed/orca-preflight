@@ -73,7 +73,15 @@
     "unknown_level": "bilinmeyen seviye",
     "positive_expected": "pozitif bir değer bekleniyor",
     "nozzle_fraction": "nozul çapının bir oranı bekleniyor (≤ 1)",
-    "min_gt_max": "min, maks değerinden büyük"
+    "min_gt_max": "min, maks değerinden büyük",
+    "no_group": "en az bir filament türü işaretleyin",
+    "unknown_group": "bilinmeyen filament türü",
+    "unknown_setting": "ayar kullanılamıyor",
+    "already_checked": "bu ayar zaten denetleniyor",
+    "kind_mismatch": "denetim türü bu ayara uygun değil",
+    "value_unknown": "Orca'nın sunmadığı değer",
+    "bound_required": "bir minimum veya maksimum girin",
+    "out_of_orca_range": "Orca'nın kabul ettiği değerlerin dışında"
   },
   "profiles": {
     "default": "Varsayılan",

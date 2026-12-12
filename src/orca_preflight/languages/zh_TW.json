@@ -73,7 +73,15 @@
     "unknown_level": "未知等級",
     "positive_expected": "需要正值",
     "nozzle_fraction": "需要噴嘴直徑的比例(≤ 1)",
-    "min_gt_max": "最小值大於最大值"
+    "min_gt_max": "最小值大於最大值",
+    "no_group": "請至少勾選一種線材類型",
+    "unknown_group": "未知的線材類型",
+    "unknown_setting": "設定不可用",
+    "already_checked": "此設定已在檢查中",
+    "kind_mismatch": "檢查方式不適合此設定",
+    "value_unknown": "Orca 不提供此值",
+    "bound_required": "請輸入最小值或最大值",
+    "out_of_orca_range": "超出 Orca 接受的範圍"
   },
   "profiles": {
     "default": "預設",

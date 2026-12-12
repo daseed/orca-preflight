@@ -140,3 +140,108 @@ def test_broken_extends_is_skipped_at_runtime(tmp_path: Path, capsys: pytest.Cap
                                               "match": {}, "rules": {}}))
     rs = load_ruleset(data_dir=str(tmp_path))
     assert set(rs.profiles) == {"default"} and "ghost" in capsys.readouterr().err
+
+
+# ------------------------------------------------------------------ règles perso (section « custom » du calque)
+from orca_preflight.rules.loader import validate_custom  # noqa: E402
+
+LV3 = ("standard", "hq", "uhq")
+
+
+def _custom(kind: str = "range", groups: list[str] | None = None, bounds: dict[str, object] | None = None,
+            **extra: object) -> dict[str, object]:
+    b = bounds if bounds is not None else {"max": 100}
+    return {"kind": kind, "groups": ["pla"] if groups is None else groups, "levels": {lv: dict(b) for lv in LV3},
+            "severity": "advised", **extra}
+
+
+def test_custom_injected_only_in_checked_groups():
+    rs = load_ruleset({"custom": {"sparse_infill_speed": _custom()}})
+    r = rs.profiles["pla"].rules["custom:sparse_infill_speed"]
+    assert r.custom and r.enabled and r.key == "sparse_infill_speed" and r.target == Target.PROCESS
+    assert r.levels["uhq"] == {"max": 100} and r.decimals == 2
+    assert "custom:sparse_infill_speed" in rs.profiles["pla"].own_rule_ids
+    for pid in ("default", "petg", "pla-silk"):
+        assert "custom:sparse_infill_speed" not in rs.profiles[pid].rules, pid
+
+
+def test_custom_in_default_only_for_unmatched():
+    rs = load_ruleset({"custom": {"sparse_infill_speed": _custom(groups=["default"])}})
+    assert [pid for pid, p in rs.profiles.items() if "custom:sparse_infill_speed" in p.rules] == ["default"]
+
+
+def test_custom_percent_and_filament_target():
+    rs = load_ruleset({"custom": {"sparse_infill_density": _custom(bounds={"max": 20}),
+                                  "enable_pressure_advance": _custom("enum_expect", bounds={"expect": "1"})}})
+    assert rs.profiles["pla"].rules["custom:sparse_infill_density"].percent
+    assert rs.profiles["pla"].rules["custom:enable_pressure_advance"].target == Target.FILAMENT
+
+
+def test_custom_adjusted_per_profile():
+    rs = load_ruleset({"custom": {"sparse_infill_speed": _custom(groups=["pla", "petg"])},
+                       "profiles": {"pla": {"rules": {"custom:sparse_infill_speed": {"levels": {"uhq": {"max": 150}}}}}}})
+    assert rs.profiles["pla"].rules["custom:sparse_infill_speed"].levels["uhq"]["max"] == 150
+    assert rs.profiles["pla"].rules["custom:sparse_infill_speed"].levels["hq"]["max"] == 100
+    assert rs.profiles["petg"].rules["custom:sparse_infill_speed"].levels["uhq"]["max"] == 100
+
+
+def test_custom_standby_when_builtin_key():
+    rs = load_ruleset({"custom": {"outer_wall_speed": _custom()}})
+    assert rs.standby == ["outer_wall_speed"] and rs.unacknowledged == ["outer_wall_speed"]
+    assert not rs.profiles["pla"].rules["custom:outer_wall_speed"].enabled
+    assert rs.profiles["pla"].rules["outer_wall_speed"].enabled
+    seen = load_ruleset({"custom": {"outer_wall_speed": _custom(acknowledged=True)}})
+    assert seen.standby == ["outer_wall_speed"] and seen.unacknowledged == []
+
+
+def test_custom_reactivated_wins():
+    rs = load_ruleset({"custom": {"outer_wall_speed": _custom(reactivated=True)}})
+    assert rs.standby == [] and rs.unacknowledged == []
+    assert rs.profiles["pla"].rules["custom:outer_wall_speed"].enabled
+    assert not rs.profiles["pla"].rules["outer_wall_speed"].enabled
+    assert rs.profiles["petg"].rules["outer_wall_speed"].enabled      # groupe non coché : règle livrée intacte
+
+
+def test_custom_invalid_entry_ignored_alone(capsys: pytest.CaptureFixture[str]):
+    rs = load_ruleset({"custom": {"sparse_infill_speed": _custom(), "inner_wall_line_width": _custom(),
+                                  "top_surface_speed": _custom(groups=[])}})
+    assert "custom:sparse_infill_speed" in rs.profiles["pla"].rules
+    assert "custom:top_surface_speed" not in rs.profiles["pla"].rules
+    assert "top_surface_speed" in capsys.readouterr().err
+    for bad in (None, 3, [], "x", {"k": 1}):
+        load_ruleset({"custom": bad})   # ne lève jamais
+
+
+def test_custom_negative_bound_allowed_when_orca_allows():
+    assert validate_custom("z_offset_like", _custom(bounds={"min": -1}), ["pla"]) != {}   # hors catalogue
+    errors = validate_custom("sparse_infill_speed", _custom(bounds={"min": -1}), ["pla"])
+    assert errors == {"custom/sparse_infill_speed/bounds": "out_of_orca_range"}   # Orca : min 1
+
+
+@pytest.mark.parametrize("key, entry, cell, code", [
+    ("sparse_infill_speed", _custom(groups=[]), "groups", "no_group"),
+    ("sparse_infill_speed", _custom(groups=["nylon"]), "groups", "unknown_group"),
+    ("filename_format", _custom(), "key", "unknown_setting"),
+    ("seam_position", _custom("range"), "kind", "kind_mismatch"),
+    ("sparse_infill_speed", _custom("enum_expect", bounds={"expect": "1"}), "kind", "kind_mismatch"),
+    ("seam_position", _custom("enum_expect", bounds={"expect": "spiral"}), "value", "value_unknown"),
+    ("seam_position", _custom("enum_avoid", bounds={"avoid": ["random"], "propose": "x"}), "value", "value_unknown"),
+    ("enable_pressure_advance", _custom("enum_expect", bounds={"expect": "2"}), "value", "value_unknown"),
+    ("sparse_infill_speed", _custom(bounds={}), "bounds", "bound_required"),
+    ("sparse_infill_speed", _custom(bounds={"min": 200, "max": 100}), "bounds", "min_gt_max"),
+    ("fan_max_speed", _custom(bounds={"max": 150}), "bounds", "out_of_orca_range"),
+    ("sparse_infill_speed", _custom(severity="loud"), "severity", "unknown_severity"),
+])
+def test_validate_custom(key: str, entry: dict[str, object], cell: str, code: str):
+    assert validate_custom(key, entry, ["pla", "petg", "default"]) == {f"custom/{key}/{cell}": code}
+
+
+def test_validate_custom_already_checked_only_when_adding():
+    assert validate_custom("outer_wall_speed", _custom(), ["pla"]) == {}
+    assert validate_custom("outer_wall_speed", _custom(), ["pla"], checked_keys={"outer_wall_speed"}) == \
+        {"custom/outer_wall_speed/key": "already_checked"}
+
+
+def test_validate_overlay_includes_custom():
+    errors = validate_overlay({"custom": {"sparse_infill_speed": _custom(groups=[])}}, load_ruleset())
+    assert errors == {"custom/sparse_infill_speed/groups": "no_group"}

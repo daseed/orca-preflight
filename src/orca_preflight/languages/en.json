@@ -73,7 +73,15 @@
     "unknown_level": "unknown level",
     "positive_expected": "positive value expected",
     "nozzle_fraction": "fraction of the nozzle diameter expected (≤ 1)",
-    "min_gt_max": "min greater than max"
+    "min_gt_max": "min greater than max",
+    "no_group": "tick at least one filament type",
+    "unknown_group": "unknown filament type",
+    "unknown_setting": "setting not available",
+    "already_checked": "this setting is already checked",
+    "kind_mismatch": "check type not suited to this setting",
+    "value_unknown": "value not offered by Orca",
+    "bound_required": "enter a minimum or a maximum",
+    "out_of_orca_range": "outside the values Orca accepts"
   },
   "profiles": {
     "default": "Default",

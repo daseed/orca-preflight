@@ -73,7 +73,15 @@
     "unknown_level": "nieznany poziom",
     "positive_expected": "oczekiwano wartości dodatniej",
     "nozzle_fraction": "oczekiwano ułamka średnicy dyszy (≤ 1)",
-    "min_gt_max": "min większe niż maks"
+    "min_gt_max": "min większe niż maks",
+    "no_group": "zaznacz co najmniej jeden typ filamentu",
+    "unknown_group": "nieznany typ filamentu",
+    "unknown_setting": "ustawienie niedostępne",
+    "already_checked": "to ustawienie jest już sprawdzane",
+    "kind_mismatch": "rodzaj kontroli nie pasuje do tego ustawienia",
+    "value_unknown": "wartość nieoferowana przez Orca",
+    "bound_required": "podaj minimum lub maksimum",
+    "out_of_orca_range": "poza wartościami akceptowanymi przez Orca"
   },
   "profiles": {
     "default": "Domyślny",
