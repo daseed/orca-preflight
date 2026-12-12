@@ -372,3 +372,86 @@ def test_rules_rows_carry_unit_and_nozzle(ctl: Ctl):
     assert rows["layer_height"]["unit"] == "× diamètre de buse"
     assert rows["outer_wall_speed"]["unit"] == "mm/s"
     assert rows["bed_temp_smooth_pei"]["unit"] == "℃"
+
+
+# ------------------------------------------------------------------ règles perso
+def _add(c: Controller, key: str = "sparse_infill_speed", kind: str = "range", groups: list[str] | None = None,
+         bounds: dict[str, Any] | None = None) -> None:
+    c.handle({"cmd": "custom_add", "key": key, "kind": kind, "groups": ["pla"] if groups is None else groups,
+              "bounds": {"max": 100} if bounds is None else bounds, "severity": "advised"})
+
+
+def test_catalog_excludes_checked_keys(ctl: Ctl):
+    c, posted = ctl
+    _add(c, "top_surface_speed")
+    c.handle({"cmd": "catalog_get"})
+    m = posted[-1]
+    assert m["cmd"] == "catalog"
+    keys = {s["key"] for p in m["pages"] for s in p["settings"]}
+    assert "outer_wall_speed" not in keys and "top_surface_speed" not in keys
+    speed = next(p for p in m["pages"] if p["page"] == "Speed" and p["target"] == "process")
+    assert speed["label"] == "Vitesse"
+    s = next(s for s in speed["settings"] if s["key"] == "sparse_infill_speed")
+    assert s["label"] == "Remplissage (Vitesse › Autres couches)" and s["type"] == "float" and s["unit"] == "mm/s"
+    assert "seam_position" not in keys   # vérifié par la règle livrée « couture aléatoire »
+    pattern = next(s for p in m["pages"] for s in p["settings"] if s["key"] == "sparse_infill_pattern")
+    assert pattern["type"] == "enum" and {"value": "gyroid", "label": "Gyroïde"} in pattern["values"]
+    flag = next(s for p in m["pages"] for s in p["settings"] if s["key"] == "enable_pressure_advance")
+    assert [v["value"] for v in flag["values"]] == ["0", "1"]
+    groups = {g["id"]: g for g in m["groups"]}
+    assert groups["pla"]["children"] == ["pla-silk"] and groups["pla"]["label"] == "PLA" and "model" not in groups
+    assert [p["target"] for p in m["pages"]].index("filament") > [p["target"] for p in m["pages"]].index("process")
+
+
+def test_custom_add_then_analysis_flags_custom(ctl: Ctl):
+    c, posted = ctl
+    _add(c)
+    assert posted[-1]["cmd"] == "rules" and posted[-1]["profile_id"] == "pla"
+    row = next(r for r in posted[-1]["rows"] if r["rule_id"] == "custom:sparse_infill_speed")
+    assert row["custom"] is True and row["standby"] is False and row["levels"]["hq"] == {"max": 100}
+    a = _analysis(c, posted)
+    f = next(f for f in a["findings"] if f["rule_id"] == "custom:sparse_infill_speed")
+    assert f["custom"] is True and "270" in f["changes"][0]["text"] and "100" in f["changes"][0]["text"]
+
+
+def test_custom_add_requires_group(ctl: Ctl):
+    c, posted = ctl
+    _add(c, groups=[])
+    assert posted[-1] == {"cmd": "custom_error", "errors": {"groups": "cochez au moins un type de filament"}}
+    assert Prefs(orca.host.plugin.storage()).overlay() == {}
+
+
+def test_custom_add_refuses_checked_key(ctl: Ctl):
+    c, posted = ctl
+    _add(c, "outer_wall_speed")
+    assert posted[-1] == {"cmd": "custom_error", "errors": {"key": "ce réglage est déjà vérifié"}}
+
+
+def test_custom_delete_removes_adjustments(ctl: Ctl):
+    c, posted = ctl
+    _add(c, groups=["pla", "petg"])
+    c.handle({"cmd": "rules_save", "profile_id": "pla",
+              "changes": {"custom:sparse_infill_speed": {"levels": {"uhq": {"max": 150}}}}})
+    assert posted[-1]["cmd"] == "rules", posted[-1]
+    assert Prefs(orca.host.plugin.storage()).overlay()["profiles"]["pla"]["rules"]["custom:sparse_infill_speed"]
+    c.handle({"cmd": "custom_delete", "key": "sparse_infill_speed"})
+    assert Prefs(orca.host.plugin.storage()).overlay() == {}
+    assert not [r for r in posted[-1]["rows"] if r["rule_id"].startswith("custom:")]
+
+
+def test_standby_reported_until_ack(ctl: Ctl):
+    c, posted = ctl
+    Prefs(orca.host.plugin.storage())._write("overlay.json", {"custom": {"outer_wall_speed": {
+        "kind": "range", "groups": ["pla"], "levels": {lv: {"max": 30} for lv in ("standard", "hq", "uhq")},
+        "severity": "advised"}}})
+    c = Controller(orca, posted.append, _sync, "fr")
+    c.handle({"cmd": "init"})
+    assert posted[-1]["standby"] == [{"key": "outer_wall_speed", "label": "Paroi extérieure (vitesse)"}]
+    c.handle({"cmd": "rules_get", "profile_id": "pla"})
+    row = next(r for r in posted[-1]["rows"] if r["rule_id"] == "custom:outer_wall_speed")
+    assert row["standby"] is True and posted[-1]["standby"]
+    c.handle({"cmd": "custom_ack", "key": "outer_wall_speed"})
+    assert posted[-1]["standby"] == []
+    c.handle({"cmd": "custom_reactivate", "key": "outer_wall_speed"})
+    a = _analysis(c, posted)
+    assert any(f["rule_id"] == "custom:outer_wall_speed" for f in a["findings"]) and a["standby"] == []

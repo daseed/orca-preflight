@@ -8,12 +8,22 @@ import traceback
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from . import i18n, labels
+from . import catalog, i18n, labels
 from .apply import apply_corrections
 from .engine import Analysis, Header, analyze
 from .prefs import Prefs
 from .profiles import select_profile
-from .rules.loader import Profile, Rule, RuleSet, base_ruleset, deep_merge, load_ruleset
+from .rules.loader import (
+    CUSTOM_PREFIX,
+    LEVEL_IDS,
+    Profile,
+    Rule,
+    RuleSet,
+    base_ruleset,
+    deep_merge,
+    load_ruleset,
+    validate_custom,
+)
 from .snapshot import presets_fingerprint, take_snapshot
 from .values import to_float
 from .types import (
@@ -98,7 +108,7 @@ class Controller:
                     for p in sorted(self.ruleset.profiles.values(), key=lambda p: (p.id != "default", p.id))]
         profiles.append({"id": MODEL, "label": i18n.t(self.lang, "model_profile")})
         self.post({"cmd": "state", "lang": self.lang, "level": self.prefs.level().value,
-                   "ui": i18n.ui(self.lang), "profiles": profiles})
+                   "ui": i18n.ui(self.lang), "profiles": profiles, "standby": self._standby()})
 
     def _cmd_set_level(self, msg: JSONObject) -> None:
         self.prefs.set_level(Level(msg["level"]))
@@ -119,7 +129,7 @@ class Controller:
             self._last_slot1_profile = (select_profile(snap.filaments[0], ruleset).id
                                         if snap.filaments else None)
         self.post({"cmd": "analysis", "id": a.id, "level": a.level.value, "header": a.header,
-                   "findings": [self._finding(f, a.header) for f in a.findings]})
+                   "findings": [self._finding(f, a.header) for f in a.findings], "standby": self._standby()})
 
     def _cmd_check_fresh(self, msg: JSONObject) -> None:
         """Sondé par la page (thread UI) : une valeur de preset modifiée depuis l'analyse la rend périmée."""
@@ -140,7 +150,7 @@ class Controller:
                 "changes": [{"key": c.key, "text": labels.change_text(c.key, c.current, c.proposed, self.lang)}
                             for c in f.changes],
                 "object_name": f.object_name, "filament": filament, "checked": f.checked,
-                "checkable": bool(f.corrections)}
+                "checkable": bool(f.corrections), "custom": f.custom}
 
     def _cmd_apply(self, msg: JSONObject) -> None:
         with self._lock:
@@ -186,7 +196,7 @@ class Controller:
     def _post_rules(self, pid: str) -> None:
         if pid != MODEL and pid not in self.ruleset.profiles:
             raise ValueError(f"profil inconnu : {pid!r}")
-        base = self._rules_of(base_ruleset(), pid)
+        base = self._rules_of(self._custom_base(self.prefs.overlay()), pid)
         prof: Profile | None = None
         if pid == MODEL:
             chain = [i18n.t(self.lang, "model_profile")]
@@ -204,8 +214,10 @@ class Controller:
             rows.append({"rule_id": rid, "label": _label(r.label, self.lang, rid), "kind": r.kind, "key": r.key,
                          "levels": copy.deepcopy(r.levels), "severity": r.severity.value, "enabled": r.enabled,
                          "params": copy.deepcopy(r.params), "inherited_from": inherited, "modified": modified,
-                         "unit": self._unit(r)})
-        self.post({"cmd": "rules", "profile_id": pid, "chain": chain, "rows": rows, "nozzle": self._nozzle()})
+                         "unit": self._unit(r), "custom": r.custom,
+                         "standby": r.custom and r.key in self.ruleset.standby, "values": self._values(r)})
+        self.post({"cmd": "rules", "profile_id": pid, "chain": chain, "rows": rows, "nozzle": self._nozzle(),
+                   "standby": self._standby()})
 
     def _unit(self, r: Rule) -> str | None:
         """Unité des bornes affichées dans l'onglet Règles : celle du réglage, sauf pour les kinds qui comparent
@@ -231,7 +243,7 @@ class Controller:
         return _child(_child(_child(overlay, "profiles"), pid), "rules")
 
     def _store(self, overlay: JSONObject) -> dict[str, str]:
-        errors = self.prefs.save_overlay(overlay, base_ruleset())
+        errors = self.prefs.save_overlay(overlay, self._custom_base(overlay))
         if not errors:
             self.ruleset = load_ruleset(self.prefs.overlay())
         return errors
@@ -263,6 +275,97 @@ class Controller:
             as_object(overlay.get("profiles")).pop(pid, None)
         self._store(_prune(overlay))
         self._post_rules(pid)
+
+    # ------------------------------------------------------------------ règles perso
+    @staticmethod
+    def _custom_base(overlay: JSONObject) -> RuleSet:
+        """Règles livrées + règles perso du calque, sans les ajustements par profil : référence des « modifié » et de
+        la validation des ajustements (une règle perso ajustée se valide contre sa propre base)."""
+        custom = overlay.get("custom")
+        return load_ruleset({"custom": custom}) if custom else base_ruleset()
+
+    def _standby(self) -> list[JSONObject]:
+        return [{"key": k, "label": catalog.display_label(k, self.lang)} for k in self.ruleset.unacknowledged]
+
+    def _values(self, r: Rule) -> list[JSONObject] | None:
+        """Valeurs proposées par Orca pour une règle perso de liste (menus de l'onglet Règles)."""
+        e = catalog.entry(r.key) if r.custom and r.key else None
+        if e is None or e.type not in ("enum", "bool"):
+            return None
+        return [{"value": v, "label": labels.value_text(e.key, v, self.lang)} for v in (e.values or ("0", "1"))]
+
+    def _checked_keys(self) -> set[str]:
+        """Réglages déjà vérifiés : par une règle livrée ou une règle perso."""
+        keys = {r.key for p in base_ruleset().profiles.values() for r in p.rules.values() if r.key}
+        return keys | set(as_object(self.prefs.overlay().get("custom")))
+
+    def _cmd_catalog_get(self, msg: JSONObject) -> None:
+        checked = self._checked_keys()
+        pages: dict[tuple[str, str], JSONObject] = {}
+        for e in sorted(catalog.entries(), key=lambda e: e.target != Target.PROCESS):   # tri stable : ordre d'Orca
+            if e.key in checked:
+                continue
+            page = pages.setdefault((e.target.value, e.page), {
+                "target": e.target.value, "page": e.page, "label": catalog.page_label(e.page, self.lang),
+                "settings": []})
+            values = e.values if e.type == "enum" else ("0", "1") if e.type == "bool" else ()
+            page["settings"].append({
+                "key": e.key, "label": catalog.display_label(e.key, self.lang),
+                "group": catalog.group_label(e.group, self.lang), "type": e.type, "unit": labels.unit(e.key, self.lang),
+                "values": [{"value": v, "label": labels.value_text(e.key, v, self.lang)} for v in values],
+                "min": e.min, "max": e.max})
+        profs = self.ruleset.profiles
+        groups = [{"id": p.id, "label": _label(p.label, self.lang, p.id),
+                   "children": sorted(c.id for c in profs.values() if c.extends == p.id)}
+                  for p in sorted(profs.values(), key=lambda p: (p.id == "default", p.id))]
+        self.post({"cmd": "catalog", "pages": list(pages.values()), "groups": groups})
+
+    def _cmd_custom_add(self, msg: JSONObject) -> None:
+        key = str(msg.get("key") or "")
+        bounds = as_object(msg.get("bounds"))
+        entry: JSONObject = {"kind": msg.get("kind"), "groups": msg.get("groups"), "severity": msg.get("severity"),
+                             "levels": {lv: copy.deepcopy(bounds) for lv in LEVEL_IDS}}
+        errors = validate_custom(key, entry, list(self.ruleset.profiles), checked_keys=self._checked_keys())
+        if errors:
+            codes = {cell.rsplit("/", 1)[-1]: code for cell, code in errors.items()}
+            self.post({"cmd": "custom_error", "errors": i18n.validation(self.lang, codes)})
+            return
+        overlay = self.prefs.overlay()
+        _child(overlay, "custom")[key] = entry
+        self._store(overlay)
+        self._post_rules(str(as_object(entry)["groups"][0]))
+
+    def _custom_entry(self, overlay: JSONObject, msg: JSONObject) -> JSONObject:
+        key = str(msg.get("key") or "")
+        entry = as_object(overlay.get("custom")).get(key)
+        if not is_object(entry):
+            raise ValueError(f"règle perso inconnue : {key!r}")
+        return entry
+
+    def _custom_flag(self, msg: JSONObject, flag: str) -> None:
+        overlay = self.prefs.overlay()
+        self._custom_entry(overlay, msg)[flag] = True
+        self._store(overlay)
+        self._post_rules(str(msg.get("profile_id") or self._shown_profile()))
+
+    def _cmd_custom_ack(self, msg: JSONObject) -> None:
+        self._custom_flag(msg, "acknowledged")
+
+    def _cmd_custom_reactivate(self, msg: JSONObject) -> None:
+        self._custom_flag(msg, "reactivated")
+
+    def _cmd_custom_delete(self, msg: JSONObject) -> None:
+        overlay = self.prefs.overlay()
+        entry = self._custom_entry(overlay, msg)
+        key = str(msg["key"])
+        as_object(overlay.get("custom")).pop(key, None)
+        for pov in as_object(overlay.get("profiles")).values():   # ajustements par profil : partent avec la règle
+            as_object(as_object(pov).get("rules")).pop(CUSTOM_PREFIX + key, None)
+        self._store(_prune(overlay))
+        self._post_rules(str(msg.get("profile_id") or as_object(entry).get("groups", ["pla"])[0]))
+
+    def _shown_profile(self) -> str:
+        return self._last_slot1_profile or "pla"
 
 
 def _child(d: JSONObject, key: str) -> JSONObject:
