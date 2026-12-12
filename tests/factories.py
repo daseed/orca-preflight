@@ -39,10 +39,13 @@ def obj(name: str = "o", triangles: list[Triangles] | Triangles | None = None,
 
 def snap(process: dict[str, str] | None = None, printer: dict[str, str] | None = None,
          filaments: list[FilamentSlot] | None = None, objects: list[ObjectInfo] | None = None,
-         process_system: dict[str, str] | None = None, numpy_available: bool = True) -> Snapshot:
+         process_system: dict[str, str] | None = None, numpy_available: bool = True,
+         wall_slots: Iterable[int] = (), support_slots: Iterable[int] = ()) -> Snapshot:
+    """`wall_slots` vide : tous les filaments comptent pour le Traitement."""
     return Snapshot(process_name="P", process={**PROCESS, **(process or {})}, process_system=process_system,
                     printer={**PRINTER, **(printer or {})}, filaments=filaments or [fil()],
-                    objects=objects or [], numpy_available=numpy_available, fingerprint="fp")
+                    objects=objects or [], numpy_available=numpy_available, fingerprint="fp",
+                    wall_slots=set(wall_slots), support_slots=set(support_slots))
 
 
 def one(findings: list[Finding], rule_id: str) -> Finding:

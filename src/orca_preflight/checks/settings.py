@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from typing import Final, Literal
 
-from .. import i18n, values
+from .. import catalog, i18n, values
 from ..profiles import select_profile
 from ..rules.loader import Profile, Rule, RuleSet
 from ..types import FilamentSlot, Finding, Level, Severity, Snapshot, Target
@@ -57,6 +57,15 @@ def _enum_proposal(rule: Rule, level: Level, raw: str) -> str | None:
     return spec.get("propose") if cur in spec.get("avoid", []) else None
 
 
+def counting_slots(snap: Snapshot, key: str) -> set[int]:
+    """Filaments dont le profil compte pour un réglage Traitement : ceux des parois des objets ; pour un réglage de
+    l'onglet Support d'Orca, les filaments de support dédiés s'il y en a. Sans information : tous les filaments."""
+    entry = catalog.entry(key)
+    if entry is not None and entry.page == "Support" and entry.target == Target.PROCESS and snap.support_slots:
+        return snap.support_slots
+    return snap.wall_slots or {f.slot for f in snap.filaments}
+
+
 def check_settings(snap: Snapshot, ruleset: RuleSet, level: Level, lang: str) -> list[Finding]:
     slots = [(f, select_profile(f, ruleset)) for f in snap.filaments]
     out: list[Finding] = []
@@ -71,11 +80,14 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
         return out
     rule_ids = sorted({rid for _, p in slots for rid, r in p.rules.items()
                        if r.target == Target.PROCESS and active(r, level) and condition_met(r, snap.process)})
-    first_profile = slots[0][1]
     for rid in rule_ids:
-        per_slot = [(f, p, p.rules[rid]) for f, p in slots if active(p.rules.get(rid), level)]
+        key = setting_key(next(p.rules[rid] for _, p in slots if rid in p.rules))
+        counting = counting_slots(snap, key)
+        per_slot = [(f, p, p.rules[rid]) for f, p in slots
+                    if f.slot in counting and active(p.rules.get(rid), level) and condition_met(p.rules[rid], snap.process)]
+        if not per_slot:
+            continue
         rule0 = per_slot[0][2]
-        key = setting_key(rule0)
         raw = snap.process.get(key)
         if raw is None:
             continue
@@ -120,7 +132,7 @@ def _process_rules(snap: Snapshot, slots: Slots, level: Level, lang: str) -> lis
             note = None
             if obj_name is not None:
                 note = i18n.t(lang, "object_override_note")
-            elif len(slots) > 1 and p_src.id != first_profile.id:
+            elif len(per_slot) > 1 and p_src.id != per_slot[0][1].id:
                 note = i18n.t(lang, "limited_by", profile=p_src.label.get(lang) or p_src.label.get("en") or p_src.id, slot=f_src.slot)
             out.append(make_finding(r_src, lang, Target.PROCESS, value, _text(r_src, p),
                                     obj=obj_name, note=note, fixable=obj_name is None, rule_id=rid))
@@ -131,9 +143,15 @@ def _enum_avoid(per_slot: list[SlotRule], level: Level, lang: str, raw: str) -> 
     out: list[Finding] = []
     for _, _, r in per_slot:
         proposed = _enum_proposal(r, level, raw)
-        if proposed is not None:
+        if proposed is None:
+            continue
+        # la valeur proposée doit convenir à tous les filaments qui comptent, sinon simple information
+        if any(_enum_proposal(o, level, proposed) is not None for _, _, o in per_slot):
+            out.append(make_finding(r, lang, Target.PROCESS, raw, None, fixable=False, severity=Severity.INFO,
+                                    note=i18n.t(lang, "filament_conflict")))
+        else:
             out.append(make_finding(r, lang, Target.PROCESS, raw, proposed))
-            break
+        break
     return out
 
 

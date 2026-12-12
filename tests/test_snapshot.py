@@ -228,3 +228,39 @@ def test_unsaved_filament_edit_is_read(x1c: orca.State):
 def test_edited_copy_of_another_filament_is_ignored(x1c: orca.State):
     x1c.edited["filaments"] = orca.Preset("Autre filament", {"fan_max_speed": "999"})
     assert snap().filaments[0].config.get("fan_max_speed") != "999"
+
+
+# ------------------------------------------------------------------ filaments qui comptent (parois, support)
+def _two(x1c: orca.State, third: bool = False) -> None:
+    fs = [load_fixture("Bambu_PLA_Basic_BBL_X1C"), load_fixture("Bambu_TPU_95A_BBL_X1C")]
+    x1c.set_filaments(fs + ([load_fixture("Bambu_PETG_HF_BBL_X1C")] if third else []))
+
+
+def test_wall_slot_is_outer_wall_filament_or_part_extruder(x1c: orca.State):
+    _two(x1c)
+    x1c.set_objects([fake_object("a", extruder=1)])
+    assert snap().wall_slots == {1}
+    x1c.set_objects([fake_object("a", extruder=1, config={"outer_wall_filament_id": "2"})])
+    s = snap()
+    assert s.wall_slots == {2} and s.objects[0].wall_slots == {2}
+
+
+def test_support_interface_slot(x1c: orca.State):
+    _two(x1c)
+    x1c.selected_process().config_data["support_interface_filament"] = "2"
+    x1c.set_objects([fake_object("a", extruder=1)])
+    s = snap()
+    assert s.support_slots == {2} and s.wall_slots == {1}
+
+
+def test_painted_object_counts_all_slots(x1c: orca.State):
+    _two(x1c, third=True)
+    x1c.set_objects([fake_object("a", extruder=1, mm_painted=True)])
+    assert snap().wall_slots == {1, 2, 3}
+
+
+def test_counting_slots_without_objects(x1c: orca.State):
+    _two(x1c)
+    assert snap().wall_slots == {1}
+    x1c.selected_process().config_data["outer_wall_filament_id"] = "2"
+    assert snap().wall_slots == {2}

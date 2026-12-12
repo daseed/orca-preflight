@@ -97,6 +97,8 @@ class ObjectInfo:
     has_support_enforcer: bool
     slots: set[int]
     triangles: list[Triangles] | None = None  # un tableau par instance ; None sans numpy
+    wall_slots: set[int] = field(default_factory=set[int])      # filaments des parois (la pièce elle-même)
+    support_slots: set[int] = field(default_factory=set[int])   # filaments de support / d'interface dédiés
 
 
 @dataclass
@@ -109,3 +111,6 @@ class Snapshot:
     objects: list[ObjectInfo] = field(default_factory=list[ObjectInfo])
     numpy_available: bool = True
     fingerprint: str = ""
+    # Filaments qui comptent pour un réglage Traitement (vides : tous les filaments, ex. snapshots de test)
+    wall_slots: set[int] = field(default_factory=set[int])
+    support_slots: set[int] = field(default_factory=set[int])

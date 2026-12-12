@@ -93,7 +93,20 @@ def _feature_slots(cfg_reader: Callable[[str], str | None]) -> set[int]:
     return {n for n in (_positive_int(cfg_reader(k)) for k in FEATURE_SLOT_KEYS) if n > 0}
 
 
-def _object_info(obj: ModelObject, keys: Iterable[str], use_numpy: bool, n_slots: int) -> ObjectInfo | None:
+SUPPORT_SLOT_KEYS = ("support_filament", "support_interface_filament")
+
+
+def _first_slot(key: str, readers: Sequence[Callable[[str], str | None]]) -> int:
+    """Premier slot > 0 affecté à `key`, du plus précis (volume) au plus général (Traitement) ; 0 sinon."""
+    return next((n for n in (_positive_int(r(key)) for r in readers) if n > 0), 0)
+
+
+def _support_slots(readers: Sequence[Callable[[str], str | None]]) -> set[int]:
+    return {n for n in (_first_slot(k, readers) for k in SUPPORT_SLOT_KEYS) if n > 0}
+
+
+def _object_info(obj: ModelObject, keys: Iterable[str], use_numpy: bool, n_slots: int,
+                 process_get: Callable[[str], str | None] = lambda _k: None) -> ObjectInfo | None:
     # `printable` (interrupteur de l'interface) et non is_printable(), qui est faux aussi pour une instance
     # sortant du plateau : une telle pièce doit justement être analysée.
     instances = [i for i in obj.instances() if getattr(i, "printable", True)]
@@ -102,6 +115,7 @@ def _object_info(obj: ModelObject, keys: Iterable[str], use_numpy: bool, n_slots
     overrides = _read(obj, keys)
     obj_extruder = _positive_int(obj.config_value("extruder"))
     slots: set[int] = _feature_slots(obj.config_value)
+    wall_slots: set[int] = set()
     has_enforcer = False
     parts: list[ModelVolume] = []
     for vol in obj.volumes():
@@ -117,9 +131,13 @@ def _object_info(obj: ModelObject, keys: Iterable[str], use_numpy: bool, n_slots
             overrides.setdefault(k, v)
         slots |= _feature_slots(vol.config_value)
         ext = vol.extruder_id()
-        slots.add(ext if ext and ext > 0 else (obj_extruder or 1))
+        part_slot = ext if ext and ext > 0 else (obj_extruder or 1)
+        slots.add(part_slot)
+        wall_slots.add(_first_slot("outer_wall_filament_id", (vol.config_value, obj.config_value, process_get))
+                       or part_slot)
         if vol.is_mm_painted():
             slots |= set(range(1, n_slots + 1))   # l'API ne dit pas quels slots sont peints
+            wall_slots |= set(range(1, n_slots + 1))
         parts.append(vol)
     for k in _NOT_OVERRIDES:
         overrides.pop(k, None)
@@ -139,7 +157,8 @@ def _object_info(obj: ModelObject, keys: Iterable[str], use_numpy: bool, n_slots
                 chunks.append(v[idx])
             tris.append(np.concatenate(chunks) if chunks else np.zeros((0, 3, 3)))
     return ObjectInfo(name=obj.name, overrides=overrides, support_painted=bool(obj.is_fdm_support_painted()),
-                      has_support_enforcer=has_enforcer, slots=slots, triangles=tris)
+                      has_support_enforcer=has_enforcer, slots=slots, triangles=tris, wall_slots=wall_slots,
+                      support_slots=_support_slots((obj.config_value, process_get)))
 
 
 def _fingerprint(process_name: str, process: dict[str, str], printer: dict[str, str], filaments: list[FilamentSlot],
@@ -201,10 +220,17 @@ def take_snapshot(orca_mod: OrcaModule, ruleset: RuleSet) -> Snapshot:
 
     presets = _with_edited(bundle.current_filament_presets(), bundle.filaments)
     model = orca_mod.host.model()
-    objects = [o for o in (_object_info(obj, keys, use_numpy, len(presets)) for obj in model.objects())
+    objects = [o for o in (_object_info(obj, keys, use_numpy, len(presets), process.get) for obj in model.objects())
                if o is not None]
     used = set[int]().union(*(o.slots for o in objects)) if objects else {1}
     used |= _feature_slots(process.get)
+    if objects:
+        wall_slots = set[int]().union(*(o.wall_slots for o in objects))
+        support_slots = set[int]().union(*(o.support_slots for o in objects))
+    else:
+        wall_slots = {_first_slot("outer_wall_filament_id", (process.get,)) or 1}
+        support_slots = _support_slots((process.get,))
+    used |= wall_slots
     for k in FEATURE_SLOT_KEYS:
         process.pop(k, None)
 
@@ -222,6 +248,7 @@ def take_snapshot(orca_mod: OrcaModule, ruleset: RuleSet) -> Snapshot:
 
     return Snapshot(process_name=proc.name, process=process, process_system=process_system, printer=printer,
                     filaments=filaments, objects=objects, numpy_available=use_numpy,
+                    wall_slots=wall_slots, support_slots=support_slots,
                     fingerprint=_fingerprint(proc.name, process, printer, filaments, objects, model))
 
 

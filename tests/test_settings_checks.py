@@ -275,3 +275,35 @@ def test_custom_finding_flag_and_text():
 def test_custom_rule_missing_key_silent():
     rs = _with(_rule("custom:not_a_setting", "not_a_setting", "range", {"max": 1}, custom=True))
     assert run(snap(), rs=rs) == []
+
+
+# ------------------------------------------------------------------ filaments qui comptent
+def test_support_interface_filament_ignored():
+    s = snap(process={"outer_wall_speed": "60"}, filaments=[fil(1, "PLA"), fil(2, "TPU")], wall_slots={1},
+             support_slots={2})
+    assert [f for f in run(s) if f.key == "outer_wall_speed"] == []
+
+
+def test_two_wall_filaments_strictest():
+    s = snap(process={"outer_wall_speed": "60"}, filaments=[fil(1, "PLA"), fil(3, "TPU")], wall_slots={1, 3})
+    f = one(run(s), "outer_wall_speed")
+    assert f.changes[0].proposed == "25" and f.note is not None and "3" in f.note
+
+
+def test_support_page_rule_follows_support_filament():
+    rs = _with(_rule("custom:support_top_z_distance", "support_top_z_distance", "range", {"max": 0.1}, decimals=2),
+               profile="petg")
+    s = snap(process={"support_top_z_distance": "0.2"}, filaments=[fil(1, "PLA"), fil(2, "PETG")], wall_slots={1},
+             support_slots={2})
+    assert one(run(s, rs=rs), "custom:support_top_z_distance").changes[0].proposed == "0.1"
+    s2 = snap(process={"support_top_z_distance": "0.2"}, filaments=[fil(1, "PLA"), fil(2, "PETG")], wall_slots={1})
+    assert [f for f in run(s2, rs=rs) if f.rule_id.startswith("custom")] == []   # pas de support dédié : le PLA
+
+
+def test_incompatible_expectations_info_only():
+    rs = _with(_rule("custom:seam_position", "seam_position", "enum_expect", {"expect": "aligned"}))
+    rs.profiles["petg"].rules["custom:seam_position"] = _rule("custom:seam_position", "seam_position", "enum_expect",
+                                                             {"expect": "back"})
+    s = snap(process={"seam_position": "nearest"}, filaments=[fil(1, "PLA"), fil(2, "PETG")], wall_slots={1, 2})
+    f = one(run(s, rs=rs), "custom:seam_position")
+    assert f.severity == Severity.INFO and f.corrections == [] and f.note
